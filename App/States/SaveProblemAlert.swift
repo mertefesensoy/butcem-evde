@@ -1,30 +1,23 @@
 import MoneyCore
 import SwiftUI
 
-/// What was tried when the file couldn't be written. Only somebody who typed something can keep what they typed.
-enum SaveAttempt {
-    /// A change to the records, or the deletion of some: the problem itself says which.
-    case change
-    case restore
-    /// "Boş başla", beside a damaged file.
-    case startOver
-}
-
 extension View {
     /// Says what wasn't done, why, and that nothing is lost (FR-STO-003).
-    func saveProblemAlert(_ problem: Binding<AppModel.SaveProblem?>, after attempt: SaveAttempt = .change) -> some View {
-        saveProblemAlert(attempt == .startOver ? "Yeni dosya açılamadı" : "Kaydedilmedi", problem, isDeletion: false, after: attempt)
-            // Two alerts can't hang on one view, and one alert would change its title while it closes.
-            .background { Color.clear.saveProblemAlert("Silinemedi", problem, isDeletion: true, after: attempt) }
+    func saveProblemAlert(_ problem: Binding<AppModel.SaveProblem?>) -> some View {
+        // One alert for each title, because a single one would change its title while it closes. And each on a
+        // view of its own, because two can't hang on one.
+        saveProblemAlert("Kaydedilmedi", problem, after: [.change, .restore])
+            .background { Color.clear.saveProblemAlert("Silinemedi", problem, after: [.deletion]) }
+            .background { Color.clear.saveProblemAlert("Yeni dosya açılamadı", problem, after: [.startOver]) }
     }
 
-    private func saveProblemAlert(_ title: LocalizedStringKey, _ problem: Binding<AppModel.SaveProblem?>, isDeletion: Bool,
-                                  after attempt: SaveAttempt) -> some View {
-        alert(title, isPresented: Binding { problem.wrappedValue?.wasDeletion == isDeletion } set: { if !$0 { problem.wrappedValue = nil } },
-              presenting: problem.wrappedValue) { _ in
+    private func saveProblemAlert(_ title: LocalizedStringKey, _ problem: Binding<AppModel.SaveProblem?>,
+                                  after attempts: Set<AppModel.SaveProblem.Attempt>) -> some View {
+        alert(title, isPresented: Binding { problem.wrappedValue.map { attempts.contains($0.attempt) } ?? false }
+              set: { if !$0 { problem.wrappedValue = nil } }, presenting: problem.wrappedValue) { _ in
             Button("Tamam", role: .cancel) {}
         } message: {
-            Text($0.text(after: attempt))
+            Text($0.text)
         }
     }
 }
@@ -38,21 +31,19 @@ extension AppModel {
 }
 
 extension AppModel.SaveProblem {
-    /// What is safe, and what to do.
-    func text(after attempt: SaveAttempt) -> String {
-        if wasDeletion {
-            return String(localized: "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç.")
-        }
+    /// What is safe, and what to do. Only somebody who typed something can keep what they typed.
+    var text: String {
         switch attempt {
+        case .deletion:
+            String(localized: "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç.")
         case .restore:
-            return String(localized: "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.")
+            String(localized: "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.")
         case .startOver:
-            return String(localized: "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat.")
+            String(localized: "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat.")
+        case .change where problem == .full:
+            String(localized: "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.")
         case .change:
-            if problem == .full {
-                return String(localized: "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.")
-            }
-            return String(localized: "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.")
+            String(localized: "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.")
         }
     }
 }

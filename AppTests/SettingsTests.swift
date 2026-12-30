@@ -54,3 +54,15 @@ struct RestoreSummaryTests {
         #expect(summary.replaced == 34 && summary.records.count == 20 && summary.more == 14)
     }
 }
+
+struct SaveProblemTests {
+    /// Somebody who deletes or restores has typed nothing, and has to hear that the records are safe instead.
+    // covers: FR-STO-003
+    @Test(arguments: [StorageProblem.full, .other("")]) func onlySomebodyWhoTypedIsToldThatItIsStillHere(problem: StorageProblem) {
+        let typed = "azdıkların burada duruyor"
+        #expect(AppModel.SaveProblem(problem: problem, attempt: .change).text.contains(typed))
+        for attempt in [AppModel.SaveProblem.Attempt.deletion, .restore, .startOver] {
+            #expect(!AppModel.SaveProblem(problem: problem, attempt: attempt).text.contains(typed))
+        }
+    }
+}

@@ -163,6 +163,7 @@ private struct ReminderSection: View {
                         if lead == .sameDay { Text("Aynı gün").tag(lead) } else { Text("\(lead.days) gün önce").tag(lead) }
                     }
                 }
+                .pickerStyle(.menu)
             }
             if wasRefused {
                 ProblemText(Text("Bildirimlere iOS ayarlarından izin ver."))
@@ -207,7 +208,7 @@ private struct BackupSection: View {
 
     var body: some View {
         Section {
-            Button { save() } label: { Label("Yedek al", systemImage: "square.and.arrow.up") }
+            Button { save() } label: { ButtonLabel("Yedek al", systemImage: "square.and.arrow.up") }
                 .disabled(model.isSample)
                 .fileExporter(isPresented: $isSaving, document: backup, contentType: .json, defaultFilename: model.backupFileName) { saved($0) }
                 .alert("Yedek kaydedilemedi", isPresented: $hasFailed) {
@@ -216,7 +217,7 @@ private struct BackupSection: View {
                     Text("Dosya yazılamadı. Başka bir yer seçip yeniden dene.")
                 }
             if done == .saved { Text("Yedek kaydedildi.").quiet() }
-            Button { isPicking = true } label: { Label("Yedek yükle", systemImage: "square.and.arrow.down") }
+            Button { isPicking = true } label: { ButtonLabel("Yedek yükle", systemImage: "square.and.arrow.down") }
                 .disabled(model.isSample)
                 .restoresBackup(isPicking: $isPicking) { say(.restored(added: $0.added, replaced: $0.replaced)) }
             if case .restored(let added, let replaced) = done { Text("\(added) kayıt eklendi, \(replaced) kayıt değişti.").quiet() }
@@ -252,6 +253,26 @@ private struct BackupSection: View {
         case .restored(let added, let replaced): String(localized: "\(added) kayıt eklendi, \(replaced) kayıt değişti.")
         }
         AccessibilityNotification.Announcement(message).post()
+    }
+}
+
+/// A symbol and a word. A list draws its own `Label` the same whether the button works or not.
+private struct ButtonLabel: View {
+    private let title: LocalizedStringKey
+    private let systemImage: String
+    @Environment(\.isEnabled) private var isEnabled
+
+    init(_ title: LocalizedStringKey, systemImage: String) {
+        self.title = title
+        self.systemImage = systemImage
+    }
+
+    var body: some View {
+        Label {
+            Text(title).foregroundStyle(isEnabled ? Color.primary : Palette.ikincil)
+        } icon: {
+            Image(systemName: systemImage).foregroundStyle(isEnabled ? Palette.gol : Palette.ikincil)
+        }
     }
 }
 

@@ -18,6 +18,18 @@ struct NumberRow: View {
     @Environment(FormFocus.self) private var focus
     @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var isFocused: Bool
+    @ScaledMetric(relativeTo: .body) private var line: CGFloat = 22
+
+    /// The empty strip under the digits, inside the 44 pt that can be tapped. The value moves up into it, so
+    /// that a row without one has no hole at its bottom. Not a message, which is wide, and not beside a note:
+    /// they would meet a second line on the left.
+    private func strip(under reading: Reading) -> CGFloat {
+        guard note == nil, typeSize <= .xLarge else { return 0 }
+        return switch reading {
+        case .nothing, .understood: max(0, (44 - line) / 2)
+        case .unclear, .wrong: 0
+        }
+    }
 
     var body: some View {
         let isLarge = typeSize.isAccessibilitySize
@@ -38,7 +50,7 @@ struct NumberRow: View {
                     .frame(minWidth: 110, minHeight: 44)
                     .accessibilityValue(reading.spoken(after: number.text))
             }
-            ReadingLine(reading: reading, alignment: isLarge ? .leading : .trailing)
+            ReadingLine(reading: reading, alignment: isLarge ? .leading : .trailing).padding(.top, -strip(under: reading))
         }
         .contentShape(Rectangle())
         .onTapGesture { isFocused = true }
@@ -63,7 +75,8 @@ struct TextRow: View {
         VStack(alignment: .leading, spacing: Space.tight) {
             FieldLayout {
                 Text(name).accessibilityHidden(true).layoutPriority(1)
-                TextField(text: $text, prompt: prompt.map { Text($0).quiet() }) { Text(name) }
+                // Without any prompt the field would show its name a second time.
+                TextField(text: $text, prompt: prompt.map { Text($0).quiet() } ?? Text(verbatim: " ")) { Text(name) }
                     .multilineTextAlignment(isLarge ? .leading : .trailing)
                     .submitLabel(.done)
                     .takesFocus(field, $isFocused)
@@ -88,7 +101,8 @@ struct DayRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        FieldLayout {
+        // The button around a date has no baseline to stand on.
+        FieldLayout(alignment: .center) {
             Text(name).accessibilityHidden(true).frame(maxWidth: typeSize.isAccessibilitySize ? nil : .infinity, alignment: .leading)
             DatePicker(selection: Binding { day.date() } set: { day = Day($0) }, displayedComponents: .date) { Text(name) }
                 .labelsHidden()
@@ -162,13 +176,15 @@ extension Reading {
 
 /// A name and its field side by side, or one under the other at accessibility text sizes.
 struct FieldLayout<Content: View>: View {
+    /// How they stand side by side.
+    var alignment = VerticalAlignment.firstTextBaseline
     @ViewBuilder let content: Content
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
+            : AnyLayout(HStackLayout(alignment: alignment, spacing: Space.medium))
         layout { content }
     }
 }
