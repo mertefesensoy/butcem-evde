@@ -31,6 +31,7 @@ final class AccessibilityTests: XCTestCase {
                 let started = Date.now
                 let findings = Findings()
                 let pages = eachPage(of: screen, largestText: largestText) { app, page in
+                    findings.measureButtons(page)
                     keep(page.picture, as: "\(screen.name)\(largestText ? "-xxl" : "")-page\(page.number)")
                     audit(app, page, for: page.number == 1 ? types : types.subtracting(growing), findings)
                     if page.number > 1 && !largestText { findings.measure(page) }
@@ -46,7 +47,7 @@ final class AccessibilityTests: XCTestCase {
     /// Pictures can't tell that: a cursor blinks and a scroll bar fades. Returns the number of pages.
     @MainActor @discardableResult
     private func eachPage(of screen: Screen, largestText: Bool, look: @MainActor (XCUIApplication, AuditedPage) -> Bool) -> Int {
-        let app = XCUIApplication.open(screen, largestText: largestText)
+        let app = XCUIApplication.open(screen, largestText: largestText, keyboard: false)
         let size = largestText ? "largest text" : "normal text"
         var page = AuditedPage.atRest(app, screen, number: 1, size: size)
         while look(app, page) {
@@ -85,16 +86,21 @@ final class AccessibilityTests: XCTestCase {
 
     @MainActor
     private func report(_ finding: Finding, _ page: AuditedPage, _ findings: Findings) {
+        var finding = finding
         var what = "\(page.place): \(finding.what)"
-        if finding.type == .contrast, let measured = finding.element.flatMap({ page.contrast(in: $0.frame) }) {
-            what += String(format: " Measured in the picture: %.1f to 1.", measured)
+        if finding.type == .contrast, let element = finding.element {
+            finding.contrast = page.contrast(of: element) ?? (page.isPartOfBar(element) ? findings.buttons[element.name] : nil)
+            what += finding.contrast.map { String(format: " Measured in the picture of page %d: %.1f to 1.", $0.page, $0.ratio) }
+                ?? " Not measured: another text lies in its place."
         }
+        // Without an element, nobody knows whether it's the same one on the next page.
+        let key = finding.element == nil ? "\(finding.key) \(page.number)" : finding.key
         if let exception = AuditException.all.first(where: { $0.covers(finding, page) }) {
-            if findings.accepted.insert(finding.key).inserted { print("AUDIT accepted: \(what): \(exception.why)") }
+            if findings.accepted.insert(key).inserted { print("AUDIT accepted: \(what): \(exception.why)") }
         } else if finding.type == .dynamicType, let element = finding.element, !element.label.isEmpty {
             // Whether it grows can be measured, so the audit doesn't have the last word: checkGrowth.
             findings.toMeasure[element.name] = GrowingText(height: element.frame.height, what: what, isDoubted: true)
-        } else if findings.failed.insert(finding.key).inserted {
+        } else if findings.failed.insert(key).inserted {
             fail(what)
             if finding.element == nil { print("AUDIT on the page: \(page.texts.joined(separator: ", "))") }
         }
@@ -161,6 +167,14 @@ private final class Findings {
     var failed: Set<String> = []
     /// By `Finding.Element.name`.
     var toMeasure: [String: GrowingText] = [:]
+    /// The buttons of the navigation bar, by name, each on the first page where no other text is behind it.
+    private(set) var buttons: [String: MeasuredContrast] = [:]
+
+    func measureButtons(_ page: AuditedPage) {
+        for button in page.inBars where button.type == .button && buttons[button.name] == nil {
+            buttons[button.name] = page.contrast(of: button)
+        }
+    }
 
     func measure(_ page: AuditedPage) {
         let text = "\(XCUIElement.ElementType.staticText.rawValue) "

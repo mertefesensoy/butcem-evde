@@ -10,25 +10,29 @@ struct AuditException {
 
     static var all: [AuditException] {
         [
-            AuditException(why: "it lies under a bar or the keyboard of iOS, and the audit measures it through the glass") { finding, page in
+            AuditException(why: "it lies under a bar of iOS, and the audit measures it through the glass") { finding, page in
                 guard finding.type == .contrast else { return false }
                 guard let element = finding.element else { return !page.textsUnderBars.isEmpty }
-                return !page.isInBar(element.frame) && page.isUnderBar(element.frame)
+                return !page.isPartOfBar(element) && page.isUnderBar(element.frame)
             },
-            // Measured in light and dark: "Vazgeç" and "Kaydet" 20.3 and 13.9 to 1 (pictures of run 52687650605),
-            // "Ayrıntılar" 7.5 and 6.5 to 1. On top of that, the page's own picture has to say so each time.
-            AuditException(why: "a button on the navigation bar's glass with 20.3 to 1, or 7.5 for Ayrıntılar; WCAG asks for 4.5") { finding, page in
-                guard finding.type == .contrast, let button = finding.element, button.type == .button, page.isInBar(button.frame),
-                      let contrast = page.contrast(in: button.frame) else { return false }
-                return ["Vazgeç", "Kaydet", "Ayrıntılar"].contains(button.label) && contrast >= 4.5
+            // The log has the number each time. In dark, the pictures of run 52687650605 gave 13.9 to 1 for "Vazgeç"
+            // and "Kaydet" and 6.5 to 1 for "Ayrıntılar".
+            AuditException(why: "a button on the navigation bar's glass, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
+                guard finding.type == .contrast, let button = finding.element, button.type == .button, page.isPartOfBar(button),
+                      let contrast = finding.contrast else { return false }
+                return ["Vazgeç", "Kaydet", "Ayrıntılar", "Ekle", "Bitti", "Yükle"].contains(button.label) && contrast.ratio >= 4.5
             },
             AuditException(why: "iOS draws the buttons of a navigation bar and limits how far they grow") { finding, page in
-                finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isInBar($0.frame) } == true
+                finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isPartOfBar($0) } == true
             },
-            // Hidden in TwelveMonthsChart and YearComparison: the legend, the hint and the axis; the names and years.
-            AuditException(why: "beside the chart and in the year table, texts are hidden from VoiceOver because each bar and each amount says its month or year and its name itself") { finding, page in
-                finding.type == .elementDetection && finding.element == nil && page.screen.name == "ozet"
-                    && page.texts.contains { $0.contains("Son 12 ayın geliri, gideri ve yatırımı") }
+            // YearComparison hides the names and the years of its table. The audit doesn't say which text it means,
+            // so this looks whether the amounts really say them. TwelveMonthsChart hides its legend and its hint.
+            AuditException(why: "in the year table the names and years are hidden from VoiceOver, because each amount says both; beside the chart the legend and the hint are, because the bars speak") { finding, page in
+                guard finding.type == .elementDetection, finding.element == nil, page.screen.name == "ozet" else { return false }
+                let rows = ["Tasarruf oranı", "Aylık ort. gelir", "Aylık ort. gider", "Aylık ort. yatırım"]
+                let amounts = page.labels.filter { $0.contains(", 2025, ") || $0.contains(", 2026, ") }
+                let isTableSaid = rows.allSatisfy { row in ["2025", "2026"].allSatisfy { year in amounts.contains { $0.hasPrefix("\(row), \(year), ") } } }
+                return amounts.isEmpty ? page.labels.contains("Son 12 ayın geliri, gideri ve yatırımı") : isTableSaid
             },
             AuditException(why: "a month's value in the chart, for VoiceOver; nobody has to hit it") { finding, page in
                 let months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
@@ -54,6 +58,8 @@ struct Finding {
     let what: String
     /// The same for the same finding on another page.
     let key: String
+    /// Of a contrast finding: what the picture says about this element, when it can be measured.
+    var contrast: MeasuredContrast?
 
     @MainActor
     init(_ issue: XCUIAccessibilityAuditIssue) {
@@ -70,32 +76,46 @@ struct Finding {
     }
 }
 
+/// How much a text differs from what is behind it, by WCAG, and on which page of its screen that was measured.
+struct MeasuredContrast {
+    let ratio: Double
+    let page: Int
+}
+
 /// What was on the display when the audit looked at it.
 struct AuditedPage {
     let screen: Screen
     let number: Int
     let place: String
     let picture: XCUIScreenshot
+    /// Every labelled element that has nothing inside it, outside the bars.
+    private let found: [Finding.Element]
+    /// The greatest height of each labelled element outside the bars, by `Finding.Element.name`.
+    let heights: [String: CGFloat]
+    /// Whatever has a label in a navigation bar or a tab bar.
+    let inBars: [Finding.Element]
+    /// Each bar, and the strip up to the edge of the display, where iOS fades what scrolls by.
+    private let bars: [CGRect]
+    private let hasKeyboard: Bool
+    private let display: CGRect
+
+    var labels: [String] { found.map(\.label) }
     /// Every text with its place.
-    private(set) var texts: [String] = []
-    /// Those that lie at least partly under a bar or the keyboard and aren't part of it.
-    private(set) var textsUnderBars: [String] = []
-    /// The greatest height of each labelled element, by `Finding.Element.name`.
-    private(set) var heights: [String: CGFloat] = [:]
-    /// Navigation bars, tab bars and the keyboard.
-    private var bars: [CGRect] = []
-    private var display: CGRect = .zero
+    var texts: [String] { found.map { "\"\($0.label)\" \($0.frame.integral)" } }
+    var textsUnderBars: [String] { found.filter { isUnderBar($0.frame) }.map(\.label) }
 
     /// A list still glides or springs back after a swipe, and an audit then measures a text where it no longer
-    /// is. So this waits until two looks in a row see the same.
+    /// is. So this waits until two looks in a row see the same, without a keyboard: what lies under it can't be
+    /// judged, and the audit has findings about iOS's keys.
     @MainActor
     static func atRest(_ app: XCUIApplication, _ screen: Screen, number: Int, size: String) -> AuditedPage {
         var page = AuditedPage(app, screen, number: number, size: size)
         for _ in 1...10 {
             let next = AuditedPage(app, screen, number: number, size: size)
-            if next.texts == page.texts { return next }
+            if next.texts == page.texts, !next.hasKeyboard { return next }
             page = next
         }
+        if page.hasKeyboard { XCTFail("\(page.place): the keyboard is open, so nobody sees what lies under it") }
         print("AUDIT \(page.place): never at rest")
         return page
     }
@@ -105,47 +125,65 @@ struct AuditedPage {
         self.screen = screen
         self.number = number
         place = "\(screen.name) \(size) page \(number)"
-        var bars: [CGRect] = [], found: [(label: String, frame: CGRect)] = [], heights: [String: CGFloat] = [:]
-        func walk(_ element: any XCUIElementSnapshot) {
-            if [.tabBar, .navigationBar, .keyboard].contains(element.elementType) {
-                bars.append(element.frame)
-                return
+        var display = CGRect.zero, bars: [CGRect] = [], hasKeyboard = false
+        var found: [Finding.Element] = [], inBars: [Finding.Element] = [], heights: [String: CGFloat] = [:]
+        func walk(_ element: any XCUIElementSnapshot, inBar: Bool) {
+            let type = element.elementType, frame = element.frame
+            if type == .keyboard { hasKeyboard = true }
+            if type == .navigationBar {
+                bars.append(CGRect(x: frame.minX, y: display.minY, width: frame.width, height: frame.maxY - display.minY))
+            } else if type == .tabBar {
+                bars.append(CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: display.maxY - frame.minY))
             }
+            let inBar = inBar || type == .navigationBar || type == .tabBar
             if !element.label.isEmpty, element.identifier != "ready" {
-                let name = Finding.Element(label: element.label, type: element.elementType, frame: element.frame).name
-                heights[name] = max(heights[name] ?? 0, element.frame.height)
-                if element.children.isEmpty { found.append((element.label, element.frame)) }
+                let one = Finding.Element(label: element.label, type: type, frame: frame)
+                if inBar {
+                    inBars.append(one)
+                } else {
+                    heights[one.name] = max(heights[one.name] ?? 0, frame.height)
+                    if element.children.isEmpty { found.append(one) }
+                }
             }
-            for child in element.children { walk(child) }
+            for child in element.children { walk(child, inBar: inBar) }
         }
         do {
             let whole = try app.snapshot()
             display = whole.frame
-            walk(whole)
+            walk(whole, inBar: false)
         } catch {
             XCTFail("\(place): the display couldn't be read: \(error.localizedDescription)")
         }
         picture = app.screenshot()
+        self.display = display
         self.bars = bars
+        self.hasKeyboard = hasKeyboard
+        self.found = found
+        self.inBars = inBars
         self.heights = heights
-        texts = found.map { "\"\($0.label)\" \($0.frame.integral)" }
-        textsUnderBars = found.filter { isUnderBar($0.frame) }.map { $0.label }
     }
 
-    func isInBar(_ frame: CGRect) -> Bool { bars.contains { $0.contains(frame) } }
-
-    /// Under a bar, or between it and the edge of the display, where iOS fades what scrolls by.
-    func isUnderBar(_ frame: CGRect) -> Bool {
-        bars.contains { bar in
-            frame.maxX > bar.minX && frame.minX < bar.maxX
-                && (bar.midY < display.midY ? frame.minY < bar.maxY : frame.maxY > bar.minY)
-        }
+    /// A text that has scrolled behind a bar lies in the bar's frame too, so the place alone doesn't tell.
+    func isPartOfBar(_ element: Finding.Element) -> Bool {
+        inBars.contains { $0.name == element.name && $0.frame.intersects(element.frame) }
     }
 
-    /// The contrast by WCAG between the most common colour in this part of the picture and the one that
-    /// differs most from it. A colour counts from a thousandth of the pixels, so a stray one doesn't.
+    func isUnderBar(_ frame: CGRect) -> Bool { bars.contains { $0.intersects(frame) } }
+
+    /// The contrast by WCAG between the most common colour in this element's part of the picture and the one that
+    /// differs most from it. A colour counts from a thousandth of the pixels, so a stray one doesn't. Nil when
+    /// another text lies there: then nobody can say whose colour was measured.
     @MainActor
-    func contrast(in frame: CGRect) -> Double? {
+    func contrast(of element: Finding.Element) -> MeasuredContrast? {
+        let hasColours: [XCUIElement.ElementType] = [.staticText, .button, .textField]
+        let isAlone = !(found + inBars).contains {
+            hasColours.contains($0.type) && $0.label != element.label && $0.frame.intersects(element.frame)
+        }
+        return isAlone ? contrast(in: element.frame).map { MeasuredContrast(ratio: $0, page: number) } : nil
+    }
+
+    @MainActor
+    private func contrast(in frame: CGRect) -> Double? {
         guard let image = picture.image.cgImage, display.width > 0 else { return nil }
         let scale = CGFloat(image.width) / display.width
         let area = CGRect(x: frame.minX * scale, y: frame.minY * scale, width: frame.width * scale, height: frame.height * scale)

@@ -106,7 +106,8 @@ struct DayRow: View {
     var body: some View {
         // The button around a date has no baseline to stand on.
         FieldLayout(alignment: .center) {
-            Text(name).accessibilityHidden(true).frame(maxWidth: typeSize.isAccessibilitySize ? nil : .infinity, alignment: .leading)
+            // Not hidden from VoiceOver, unlike the other names: iOS calls its button "Tarih Seçici" and nothing else.
+            Text(name).frame(maxWidth: typeSize.isAccessibilitySize ? nil : .infinity, alignment: .leading)
             DatePicker(selection: Binding { day.date() } set: { day = Day($0) }, displayedComponents: .date) { Text(name) }
                 .labelsHidden()
                 // A day is a Gregorian day here, whatever calendar the phone shows (FR-CAL-001).
