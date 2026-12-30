@@ -64,7 +64,9 @@ It is saved first. Then the sheet closes, and when it is gone the moment starts:
 ### Where the drop falls
 At 72% of the width, beside the percentage, not over it. The mark's 100 grid is 240 pt here, 2.4 pt a step; with little air above the water it is smaller, so that the bead at its highest isn't cut off: a step is at most the air above the new level ÷ 54.6. Everything that moves is `derin`. Reduce Motion: old and new scene crossfade in 250 ms, with the sound and haptic at its start.
 
-**What plays it: "Para ekle" on the main goal, and on a further goal (in its bowl, 100 grid = the bowl's diameter, or less by the same rule).** A new record, a purchase or an edit doesn't, even of the kind Yatırım: none of them raises water the person is looking at. The level then moves in 400 ms without a bounce, drop or sound.
+**What plays it: "Para ekle" on the main goal, and on a further goal (in its bowl, 100 grid = the bowl's diameter, or less by the same rule, but at least half of it).** A new record, a purchase or an edit doesn't, even of the kind Yatırım: none of them raises water the person is looking at. The level then moves in 400 ms without a bounce, drop or sound.
+
+**A nearly full bowl still gets its drop.** A bead of less than half the usual size can't be seen, so above about 66% the ring cuts off the top of the mark instead. From about 90% the air is lower than the bead: there it falls across the ring, from the outer edge into the water, in `sig` in light (5.4:1 on the ring) and `su` in dark (3.4:1; `sig` would be 1.5:1). Nothing is drawn outside the ring.
 
 ## Ayrıntılar, a pushed list
 
