@@ -56,7 +56,7 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 10:30 | Two groups of form improvements stay on their branches: one has two red tests, the other was never compiled | [Run](https://github.com/mertefesensoy/sip/actions/runs/52697987447) | Listed in the reviews |
 | 10:41 | First complete accessibility audit of all 25 screens at normal text. Real defects: three buttons on the damaged-file page were 18 points tall instead of 44, and four form titles were cut in large text. Both repaired. Most other findings are measured to be fine; the audit code is being corrected so that it can tell | [Rehearsal](https://github.com/mertefesensoy/sip/actions/runs/52697890007), red | |
 | 10:53 | The repairs' run: all three old failures pass, two new ones. One picture wasn't drawn in time by iOS. One search timed out: the system's stack dump shows the app waiting for XCTest's own log, with none of our code in it. The test now asks for less, and the picture is drawn again | [Run](https://github.com/mertefesensoy/sip/actions/runs/52702595350) | |
-| 11:16 | All 25 screens on the iPhone 17 Pro Max looked at, and six pictures for the App Store. The audit at the largest text ended red after 40 minutes: on eight screens it scrolled back and never reached the end. I looked at those pages myself: no text is cut except the four titles, repaired since | [Rehearsal](https://github.com/mertefesensoy/sip/actions/runs/52697890007) | A run with every repair ([run](https://github.com/mertefesensoy/sip/actions/runs/52710063799)); the audit's paging |
+| 11:16 | All 25 screens on the iPhone 17 Pro Max looked at, and six pictures for the App Store. The audit at the largest text ended red after 40 minutes: on eight screens the list moved back during the audit, so it never reached the end. In the pages I could see (nine at most per screen) no text is cut except the four titles, repaired since. **The ends of these screens at the largest text are still unseen** | [Rehearsal](https://github.com/mertefesensoy/sip/actions/runs/52697890007) | A run with every repair ([run](https://github.com/mertefesensoy/sip/actions/runs/52710063799)); the audit's paging |
 
 ## Deviations
 
@@ -81,4 +81,5 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 - [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
+- [Store pack](../../store/README.md)
 <!-- backlinks:end -->
