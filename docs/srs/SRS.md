@@ -257,6 +257,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Şıp](../../PRODUCT.md)
 - [Documentation map](../README.md)
 - [Architecture](../architecture/ARCHITECTURE.md)
+- [Brand drawings, the bowl and the drip](../implementations/2026-12-30-brand-and-sound.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 - [Continuous integration](../process/CI.md)
 - [Roadmap](../roadmap/ROADMAP.md)

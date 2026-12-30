@@ -66,9 +66,9 @@ _None._
 | [FR-BAK-004](../srs/SRS.md#fr-bak-004) | Damaged fields in a backup fall back to safe values, and the preview says how many were repaired. | Must | 1.0 | planned | — | — |
 | [FR-LAK-001](../srs/SRS.md#fr-lak-001) | The goal lake fills the screen: the bottom is zero, a dotted line near the top is the goal price, and the wate… | Must | 1.0 | planned | — | — |
 | [FR-LAK-002](../srs/SRS.md#fr-lak-002) | The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt i… | Must | 1.0 | planned | — | — |
-| [FR-LAK-003](../srs/SRS.md#fr-lak-003) | The bowl gauge fills to the percentage of its inside height, full always means done, and it is never used for … | Must | 1.0 | planned | — | — |
+| [FR-LAK-003](../srs/SRS.md#fr-lak-003) | The bowl gauge fills to the percentage of its inside height, full always means done, and it is never used for … | Must | 1.0 | planned | — | [IMPL-2026-12-30-brand-and-sound](../implementations/2026-12-30-brand-and-sound.md) |
 | [FR-LAK-004](../srs/SRS.md#fr-lak-004) | When money goes into savings or a goal, one drop falls, lands at 380 ms with a sound, a light haptic and the n… | Must | 1.0 | planned | — | — |
-| [FR-LAK-005](../srs/SRS.md#fr-lak-005) | The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. | Must | 1.0 | planned | — | — |
+| [FR-LAK-005](../srs/SRS.md#fr-lak-005) | The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. | Must | 1.0 | planned | — | [IMPL-2026-12-30-brand-and-sound](../implementations/2026-12-30-brand-and-sound.md) |
 | [FR-SEC-001](../srs/SRS.md#fr-sec-001) | An optional Face ID lock, off by default, covers the app until the person unlocks it, with the passcode as fal… | Must | 1.0 | planned | — | — |
 | [FR-SEC-002](../srs/SRS.md#fr-sec-002) | The app switcher shows a cover instead of amounts. | Must | 1.0 | planned | — | — |
 | [FR-SEC-003](../srs/SRS.md#fr-sec-003) | The app makes no network call and links no third-party code. | Must | 1.0 | planned | — | — |
@@ -87,7 +87,7 @@ _None._
 | [NFR-I18N-001](../srs/SRS.md#nfr-i18n-001) | The whole app is in Turkish and English, and CI fails on a text that lacks either. | Must | 1.0 | planned | [build.mjs](../../scripts/strings/build.mjs) | — |
 | [NFR-UX-001](../srs/SRS.md#nfr-ux-001) | Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. | Must | 1.0 | planned | — | — |
 | [NFR-UX-002](../srs/SRS.md#nfr-ux-002) | Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers w… | Must | 1.0 | planned | — | — |
-| [NFR-BRD-001](../srs/SRS.md#nfr-brd-001) | The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and… | Must | 1.0 | planned | — | — |
+| [NFR-BRD-001](../srs/SRS.md#nfr-brd-001) | The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and… | Must | 1.0 | planned | [build.mjs](../../scripts/brand/build.mjs) | [IMPL-2026-12-30-brand-and-sound](../implementations/2026-12-30-brand-and-sound.md) |
 | [NFR-CI-001](../srs/SRS.md#nfr-ci-001) | The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text… | Must | 1.0 | planned | — | — |
 
 ## Backlinks
