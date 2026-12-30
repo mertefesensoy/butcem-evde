@@ -107,6 +107,27 @@ struct ModelTests {
         #expect(try phone.files.names(in: phone.files.folder) == ["ledger.json"])
     }
 
+    // covers: FR-STO-003, FR-BAK-004
+    @Test func repairsAreToldOnce() throws {
+        let original = Data(#"{"surum":1,"tx":[{"id":"a","d":"2026-12-01","tur":"Gelir","kat":"K","not":"","a":"?"}],"as":[],"de":[],"ay":[]}"#.utf8)
+        try FileManager.default.createDirectory(at: phone.files.folder, withIntermediateDirectories: true)
+        try original.write(to: phone.files.folder.appendingPathComponent(LedgerStore.fileName))
+        let model = phone.open()
+        #expect(model.repairs == 1 && model.loadProblem == nil && model.ledger.transactions.map(\.amount) == [0])
+        model.openSample()
+        #expect(model.repairs == 0)
+        model.repairs = 0
+        model.closeSample()
+        #expect(model.repairs == 1, "the sample doesn't hide it for good")
+        model.repairs = 0
+        #expect(model.repairs == 0)
+        // Saving writes a clean file and keeps the old one.
+        #expect(model.change { $0.put(record(5)) })
+        #expect(phone.open().repairs == 0)
+        #expect(try Data(contentsOf: phone.files.folder.appendingPathComponent("ledger-before-repair.json")) == original)
+        #expect(Phone().open().repairs == 0)
+    }
+
     // covers: FR-STO-002
     @Test func aLockedPhoneIsWaitedFor() {
         phone.open().change { $0.put(record(5)) }
