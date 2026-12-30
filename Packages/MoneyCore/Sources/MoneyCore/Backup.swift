@@ -190,6 +190,12 @@ private struct BackupReader {
     func day(_ fields: Fields, _ key: String) -> Day? {
         if case .string(let text)? = fields[key] { Day(text) } else { nil }
     }
+    /// Nil when there is none, which isn't damage, or when it isn't a real day, which is.
+    mutating func optionalDay(_ fields: Fields, _ key: String) -> Day? {
+        let found = day(fields, key)
+        if found == nil, let value = fields[key], value != .string("") { repairs += 1 }
+        return found
+    }
     mutating func requiredDay(_ fields: Fields, _ key: String) -> Day {
         if let day = day(fields, key) { return day }
         repairs += 1
@@ -260,13 +266,13 @@ private struct BackupReader {
     }
 
     mutating func asset(_ x: Fields) -> Asset {
-        let priceDay = day(x, "pd")
-        if priceDay == nil, let text = x["pd"], text != .string("") { repairs += 1 }
+        let priceDay = optionalDay(x, "pd")
         var lots: [Lot] = []
         if let list = x["lots"] {
             lots = records(list).map { lot in
                 let rate = number(lot, "usd", isRequired: false)
-                return Lot(day: day(lot, "d"), quantity: number(lot, "q"), unitPrice: number(lot, "o"), rate: rate)
+                if rate < 0 { repairs += 1 }
+                return Lot(day: optionalDay(lot, "d"), quantity: number(lot, "q"), unitPrice: number(lot, "o"), rate: rate)
             }
         }
         let asset = Asset(id: id(x), name: name(x, "k", fallback: "Varlık"), kind: word(x, "s", fallback: .other),
