@@ -26,7 +26,10 @@ final class InvestingTests: XCTestCase {
         for _ in 0..<4 where !(stock.exists && stock.isHittable) { app.swipeUp() }
         XCTAssertTrue(stock.isHittable, "the first asset can be reached by scrolling")
         stock.tap()
-        XCTAssertTrue(text("Ortalama maliyet", in: app).waitForExistence(timeout: 10))
+        // It opens under the finger, just above the tab bar, so its later rows may still be off the screen.
+        let cost = text("Ortalama maliyet", in: app)
+        for _ in 0..<3 where !cost.waitForExistence(timeout: 3) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(cost.exists, "the asset opened, but its figures never came")
     }
 
     @MainActor
