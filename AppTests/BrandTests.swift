@@ -71,11 +71,22 @@ struct BrandTests {
     }
 
     // covers: NFR-BRD-001
-    @Test func theWordmarksBowlIsHollow() {
+    @Test func theNamesThreeDropsAreRoundAndAlike() {
         let word = BrandWordmark().path(in: Brand.wordmarkFrame)
-        #expect(word.contains(CGPoint(x: 370, y: 68)), "the ring of the p")
-        #expect(!word.contains(CGPoint(x: 312, y: 68)), "its inside")
-        #expect(word.contains(CGPoint(x: 62, y: 172)), "the cedilla, a round dot")
+        for middle in [CGPoint(x: 74, y: -62.9), CGPoint(x: 95, y: -62.9), CGPoint(x: 177.2, y: 15)] {
+            #expect(word.contains(middle))
+            for (x, y) in [(6.3, 0.0), (-6.3, 0.0), (0.0, 6.3), (0.0, -6.3), (4.4, 4.4)] {
+                #expect(word.contains(CGPoint(x: middle.x + x, y: middle.y + y)))
+            }
+            for (x, y) in [(6.9, 0.0), (-6.9, 0.0), (0.0, 6.9), (0.0, -6.9), (4.9, 4.9)] {
+                #expect(!word.contains(CGPoint(x: middle.x + x, y: middle.y + y)))
+            }
+        }
+        #expect(!word.contains(CGPoint(x: 29.6, y: -24.5)), "the b's inside is open")
+        #expect(word.contains(CGPoint(x: 12, y: -30)), "its stem isn't")
+        // On the lake the ç's drop lies deeper, under the water.
+        #expect(Brand.wordmarkSunkenDrop.boundingRect.minY > Brand.wordmarkWaterline)
+        #expect(!Brand.wordmarkAboveWater.contains(CGPoint(x: 177.2, y: 15)))
     }
 
     // covers: NFR-BRD-001
@@ -153,7 +164,7 @@ private struct BrandSheet: View {
                     .aspectRatio(Brand.wordmarkFrame.size, contentMode: .fit)
             }
             .frame(height: 80)
-            BrandWordmarkInLake().frame(width: 225, height: 150)
+            BrandWordmarkInLake().frame(width: 350, height: 120)
         }
         .padding(20)
         .background(colorScheme == .dark ? Color.black : .white)

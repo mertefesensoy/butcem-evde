@@ -5,8 +5,10 @@
  *   draw(shapes, view, width, height) -> Uint8Array, RGBA, transparent where nothing is painted
  *     shapes: [{ path, fill: '#RRGGBB' }], painted in order. A path is a list of ['M',x,y], ['L',x,y],
  *     ['C',x1,y1,x2,y2,x,y] and ['Z']. Fills use the nonzero rule, like SVG and SwiftUI.
+ *     { clip: path, shapes } is a group: it is painted on its own first and then cut out as one picture,
+ *     so that no colour under another one shows along the cut.
  *     Anti-aliasing: 16 scan lines per pixel row, with exact horizontal coverage on each.
- *   outline(path, width) -> path      the area of a stroke with flat ends along one smooth open curve
+ *   stroke(path, width) -> path      the area of a line with round ends and joins
  *   readPNG(bytes) -> { width, height, pixels }          8-bit RGB or RGBA, not interlaced; always gives RGBA
  *   writePNG({ width, height, pixels }) -> Buffer        8-bit sRGB; no alpha channel if every pixel is opaque
  */
@@ -41,55 +43,73 @@ export function flatten(path) {
     return polygons;
 }
 
-export function outline(path, width) {
-    const [line] = flatten(path);
-    const side = (sign) => line.map(([x, y], i) => {
-        const [ax, ay] = line[Math.max(0, i - 1)], [bx, by] = line[Math.min(line.length - 1, i + 1)];
-        const length = Math.hypot(bx - ax, by - ay);
-        return [x - (sign * (by - ay) * width) / 2 / length, y + (sign * (bx - ax) * width) / 2 / length];
+/** One capsule for each straight piece. They all run the same way round, so where they overlap they stay one area. */
+export function stroke(path, width) {
+    const r = width / 2, half = 24;
+    const pieces = [];
+    let start, at;
+    for (const [command, ...v] of path) {
+        if (command === 'M') { start = v; at = v; continue; }
+        const line = command === 'Z' ? [at, start] : command === 'L' ? [at, v] : flatten([['M', ...at], [command, ...v]])[0];
+        for (let i = 1; i < line.length; i++) pieces.push([line[i - 1], line[i]]);
+        at = line.at(-1);
+    }
+    return pieces.filter(([a, b]) => a[0] !== b[0] || a[1] !== b[1]).flatMap(([a, b]) => {
+        const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        const end = ([x, y], from) => Array.from({ length: half + 1 }, (_, i) => from + (i / half) * Math.PI)
+            .map((t) => [x + r * Math.cos(t), y + r * Math.sin(t)]);
+        return [...end(b, angle - Math.PI / 2), ...end(a, angle + Math.PI / 2)].map((p, i) => [i ? 'L' : 'M', ...p]).concat([['Z']]);
     });
-    return [...side(1), ...side(-1).reverse()].map((p, i) => [i ? 'L' : 'M', ...p]).concat([['Z']]);
+}
+
+/** Calls paint(index of the pixel, share of it that is covered) for every pixel the path touches. */
+function cover(path, view, width, height, paint) {
+    const sx = width / view.width, sy = height / view.height;
+    const covered = new Float64Array(width);
+    const edges = [];
+    for (const polygon of flatten(path)) {
+        polygon.forEach(([ax, ay], i) => {
+            const [bx, by] = polygon[(i + 1) % polygon.length];
+            const a = [(ax - view.x) * sx, (ay - view.y) * sy], b = [(bx - view.x) * sx, (by - view.y) * sy];
+            if (a[1] !== b[1]) edges.push(a[1] < b[1] ? [...a, ...b, 1] : [...b, ...a, -1]);
+        });
+    }
+    for (let row = 0; row < height; row++) {
+        const near = edges.filter((e) => e[1] < row + 1 && e[3] > row);
+        if (!near.length) continue;
+        covered.fill(0);
+        for (let line = 0; line < LINES; line++) {
+            const y = row + (line + 0.5) / LINES;
+            const hits = near.filter((e) => e[1] <= y && e[3] > y)
+                .map((e) => [e[0] + ((y - e[1]) / (e[3] - e[1])) * (e[2] - e[0]), e[4]])
+                .sort((p, q) => p[0] - q[0]);
+            let winding = 0;
+            for (let i = 0; i + 1 < hits.length; i++) {
+                winding += hits[i][1];
+                if (!winding) continue;
+                const from = Math.max(0, hits[i][0]), to = Math.min(width, hits[i + 1][0]);
+                for (let x = Math.floor(from); x < to; x++) covered[x] += Math.min(to, x + 1) - Math.max(from, x);
+            }
+        }
+        for (let x = 0; x < width; x++) if (covered[x]) paint(row * width + x, Math.min(1, covered[x] / LINES));
+    }
 }
 
 export function draw(shapes, view, width, height) {
     const pixels = new Uint8Array(width * height * 4);
-    const sx = width / view.width, sy = height / view.height;
-    const cover = new Float64Array(width);
-    for (const { path, fill } of shapes) {
-        const ink = [1, 3, 5].map((i) => parseInt(fill.slice(i, i + 2), 16));
-        const edges = [];
-        for (const polygon of flatten(path)) {
-            polygon.forEach(([ax, ay], i) => {
-                const [bx, by] = polygon[(i + 1) % polygon.length];
-                const a = [(ax - view.x) * sx, (ay - view.y) * sy], b = [(bx - view.x) * sx, (by - view.y) * sy];
-                if (a[1] !== b[1]) edges.push(a[1] < b[1] ? [...a, ...b, 1] : [...b, ...a, -1]);
-            });
-        }
-        for (let row = 0; row < height; row++) {
-            const near = edges.filter((e) => e[1] < row + 1 && e[3] > row);
-            if (!near.length) continue;
-            cover.fill(0);
-            for (let line = 0; line < LINES; line++) {
-                const y = row + (line + 0.5) / LINES;
-                const hits = near.filter((e) => e[1] <= y && e[3] > y)
-                    .map((e) => [e[0] + ((y - e[1]) / (e[3] - e[1])) * (e[2] - e[0]), e[4]])
-                    .sort((p, q) => p[0] - q[0]);
-                let winding = 0;
-                for (let i = 0; i + 1 < hits.length; i++) {
-                    winding += hits[i][1];
-                    if (!winding) continue;
-                    const from = Math.max(0, hits[i][0]), to = Math.min(width, hits[i + 1][0]);
-                    for (let x = Math.floor(from); x < to; x++) cover[x] += Math.min(to, x + 1) - Math.max(from, x);
-                }
-            }
-            for (let x = 0; x < width; x++) {
-                const a = Math.min(1, cover[x] / LINES);
-                if (!a) continue;
-                const p = (row * width + x) * 4;
-                const under = (pixels[p + 3] / 255) * (1 - a), alpha = a + under;
-                for (let c = 0; c < 3; c++) pixels[p + c] = Math.round((pixels[p + c] * under + ink[c] * a) / alpha);
-                pixels[p + 3] = Math.round(alpha * 255);
-            }
+    const over = (at, ink, a) => {
+        if (!a) return;
+        const p = at * 4, under = (pixels[p + 3] / 255) * (1 - a), alpha = a + under;
+        for (let c = 0; c < 3; c++) pixels[p + c] = Math.round((pixels[p + c] * under + ink[c] * a) / alpha);
+        pixels[p + 3] = Math.round(alpha * 255);
+    };
+    for (const { path, fill, clip, shapes: group } of shapes) {
+        if (group) {
+            const own = draw(group, view, width, height);
+            cover(clip, view, width, height, (i, a) => over(i, own.subarray(i * 4, i * 4 + 3), (a * own[i * 4 + 3]) / 255));
+        } else {
+            const ink = [1, 3, 5].map((i) => parseInt(fill.slice(i, i + 2), 16));
+            cover(path, view, width, height, (i, a) => over(i, ink, a));
         }
     }
     return pixels;
