@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** wave 1, ground, isn't finished: no macOS runner has built anything yet. The parts of wave 2 that need no iOS build have started ([deviation](#deviations)).
+**Now:** the demo's baseline is green, so wave 1 waits only for the skeleton's first iOS build. Core, design and brand are being built. About three hours were lost to a pause (03:56 to 07:08).
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -19,6 +19,8 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 03:36 | `main`: the demo, brand drawings and skills. `night`: the demo's baseline workflow | [Baseline](https://github.com/mertefesensoy/sip/actions/runs/52647267974): core tests passed on Linux with Swift 6.3; the iOS job waited for a runner | Documents and the project skeleton |
 | 03:46 | The skeleton: documents, project file, texts, CI | Checks and MoneyCore green on Linux (Swift 6.4). One iOS job got a machine after 2 seconds and was cancelled by the next push 13 seconds later | Fewer pushes |
 | 03:51 | Both iOS jobs rewritten: compile first, then boot one iOS 27.2 simulator | [Baseline](https://github.com/mertefesensoy/sip/actions/runs/52649346059), [CI](https://github.com/mertefesensoy/sip/actions/runs/52649346004): iOS jobs queued since 03:51 | Core, design and brand agents |
+| 04:11 | **The unchanged demo builds with Xcode 27.2, passes its tests and has its pictures** (iPhone 17e, iOS 27.2 simulator) | [Baseline](https://github.com/mertefesensoy/sip/actions/runs/52649346059) green. The skeleton's iOS job was cancelled after 15 minutes without a machine | |
+| 07:08 | Nothing: the whole session was paused from 03:56 to 07:08, agents included | | The skeleton's iOS build, again |
 
 ## Deviations
 
