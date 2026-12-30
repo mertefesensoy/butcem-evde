@@ -13,6 +13,8 @@ public struct WidgetSnapshot: Hashable, Sendable {
     /// The app's lock is on. Then there is no amount and no name in the file at all, so nothing can leak.
     public let hidesAmounts: Bool
     public let isGoalSet: Bool
+    /// There is a dollar asset but no dollar rate, so it counts as zero and net worth is incomplete.
+    public let isDollarRateMissing: Bool
     /// Saved ÷ price, cut to six places. The percentage reads as in the app.
     let goalRatio: Decimal
     /// Empty and zero when amounts are hidden.
@@ -36,6 +38,7 @@ public struct WidgetSnapshot: Hashable, Sendable {
         isEmpty = ledger.isEmpty && !goal.isSet
         self.hidesAmounts = hidesAmounts
         isGoalSet = goal.isSet
+        isDollarRateMissing = ledger.isDollarRateMissing
         goalRatio = goal.ratio.rounded(6, .down)
         goalName = hidesAmounts ? "" : goal.goal.name
         goalPrice = hidesAmounts ? 0 : goal.goal.price
@@ -90,7 +93,8 @@ extension WidgetSnapshot {
     var data: Data {
         JSONValue.object([
             "version": .number(WidgetSnapshot.version), "day": .string(day.text), "isEmpty": .bool(isEmpty),
-            "hidesAmounts": .bool(hidesAmounts), "isGoalSet": .bool(isGoalSet), "goalRatio": .number(goalRatio),
+            "hidesAmounts": .bool(hidesAmounts), "isGoalSet": .bool(isGoalSet),
+            "isDollarRateMissing": .bool(isDollarRateMissing), "goalRatio": .number(goalRatio),
             "goalName": .string(goalName), "goalPrice": .number(goalPrice), "goalSaved": .number(goalSaved),
             "owned": .number(owned), "owedLater": .number(owedLater),
             "payments": .array(payments.map {
@@ -103,7 +107,8 @@ extension WidgetSnapshot {
     init?(data: Data) {
         guard let fields = (try? JSONValue(data))?.object, fields["version"] == .number(WidgetSnapshot.version),
               let day = fields.day("day"), let isEmpty = fields.flag("isEmpty"), let hidesAmounts = fields.flag("hidesAmounts"),
-              let isGoalSet = fields.flag("isGoalSet"), let goalRatio = fields.decimal("goalRatio"), let goalName = fields.text("goalName"),
+              let isGoalSet = fields.flag("isGoalSet"), let isDollarRateMissing = fields.flag("isDollarRateMissing"),
+              let goalRatio = fields.decimal("goalRatio"), let goalName = fields.text("goalName"),
               let goalPrice = fields.decimal("goalPrice"), let goalSaved = fields.decimal("goalSaved"),
               let owned = fields.decimal("owned"), let owedLater = fields.decimal("owedLater"), let list = fields["payments"]?.array
         else { return nil }
@@ -111,6 +116,7 @@ extension WidgetSnapshot {
         self.isEmpty = isEmpty
         self.hidesAmounts = hidesAmounts
         self.isGoalSet = isGoalSet
+        self.isDollarRateMissing = isDollarRateMissing
         self.goalRatio = goalRatio
         self.goalName = goalName
         self.goalPrice = goalPrice
