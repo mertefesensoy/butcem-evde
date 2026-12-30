@@ -30,7 +30,8 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 | `scripts/ci/screens.sh` | Takes the pictures, among them the signature moment and the widgets. |
 | `scripts/ci/home-screen.sh` | Puts the app on the first page of the Home Screen and takes its picture. |
 | `scripts/ci/simulator.sh` | Finds a simulator by name, or makes it (the iPhone SE). |
-| `scripts/ci/pages.sh` | Page-by-page sheets from a test result. |
+| `scripts/ci/audit.sh` | Audits a list of screens, names a screen on which the simulator hung, and goes on with the rest. |
+| `scripts/ci/pages.sh` | Page-by-page sheets from the audits' results. |
 | `scripts/ci/wait-for-app.sh` | Waits until this run's build has been uploaded. |
 | `scripts/ci/contact-sheets.py` | One sheet per screen, an overview, and page-by-page sheets from the audits. |
 | `scripts/ci/check-no-network.mjs` | Reads the source for anything that could reach the network. |
@@ -41,8 +42,8 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 
 - **A screen names itself.** `.ready(.newRecord)` writes `yeni-kayit` once the view has appeared. The script deletes the file before each start and waits for that exact name, so the tab behind a sheet can't pass for the sheet. [ADR-0040](../architecture/adr/0040-pictures-wait-for-the-app.md) has the reasons.
 - **One list.** The names are the enum's raw values, and "built" means that some view calls `.ready` with that case. Pictures, audits and the tab bar test all start from it.
-- **The audit scrolls.** Apple's audit sees only what is on the display, so the test runs it, swipes, and runs it again until the picture stops changing, at most eight times.
-- **An exception has to prove itself.** The audit reports contrast without an element where text lies under iOS's glass bars. The test reads the frames on the display first and accepts that finding only when such a text exists.
+- **The audit scrolls.** Apple's audit sees only what is on the display, so the test runs it, swipes, waits until nothing moves, and runs it again until the texts stay where they are.
+- **An exception has to prove itself.** The audit reports contrast without an element where text lies under iOS's glass bars. The test reads the frames on the display first and accepts that finding only when such a text exists. "This text doesn't grow" is measured at the largest text, and a button's contrast in the page's picture.
 - **Allowed modules, not forbidden ones.** The network check knows what may be imported. A framework nobody thought of fails like a third-party one.
 
 ## 5. Design Decisions
@@ -64,10 +65,16 @@ Nothing here needs a physical device.
 - [x] `home-screen.sh` against a fake `simctl`: it fails when the app isn't on the page.
 - [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
 - [x] Real pictures on iOS 27.2 ([run 52682546320](https://github.com/mertefesensoy/sip/actions/runs/52682546320), six screens) and on iOS 26.5 ([run 52682658358](https://github.com/mertefesensoy/sip/actions/runs/52682658358), five stand-ins). I looked at the overviews and, for iOS 27.2, at the sheet of every real screen: right screen, right look.
-- [ ] The picture jobs of `ci.yml` on `macos-26`, all three devices.
-- [ ] The Home Screen with the icon.
-- [ ] The audits, and their time with every screen.
+- [x] The picture jobs of `ci.yml` on `macos-26`: large ([run 52685113299](https://github.com/mertefesensoy/sip/actions/runs/52685113299), 74 of 75 pictures; the last one failed on a blinking cursor, which `screens.sh` has since learned to ignore) small (the same run, and [run 52687650605](https://github.com/mertefesensoy/sip/actions/runs/52687650605)), and SE ([run 52695975182](https://github.com/mertefesensoy/sip/actions/runs/52695975182)).
+- [x] The Home Screen, light and dark: "Bütçem Evde" is whole on the small iPhone (run 52687650605) and on the SE (run 52695975182).
+- [x] Tests that Xcode 27 built run under Xcode 26 on iOS 26.5 (run 52687650605).
+- [x] `audit.sh` against a fake `xcodebuild`: it goes on after a hang, fails for it, gives up after three tries, and names what nobody looked at.
+- [ ] `audit.sh` on a Mac.
+- [ ] The audits with every screen in one run, without findings.
+- [ ] The dark and the tinted icon on the Home Screen. The dark picture has a dark wallpaper but light icons.
 - [ ] `check-release.sh` on a real release build.
+
+What the first audits of all 25 screens taught (run 52687650605): the test looked at the same page up to eight times, because a cursor or a scroll bar made two pictures differ, and it measured lists that were still springing back, about 22 points beside the text. Most contrast findings in the middle of a screen come from that. Real ones were the text fields: with a prompt of their own they had no name for VoiceOver.
 
 ### What each job takes
 
@@ -77,6 +84,11 @@ Nothing here needs a physical device.
 | The same on iOS 26 (52676557559) | `macos-26` | | 10 min 19 s |
 | 15 pictures of a finished app (52682658358) | `macos-26` | 4 s | 9 min 30 s: boot 2 min 8 s, pictures 5 min 6 s |
 | 18 pictures inside the App job (52682546320) | `xcode-27` | | build 1 min 4 s, boot 3 min 31 s, pictures 9 min 45 s |
+| 75 pictures, large iPhone (52685113299) | `macos-26` | | pictures 12 min 30 s |
+| 83 pictures and the Home Screen, small iPhone (52687650605) | `macos-26` | 5 s | 21 min |
+| 75 pictures and the Home Screen, iPhone SE (52695975182) | `macos-26` | 1 min | 16 min |
+| Tests, and 25 screens audited at the normal text, some pages repeatedly (52687650605) | `xcode-27` | 13 s | 43 min: tests and audits 35 min, of which audits 22 min |
+| 13 screens audited at the largest text, then the simulator hung (52687650605) | `macos-26` | 1 min | audits 39 min, 12 of them for one start of the app |
 
 Both kinds of machine have a load of 200 to 480 while a simulator runs. The gain of `macos-26` is that it takes work off `xcode-27`.
 
