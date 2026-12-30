@@ -1,3 +1,4 @@
+import AppIntents
 import MoneyCore
 import SwiftUI
 
@@ -11,7 +12,10 @@ struct SipApp: App {
             guard let day = Day(text) else { fatalError("-today \(text): needs a day such as 2026-12-29") }
             return day
         }
-        _model = State(initialValue: AppModel(showsSample: options.sample, clock: { fixed ?? Day(Date()) }))
+        let model = AppModel(showsSample: options.sample, clock: { fixed ?? Day(Date()) })
+        _model = State(initialValue: model)
+        // Siri and Shortcuts change records through the same model (ADR-0100).
+        AppDependencyManager.shared.add { model }
     }
 
     var body: some Scene {
@@ -19,6 +23,8 @@ struct SipApp: App {
             LockGate { RootView() }
                 .environment(model)
                 .followsSystem(model)
+                .schedulesReminders(model)
+                .tellsSiriTheCategories(model)
                 .stillWhenAsked()
         }
     }

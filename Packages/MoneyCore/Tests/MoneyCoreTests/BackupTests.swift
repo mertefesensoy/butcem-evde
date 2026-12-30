@@ -96,7 +96,7 @@ struct BackupTests {
         for word in [#""kat":"Maaş""#, #""tur":"Gelir""#, #""s":"Altın""#] { #expect(english.contains(word)) }
     }
 
-    @Test func thePersonSeesTheAppsName() { #expect(Backup.fileName(today: goldenDay) == "Şıp yedek 2026-12-29.json") }
+    @Test func thePersonSeesTheAppsName() { #expect(Backup.fileName(today: goldenDay) == "Bütçem Evde yedek 2026-12-29.json") }
 
     // MARK: Files from the other versions
 
@@ -139,7 +139,7 @@ struct BackupTests {
     }
 
     // Our own sample, opened and written again by the web version: the purchases are gone, nothing else is.
-    // covers: FR-BAK-001, FR-AST-003
+    // covers: FR-BAK-001, FR-AST-003, FR-GOL-004
     @Test func aTripThroughTheWebVersionLosesOnlyThePurchases() throws {
         let backup = try Backup.read(fixture("sample-through-web"), today: goldenDay)
         #expect(backup.repairs == 0)

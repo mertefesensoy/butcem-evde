@@ -1,18 +1,18 @@
-Damlaya damlaya göl olur. Şıp, gelirini, giderini, yatırımlarını ve taksitlerini kendin yazdığın bir defterdir. Yazdıklarını toplar ve üç soruya cevap verir: Taksitlerim bitince neyim kalıyor? Bu ay elimde ne kaldı? Hedefime ne kadar var?
+Damlaya damlaya göl olur. Bütçem Evde, gelirini, giderini, yatırımlarını ve taksitlerini kendin yazdığın bir defterdir. Yazdıklarını toplar ve üç soruya cevap verir: Taksitlerim bitince neyim kalıyor? Bu ay elimde ne kaldı? Hedefime ne kadar var?
 
 HEDEF
 Tek bir büyük hedef seç. Ekran bir göldür: dibi sıfır, üstteki çizgi hedefin fiyatı, su da biriktirdiğin kadar. Her ay ne kadar ayırdığını yazarsan hedefe hangi ayda ulaşacağını hesaplar.
 
 ÖZET VE AYLAR
-Net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Yatırım harcama sayılmaz. Satış, transfer ve devreden para toplamlara karışmaz.
+Net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Yatırım gider sayılmaz. Satış, transfer ve devreden para toplamlara karışmaz.
 
 BORÇ
-Kart taksitleri ve krediler, ay ay ne ödeyeceğin ve kaç taksitin kaldığı. Taksitler gider olarak ikinci kez yazılmaz.
+Kart taksitlerinin hangi ay ne kadar tutacağını, her borçta kaç taksit kaldığını gör. Kart taksitlerini ayrıca gider olarak yazma; kart ödemesinin içindedir.
 
 YATIRIM
-Hisse, fon, altın ve dolar varlıklarını alış fiyatıyla yaz. Güncel fiyatı da sen girersin; Şıp internetten fiyat çekmez.
+Hisse, fon, altın ve dolar varlıklarını alış fiyatıyla yaz. Güncel fiyatı da sen girersin; uygulama internetten fiyat çekmez.
 
 SENDE KALIR
-Hesap açmazsın. Uygulama internete bağlanmaz, reklam göstermez, seni izlemez. Kayıtların telefonunda durur. İstersen Face ID ile kilitle, istediğin zaman yedek al.
+Adındaki "evde" bunu da söyler: yazdıkların evde, kendi telefonunda durur. Hesap açmazsın. Uygulama internete bağlanmaz, reklam göstermez, seni izlemez. İstersen Face ID ile kilitle, istediğin zaman yedek al.
 
-Şıp bir banka ya da yatırım uygulaması değildir. Hiçbir hesaba bağlanmaz, para taşımaz ve ne alıp satacağını söylemez.
+Bütçem Evde bir banka ya da yatırım uygulaması değildir. Hiçbir hesaba bağlanmaz, para taşımaz ve ne alıp satacağını söylemez.

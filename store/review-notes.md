@@ -4,7 +4,7 @@ Draft for the "Notes" field in App Store Connect. Nothing here has been sent to 
 
 ---
 
-Şıp is a personal notebook for a household budget. The person types every figure. The app adds the figures up on the phone and shows the results.
+Bütçem Evde ("My budget, at home") is a personal notebook for a household budget. The person types every figure. The app adds the figures up on the phone and shows the results.
 
 It performs no financial service (guidelines 3.2.1(viii) and 5.1.1(ix)):
 
@@ -13,13 +13,13 @@ It performs no financial service (guidelines 3.2.1(viii) and 5.1.1(ix)):
 - It offers no trading and no advice. Prices are typed in by the person, not fetched.
 - It makes no network calls at all. It works fully in Airplane Mode, which is a quick way to check this.
 
-No sign-in is needed. To see every screen with invented figures, open Settings and choose "Örnek verilerle gez" ("Look around with sample data"). The app is in Turkish and English and follows the phone's language.
+No sign-in is needed. To see every screen with invented figures, open Settings (the gear, "Ayarlar") and choose "Örnek verilerle gez" ("Look around with sample data"). The app is in Turkish only, on every phone.
 
 Optional features:
 
-- Face ID lock: off by default. Settings, Lock.
-- Instalment reminders: local notifications, off by default. Settings, Reminders.
-- Siri and Shortcuts: "Add a record with Şıp".
+- Face ID lock: off by default. Settings ("Ayarlar"), "Kilit".
+- Instalment reminders: local notifications, off by default. Settings, "Hatırlatmalar".
+- Siri and Shortcuts: "Bütçem Evde ile kayıt ekle" ("Add a record with Bütçem Evde").
 
 ---
 

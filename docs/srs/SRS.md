@@ -1,6 +1,6 @@
 ---
 id: SRS
-title: Software Requirements Specification, Şıp
+title: Software Requirements Specification, Bütçem Evde
 status: draft
 date: 2026-12-30
 owner: Mert Efe Şensoy
@@ -9,12 +9,12 @@ related: [ARCHITECTURE, ROADMAP, TEST-STRATEGY]
 
 # Software Requirements Specification
 
-**Product:** Şıp, a personal budget, savings and instalment tracker for iPhone.
+**Product:** Bütçem Evde, a personal budget, savings and instalment tracker for iPhone.
 **Source of the rules:** the original demo in `demo/`, written by the owner's father. Its calculation rules are the specification; this document writes them down so a test can point at them.
 
 ## 1. Introduction
 
-Şıp records what a person types: income, spending, investments, assets, instalments and savings goals. It connects to no bank, moves no money and gives no advice. Everything stays on the phone.
+Bütçem Evde records what a person types: income, spending, investments, assets, instalments and savings goals. It connects to no bank, moves no money and gives no advice. Everything stays on the phone.
 
 | Term | Meaning |
 |------|---------|
@@ -60,7 +60,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** Opening a record and saving it without a change leaves every number the same, on both kinds of keypad. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
 
 #### FR-NUM-005
-**Statement:** Numbers are written the way the app's language writes them: 1.234,56 and %43,9 in Turkish, 1,234.56 and 43.9% in English, whatever the phone's region. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Numbers are written the Turkish way, 1.234,56 and %43,9, whatever the phone's language and region. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
 
 ### 3.2 Calendar
 
@@ -206,7 +206,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** Instalment reminders are off until switched on, arrive before the due day, and show no amounts on the Lock Screen. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
 
 #### FR-SHP-001
-**Statement:** The store pack has Turkish and English text, a privacy policy and support drafts, review notes, and 6.9-inch pictures made from real captures. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** I
+**Statement:** The store pack has Turkish text, a privacy policy and support drafts, review notes, and 6.9-inch pictures made from real captures. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** I
 
 ### 3.12 Stretch
 
@@ -237,7 +237,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** Colour is never the only signal. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** S
 
 #### NFR-I18N-001
-**Statement:** The whole app is in Turkish and English, and CI fails on a text that lacks either. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The whole app is in Turkish, also on a phone set to another language, and CI fails on a text in any other language or on a text that is missing from the catalog. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
 
 #### NFR-UX-001
 **Statement:** Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** I
@@ -254,7 +254,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 ## Backlinks
 <!-- backlinks:start -->
 - [Contributing](../../CONTRIBUTING.md)
-- [Şıp](../../PRODUCT.md)
+- [Bütçem Evde](../../PRODUCT.md)
 - [Documentation map](../README.md)
 - [Architecture](../architecture/ARCHITECTURE.md)
 - [Exact decimals, and a small JSON reader of our own](../architecture/adr/0011-exact-numbers-and-our-own-json.md)
@@ -268,7 +268,12 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [The drop plays only where water rises in front of the person](../architecture/adr/0021-what-plays-the-drop.md)
 - [Text on a lake stays where it is and changes colour at the waterline](../architecture/adr/0022-text-on-the-lake.md)
 - [Deleting a record doesn't ask, it can be undone](../architecture/adr/0023-delete-without-asking.md)
+- [The first version is portrait only](../architecture/adr/0024-portrait-only.md)
 - [The drip starts softer than the sketch, and is on by default](../architecture/adr/0030-the-drip.md)
+- [The lock opens on a phone that has no passcode](../architecture/adr/0080-a-phone-without-a-passcode-opens.md)
+- [A locked phone hides widget amounts as far as iOS lets one extension do it](../architecture/adr/0090-what-a-locked-phone-shows.md)
+- [Siri and Shortcuts add records through the app's own model](../architecture/adr/0100-siri-uses-the-apps-model.md)
+- [One reminder for each day with instalments, without amounts or names](../architecture/adr/0101-reminders-without-names.md)
 - [Aylar, the months](../design/screens/aylar.md)
 - [Borç, instalments and loans](../design/screens/borc.md)
 - [Forms, new record to goal](../design/screens/forms.md)
@@ -281,9 +286,12 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Brand drawings, the bowl and the drip](../implementations/2026-12-30-brand-and-sound.md)
 - [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
+- [Forms, settings, restore, the lock and the states](../implementations/2026-12-30-forms-settings-lock.md)
+- [Hedef, the lake and the signature moment](../implementations/2026-12-30-goal-lake.md)
 - [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 - [Continuous integration](../process/CI.md)
+- [Reviews of the first version](../reviews/2026-12-30-reviews.md)
 - [Roadmap](../roadmap/ROADMAP.md)
 - [Test strategy](../testing/TEST-STRATEGY.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)

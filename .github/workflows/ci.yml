@@ -1,9 +1,12 @@
 # Every push to night or to an agent's branch.
-#   checks  documents, texts, contrast, brand, project file (seconds)
-#   core    MoneyCore's tests on Linux (about two minutes)
-#   ios     the app, its widgets and their tests on the iOS SDK: on night, and on an agent's branch when
-#           the last commit's message contains [ios], because machines are scarce. An agent's branch also
-#           gets a small set of pictures; the full set is pictures.yml
+#   checks    documents, texts, contrast, brand, project file (seconds)
+#   core      MoneyCore's tests on Linux (about two minutes)
+#   ios       builds the app and its widgets with the iOS 27 SDK and tests them on iOS 27.2
+#   audits    every screen at the largest text, on iOS 26.5 (night, agent/join and [audits])
+#   pictures  opens the app that ios built on iOS 26.5, where machines are easier to get, and takes pictures
+# ios and pictures run on night, and on an agent's branch when the last commit's message contains [ios],
+# because machines are scarce. An agent gets a small set of pictures; night, agent/join and a message with
+# [pictures] get all of them. An agent's tests audit the five tabs and the screens that the message names.
 # No pull_request trigger: it would run everything twice.
 
 name: CI
@@ -31,7 +34,7 @@ jobs:
           node-version: 24
       - name: Project file
         run: node scripts/xcode/project.mjs
-      - name: Texts in both languages
+      - name: Text catalog
         if: ${{ !cancelled() }}
         run: node scripts/strings/build.mjs
       - name: Documents
@@ -71,12 +74,13 @@ jobs:
 
   ios:
     name: App (iOS)
-    if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]')
+    if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]') || contains(github.event.head_commit.message, '[audits]')
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       # The iOS 27.0 runtime hangs on this image: https://github.com/actions/runner-images/issues/15609
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      AUDITS: ${{ (github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[audits]')) && 'all' || 'named' }}
     steps:
       - uses: actions/checkout@v7
       - name: Toolchain
@@ -98,12 +102,45 @@ jobs:
         run: |
           # Xcode's own notes about metadata extraction aren't about our code.
           if grep -E "warning:" build.log | grep -v "Metadata extraction skipped" | sort -u; then exit 1; fi
-      - name: Every text on screen is in both languages
+      - name: Every text on screen is in the catalog
         if: ${{ !cancelled() }}
         run: node scripts/strings/build.mjs --used build/Build/Intermediates.noindex/Sip.build
-      # About two more minutes, so only on night or when the commit's message contains [release].
+      # A tar, because an artifact loses the permission to run the app.
+      - name: Pack the app
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: tar -czf Sip.app.tgz -C build/Build/Products/Debug-iphonesimulator Sip.app
+      # For the audits at the largest text, which run on another machine when every screen is audited.
+      - name: Pack the tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && env.AUDITS == 'all' }}
+        run: tar -czf tests.tgz -C build/Build Products
+      - name: Upload the tests
+        if: ${{ !cancelled() && hashFiles('tests.tgz') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-tests-build
+          path: tests.tgz
+          retention-days: 3
+          overwrite: true
+      # Before the simulator starts: the pictures wait for it, and a hung runner keeps no log.
+      - name: Upload the app
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-build
+          path: |
+            Sip.app.tgz
+            build.log
+          retention-days: 7
+          overwrite: true
+      # On Linux they run in every push; this is Apple's Foundation, the one people will have.
+      - name: MoneyCore's tests on the Mac
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: swift test --package-path Packages/MoneyCore
+      # After the upload, so that the pictures don't wait for it, and before a simulator slows the compiler.
+      # An agent's own branch does it when the commit's message contains [release].
       - name: The release build has no test code and no networking
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && (github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[release]')) }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && (github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[release]')) }}
         timeout-minutes: 15
         shell: bash
         run: |
@@ -112,16 +149,6 @@ jobs:
             -destination "generic/platform=iOS Simulator" 2>&1 | tee build-release.log \
             | { grep -E "error:|\*\* " || true; } | sort | uniq -c
           bash scripts/ci/check-release.sh build/Build/Products/Release-iphonesimulator/Sip.app build/Build/Products/Debug-iphonesimulator/Sip.app
-      # Saved before the simulator starts, because a hung runner keeps no log.
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: ios-build
-          path: |
-            build.log
-            build-release.log
-            build/Build/Products/Debug-iphonesimulator/Sip.app
-          retention-days: 7
       - name: Boot the small iPhone
         id: boot
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -131,41 +158,180 @@ jobs:
           SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
-      # Before the tests, because the screen's author waits for them. On night pictures.yml takes the full set.
-      - name: Pictures, small iPhone, Turkish
-        if: ${{ !cancelled() && steps.boot.outcome == 'success' && github.ref != 'refs/heads/night' }}
-        timeout-minutes: 25
-        run: bash scripts/ci/screens.sh "$SIM" build/Build/Products/Debug-iphonesimulator/Sip.app pictures small tr light dark light-xxl
-      - name: Contact sheets
-        if: ${{ !cancelled() && hashFiles('pictures/*.png') != '' }}
-        shell: bash
-        run: |
-          python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow
-          /tmp/pillow/bin/python scripts/ci/contact-sheets.py pictures contact-sheets
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && hashFiles('pictures/*.png') != '' }}
-        with:
-          name: pictures
-          path: |
-            pictures
-            contact-sheets
-          retention-days: 14
+      # The audits come after the tests of what people do, so that a long audit can't take those along.
       - name: Test
         if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
-        timeout-minutes: 25
+        timeout-minutes: 30
         shell: bash
         run: |
           set -o pipefail
-          # The interface tests get the list of built screens from here (UITests/Screens.swift).
-          export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --built | paste -sd, -)
           xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
+            -skip-testing:SipUITests/AccessibilityTests \
             -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
-            | grep -E "error:|Test Case|✔|✘|Executed|Test run|AUDIT|\*\* "
+            | grep --line-buffered -E "error:|Test Case|✔|✘|Executed|Test run|\*\* "
+      - name: Audit
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
+        timeout-minutes: 35
+        shell: bash
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          # The audits get their list of screens from here (UITests/Screens.swift): all of them, or the tabs
+          # and the screens that the commit message names. With all of them, the largest text has its own job.
+          failed=0 sizes="normal largest"
+          if [ "$AUDITS" = all ]; then
+            screens=$(node scripts/ci/screens.mjs --audits | paste -sd, -) sizes=normal
+          else
+            screens=$(node scripts/ci/screens.mjs --audits "$MESSAGE" | paste -sd, -)
+          fi
+          for size in $sizes; do
+            bash scripts/ci/audit.sh $size "$screens" -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
+              -derivedDataPath build ARCHS=arm64 || failed=1
+          done
+          exit $failed
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-tests
           path: |
+            build-release.log
             test.log
+            audits-*.log
             tests.xcresult
           retention-days: 7
+          overwrite: true
+      # What the audits saw, from the top of each screen to its end.
+      - name: Pages
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('audits-*.xcresult/Info.plist') != '' }}
+        run: bash scripts/ci/pages.sh pages audits-*.xcresult
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && hashFiles('pages/*.png') != '' }}
+        with:
+          name: pages
+          path: pages
+          retention-days: 14
+          overwrite: true
+
+  # Every screen at the largest text, beside the other tests: together they don't fit in one job. On two Macs,
+  # because one ran out of its 50 minutes (run 52713515208). Each takes every second screen.
+  audits:
+    name: Audits at the largest text (${{ matrix.part }} of 2)
+    needs: built
+    if: github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[audits]')
+    runs-on: macos-26
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-tests-build
+      - run: tar -xzf tests.tgz && ls Products
+      - name: Boot
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+      - name: Audit
+        timeout-minutes: 50
+        shell: bash
+        run: |
+          bash scripts/ci/audit.sh largest "$(node scripts/ci/screens.mjs --audits | awk 'NR % 2 == ${{ matrix.part }} % 2' | paste -sd, -)" \
+            -xctestrun Products/*.xctestrun -destination "id=$SIM"
+      # Before the pages: when those hang, the findings are safe.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: audits-largest-${{ matrix.part }}
+          path: audits-*.log
+          retention-days: 14
+          overwrite: true
+      - name: Pages
+        if: ${{ !cancelled() && hashFiles('audits-*.xcresult/Info.plist') != '' }}
+        timeout-minutes: 8 # a bundle that xcodebuild couldn't finish makes xcresulttool wait for ever
+        run: bash scripts/ci/pages.sh pages audits-*.xcresult
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pages-largest-${{ matrix.part }}
+          path: pages
+          retention-days: 14
+          overwrite: true
+
+  # Waits on Linux, so that no Mac stands idle: five waiting for the sixth would be a deadlock.
+  # The pictures then start as soon as the app exists, not when its tests are over.
+  built:
+    name: App for the pictures
+    if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]') || contains(github.event.head_commit.message, '[audits]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/ci/wait-for-app.sh "App (iOS)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  pictures:
+    name: Pictures (iOS 26, ${{ matrix.device }})
+    needs: built
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      # With the tests and the audits that makes four Macs at once.
+      max-parallel: 1
+      matrix:
+        device: ${{ fromJSON((github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[pictures]')) && '["se","small","large"]' || '["small"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-build
+      - run: tar -xzf Sip.app.tgz
+      - name: Boot
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          case ${{ matrix.device }} in small) NAME="iPhone 17e" ;; large) NAME="iPhone 17 Pro Max" ;; se) NAME="iPhone SE (3rd generation)" ;; esac
+          SIM=$(bash scripts/ci/simulator.sh "$NAME"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+      - name: Pictures
+        run: bash scripts/ci/screens.sh "$SIM" Sip.app pictures ${{ matrix.device }} tr light dark light-xxl
+      - name: Home Screen
+        if: ${{ !cancelled() && env.SIM != '' && matrix.device != 'large' }}
+        timeout-minutes: 15
+        run: bash scripts/ci/home-screen.sh "$SIM" Sip.app pictures ${{ matrix.device }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pictures-${{ matrix.device }}
+          path: pictures
+          retention-days: 14
+          overwrite: true
+
+  sheets:
+    name: Contact sheets
+    needs: pictures
+    if: ${{ !cancelled() && needs.pictures.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: pictures-*
+          path: pictures
+      - run: python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow && /tmp/pillow/bin/python scripts/ci/contact-sheets.py pictures contact-sheets
+      - uses: actions/upload-artifact@v7
+        with:
+          name: contact-sheets
+          path: contact-sheets
+          retention-days: 30
+          overwrite: true

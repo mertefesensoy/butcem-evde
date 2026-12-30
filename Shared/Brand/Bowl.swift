@@ -1,3 +1,4 @@
+import MoneyCore
 import SwiftUI
 import WidgetKit
 
@@ -16,7 +17,7 @@ import WidgetKit
 /// Wherever the system draws widgets in one colour (the Lock Screen, tinted Home Screens) the bowl does too:
 /// water and ring are solid, and what is empty stays clear. `oneColour` asks for that anywhere else.
 struct Bowl: View {
-    private let level: Double
+    let level: Double
     private let label: Text?
     private let oneColour: Bool
 
@@ -41,7 +42,7 @@ struct Bowl: View {
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement()
         .accessibilityLabel(label ?? Text(verbatim: ""))
-        .accessibilityValue(Text(verbatim: percentage))
+        .accessibilityValue(Text(verbatim: Self.percentage(level, language: .ofApp)))
         .accessibilityHidden(label == nil)
     }
 
@@ -54,10 +55,9 @@ struct Bowl: View {
         contrast == .increased && colorScheme == .light ? Brand.su : Brand.sig
     }
 
-    /// Written the way the app's language writes it, whatever the phone's region (FR-NUM-005).
-    private var percentage: String {
-        let language = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "tr")
-        return level.formatted(.percent.precision(.fractionLength(0...1)).locale(language))
+    /// The percentage as it is written beside a bowl: one place, and never 100 before it is done.
+    static func percentage(_ level: Double, language: Language) -> String {
+        NumberFormat(language: language).progress(WaterLevel(ratio: Decimal(level)))
     }
 }
 
@@ -70,7 +70,7 @@ private struct BowlRing: Shape {
 }
 
 /// The part of the inside that lies under the surface, a circle cut by a level line.
-private struct BowlWater: Shape {
+struct BowlWater: Shape {
     var level: Double
 
     var animatableData: Double {
@@ -78,18 +78,27 @@ private struct BowlWater: Shape {
         set { level = newValue }
     }
 
+    /// The box around the bowl's inside, in a bowl that fills the square `rect`. Its height is what a level is a share of.
+    static func inside(of rect: CGRect) -> CGRect {
+        rect.insetBy(dx: rect.width * Brand.bowlRing, dy: rect.width * Brand.bowlRing)
+    }
+
+    /// The height of the water at `level`, up from the lowest point of the inside.
+    static func height(at level: Double, in rect: CGRect) -> CGFloat {
+        inside(of: rect).height * CGFloat(level)
+    }
+
     func path(in rect: CGRect) -> Path {
         // A spring can carry the level past either end for a moment.
         guard level > 0 else { return Path() }
-        let centre = CGPoint(x: rect.midX, y: rect.midY)
-        let inside = rect.width * (0.5 - Brand.bowlRing)
-        let radius = inside + rect.width * Brand.bowlOverlap
+        let inside = Self.inside(of: rect)
+        let radius = inside.width / 2 + rect.width * Brand.bowlOverlap
         // How far the surface is below the centre, and the angle at which it meets the circle on the right.
-        let surface = inside * (1 - 2 * CGFloat(min(level, 1)))
+        let surface = inside.maxY - Self.height(at: level, in: rect) - rect.midY
         let angle = level < 1 ? asin(surface / radius) : -.pi / 2
         return Path { p in
             p.addRelativeArc(
-                center: centre, radius: radius,
+                center: CGPoint(x: rect.midX, y: rect.midY), radius: radius,
                 startAngle: .radians(Double(angle)), delta: .radians(.pi - 2 * Double(angle))
             )
             p.closeSubpath()

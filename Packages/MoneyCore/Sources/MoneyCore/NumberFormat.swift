@@ -36,16 +36,23 @@ public struct NumberFormat: Hashable, Sendable {
     public func signedAmount(_ value: Decimal, in currency: Currency) -> String { signed(value) + " " + currency.rawValue }
 
     /// A share with one place: 0.4392 is `%43,9` / `43.9%`.
-    public func percent(_ share: Decimal, signed: Bool = false) -> String {
-        let value = (share * 100).rounded(1)
+    public func percent(_ share: Decimal, signed: Bool = false) -> String { percent(share, signed: signed, places: 1) }
+
+    private func percent(_ share: Decimal, signed: Bool = false, places: Int) -> String {
+        let value = (share * 100).rounded(places)
         let sign = value < 0 ? "-" : signed && value > 0 ? "+" : ""
-        let digits = write(value.magnitude, places: 1...1)
+        let digits = write(value.magnitude, places: places...places)
         return language == .turkish ? sign + "%" + digits : sign + digits + "%"
     }
-    /// How much of a goal or a plan is done. Never says 100 before it is done: 0.9999 is `%99,9`.
+    /// How much of a goal or a plan is done. Never says 100 before it is done: 0.9999 is `%99,9`. Never says 0
+    /// once something is there: it gets the places it needs, 300 of 900.000 is `%0,03`.
     public func progress(_ level: WaterLevel) -> String {
         let almost: Decimal = 999 / Decimal(1000)
-        return percent(level.isFull ? level.ratio : min(level.ratio, almost))
+        let share = level.isFull ? level.ratio : min(level.ratio, almost)
+        if share > 0, let places = (2...6).first(where: { (share * 100).rounded($0) > 0 }), (share * 100).rounded(1) == 0 {
+            return percent(share, places: places)
+        }
+        return percent(share)
     }
 
     /// A short figure for a chart's axis: `250`, `1,5b`, `2 mn` / `250`, `1.5K`, `2M`.

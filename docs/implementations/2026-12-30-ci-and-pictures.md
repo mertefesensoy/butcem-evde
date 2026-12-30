@@ -4,7 +4,7 @@ title: Launch options, pictures, audits and the no-network check
 status: draft
 date: 2026-12-30
 owner: Mert Efe Şensoy
-related: [CI, ARCHITECTURE, TEST-STRATEGY]
+related: [CI, ADR-0040, ADR-0041, ARCHITECTURE, TEST-STRATEGY]
 ---
 
 # 2026-12-30 — Launch options, pictures, audits and the no-network check
@@ -18,9 +18,106 @@ related: [CI, ARCHITECTURE, TEST-STRATEGY]
 
 Nobody here can run the app. Screens are judged from pictures that CI takes, so the pictures have to show the right screen, finished, or fail. [NFR-CI-001](../srs/SRS.md#nfr-ci-001), [NFR-A11Y-002](../srs/SRS.md#nfr-a11y-002), [NFR-A11Y-003](../srs/SRS.md#nfr-a11y-003), [FR-SEC-003](../srs/SRS.md#fr-sec-003).
 
-## 2. Plan
+## 2. What Changed
 
-1. `App/Debug`: read the launch arguments, and a `ready` signal that names the screen.
-2. Pictures: one job builds, others open the app and take pictures; a contact sheet per screen.
-3. Accessibility audits on every screen, exceptions in one list.
-4. A check that fails on anything that could use the network, with a mutation check.
+| File | Change |
+|------|--------|
+| `App/Debug/LaunchOptions.swift` | The tab and sheet names, and the launch arguments, read only in DEBUG builds. |
+| `App/Debug/ScreenReady.swift` | `.ready(…)`, by which a screen says that it is up, and `.stillWhenAsked()`. |
+| `AppTests/LaunchOptionsTests.swift` | Arguments are read, unknown names are errors, no two screens share a name. |
+| `App/Forms/FormRows.swift` | The name beside a date is no longer hidden from VoiceOver. |
+| `UITests/` | Opens any built screen, audits each page of it at two text sizes, tries the tab bar, and lists accepted findings in one file. |
+| `scripts/ci/screens.mjs` | Finds the built screens in the code. |
+| `scripts/ci/screens.sh` | Takes the pictures, among them the signature moment and the widgets. |
+| `scripts/ci/home-screen.sh` | Puts the app on the first page of the Home Screen and takes its picture. |
+| `scripts/ci/home-icon.py` | Says whether our icon is the first one in that picture, with its own name under it. |
+| `scripts/ci/simulator.sh` | Finds a simulator by name, or makes it (the iPhone SE). |
+| `scripts/ci/audit.sh` | Audits a list of screens, names a screen on which the simulator hung, and goes on with the rest. |
+| `scripts/ci/pages.sh` | Page-by-page sheets from the audits' results. |
+| `scripts/ci/wait-for-app.sh` | Waits until this run's build has been uploaded. |
+| `scripts/ci/contact-sheets.py` | One sheet per screen, an overview, and page-by-page sheets from the audits. |
+| `scripts/ci/check-no-network.mjs` | Reads the source for anything that could reach the network. |
+| `scripts/ci/check-release.sh` | Reads the finished release build for test code, networking and foreign libraries. |
+| `.github/workflows/ci.yml` | Runs the checks above, the core's tests on a Mac, and the pictures in their own jobs on `macos-26` ([ADR-0041](../architecture/adr/0041-pictures-on-ios-26.md)). |
+
+## 3. Implementation Approach
+
+- **A screen names itself.** `.ready(.newRecord)` writes `yeni-kayit` once the view has appeared. The script deletes the file before each start and waits for that exact name, so the tab behind a sheet can't pass for the sheet. [ADR-0040](../architecture/adr/0040-pictures-wait-for-the-app.md) has the reasons.
+- **One list.** The names are the enum's raw values, and "built" means that some view calls `.ready` with that case. Pictures, audits and the tab bar test all start from it.
+- **The audit scrolls.** Apple's audit sees only what is on the display, so the test runs it, swipes, waits until nothing moves, and runs it again until the texts stay where they are.
+- **An exception has to prove itself.** The audit reports contrast without an element where text lies under iOS's glass bars. The test reads the frames on the display first and accepts that finding only when such a text exists. "This text doesn't grow" is measured at the largest text, and a button's contrast in the page's picture.
+- **What belongs to a bar is read from the element tree, not from the place.** A text that has scrolled behind a bar lies inside the bar's frame just like the bar's own buttons. Going by the place alone, the test took "Açıklama" under the keypad for a key and measured the black digits: 21.0 to 1. So it also refuses to measure where a text of another element lies.
+- **Allowed modules, not forbidden ones.** The network check knows what may be imported. A framework nobody thought of fails like a third-party one.
+
+## 5. Design Decisions
+
+| Decision | Alternatives considered | Why this one |
+|----------|------------------------|--------------|
+| `LaunchOptions` exists in every build and is empty in release | `#if DEBUG` around the type | Callers stay free of `#if`; the release check proves that the reading code is gone |
+| An unknown screen name stops the app | Open Özet | A picture of the wrong screen would be worse than none |
+| One workflow for tests and pictures | A `pictures.yml` that builds again | A second build needs a second `xcode-27` machine, and those are what we wait for |
+| The audit is asked about text sizes only at the top of a screen; below, every text is measured | An exception for each finding without an element | The audit pushes those texts off the display itself, so it can't answer. Measuring found every text that both sizes had in the logs to be at least 1.6 times as high |
+| The audits close the keyboard, in the app itself (`-nokeyboard 1`) | Accept what lies under the keyboard; close it with a swipe | Accepting hides half of every form from the audit. A swipe down can close the sheet as well, and a number keypad has no key that closes it |
+| The Home Screen's own list of icons is edited | Swipe to the app's page | `simctl` can't swipe, and an interface test would need the iOS 27 machine |
+
+## 6. Verification
+
+Nothing here needs a physical device.
+
+- [x] `node scripts/ci/check-no-network.mjs` passes. It is its own mutation check: every run plants 17 violations (a networking import, `URLSession`, a web address, a remote package, an iCloud entitlement and others) and fails if one gets through, or if one of 4 harmless samples is reported.
+- [x] The blank screens that had passed as Hedef and Yatırım in run 52676557559 are called blank by the colour count, and the other eight tested pictures aren't.
+- [x] `screens.sh` against a fake `simctl`: it takes every picture. When the app stops on one screen, it takes the others and fails. When the moment stands still, it fails.
+- [x] `home-screen.sh` against a fake `simctl`: it works when nothing hangs; when the Home Screen hangs once, it boots the simulator again and goes on; it fails when that never helps, and when our icon isn't the first one.
+- [x] `home-icon.py` on seven real pictures: yes for the four with today's icon, no for the black display and the two with the old icon. On changed ones: no for another app in the first place, and no when the name under the icon is the same with and without the app.
+- [ ] `home-screen.sh` with the second boot, and `home-icon.py`, on a Mac.
+- [x] The audits that ask about text sizes only at the top, with the keyboard closed, on a Mac ([run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621), normal text): 25 screens on 40 pages. In the pages every list moves forwards only and comes to its end. Three findings were left (below).
+- [ ] The same at the largest text, with the check that the list stays in place and the exceptions made after that run. No compiler has seen those yet.
+- [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
+- [x] Real pictures on iOS 27.2 ([run 52682546320](https://github.com/mertefesensoy/sip/actions/runs/52682546320), six screens) and on iOS 26.5 ([run 52682658358](https://github.com/mertefesensoy/sip/actions/runs/52682658358), five stand-ins). I looked at the overviews and, for iOS 27.2, at the sheet of every real screen: right screen, right look.
+- [x] The picture jobs of `ci.yml` on `macos-26`: large ([run 52685113299](https://github.com/mertefesensoy/sip/actions/runs/52685113299), 74 of 75 pictures; the last one failed on a blinking cursor, which `screens.sh` has since learned to ignore) small (the same run, and [run 52687650605](https://github.com/mertefesensoy/sip/actions/runs/52687650605)), and SE ([run 52695975182](https://github.com/mertefesensoy/sip/actions/runs/52695975182)).
+- [x] The Home Screen, light and dark: "Bütçem Evde" is whole on the small iPhone (run 52687650605) and on the SE (run 52695975182).
+- [x] Tests that Xcode 27 built run under Xcode 26 on iOS 26.5 (run 52687650605).
+- [x] `audit.sh` against a fake `xcodebuild`: it goes on after a hang, fails for it, gives up after three tries, and names what nobody looked at.
+- [x] `audit.sh` on a Mac, when nothing hangs (run 52707617621).
+- [ ] `audit.sh` on a Mac, going on after a real hang.
+- [ ] The audits with every screen in one run, without findings.
+- [ ] The dark and the tinted icon on the Home Screen. The dark picture has a dark wallpaper but light icons.
+- [x] `check-release.sh` on a real release build ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603)).
+
+What the first audits of all 25 screens taught (run 52687650605): the test looked at the same page up to eight times, because a cursor or a scroll bar made two pictures differ, and it measured lists that were still springing back, about 22 points beside the text. Most contrast findings in the middle of a screen come from that. Real ones were the text fields: with a prompt of their own they had no name for VoiceOver.
+
+The next audits (run 52695975182, normal text) left five findings on the last pages of Özet and Yatırım, four of them without an element. The recording of run 52687650605 shows why: the audit goes through all text sizes, the list jumps up at the first step, and the texts in question leave the display. At the largest text the last line of Özet is whole: 167 points high, which is three lines, and it needs three. On Yatırım nobody has measured whether a text gets cut off, and its amounts may shrink to half their size (`Shared/Design/Style.swift`).
+
+At the largest text (run 52697890007, still with the question about clipped texts on every page) eight screens never came to their end within 20 pages: that question sent the list back after every swipe. For 16 of the 21 contrast findings below the first page, the frame doesn't match where the text stands in the picture. So this question is now asked at the top only, and the test compares the places of the texts before and after each audit: a screen whose list has moved by more than 2 points fails at once and says how far. On the first page the question stays at both text sizes, because the two audits don't replace each other: six findings at the largest text had no counterpart at the normal one. "Two swipes bring nothing new" would be the wrong sign for the end: Ayarlar showed the same texts on pages 5, 6 and 7, and more on page 8.
+
+**"Potentially inaccessible text" without a name.** A text that is hidden from VoiceOver and that no other element covers sets it off. Run 52707617621 audited Kayıt and Borç kaydı twice with one build: with the name of the date row hidden, both had the finding; with the name shown, neither had. Beside the other names lies a field that covers them and says the name itself. iOS calls the button of a date "Tarih Seçici", so its name is now read out before it.
+
+The same run left three findings. In Para ekle "TL" is hidden and stands beside the field, not in it; by the same rule that is ours, but nobody has tried the repair yet. Para ekle's explanation "may be clipped", but the recording shows it whole at every text size. "Fon" in Özet lies above the edge of the display. The last two are exceptions now.
+
+What nobody checks is whether a text below the first page is cut off. The pictures show it, and the heights are measured, but no test fails for it.
+
+### What each job takes
+
+| Job | Machine | Waited | Took |
+|-----|---------|--------|------|
+| The unchanged demo, 10 pictures (52649346059) | `xcode-27` | | 10 min 29 s |
+| The same on iOS 26 (52676557559) | `macos-26` | | 10 min 19 s |
+| 15 pictures of a finished app (52682658358) | `macos-26` | 4 s | 9 min 30 s: boot 2 min 8 s, pictures 5 min 6 s |
+| 18 pictures inside the App job (52682546320) | `xcode-27` | | build 1 min 4 s, boot 3 min 31 s, pictures 9 min 45 s |
+| 75 pictures, large iPhone (52685113299) | `macos-26` | | pictures 12 min 30 s |
+| 83 pictures and the Home Screen, small iPhone (52687650605) | `macos-26` | 5 s | 21 min |
+| 75 pictures and the Home Screen, iPhone SE (52695975182) | `macos-26` | 1 min | 16 min |
+| Tests, and 25 screens audited at the normal text, some pages repeatedly (52687650605) | `xcode-27` | 13 s | 43 min: tests and audits 35 min, of which audits 22 min |
+| 13 screens audited at the largest text, then the simulator hung (52687650605) | `macos-26` | 1 min | audits 39 min, 12 of them for one start of the app |
+| 25 screens audited at the largest text, eight of them for 20 pages (52697890007) | `macos-26` | | 52 min: boot 2 min, audits 46 min for 207 pages |
+| 81 pictures, large iPhone (52697890007) | `macos-26` | | 19 min |
+| 25 screens audited at the normal text, 40 pages, keyboard closed (52707617621) | `xcode-27` | 5 s | 24 min |
+
+Both kinds of machine have a load of 200 to 480 while a simulator runs. The gain of `macos-26` is that it takes work off `xcode-27`.
+
+## 7. Related Docs
+
+- [Continuous integration](../process/CI.md)
+- [ADR-0040](../architecture/adr/0040-pictures-wait-for-the-app.md) and [ADR-0041](../architecture/adr/0041-pictures-on-ios-26.md)
+- [Test strategy](../testing/TEST-STRATEGY.md)
+

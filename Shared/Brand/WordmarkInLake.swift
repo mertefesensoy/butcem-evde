@@ -1,22 +1,19 @@
 import SwiftUI
 
-/// The wordmark standing on the lake, the picture in `brand/source/sip-wordmark-lake.svg`.
+/// The app's name standing on the lake, the picture in `brand/source/wordmark-lake.svg`.
 ///
 /// It fills whatever space it gets: the word keeps its proportions in the middle, and the sky and the water
 /// run on to the edges. For a cover or a first screen, not for a level: this water never moves.
 struct BrandWordmarkInLake: View {
-    @Environment(\.colorScheme) private var colorScheme
-
     var body: some View {
         ZStack {
             Brand.sig
             StillWater().fill(Brand.derin)
             WordPart(part: Brand.wordmarkAboveWater).fill(Brand.derin)
-            WordPart(part: Brand.wordmarkSunkenStem).fill(colorScheme == .dark ? Brand.suDark : Brand.su)
-            WordPart(part: Brand.wordmarkCedilla).fill(Brand.sig)
+            WordPart(part: Brand.wordmarkSunkenDrop).fill(Brand.sig)
         }
         .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: "Şıp"))
+        .accessibilityLabel(Text(verbatim: "Bütçem Evde"))
         .accessibilityAddTraits(.isImage)
     }
 }

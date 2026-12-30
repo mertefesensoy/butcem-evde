@@ -9,6 +9,14 @@ struct RootView: View {
     @State private var form: FormRoute?
 
     var body: some View {
+        #if DEBUG
+        if LaunchOptions.current.sheet == .widgets { WidgetGallery() } else { app }
+        #else
+        app
+        #endif
+    }
+
+    @ViewBuilder private var app: some View {
         if let problem = model.loadProblem {
             LoadProblemScreen(problem: problem)
         } else {
@@ -16,6 +24,10 @@ struct RootView: View {
                 .showsUndoAndSaveProblems()
                 .environment(\.openForm, OpenForm { form = $0 })
                 .sheet(item: $form) { FormSheet(route: $0) }
+                // A tap on a widget opens its tab.
+                .onOpenURL { url in
+                    if let asked = WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) { tab = asked }
+                }
                 .task {
                     if let sheet = LaunchOptions.current.sheet { form = FormRoute(sheet, in: model.ledger) }
                 }
@@ -26,9 +38,11 @@ struct RootView: View {
         TabView(selection: $tab) {
             SummaryScreen().tabItem { Label("Özet", systemImage: "house") }.tag(AppTab.summary)
             MonthsScreen().tabItem { Label("Aylar", systemImage: "calendar") }.tag(AppTab.months)
-            InvestingScreen().tabItem { Label("Yatırım", systemImage: "chart.line.uptrend.xyaxis") }.tag(AppTab.investing)
+            InvestingScreen().tabItem { Label("Yatırım", systemImage: "chart.pie") }.tag(AppTab.investing)
+            // It shows the undo bar on its own pages, because the bar must not change the lake's height.
             GoalScreen().tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
             DebtsScreen().tabItem { Label("Borç", systemImage: "creditcard") }.tag(AppTab.debts)
         }
+        .tint(tab.labelTint)
     }
 }

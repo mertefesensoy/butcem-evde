@@ -26,25 +26,30 @@ final class DropSound {
     }
 
     /// Loads the sound and wakes the audio hardware, so that `play()` is heard on time. Does nothing when the
-    /// setting is off. The system lets go of the hardware after each play, so call it before every drop.
+    /// setting is off. The system lets go of the hardware after each play, so call it before every drop, and
+    /// a moment before the drop starts to fall: waking the hardware can hold up the main thread.
     func prepare() {
         guard isOn else { return }
-        if player == nil {
-            guard let url = Bundle.main.url(forResource: "drip", withExtension: "wav") else {
-                assertionFailure("drip.wav is not in the app")
-                return
-            }
-            try? AVAudioSession.sharedInstance().setCategory(.ambient)
-            player = try? AVAudioPlayer(contentsOf: url)
-        }
+        load()
         player?.prepareToPlay()
     }
 
     /// Plays it from the start, also when the last one is still sounding. Does nothing when the setting is off.
     func play() {
         guard isOn else { return }
-        if player == nil { prepare() }
+        load()
         player?.currentTime = 0
         player?.play()
+    }
+
+    /// Reads the file and chooses the audio session, once, without touching the hardware.
+    func load() {
+        guard player == nil else { return }
+        guard let url = Bundle.main.url(forResource: "drip", withExtension: "wav") else {
+            assertionFailure("drip.wav is not in the app")
+            return
+        }
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+        player = try? AVAudioPlayer(contentsOf: url)
     }
 }

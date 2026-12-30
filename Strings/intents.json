@@ -1,0 +1,13 @@
+{
+  "Uygulamayı açmadan gelir, gider ya da yatırım ekler.": {},
+  "Kaç lira?": {},
+  "Hangi kategori?": {},
+  "Kategori": {},
+  "${amount} lira, ${category} ekle": {},
+  "Bu sayı çok büyük. Kaç lira?": {},
+  "Tutar sıfırdan büyük olmalı. Kaç lira?": {},
+  "%@, %@ eklendi.": {},
+  "Kayıtların okunamadı. Uygulamayı aç.": {},
+  "Kaydedilemedi. Uygulamayı açıp oradan ekle.": {},
+  "%lld taksitin ödeme günü.": {}
+}

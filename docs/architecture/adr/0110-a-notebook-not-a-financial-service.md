@@ -1,17 +1,17 @@
 ---
 id: ADR-0110
-title: The store page calls Şıp a notebook, not a financial service
+title: The store page calls the app a notebook, not a financial service
 status: proposed
 date: 2026-12-30
 owner: Mert Efe Şensoy
 related: [SRS]
 ---
 
-# ADR-0110: The store page calls Şıp a notebook, not a financial service
+# ADR-0110: The store page calls the app a notebook, not a financial service
 
 ## Context
 
-Apple's guideline 3.2.1(viii) wants money management apps from the financial institution that performs the service, and 5.1.1(ix) wants apps in regulated fields from a legal entity, not an individual developer. Şıp would be published by a person.
+Apple's guideline 3.2.1(viii) wants money management apps from the financial institution that performs the service, and 5.1.1(ix) wants apps in regulated fields from a legal entity, not an individual developer. The app would be published by a person.
 
 ## Decision
 
@@ -31,6 +31,7 @@ Apple's guideline 3.2.1(viii) wants money management apps from the financial ins
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Günaydın Mert](../../../MORNING.md)
 - [Architecture decision records](README.md)
 - [Store pack](../../implementations/2026-12-30-store-pack.md)
 - [Store pack](../../../store/README.md)

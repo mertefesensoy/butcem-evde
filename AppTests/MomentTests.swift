@@ -1,4 +1,4 @@
-import CoreGraphics
+import SwiftUI
 import Testing
 @testable import Sip
 
@@ -9,7 +9,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func itStartsWithTheBeadAtTheTopAndTheOldLevel() {
-        #expect(moment.frame(at: 0) == .init(level: 0.4, bead: .falling(1), column: 0, hasLanded: false))
+        #expect(moment.frame(at: 0) == .init(rest: 0.5, level: 0.4, bead: .falling(1), column: 0, hasLanded: false))
         // A clock can ask a little too early.
         #expect(moment.frame(at: -0.01) == moment.frame(at: 0))
     }
@@ -24,7 +24,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func itLandsAt380Milliseconds() {
-        #expect(moment.frame(at: 0.38) == .init(level: 0.4, bead: .thrown(0), column: 0, hasLanded: true))
+        #expect(moment.frame(at: 0.38) == .init(rest: 0.5, level: 0.4, bead: .thrown(0), column: 0, hasLanded: true))
     }
 
     // covers: FR-LAK-004
@@ -44,7 +44,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func theWaterRestsAt980Milliseconds() {
-        let rest = Moment.Frame(level: 0.5, bead: nil, column: 0, hasLanded: true)
+        let rest = Moment.Frame(rest: 0.5, level: 0.5, bead: nil, column: 0, hasLanded: true)
         #expect(moment.frame(at: 0.98) == rest)
         #expect(moment.frame(at: 60) == rest)
     }
@@ -92,5 +92,74 @@ struct MomentTests {
         #expect(surface(1.042) == 60)
         #expect(surface(-0.2) == 560)
         #expect(surface(.nan) == 560)
+    }
+}
+
+/// How large the mark is when there is little air above the water.
+struct MarkSizeTests {
+    private let steps = Brand.beadRise + Brand.beadRadius
+
+    // covers: FR-LAK-004
+    @Test func withEnoughAirItHasItsUsualSize() {
+        #expect(Brand.unit(2.4, air: 2.4 * steps) == 2.4)
+        #expect(Brand.unit(2.4, air: 600) == 2.4)
+    }
+
+    // covers: FR-LAK-004
+    @Test func withLittleAirTheBeadStillFitsUnderTheEdge() {
+        for air: CGFloat in [130, 60, 5, 0.5] {
+            let highest = Brand.unit(2.4, air: air) * steps
+            #expect(abs(highest - air) < 0.001, "\(air)")
+        }
+        #expect(Brand.unit(2.4, air: 0) == 0)
+        #expect(Brand.unit(2.4, air: -3) == 0)
+    }
+
+    // covers: FR-LAK-004
+    @Test func theSizeStaysWhileTheWaterRises() {
+        let moment = Moment(from: 0.8, to: 0.95)
+        let sizes = [0, 0.2, 0.38, 0.5, 0.56, 0.7, 0.9, 1].map {
+            WaterSurface.unit(rest: moment.frame(at: $0).rest, line: 36, height: 620)
+        }
+        // 36 points above the line and 5% of the 584 below it.
+        #expect(abs(sizes[0] * steps - 65.2) < 0.01)
+        #expect(Set(sizes).count == 1)
+    }
+}
+
+/// The drop in a further goal's bowl, at the size it has in the list.
+@MainActor
+struct BowlSplashTests {
+    private let bowl = CGRect(x: 0, y: 0, width: 44, height: 44)
+
+    /// Looks at every point of the bowl and a little around it: how many the splash covers that aren't water
+    /// already, and whether it leaves the ring.
+    private func look(at frame: Moment.Frame) -> (seen: Int, isOutside: Bool) {
+        let path = BowlSplash(drop: frame).path(in: bowl)
+        let radius = bowl.width / 2, inside = radius - bowl.width * Brand.bowlRing
+        let surface = radius - inside + 2 * inside * CGFloat(1 - frame.level)
+        var seen = 0, isOutside = false
+        for x in stride(from: CGFloat(-3.5), to: 48, by: 1) {
+            for y in stride(from: CGFloat(-3.5), to: 48, by: 1) where path.contains(CGPoint(x: x, y: y)) {
+                let distance = hypot(x - radius, y - radius)
+                if distance > radius { isOutside = true }
+                if distance > inside || y < surface { seen += 1 }
+            }
+        }
+        return (seen, isOutside)
+    }
+
+    /// A bead of 3.8 points covers about 11 of these points. Whoever pays in the last of a goal sees it fall, too.
+    // covers: FR-LAK-004, FR-GOL-004
+    @Test(arguments: [0, 0.35, 0.6, 0.8, 0.89, 0.95, 1])
+    func theDropIsSeenAtEveryLevelAndStaysInTheBowl(level: Double) {
+        let moment = Moment(from: level, to: min(level + 0.05, 1))
+        var most = 0
+        for time in stride(from: 0, through: Moment.end, by: 0.04) {
+            let view = look(at: moment.frame(at: time))
+            if time < Moment.landing { most = max(most, view.seen) }
+            #expect(!view.isOutside, "\(time) s")
+        }
+        #expect(most >= 7)
     }
 }

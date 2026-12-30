@@ -13,11 +13,13 @@ extension View {
     /// The same for a sheet, a pushed page or a full-screen state: `.ready(.newRecord)`.
     func ready(_ sheet: AppSheet, when loaded: Bool = true) -> some View { screenReady(sheet.rawValue, loaded) }
 
-    /// Put this on the root view, once. With `-still 1` nothing is animated.
+    /// Put this on the root view, once. With `-still 1` nothing is animated; with `-nokeyboard 1` no keyboard
+    /// stays open.
     func stillWhenAsked() -> some View {
         #if DEBUG
         let still = LaunchOptions.current.still
         if still { UIView.setAnimationsEnabled(false) }
+        if LaunchOptions.current.noKeyboard { _ = closesEveryKeyboard }
         return transaction {
             guard still else { return }
             $0.animation = nil
@@ -38,6 +40,19 @@ extension View {
 }
 
 #if DEBUG
+/// Takes the keyboard away from every field that gets it, until the app ends. A constant, so that it starts once
+/// however often the root view is drawn.
+@MainActor private let closesEveryKeyboard: Void = {
+    _ = NotificationCenter.default.addObserver(
+        forName: UITextField.textDidBeginEditingNotification, object: nil, queue: .main
+    ) { _ in
+        // Not at once: the field is still getting it.
+        Task { @MainActor in
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        }
+    }
+}()
+
 private struct ScreenReady: ViewModifier {
     let name: String
     let loaded: Bool

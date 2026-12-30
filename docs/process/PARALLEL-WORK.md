@@ -25,9 +25,9 @@ Set nothing else up. The commit identity is already configured for this reposito
 
 - **Change only the files your brief gives you.** If you need a change elsewhere, say so in your report, or build it on your side of the line.
 - The lead alone edits `scripts/xcode/`, `Sip.xcodeproj`, `Shared/Localizable.xcstrings`, `DESIGN.md`, `CHANGELOG.md`, `docs/README.md`, `docs/roadmap/`, `docs/srs/`, `docs/status/` and `docs/architecture/adr/README.md`.
-- `App/Placeholders.swift` is the one shared exception: delete your own stand-in from it in the commit that adds the real part.
+- While the screens were being built, `App/Placeholders.swift` held a stand-in for each missing part, and everybody deleted their own. It is gone since every part is there.
 - `demo/` is never edited, and nobody deletes a file they didn't create.
-- Texts: write `Text("Türkçe metin")` in Swift and add the same key with its English to your own `Strings/<area>.json`. The key uses `%@` and `%lld` where Swift interpolates. The rules are at the top of `scripts/strings/build.mjs`. In packages and shared code, use `String(localized:bundle:)` only with the main bundle.
+- Texts: write `Text("Türkçe metin")` in Swift and add the same key to your own `Strings/<area>.json`, as `"Türkçe metin": {}`. The key uses `%@` and `%lld` where Swift interpolates. The rules are at the top of `scripts/strings/build.mjs`. In packages and shared code, use `String(localized:bundle:)` only with the main bundle.
 - Decisions that weren't in your brief become an ADR with status `proposed`, numbered from the range for your area in the [index](../architecture/adr/README.md). Never write that the owner approved something.
 
 ## 3. The loop

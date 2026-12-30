@@ -1,7 +1,7 @@
 ---
 id: IMPL-2026-12-30-moneycore
 title: MoneyCore, the rules without an interface
-status: in-progress
+status: implemented
 date: 2026-12-30
 owner: Mert Efe Şensoy
 related: [SRS, ARCHITECTURE, ADR-0002, ADR-0010, ADR-0011, ADR-0012, ADR-0013, ADR-0014, ADR-0015, ADR-0016, ADR-0017]
@@ -9,7 +9,7 @@ related: [SRS, ARCHITECTURE, ADR-0002, ADR-0010, ADR-0011, ADR-0012, ADR-0013, A
 
 # 2026-12-30: MoneyCore, the rules without an interface
 
-**Status:** In progress
+**Status:** Complete on Linux. The last change to `AppModel`, the repair count, had not been seen compiled on iOS when this was written.
 **Branch:** `agent/core`
 
 ---
@@ -117,17 +117,39 @@ For `docs/BABAM-ICIN.md`.
 
 ## 6. Verification
 
-- [ ] `swift test --package-path Packages/MoneyCore` on Linux, golden numbers included
-- [ ] `swift test --package-path Packages/DemoDefects` on Linux: the six defects are real, and both cores open each other's backups
-- [ ] `ModelTests` in the iOS simulator
-- [ ] Each guard has been seen to fail (below)
+- [x] `swift test --package-path Packages/MoneyCore` on Linux, golden numbers included: 117 tests ([run](https://github.com/mertefesensoy/sip/actions/runs/52682684242))
+- [x] `swift test --package-path Packages/DemoDefects` on Linux: the six defects are real, and both cores open each other's backups (same run)
+- [x] `ModelTests` in the iOS simulator, the first ten tests ([run](https://github.com/mertefesensoy/sip/actions/runs/52680527913))
+- [x] `repairsAreToldOnce`, written after that run, passes ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603))
+- [x] Eleven guards of the core have been seen to fail (below)
 - [x] The web version's own code opens `sample.json` and gets a net worth of 214.400 and a debt of 70.100. Run by hand with Node on 2026-12-30; the script isn't in the repository, its output is `sample-through-web.json`
 
-**Not verified, needs a phone:** that iOS really refuses the ledger while the phone is locked, that it loads after unlocking, and that a new day is noticed at midnight. In tests these are simulated errors and a changed clock.
+**Not verified:**
+
+- **The core's tests on Apple's Foundation.** They run on Linux only. The iOS job compiles the core and runs `AppTests`, where `ModelTests` uses the store and the backup in a real folder, but not the 117 tests of the package. `Decimal` and the file errors come from a different Foundation there.
+- **On a phone:** that iOS really refuses the ledger while the phone is locked, that it loads after unlocking, and that a new day is noticed at midnight. In tests these are simulated errors and a changed clock.
 
 ### Mutation checks
 
-Filled in after the run.
+The guards were broken in three commits on `agent/core`, five, six and then one at a time, and each commit was reverted by the next one. "Caught by" comes from reading which expectation failed; it names the test closest to the rule, and several broke others too.
+
+| Guard | Broken how | Caught by |
+|-------|-----------|-----------|
+| Rate missing, no purchases known | Cost 0 instead of unknown | `aMissingPurchaseRateIsNeverGuessed` |
+| Rate missing on one purchase | That purchase skipped | `onePurchaseWithoutARateMakesTheCostUnknown` |
+| The keypad's own separator | Rule 1 of ADR-0013 switched off | `twelveAndABitIsNeverTwelveThousand` |
+| Two possible readings | The larger one taken | `whatCouldBeAThousandTimesMoreIsAnError` |
+| Unreadable file never overwritten | Saving allowed after a failed load | `aDamagedFileIsNeverOverwritten`, `aLockedPhoneIsNotADamagedFile`, `aNewerFileIsNeverOverwritten` |
+| A file that appears after "no file" | Not checked before the first write | `aFileThatAppearsLaterIsNotOverwritten` |
+| The original kept before a repair | Not kept | `theOriginalIsKeptBeforeARepairIsWritten` |
+| Only `surum` 1 is opened | Any version accepted | `onlyVersionOneIsOpened` |
+| We write `surum` 1 | 2 written | `theFileIsExactlyThis`, `theDemoOpensOurBackup` |
+| What a backup doesn't say erases nothing | A missing dollar rate replaces ours | `whatTheFileDoesntSayErasesNothing` |
+| Full means done | 1 drawn when the nearest `Double` is 1 | **Nothing, at first.** `aHairBelowTheGoalIsNotFull` was written for it, and caught it |
+
+Runs: [five guards](https://github.com/mertefesensoy/sip/actions/runs/52681992439), [six guards, five caught](https://github.com/mertefesensoy/sip/actions/runs/52682189631), [the lake again, caught](https://github.com/mertefesensoy/sip/actions/runs/52682456896).
+
+The guards in `App/Model` were not broken on purpose: each try costs a macOS run.
 
 ## 7. Related Docs
 

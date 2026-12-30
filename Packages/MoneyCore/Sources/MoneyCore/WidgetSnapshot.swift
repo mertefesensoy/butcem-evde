@@ -39,7 +39,7 @@ public struct WidgetSnapshot: Hashable, Sendable {
         self.hidesAmounts = hidesAmounts
         isGoalSet = goal.isSet
         isDollarRateMissing = ledger.isDollarRateMissing
-        goalRatio = goal.ratio.rounded(6, .down)
+        goalRatio = goal.ratio.rounded(10, .down)
         goalName = hidesAmounts ? "" : goal.goal.name
         goalPrice = hidesAmounts ? 0 : goal.goal.price
         goalSaved = hidesAmounts ? 0 : goal.saved
@@ -58,9 +58,9 @@ public struct WidgetSnapshot: Hashable, Sendable {
     public func nextPayments(on today: Day) -> [Payment] { payments.filter { $0.day > today } }
 
     /// An instalment that has come due no longer counts as debt, just as in the app. Nil when amounts are hidden.
-    public func netWorth(on today: Day) -> Decimal? {
-        hidesAmounts ? nil : owned - owedLater - nextPayments(on: today).sum(\.amount)
-    }
+    public func netWorth(on today: Day) -> Decimal? { remainingDebt(on: today).map { owned - $0 } }
+    /// The instalments after this day. Nil when amounts are hidden.
+    public func remainingDebt(on today: Day) -> Decimal? { hidesAmounts ? nil : owedLater + nextPayments(on: today).total }
 }
 
 private extension Payment {
@@ -137,5 +137,6 @@ private extension [String: JSONValue] {
     func text(_ key: String) -> String? { if case .string(let text)? = self[key] { text } else { nil } }
     func flag(_ key: String) -> Bool? { if case .bool(let value)? = self[key] { value } else { nil } }
     func day(_ key: String) -> Day? { text(key).flatMap { Day($0) } }
-    func decimal(_ key: String) -> Decimal? { if case .number(let text)? = self[key] { Decimal(exact: text) } else { nil } }
+    /// Everything owned is quantity × price × rate, so it may pass the limit for typed numbers.
+    func decimal(_ key: String) -> Decimal? { if case .number(let text)? = self[key] { Decimal(exact: text, wholeDigits: 100) } else { nil } }
 }

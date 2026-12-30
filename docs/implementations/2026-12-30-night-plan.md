@@ -69,7 +69,7 @@ The rules are in the [SRS](../srs/SRS.md#3-specific-requirements). The golden nu
 
 ## Backlinks
 <!-- backlinks:start -->
-- [Şıp: read this first](../../CLAUDE.md)
+- [Bütçem Evde: read this first](../../CLAUDE.md)
 - [Documentation map](../README.md)
 - [Brand drawings, the bowl and the drip](2026-12-30-brand-and-sound.md)
 - [The unchanged demo on the iOS SDK](2026-12-30-demo-baseline.md)

@@ -23,7 +23,7 @@ related: [SRS, ADR-0015]
 ## Consequences
 
 - 0,1 + 0,2 is 0,3, and 14,6 stays 14,6 in the file.
-- About 200 lines of JSON code are ours to keep. They behave the same on Linux and on every iOS version.
+- About 200 lines of JSON code are ours to keep. They don't depend on what a version of Foundation does with JSON. `Decimal` itself is still Foundation's.
 - `let x: Decimal = 14.6` in Swift still goes through `Double`. Code and tests write `Decimal(exact: "14.6")`.
 
 ## Alternatives considered
@@ -33,6 +33,7 @@ related: [SRS, ADR-0015]
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Changelog](../../../CHANGELOG.md)
 - [Architecture decision records](README.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)

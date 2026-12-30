@@ -10,34 +10,68 @@
 | His rules in `MoneyCore`, with every golden number unchanged | Swift 6.4 on Linux, [run](https://github.com/mertefesensoy/sip/actions/runs/52678660187) |
 | The six defects, each proven against his untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
 | Brand drawings, icon, wordmark, bowl and sound from one script, 110 colour pairs above the contrast limits | Checks in CI |
-| The screens | *open* |
+| The screens | *open: tests*. Reviewers who built none of it gave every screen at least 16 of 20 in critique and in audit ([reviews](docs/reviews/2026-12-30-reviews.md)). They were AI agents, and nobody has scored the latest changes |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
-**After:** *open*
+**After**, with his sample data ([dark](docs/pictures/after/bes-sekme-koyu.jpg)): ![The five tabs of Bütçem Evde](docs/pictures/after/bes-sekme-acik.jpg)
+
+## Decided by you
+
+The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/0120-name-butcem-evde.md)), the icon with the wallet ([ADR-0121](docs/architecture/adr/0121-lake-and-wallet-icon.md)) and Turkish only ([ADR-0122](docs/architecture/adr/0122-turkish-only.md)). [What changed](docs/implementations/2026-12-30-butcem-evde.md), and what of the old name remains and why.
+
+**The name under the icon:** "Bütçem Evde" fits on the iPhone SE, the smallest one, and on a 390 pt iPhone, light and dark ([picture](docs/pictures/after/home-screen-se.png)). So it needs no shorter label. At 29 pixels the ₺ in the icon is only a dark knot, but iPhones draw that size with 58 or 87 pixels, where it can be read ([sizes](docs/pictures/icon-small-sizes.png)).
 
 ## Waiting for your decision
 
 | Question | My recommendation |
 |---|---|
 | Licence. Part of the code and all the rules are your father's, and the repository is public without a licence | Ask him first. Until then "all rights reserved" stays, which is what no licence means |
-| Bundle id `com.mertefesensoy.sip` ([ADR-0004](docs/architecture/adr/0004-identifiers.md)) | Keep it, but decide before the first upload: it can't be changed after |
+| **Where to sell it.** The app is in Turkish only, but that doesn't require a Turkey-only store | All storefronts, so that Turks abroad can download it. The page says that the app is in Turkish |
+| **Is the name free?** Several "Bütçem" apps and an "Ev Bütçem" already exist | Before the first upload, search the App Store and the trademark registers (TÜRKPATENT, and EUIPO if you sell in Europe) for "Bütçem Evde", and reserve the name in App Store Connect. I haven't searched the registers, and I'm no lawyer |
 | Who publishes the app (see App Review below) | You, as an individual, with the notes below; a company account if Apple refuses |
 | What plays the drop ([ADR-0021](docs/architecture/adr/0021-what-plays-the-drop.md)): only "Para ekle", not an investment record | Keep |
 | Deleting without a question, with undo ([ADR-0023](docs/architecture/adr/0023-delete-without-asking.md)) | Keep |
+| How the App Store page describes the app ([ADR-0110](docs/architecture/adr/0110-a-notebook-not-a-financial-service.md)) | A notebook, in the Finance category |
+| Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
+| Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview is the protection | Keep |
+| One purchase without a rate makes that asset's whole lira cost unknown ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)) | Keep: a part of a cost would look like the whole |
+| A new debt starts today, and by his rule today counts as paid, so it begins with one instalment paid | Start new debts one month later. I left it as it is |
+| Two of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date. "250b" on the chart is short for "250 bin" | Ask him about "Son taksit" and "250 bin" |
+| Portrait only, as in the demo ([ADR-0024](docs/architecture/adr/0024-portrait-only.md)) | Keep for 1.0 |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
+
+## Not done
+
+| | Why |
+|---|---|
+| CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
+| Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
+| iPad layout (Stretch) | Not started |
+| Small repairs in the forms, such as arrows above the number pad | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Most are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
+| Undo after "Para ekle" | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
+| Speed with thousands of records | Never measured |
+
+**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run.
 
 ## Not verified
 
-Nothing ran on a real iPhone, and nobody has heard the sound. iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
+Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. On your iPhone: hold a finger on the Home Screen, "Edit", "Customize". iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
 
-**Ten minutes with your iPhone:** *open*
+**Ten minutes with your iPhone** (run it from Xcode, choose the sample data in Settings first):
+
+1. **Drop (2 min).** Hedef, "Para ekle", an amount, save. Does the drop land together with the sound and the tap in your hand? Is the sound pleasant? Again with the silent switch on: no sound. Again with Reduce Motion on: a fade, no drop.
+2. **Lock (2 min).** Settings, turn on Face ID. Leave the app and come back: it asks. Look at the app switcher: no amounts.
+3. **Widgets (3 min).** Add all three to the Home Screen and "Hedef" to the Lock Screen. Lock the phone and swipe to Today View: are amounts hidden? They stay visible if access is allowed in iOS and the app's lock is off ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)).
+4. **Reminder (1 min to set up).** Enter a debt with an instalment tomorrow, turn on reminders with "1 gün önce" before ten in the morning. It should come at ten, without an amount.
+5. **Siri (1 min).** "Bütçem Evde ile kayıt ekle." Does Siri understand the name?
+6. **Your father's backup (1 min).** Restore a real one from his app. Do the preview and the totals match his? Keep that file out of the repository.
 
 ## To TestFlight
 
 1. Join the Apple Developer Program, or use your membership, and accept its agreements.
 2. In Xcode, set your team on the `Sip` and `SipWidgets` targets; it registers the two bundle ids and the app group.
-3. In App Store Connect, create the app with that bundle id and check that the name "Şıp" is free.
+3. In App Store Connect, create the app with the bundle id `com.mertefesensoy.butcemevde` and the name "Bütçem Evde". If the name is taken, it says so there. After the first upload the bundle id can't change.
 4. Archive, upload, answer the export question (the app has no encryption of its own).
 5. Add yourself and your father as internal testers. Internal testing needs no review.
 
@@ -45,17 +79,19 @@ Nothing ran on a real iPhone, and nobody has heard the sound. iOS 17 and 18 are 
 
 Guideline 3.2.1(viii) says money management apps "should be submitted by the financial institution performing such services". 5.1.1(ix) says apps in regulated fields such as financial services should come from "a legal entity that provides the services, and not by an individual developer". (Guidelines of 16 October 2026.)
 
-Şıp performs no financial service: it is a notebook that adds up what you type. It could still be refused. Text for the store and the review notes that says so: *open*.
+Bütçem Evde performs no financial service: it is a notebook that adds up what you type. It could still be refused. The [review notes](store/review-notes.md) and the [store text](store/metadata/tr/description.txt) say so, as drafts; nothing was sent to Apple. **Apple asks for two things only you can give:** an address where people reach you (1.5), and a public web page with the privacy policy (5.1.1(i)). Both texts are drafted in [store/legal](store/README.md), and I published nothing.
 
 ## What went wrong
 
 - **Three hours were lost.** The whole session stood still from 03:56 to 07:08. I don't know why; the computer's log shows no sleep.
 - **Two files of yours were overwritten.** At 07:20 an agent's test wrote over `a.exe` (26 December) and `o` (23 December) in your Windows temp folder. The names look like compiler leftovers, but the old contents are gone. I left both files as they are.
 - **I started some work earlier than you said.** While GitHub had no Mac for us, the core, design and brand work began before the demo's build was green. The reason is in the [night log](docs/status/NIGHT-LOG.md#deviations).
+- **The night ran past nine.** The interface tests ran completely for the first time at 09:16, and eight of 17 failed. One cause was a real bug: on iOS 27, text fields had no name for VoiceOver. Later two more tests failed by turns although the app was right: the test tool had the app write thousands of log lines, and on a slow machine the app waited for them. That is switched off in the tests. The [night log](docs/status/NIGHT-LOG.md) has the rest.
+- **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
 - **GitHub's `xcode-27` machines are scarce and slow this week** ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)).
 
 macOS minutes used: *open* (free, because the repository is public).
 
 ## Babana mesaj
 
-> *open*
+> Baba, bütçe uygulamanı gerçek bir iPhone uygulamasına çeviriyorum, adı Bütçem Evde. Hesap kuralların aynen duruyor, örnek verilerdeki sonuçlar seninkilerle aynı. Altı yerde küçük hatalar bulup düzelttim; en önemlisi, dolarla aldığın varlıklarda kur kazancı görünmüyordu. Neyin neden değiştiğini yazdım: docs/BABAM-ICIN.md. Senden üç şey rica ediyorum: kendi yedeğini yükleyip toplamlar tutuyor mu bakar mısın, dolar varlıklarının alış günündeki kurlarını bulabilir misin, bir de kodun internette herkese açık durması senin için uygun mu?

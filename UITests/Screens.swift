@@ -18,14 +18,26 @@ struct Screen {
 }
 
 extension XCUIApplication {
+    /// XCTest starts the app with OS_ACTIVITY_MODE "info", and Xcode has every line of that written to a terminal: some
+    /// eleven thousand for one test. On a busy machine nobody reads them fast enough, and the app stands still in the
+    /// middle of writing. Then a search times out (run 52702595350, where the stack dump shows it), or, most likely for
+    /// the same reason, the app can't be ended for the next test (run 52710063799). No test reads the system log.
+    @MainActor
+    static func withoutSystemLog() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["OS_ACTIVITY_MODE"] = "disable"
+        return app
+    }
+
     /// Starts the app on this screen, with the sample ledger on 29 December 2026 and nothing moving, and
-    /// waits until the screen says that it's up. Fails the test if it never does.
+    /// waits until the screen says that it's up. Fails the test if it never does. Without the keyboard, one
+    /// that opens is closed again at once.
     @MainActor
     static func open(
-        _ screen: Screen, language: String = "tr", largestText: Bool = false,
+        _ screen: Screen, language: String = "tr", largestText: Bool = false, keyboard: Bool = true,
         file: StaticString = #filePath, line: UInt = #line
     ) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launchArguments = [
             "-sample", "1", "-today", "2026-12-29", "-still", "1", screen.option, screen.name,
             "-AppleLanguages", "(\(language))", "-AppleLocale", language == "tr" ? "tr_TR" : "en_US",
@@ -33,6 +45,7 @@ extension XCUIApplication {
         if largestText {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         }
+        if !keyboard { app.launchArguments += ["-nokeyboard", "1"] }
         app.launch()
         XCTAssertTrue(app.isReady(on: screen), "\(screen.name) was never ready", file: file, line: line)
         return app

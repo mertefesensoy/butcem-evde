@@ -5,7 +5,7 @@ import MoneyCore
 struct LedgerTests {
     let sample = Ledger.sample(today: goldenDay)
 
-    // covers: FR-SUM-001, FR-LAK-002
+    // covers: FR-SUM-001, FR-SUM-002, FR-LAK-002
     @Test func whatNetWorthIsMadeOf() {
         let net = sample.netWorth(today: goldenDay)
         #expect(net.owned == 284_500)
@@ -40,6 +40,15 @@ struct LedgerTests {
         var without = sample
         without.goal.saved = 0
         #expect(without.netWorth(today: goldenDay) == sample.netWorth(today: goldenDay))
+    }
+
+    // covers: FR-LAK-003
+    @Test func aHairBelowTheGoalIsNotFull() {
+        // So close that the nearest Double is 1, and the lake would be drawn full.
+        let level = WaterLevel(n("999999999999999.99"), of: n("1000000000000000"))
+        #expect(level.ratio.drawable == 1)
+        #expect(!level.isFull && level.fraction < 1)
+        #expect(WaterLevel(ratio: 1).fraction == 1 && WaterLevel(ratio: 2).fraction == 1 && WaterLevel(ratio: -1).fraction == 0)
     }
 
     // covers: FR-LAK-001, FR-LAK-003
@@ -97,6 +106,19 @@ struct LedgerTests {
         #expect(next.first?.name == "Beyaz eşya")
         #expect(next.first?.number == 3)
         #expect(sample.payments(after: day("2027-01-10"), through: day("2027-01-31")).isEmpty, "due today counts as paid")
+    }
+
+    // covers: FR-SUM-002
+    @Test func theLastTwelveMonthsHaveNoGaps() throws {
+        var ledger = Ledger()
+        for (text, amount) in [("2025-03-31", 9), ("2025-04-01", 100), ("2026-03-02", 40)] as [(String, Decimal)] {
+            ledger.transactions.append(LedgerTransaction(day: day(text), kind: .spending, amount: amount))
+        }
+        let months = ledger.lastTwelveMonths(today: day("2026-03-15"))
+        #expect(months.map(\.month) == (0..<12).map { Month(day("2025-04-10")).adding($0) })
+        #expect(months.map(\.spending) == [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40], "months without records are there, with zeros")
+        #expect(ledger.thisMonth(today: day("2026-03-15")).spending == 40)
+        #expect(ledger.thisMonth(today: day("2026-02-15")).spending == 0)
     }
 
     // covers: FR-TRX-002, FR-TRX-004
@@ -203,6 +225,7 @@ struct LedgerTests {
         #expect(ledger.transactions == [last])
     }
 
+    // covers: FR-GOL-004
     @Test func putReplacesOrAdds() {
         var ledger = Ledger()
         ledger.put(LedgerTransaction(id: "a", day: goldenDay, amount: 1))

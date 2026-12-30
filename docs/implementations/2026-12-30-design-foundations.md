@@ -91,7 +91,7 @@ Several people build the screens at the same time. Without one source for colour
   | `su` in the brand's file changed from `1C` to `2C` | Named the file and line. The real file passes |
   | The floor for `su` raised to 4.5 | 3.89:1 |
 
-- [ ] The Swift compiles without warnings on GitHub's macOS machine.
+- [x] The Swift compiles without warnings on GitHub's macOS machine ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603)).
 - [ ] Pictures of each screen in light, dark and at the largest text size agree with the briefs. Look at "Kaydet" in the dark forms and at the status bar on Hedef in dark.
 - [ ] On a locked iPhone, widgets hide what the [brief](../design/screens/widgets.md#amounts) says, with access while locked both on and off.
 - [ ] VoiceOver reads "-12.300 TL" as minus and "USD" in a way people understand. Needs an iPhone.

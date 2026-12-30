@@ -24,11 +24,19 @@ extension Text {
 }
 
 extension String {
-    /// A finished amount as VoiceOver should say it: "70.100 lira". "Lira" is the word in both languages.
-    var spoken: String { replacingOccurrences(of: " TL", with: " lira") }
+    /// A finished amount as VoiceOver should say it: "70.100 lira", "7,50 dolar".
+    var spoken: String { replacingOccurrences(of: " TL", with: " lira").replacingOccurrences(of: " USD", with: " dolar") }
+    /// A finished amount inside a sentence: the line never breaks between the number and its unit.
+    var unbroken: String { replacingOccurrences(of: " TL", with: "\u{00A0}TL") }
 }
 
-/// A name and its amount. At accessibility text sizes the amount goes under the name.
+extension DynamicTypeSize {
+    /// From here on a name and its amount stand under each other. Two steps before the accessibility sizes: a
+    /// long amount leaves so little beside it there that names break inside a word.
+    var stacksRows: Bool { self >= .xxLarge }
+}
+
+/// A name and its amount. With large text (`stacksRows`) the amount goes under the name.
 /// VoiceOver reads it as one sentence.
 struct AmountRow: View {
     private let name: Text
@@ -55,35 +63,63 @@ struct AmountRow: View {
     }
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
-        layout {
-            HStack(alignment: .firstTextBaseline, spacing: Space.small) {
-                if let dot {
-                    Circle().fill(dot).frame(width: dotSize, height: dotSize).accessibilityHidden(true)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    name
-                    if let note {
-                        note.quiet().font(.subheadline).accessibilityLabel(spokenNote ?? note)
+        Group {
+            if typeSize.stacksRows {
+                VStack(alignment: .leading, spacing: Space.tight) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        title
+                        noteLine
                     }
+                    figure
+                }
+            } else {
+                // The note has the whole width, under the amount as well.
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .firstTextBaseline, spacing: Space.medium) {
+                        title.frame(maxWidth: .infinity, alignment: .leading)
+                        // Laid out first: it may shrink, so it would otherwise shrink before the name wraps.
+                        figure.layoutPriority(1)
+                    }
+                    noteLine
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Text(amount)
-                .fontWeight(.semibold)
-                .monospacedDigit()
-                .foregroundStyle(tone)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .accessibilityLabel(amount.spoken)
         }
+        // Inside a button iOS centres the lines of a text that wraps.
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
+    }
+
+    private var title: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+            if let dot {
+                Circle().fill(dot).frame(width: dotSize, height: dotSize).accessibilityHidden(true)
+            }
+            name
+        }
+    }
+
+    @ViewBuilder private var noteLine: some View {
+        if let note {
+            note.quiet()
+                .font(.subheadline)
+                .padding(.leading, dot == nil ? 0 : dotSize + Space.small)
+                .accessibilityLabel(spokenNote ?? note)
+        }
+    }
+
+    private var figure: some View {
+        Text(amount)
+            .fontWeight(.semibold)
+            .monospacedDigit()
+            .foregroundStyle(tone)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .accessibilityLabel(amount.spoken)
     }
 }
 
-/// A bowl beside what it measures: a name, a note and an amount. At accessibility text sizes the bowl
+/// A bowl beside what it measures: a name, a note and an amount. With large text (`stacksRows`) the bowl
 /// goes on top. The amount or the note must say the bowl's number, because the bowl is only a picture.
 struct GaugeRow<Gauge: View>: View {
     private let name: Text
@@ -103,7 +139,7 @@ struct GaugeRow<Gauge: View>: View {
     }
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
+        let layout = typeSize.stacksRows
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.small))
             : AnyLayout(HStackLayout(alignment: .center, spacing: Space.medium))
         layout {
