@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** the whole app is on `agent/join`, not yet on `night`. Its build has no warnings and its functions are tested; the last repairs and the accessibility audits are running. No new work starts. About three hours were lost to a pause (03:56 to 07:08).
+**Now:** the whole app is on `night`, and its full run is going: build, tests, audits and pictures. No new work starts.
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -63,6 +63,8 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 12:13 | **Without the system log all functions pass:** 174 tests of `MoneyCore`, 132 app tests, 28 of 29 interface tests, and the build has no warnings. The 29th, the undo bar over the list in Borç, skipped itself because the bar was gone before the slow machine could measure it; it passed in the [run before](https://github.com/mertefesensoy/sip/actions/runs/52710063799). The rehearsal passed its tests too. New pictures looked at on the small iPhone: light, dark, largest text | [Trial](https://github.com/mertefesensoy/sip/actions/runs/52715070603), its audits stopped by me because the rehearsal does the same | The rehearsal's [audits](https://github.com/mertefesensoy/sip/actions/runs/52713515208), then `night` |
 | 12:31 | **Rehearsal, normal text: all 25 screens audited to their ends, four findings left.** One was made by my repair at 11:35: the audit measured the spoken "lira" in the place of the drawn "TL", so VoiceOver now simply reads "TL". The other three are mistakes of the audit: a blank line, the texts of Hedef behind the low sheet "Para ekle", and a text in the restore preview that the recording shows whole at every size. Each is an exception with its reason in `UITests/AuditExceptions.swift` | [Rehearsal](https://github.com/mertefesensoy/sip/actions/runs/52713515208) | |
 | 13:16 | At the largest text one Mac ran out of its 50 minutes. Then the step for the pictures hung, I cancelled the run, and GitHub threw the log away: **those findings are lost, which was my mistake.** From now on two Macs share these audits and the log is saved first. Four more findings I expected there are checked against the recording. The large iPhone's pictures got no Mac | Same run | Everything goes to `night`, whose run is the proof |
+| 13:22 | **The whole app is on `night`** (merge a4b5e3b). Its run was replaced before a Mac took it, see the next line | [Run](https://github.com/mertefesensoy/sip/actions/runs/52729982776) | |
+| 13:27 | Seen in the recording of iOS 27.2 while waiting: under the chart in Özet all twelve month names stand over each other at the largest text and touch at normal text. iOS 27.2 ignores the list of months to name; iOS 26.5, where the pictures are taken, follows it. Repaired in one line | [Recording's run](https://github.com/mertefesensoy/sip/actions/runs/52707617621) | The full run on `night` with this repair |
 
 ## Deviations
 
