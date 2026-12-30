@@ -69,6 +69,9 @@ struct LaunchOptions: Equatable, Sendable {
     /// `-plain 1`: the sample without its notice, as somebody sees the app with records of their own. For the
     /// App Store pictures (store/README.md).
     var plain = false
+    /// `-nokeyboard 1`: the keyboard closes as soon as a field asks for it. For the audits: it hides half a
+    /// form, and iOS's own keys have findings of their own.
+    var noKeyboard = false
     /// `-moment 380`: show the signature moment as it is this many milliseconds after the tap.
     var moment: Int?
 
@@ -114,6 +117,7 @@ extension LaunchOptions {
         sample = value("sample") == "1"
         still = value("still") == "1"
         plain = value("plain") == "1"
+        noKeyboard = value("nokeyboard") == "1"
         today = value("today")
         tab = try oneOf("tab")
         sheet = try oneOf("sheet")

@@ -19,10 +19,11 @@ struct Screen {
 
 extension XCUIApplication {
     /// Starts the app on this screen, with the sample ledger on 29 December 2026 and nothing moving, and
-    /// waits until the screen says that it's up. Fails the test if it never does.
+    /// waits until the screen says that it's up. Fails the test if it never does. Without the keyboard, one
+    /// that opens is closed again at once.
     @MainActor
     static func open(
-        _ screen: Screen, language: String = "tr", largestText: Bool = false,
+        _ screen: Screen, language: String = "tr", largestText: Bool = false, keyboard: Bool = true,
         file: StaticString = #filePath, line: UInt = #line
     ) -> XCUIApplication {
         let app = XCUIApplication()
@@ -33,6 +34,7 @@ extension XCUIApplication {
         if largestText {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         }
+        if !keyboard { app.launchArguments += ["-nokeyboard", "1"] }
         app.launch()
         XCTAssertTrue(app.isReady(on: screen), "\(screen.name) was never ready", file: file, line: line)
         return app

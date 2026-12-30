@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 WIDTH, GAP, CAPTION = 390, 16, 34  # one picture is as wide as the small iPhone in points
 LOOKS = [("light", ""), ("dark", ""), ("light", "-xxl"), ("dark", "-xxl")]
 NAME = re.compile(r"^(.+)-(small|large|se)-(light|dark)-(tr|en)(-xxl)?\.png$")
-PAGE = re.compile(r"^(.+?)(-xxl)?-page(\d)_")
+PAGE = re.compile(r"^(.+?)(-xxl)?-page(\d+)_")
 FONT = ImageFont.load_default(size=20)
 
 
