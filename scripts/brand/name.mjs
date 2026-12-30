@@ -41,7 +41,6 @@ const PLACES = [
 /** Where a match may stay, and why. */
 const ALLOWED = [
     [/^App\/SipApp\.swift$/, /struct SipApp: App/, 'a type in the code'],
-    [/^App\/Intents\/AddRecordIntent\.swift$/, /struct SipShortcuts: AppShortcutsProvider/, 'a type in the code'],
     [/^Widgets\/SipWidgetsBundle\.swift$/, /struct SipWidgetsBundle: WidgetBundle/, 'a type in the code'],
     [/^Shared\/Widgets\/SnapshotEntry\.swift$/, /"sip:|url\.scheme == "sip"/, 'the link from a widget to a tab; iOS opens it, nobody reads it'],
     [SEEN, /^(App\/SipApp\.swift|Widgets\/SipWidgetsBundle\.swift|Config\/Sip(Widgets)?(\.entitlements|-Info\.plist))$/, 'the name of a source file; the built app doesn\'t have it'],

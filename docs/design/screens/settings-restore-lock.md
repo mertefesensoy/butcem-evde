@@ -20,9 +20,9 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 4. **"Hatırlatmalar"** (wave 4): toggle "Taksitleri hatırlat", off; when on, a `Picker` "Ne zaman": "Aynı gün", "1 gün önce", "3 gün önce". Footer "Bildirimde tutar yazmaz." Permission is asked when the toggle is turned on. Refused in iOS: the toggle goes back off, with "Bildirimlere iOS ayarlarından izin ver." and the button "iOS ayarlarını aç".
 5. **"Yedek":** "Yedek al" (`square.and.arrow.up`) and "Yedek yükle" (`square.and.arrow.down`). Footer "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır."
 6. **"Örnek veriler":** "Örnek verilerle gez" or "Örneği kapat". Footer as in [texts](../texts.md#sample-ledger).
-7. **"Gizlilik",** text only: "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir."
+7. **"Gizlilik":** "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir." Under it the row "Gizlilik politikası", which opens the whole policy from the [store pack](../../../store/README.md) as a page inside the app. Apple asks for it there, and this way it needs no network and no address. A sentence with a gap that the owner has to fill in is left out until then.
 8. **"Bütün verilerimi sil",** red. Not shown with the sample.
-9. **"Hakkında":** Sürüm 1.0 (1).
+9. **"Hakkında":** Sürüm 1.0 (1). "Destek" opens the owner's address; the row isn't there until `Support.address` holds one.
 
 - **Yedek al** opens the system's `fileExporter`. File name `Bütçem Evde yedek 2026-12-30.json`. After saving, a line under the button: "Yedek kaydedildi." Cancelling says nothing. If it fails, an alert "Yedek kaydedilemedi", "Dosya yazılamadı. Başka bir yer seçip yeniden dene."
 - **Deleting everything** asks: "Bütün verilerin silinsin mi?", "Bu geri alınamaz. Yedeğin yoksa önce yedek al.", "Hepsini sil" (destructive), "Vazgeç". It is the only question of its kind in the app, because it is the only deletion without undo. Afterwards the sheet closes and Özet shows its [empty state](ozet.md#empty-ledger).
@@ -96,6 +96,8 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Örnek açıkken yedek alınmaz ve yüklenmez. |
 | Gizlilik |
 | Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir. |
+| Gizlilik politikası |
+| Destek |
 | Bütün verilerimi sil |
 | Bütün verilerin silinsin mi? |
 | Bu geri alınamaz. Yedeğin yoksa önce yedek al. |

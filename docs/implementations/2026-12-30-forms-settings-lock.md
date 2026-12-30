@@ -34,6 +34,7 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | `App/Forms/AmountField.swift`, `CategoryChips.swift`, `CategoryPage.swift` | The large amount, the chips, the list of all categories |
 | `App/Forms/AssetForm.swift`, `PurchaseForm.swift`, `PricesForm.swift`, `DebtForm.swift`, `GoalForm.swift` | The other forms, each with its draft |
 | `App/Settings/SettingsScreen.swift` | "Ayarlar" |
+| `App/Settings/PrivacyPolicy.swift` | The privacy policy as a page, and the one constant for a support address |
 | `App/Restore/RestoreSummary.swift`, `RestoreSheet.swift` | What a restore would do, as lines and as a sheet, and picking the file |
 | `App/Lock/AppLock.swift`, `LockGate.swift`, `DeviceOwner.swift` | The rules of the lock, its window, and the question to iOS |
 | `App/States/LoadProblemScreen.swift`, `SaveProblemAlert.swift`, `Undo.swift` | A file that can't be read, a change that can't be saved, the undo bar |
@@ -85,6 +86,7 @@ Planned before the code, one commit for each group.
 | The reading of a number stands inside the field's 44 pt | A line that comes and goes; a line of its own | Nothing jumps while typing, and an empty row has no hole. Found in the first pictures |
 | Undo reaches back to the start of the app, [ADR-0023](../architecture/adr/0023-delete-without-asking.md) | One step, gone with the bar | Two wrong swipes, or one noticed late, lost a record for good |
 | After "Geri al" the bar offers the deletion before, while its time runs | The bar goes, the rest by shaking | Few people know that a phone can be shaken |
+| The policy's text is a copy in the code, and a test compares it with `store/legal` | A link to a published page; the String Catalog; the file as a resource | There is no address yet, and it can be read offline. In the catalog one document would be thirty loose texts. Whether Xcode copies a Markdown file from a synchronized folder can't be tried here |
 | What was tried decides the alert's words: a change, a deletion, an undo, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
 | Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |
 
