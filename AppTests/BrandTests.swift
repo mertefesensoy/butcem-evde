@@ -16,7 +16,7 @@ struct BrandTests {
     func theWatersHeightIsAShareOfTheInside(level: Double) {
         let inside = BowlWater.inside(of: square)
         #expect(inside == CGRect(x: 10, y: 10, width: 80, height: 80))
-        #expect(BowlWater.height(at: level, in: square) / inside.height == level)
+        #expect(Double(BowlWater.height(at: level, in: square) / inside.height) == level)
     }
 
     // covers: FR-LAK-003
