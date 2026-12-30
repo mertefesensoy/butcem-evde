@@ -29,7 +29,7 @@ struct GoalWidgetView: View {
                 Bowl(level: level.fraction)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Hedef").font(.headline)
-                    Text(verbatim: percentage).font(.title3.bold()).monospacedDigit()
+                    Text(verbatim: percentage).font(.title3.bold()).monospacedDigit().lineLimit(1)
                 }
                 .minimumScaleFactor(0.6)
                 Spacer(minLength: 0)
@@ -48,26 +48,32 @@ struct GoalWidgetView: View {
         return String(localized: "\(format.lira(snapshot.goalRemaining ?? 0)) kaldı")
     }
 
-    /// The last line goes first when the text is large, then the name. The percentage always stays.
+    /// First the bowl gives up height, then the last line goes, then the name. The percentage always stays.
     private func small(_ snapshot: WidgetSnapshot, _ percentage: String, left: String, isLocked: Bool) -> some View {
-        func page(name: Bool, left showsLeft: Bool) -> some View {
+        func page(bowl: CGFloat, name: Bool, left showsLeft: Bool) -> some View {
             VStack(alignment: .leading, spacing: 2) {
-                Bowl(level: snapshot.goalLevel.fraction).frame(width: 64, height: 64)
+                Bowl(level: snapshot.goalLevel.fraction).frame(width: bowl, height: bowl)
                 Spacer(minLength: Space.tight)
-                Text(verbatim: percentage).font(.title2.bold()).monospacedDigit().widgetAccentable()
+                Text(verbatim: percentage).asWidgetFigure()
                 if name { Text(verbatim: snapshot.goalName).font(.subheadline).lineLimit(1).isPrivate() }
-                if showsLeft { Text(verbatim: left).quiet().font(.footnote).lineLimit(1).isPrivate() }
+                if showsLeft { whole(left).isPrivate() }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         return Group {
             if isLocked {
-                page(name: false, left: false)
+                page(bowl: 64, name: false, left: false)
             } else {
+                let isNamed = !snapshot.goalName.isEmpty
                 ViewThatFits(in: .vertical) {
-                    page(name: !snapshot.goalName.isEmpty, left: true)
-                    page(name: !snapshot.goalName.isEmpty, left: false)
-                    page(name: false, left: false)
+                    page(bowl: 64, name: isNamed, left: true)
+                    page(bowl: 48, name: isNamed, left: true)
+                    page(bowl: 36, name: isNamed, left: true)
+                    page(bowl: 64, name: isNamed, left: false)
+                    page(bowl: 48, name: isNamed, left: false)
+                    page(bowl: 36, name: isNamed, left: false)
+                    page(bowl: 64, name: false, left: false)
+                    page(bowl: 48, name: false, left: false)
                 }
             }
         }
@@ -75,5 +81,17 @@ struct GoalWidgetView: View {
         .accessibilityLabel(Text(verbatim: isLocked || snapshot.goalName.isEmpty
             ? "\(String(localized: "Hedef")), \(percentage)"
             : "\(snapshot.goalName), \(percentage), \(left.spoken)"))
+    }
+
+    /// "504.700 TL kaldı", whole or not at all: without its last word it would read like the amount saved.
+    private func whole(_ line: String) -> some View {
+        let text = Text(verbatim: line).quiet().lineLimit(1)
+        return ViewThatFits(in: .horizontal) {
+            text.font(.footnote)
+            text.font(.footnote).dynamicTypeSize(...DynamicTypeSize.xLarge)
+            text.font(.footnote).dynamicTypeSize(...DynamicTypeSize.large)
+            text.font(.caption2).dynamicTypeSize(...DynamicTypeSize.large)
+            Color.clear.frame(width: 0, height: 0)
+        }
     }
 }

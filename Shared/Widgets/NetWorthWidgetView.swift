@@ -10,25 +10,30 @@ struct NetWorthWidgetView: View {
         if let snapshot = entry.snapshot {
             if snapshot.isEmpty {
                 WidgetMessage("Henüz kayıt yok")
-            } else if redaction.contains(.privacy) {
-                locked
-            } else if let amount = snapshot.netWorth(on: entry.day), let owed = snapshot.remainingDebt(on: entry.day) {
+            } else if !redaction.contains(.privacy), let amount = snapshot.netWorth(on: entry.day),
+                      let owed = snapshot.remainingDebt(on: entry.day) {
                 open(amount, owed: owed, isPartial: snapshot.isDollarRateMissing)
             } else {
-                locked
+                hidden(Self.whyHidden(byApp: snapshot.hidesAmounts))
             }
         } else {
             WidgetMessage("Güncellemek için uygulamayı aç")
         }
     }
 
-    private var locked: some View {
+    /// With the app's lock on there is no amount in the snapshot, so unlocking the phone wouldn't show it.
+    static func whyHidden(byApp: Bool) -> LocalizedStringKey {
+        byApp ? "Uygulama kilidi gizliyor" : "Kilidi açınca görünür"
+    }
+
+    private func hidden(_ why: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: Space.tight) {
             Text("Net varlık").font(.headline)
-            Text("Kilidi açınca görünür").quiet().font(.subheadline)
+            Text(why).quiet().font(.subheadline)
             Spacer(minLength: 0)
         }
         .minimumScaleFactor(0.6)
+        .dynamicTypeSize(...WidgetText.largestSentence)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
@@ -37,13 +42,14 @@ struct NetWorthWidgetView: View {
         let format = NumberFormat(language: .ofApp)
         func page(debt: Bool) -> some View {
             VStack(alignment: .leading, spacing: Space.tight) {
-                (isPartial ? Text("Net varlık, eksik") : Text("Net varlık")).quiet().font(.subheadline)
-                Text(verbatim: format.lira(amount))
-                    .font(.title2.bold())
-                    .monospacedDigit()
+                (isPartial ? Text("Net varlık, eksik") : Text("Net varlık"))
+                    .quiet()
+                    .font(.subheadline)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .widgetAccentable()
+                    .minimumScaleFactor(0.6)
+                    .dynamicTypeSize(...WidgetText.largestLine)
+                Text(verbatim: format.lira(amount))
+                    .asWidgetFigure()
                     .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
                     .isPrivate()
                 Spacer(minLength: 0)
@@ -53,6 +59,8 @@ struct NetWorthWidgetView: View {
                         Text(verbatim: format.lira(owed)).monospacedDigit().accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
                     }
                     .font(.footnote)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .foregroundStyle(Palette.ikincil)
                     .isPrivate()
                 }

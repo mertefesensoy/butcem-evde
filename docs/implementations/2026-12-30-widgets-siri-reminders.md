@@ -25,7 +25,7 @@ Three Should items: the goal, net worth and next instalments at a glance (FR-WID
 | `Shared/Widgets/SnapshotEntry.swift` | Which days a widget is drawn for, its links and messages |
 | `Shared/Widgets/GoalWidgetView.swift`, `NetWorthWidgetView.swift`, `PaymentsWidgetView.swift` | The three widgets' views |
 | `Widgets/SipWidgetsBundle.swift` | The three widgets, reading the snapshot only |
-| `App/Debug/WidgetGallery.swift` | Every widget, open and locked, for pictures (`-sheet araclar`, DEBUG only) |
+| `App/Debug/WidgetGallery.swift` | Every widget, open and locked, and at the largest text with 12.214.400 TL, for pictures (`-sheet araclar`, DEBUG only) |
 | `App/Intents/AddRecordIntent.swift`, `App/AppShortcuts.xcstrings` | Adding a record from Shortcuts and Siri, and its phrases in both languages |
 | `App/Reminders/Reminders.swift` | Which reminders there should be, and handing them to iOS |
 | `App/SipApp.swift`, `App/RootView.swift` | The model for Siri, the reminders' schedule, a widget's link opens its tab |
@@ -43,15 +43,25 @@ Three Should items: the goal, net worth and next instalments at a glance (FR-WID
 - Debt on a later day: what is owed after the snapshot's last day, plus every instalment after the asked day. Net worth is what is owned minus that.
 - Spoken amounts arrive as `Double`. Their shortest decimal text is read as an exact number, so 0.1 stays 0.1.
 - A reminder's day is the due day minus 0, 1 or 3 days. Days whose ten o'clock has passed are left out.
+- A figure fits when its width at the largest size it may have, times the smallest scale, is at most the widget's inner width. The narrowest is 141 - 2 × 16 = 109 points (iPhone SE, zoomed display). `.title2` is 34 points at AX1, and "999.999.999.999 TL" is about 9 em wide: 9 × 34 × 0,3 = 92.
+- The full Hedef page needs the bowl plus about 78 points at the normal text size; inside there are 126 on a 390 point wide iPhone and 116 on an iPhone SE. So the bowl may be 48 or 36 points instead of 64.
 
 ## 5. Design Decisions
 
-See [ADR-0090](../architecture/adr/0090-what-a-locked-phone-shows.md), [ADR-0100](../architecture/adr/0100-siri-uses-the-apps-model.md) and [ADR-0101](../architecture/adr/0101-reminders-without-names.md).
+See [ADR-0090](../architecture/adr/0090-what-a-locked-phone-shows.md), [ADR-0100](../architecture/adr/0100-siri-uses-the-apps-model.md) and [ADR-0101](../architecture/adr/0101-reminders-without-names.md). After the reviews:
+
+| Decision | Instead of | Why |
+|---|---|---|
+| Figures grow up to AX1, sentences up to xLarge | AX3 as the limit everywhere | iOS gives widgets sizes up to AX5. A figure is limited by the width, so a larger one is only shrunk again; a word wider than the line is broken, not shrunk |
+| "Uygulama kilidi gizliyor" while the app's lock is on | "Kilidi açınca görünür" for both | Unlocking the phone shows nothing then. "Uygulama kilidi açıkken" could be read as "unlocked" |
+| "504.700 TL kaldı" whole or not at all | Cutting it off with dots | "504.700 TL…" reads like the amount saved |
+| Taksitler: at accessibility sizes the amount under the name | Two columns | Beside the amount a letter or two of the name were left |
 
 ## 6. Verification
 
 - Unit tests: the timeline's days, debt on a payment day, a spoken category, the sample left alone, one reminder a day, today's reminder, the limit.
-- Pictures of the gallery: to be looked at from CI.
+- `WidgetTextTests`: every figure up to 999 billion, every word of a sentence and the smallest "kaldı" line fit 109 points; the hidden net worth names the lock that hides it.
+- [ ] Pictures of the gallery (`araclar`), again: the right column and the last two rows of the left one are drawn at AX5 at the size of an iPhone SE. No figure ends in dots, no word is broken, and Hedef says "504.700 TL kaldı" at the normal size.
 - **Needs an iPhone:** widgets on a real Home Screen and Lock Screen, Siri, a reminder arriving.
 
 ## 7. Related Docs

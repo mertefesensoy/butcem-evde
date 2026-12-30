@@ -39,6 +39,18 @@ enum WidgetLink {
     static func tab(in url: URL) -> String? { url.scheme == "sip" ? url.absoluteString.split(separator: ":").last.map(String.init) : nil }
 }
 
+/// How large a widget's texts get. iOS gives widgets every text size up to AX5, and on the smallest iPhone a small
+/// widget is 116 points wide inside, 109 with a zoomed display (WidgetTextTests).
+enum WidgetText {
+    /// For the one figure of a widget. A larger one would only be shrunk again to fit the width.
+    static let largestFigure = DynamicTypeSize.accessibility1
+    static let smallestFigureScale: CGFloat = 0.3
+    /// For short lines that shrink when they have to.
+    static let largestLine = DynamicTypeSize.xxxLarge
+    /// For sentences: a word that is wider than the line isn't shrunk, it is broken.
+    static let largestSentence = DynamicTypeSize.xLarge
+}
+
 /// One sentence instead of figures.
 struct WidgetMessage: View {
     private let text: LocalizedStringKey
@@ -48,6 +60,7 @@ struct WidgetMessage: View {
         Text(text)
             .font(.subheadline)
             .minimumScaleFactor(0.6)
+            .dynamicTypeSize(...WidgetText.largestSentence)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
@@ -55,4 +68,14 @@ struct WidgetMessage: View {
 extension View {
     /// An amount or a name: iOS hides it when the person turned off access on the locked phone.
     func isPrivate() -> some View { privacySensitive() }
+
+    /// The one figure of a widget: on one line, however long it is and however large the text.
+    func asWidgetFigure() -> some View {
+        font(.title2.bold())
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(WidgetText.smallestFigureScale)
+            .dynamicTypeSize(...WidgetText.largestFigure)
+            .widgetAccentable()
+    }
 }
