@@ -42,6 +42,15 @@ struct LedgerTests {
         #expect(without.netWorth(today: goldenDay) == sample.netWorth(today: goldenDay))
     }
 
+    // covers: FR-LAK-003
+    @Test func aHairBelowTheGoalIsNotFull() {
+        // So close that the nearest Double is 1, and the lake would be drawn full.
+        let level = WaterLevel(n("999999999999999.99"), of: n("1000000000000000"))
+        #expect(level.ratio.drawable == 1)
+        #expect(!level.isFull && level.fraction < 1)
+        #expect(WaterLevel(ratio: 1).fraction == 1 && WaterLevel(ratio: 2).fraction == 1 && WaterLevel(ratio: -1).fraction == 0)
+    }
+
     // covers: FR-LAK-001, FR-LAK-003
     @Test func fullMeansDoneAndNothingElse() {
         let almost = GoalProgress.example(price: 1_000_000, saved: n("999999.99"))
