@@ -5,7 +5,8 @@ import SwiftUI
 /// `@Environment(\.openForm)` and never knows what the form looks like; `FormSheet` draws it.
 /// "Para ekle" isn't here: it opens on top of the lake, so Hedef shows it itself.
 enum FormRoute: Hashable, Identifiable {
-    case newRecord(TransactionKind)
+    /// Without a day it starts on today. A month's page passes `ledger.newRecordDay(in:today:)`.
+    case newRecord(TransactionKind, day: Day? = nil)
     case editRecord(id: String)
     case newAsset(AssetKind)
     case editAsset(id: String)
