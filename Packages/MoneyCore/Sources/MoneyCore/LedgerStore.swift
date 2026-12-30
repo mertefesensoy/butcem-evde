@@ -108,8 +108,16 @@ public final class LedgerStore {
             // Without a folder there are no copies.
             if case .missing = FileFailure(error) {} else { throw StorageProblem(error) }
         }
+        // Everything goes, so no copy of the original is made. If the file can't be written it is still there,
+        // and the next save has to keep it.
+        let before = state
         if case .ready = state { state = .ready(original: nil) }
-        try save(Ledger())
+        do {
+            try save(Ledger())
+        } catch {
+            if case .ready = state { state = before }
+            throw error
+        }
     }
 
     // MARK: Guards

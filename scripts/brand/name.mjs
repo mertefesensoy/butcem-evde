@@ -66,7 +66,8 @@ export function check() {
         if (wrongNames(text).length) problems.push(`the name search refuses "${text}"`);
     }
     const files = execFileSync('git', ['-C', ROOT, 'ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8' }).split('\0')
-        .filter((f) => f && !f.startsWith('demo/') && !f.startsWith('.claude/') && fs.existsSync(path.join(ROOT, f)));
+        .filter((f) => f && !f.startsWith('demo/') && !f.startsWith('.claude/') 
+            && fs.statSync(path.join(ROOT, f), { throwIfNoEntry: false })?.isFile());   // the demo's sources are a link to a folder
     for (const file of files) {
         const bytes = fs.readFileSync(path.join(ROOT, file));
         if (bytes.includes(0)) continue;    // a picture or a sound

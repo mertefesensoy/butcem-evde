@@ -265,6 +265,17 @@
         }
       }
     },
+    "%lld taksitin %lld tanesi ödendi, ayda %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld taksitin %lld tanesi ödendi, ayda %@"
+          }
+        }
+      }
+    },
     "%lld taksitin ödeme günü.": {
       "extractionState": "manual",
       "localizations": {
@@ -1779,6 +1790,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hedef %@"
+          }
+        }
+      }
+    },
+    "Hedef %@, şu an %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef %@, şu an %@"
           }
         }
       }

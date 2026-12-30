@@ -119,8 +119,7 @@ public struct Backup: Hashable, Sendable {
             if !hasSettings, entry["id"] == .string(Goal.mainID) {
                 hasSettings = true
                 ledger.goal = reader.goal(entry, id: Goal.mainID)
-                ledger.settings = LedgerSettings(dollarRate: reader.number(entry, "usd", isRequired: false),
-                                                 assetTarget: reader.number(entry, "vh", isRequired: false))
+                ledger.settings = LedgerSettings(dollarRate: reader.notNegative(entry, "usd"), assetTarget: reader.notNegative(entry, "vh"))
             } else {
                 // The demo writes `genel` for every entry, so a second one is a further goal that lost its id.
                 let isNameless = entry["id"] == .string(Goal.mainID)
@@ -138,6 +137,8 @@ private struct BackupReader {
     typealias Fields = [String: JSONValue]
     let today: Day
     var repairs = 0
+    /// Ids made for records that had none at all.
+    private var idsFromNothing: Set<String> = []
 
     init(today: Day) { self.today = today }
 
@@ -162,6 +163,13 @@ private struct BackupReader {
         }
         if number == nil { repairs += 1 }
         return number ?? 0
+    }
+
+    /// A rate or a target. Zero when it isn't there; no app can enter one below zero, so that is damage.
+    mutating func notNegative(_ fields: Fields, _ key: String) -> Decimal {
+        let found = number(fields, key, isRequired: false)
+        if found < 0 { repairs += 1 }
+        return max(0, found)
     }
 
     /// Empty when missing. Too long is cut and counted.
@@ -189,6 +197,12 @@ private struct BackupReader {
     /// Nil when it isn't a real day; the caller decides whether that is damage.
     func day(_ fields: Fields, _ key: String) -> Day? {
         if case .string(let text)? = fields[key] { Day(text) } else { nil }
+    }
+    /// Nil when there is none, which isn't damage, or when it isn't a real day, which is.
+    mutating func optionalDay(_ fields: Fields, _ key: String) -> Day? {
+        let found = day(fields, key)
+        if found == nil, let value = fields[key], value != .string("") { repairs += 1 }
+        return found
     }
     mutating func requiredDay(_ fields: Fields, _ key: String) -> Day {
         if let day = day(fields, key) { return day }
@@ -223,7 +237,12 @@ private struct BackupReader {
     mutating func id(_ fields: Fields) -> String {
         if case .string(let text)? = fields["id"], BackupReader.isValidID(text) { return text }
         repairs += 1
-        return madeUpID(fields)
+        let id = madeUpID(fields)
+        switch fields["id"] {
+        case nil, .null, .string(""): idsFromNothing.insert(id)
+        default: break
+        }
+        return id
     }
     /// Made from the contents (64-bit FNV-1a), so the same record always gets the same id.
     func madeUpID(_ fields: Fields) -> String {
@@ -231,21 +250,23 @@ private struct BackupReader {
         return "r-" + String(hash, radix: 36)
     }
 
-    /// Two records with one id: the same record twice counts once, different ones are both kept.
+    /// Two records with one id: the same record twice counts once, different ones are both kept. Equal
+    /// records that had no id are kept too: they may be two coffees on one day.
     mutating func unique<Record: Identifiable & Hashable & Renamable>(_ records: [Record]) -> [Record] {
-        var found: [String: Record] = [:], result: [Record] = []
+        var seen: Set<Record> = [], taken: Set<String> = [], nextNumber: [String: Int] = [:], result: [Record] = []
         for var record in records {
-            if let first = found[record.id] {
+            let isNew = seen.insert(record).inserted, id = record.id
+            if taken.contains(id) {
                 repairs += 1
-                if first == record { continue }
-                let id = record.id
-                var number = 2
-                while found[record.id] != nil {
+                if !isNew, !idsFromNothing.contains(id) { continue }
+                var number = nextNumber[id] ?? 2
+                while taken.contains(record.id) {
                     record.id = "\(id.prefix(50))-\(number)"
                     number += 1
                 }
+                nextNumber[id] = number
             }
-            found[record.id] = record
+            taken.insert(record.id)
             result.append(record)
         }
         return result
@@ -260,13 +281,11 @@ private struct BackupReader {
     }
 
     mutating func asset(_ x: Fields) -> Asset {
-        let priceDay = day(x, "pd")
-        if priceDay == nil, let text = x["pd"], text != .string("") { repairs += 1 }
+        let priceDay = optionalDay(x, "pd")
         var lots: [Lot] = []
         if let list = x["lots"] {
             lots = records(list).map { lot in
-                let rate = number(lot, "usd", isRequired: false)
-                return Lot(day: day(lot, "d"), quantity: number(lot, "q"), unitPrice: number(lot, "o"), rate: rate)
+                Lot(day: optionalDay(lot, "d"), quantity: number(lot, "q"), unitPrice: number(lot, "o"), rate: notNegative(lot, "usd"))
             }
         }
         let asset = Asset(id: id(x), name: name(x, "k", fallback: "Varlık"), kind: word(x, "s", fallback: .other),
