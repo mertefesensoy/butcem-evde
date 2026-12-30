@@ -179,6 +179,21 @@ struct AttackDatesTests {
         #expect(ledger.months(today: goldenDay).count == 9_999 * 12)
         #expect(ledger.years(today: goldenDay).map(\.year) == [1, 9999])
         #expect(ledger.lastTwelveMonths(today: goldenDay).allSatisfy { !$0.hasRecords })
+        // The list in Aylar leaves the empty centuries out, but not this year's empty months.
+        let list = ledger.monthsToList(today: goldenDay)
+        #expect(list.filter { $0.month.year == 2026 }.count == 12 && list.last?.month.year == 9999)
+        #expect(Set(list.map(\.month.year)) == [1, 2026, 9999])
+        #expect(list.filter { $0.month.year == 9999 }.count == 1)
+    }
+
+    // One wrong digit in a year doesn't bury this month.
+    // covers: FR-TRX-001
+    @Test func aRecordInAWrongYearIsOneRow() {
+        var ledger = Ledger.sample(today: goldenDay)
+        let before = ledger.monthsToList(today: goldenDay)
+        #expect(before == ledger.months(today: goldenDay))
+        ledger.transactions.append(LedgerTransaction(day: day("2062-12-29"), amount: 5))
+        #expect(ledger.monthsToList(today: goldenDay).map(\.month) == before.map(\.month) + [Month(year: 2062, month: 12)])
     }
 
     // The sample can be opened on any day of any year.

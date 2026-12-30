@@ -54,7 +54,7 @@ No income: no bowl, "Tasarruf oranı" with "Gelir yazılmamış". Spent more tha
 
 ## 5. "Son 12 ay (TL)"
 Swift Charts, grouped `BarMark`s, always in the order Gelir, Gider, Yatırım, so the place says it as well as the colour. Legend above, leading. Height 210 pt, every second month named; at accessibility sizes 280, with one line under it, "Ocak 2026 – Aralık 2026", because names under the bars would print over each other. The axis is short, `compact(_:)`: "80b"; from a million "1,2 mn".
-`chartXSelection` on a month writes under the chart: "**Kasım 2026**", then "Gelir 84.736 TL, Gider 55.808 TL, Yatırım 10.240 TL". Before that: "Bir aya dokun, tutarlarını gör."
+`chartXSelection` on a month writes under the chart: "**Kasım 2026**", then "Gelir 84.736 TL, Gider 55.808 TL, Yatırım 10.240 TL". Before that: "Bir aya dokun, tutarlarını gör." The place under the chart keeps the height of its longest month, so nothing moves at a tap.
 Chart's label: "Son 12 ayın geliri, gideri ve yatırımı". Fewer than 12 months: the empty ones stay, at zero.
 
 ## 6. "Yıllık karşılaştırma"
@@ -67,7 +67,7 @@ A `Grid`: names leading, years as trailing columns with `.headline`.
 | Aylık ort. gider | 46.084 TL | 54.987 TL |
 | Aylık ort. yatırım | 10.300 TL | 11.133 TL |
 
-One year only: the header is "2026 yılı" and there is one column. A year without income has no rate: "Gelir yazılmamış". Footer: "Ortalamalar, kayıt girdiğin ay sayısına bölünür." At accessibility sizes each line is a name with "2025: 69.746 TL" and "2026: 79.838 TL" under it. No arrows, no colour for better or worse.
+One year only: the header is "2026 yılı" and there is one column. A year without income has no rate: "Gelir yazılmamış". Footer: "Ortalamalar, kayıt girdiğin ay sayısına bölünür." From xLarge on each line is a name with "2025: 69.746 TL" and "2026: 79.838 TL" under it. No arrows, no colour for better or worse.
 
 ## Empty ledger
 No card. Section "Buradan başla": "İlk kaydı ekle", "Varlık ekle", "Borç ekle", footer "Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır." and under it "Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez." That is the only place in the app that uses the second meaning of the name, and it holds only while there is no network and no account. Then "Örnek verilerle gez", footer "Örnek veriler uydurmadır ve kaydedilmez."
@@ -114,5 +114,6 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../../implementations/2026-12-30-list-screens.md)
+- [Fixes after the design review and the attack with extreme data](../../implementations/2026-12-30-review-fixes.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

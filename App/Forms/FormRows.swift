@@ -48,6 +48,8 @@ struct NumberRow: View {
                     .multilineTextAlignment(isLarge ? .leading : .trailing)
                     .takesFocus(field, $isFocused)
                     .frame(minWidth: 110, minHeight: 44)
+                    // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
+                    .accessibilityLabel(name)
                     .accessibilityValue(reading.spoken(after: number.text))
             }
             ReadingLine(reading: reading, alignment: isLarge ? .leading : .trailing).padding(.top, -strip(under: reading))
@@ -81,6 +83,7 @@ struct TextRow: View {
                     .submitLabel(.done)
                     .takesFocus(field, $isFocused)
                     .frame(minWidth: 110, minHeight: 44)
+                    .accessibilityLabel(Text(name))
             }
             if let reason = focus.reason(for: field) {
                 FieldMessage(reason.text(NumberFormat(language: model.language)))

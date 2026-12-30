@@ -18,6 +18,7 @@ struct CategoryPage: View {
                         .submitLabel(.done)
                         .onSubmit(add)
                         .frame(minHeight: 44)
+                        .accessibilityLabel(Text("Yeni kategori"))
                     if !typed.withoutEdges.isEmpty {
                         Button("Ekle", action: add).buttonStyle(.borderless).frame(minHeight: 44)
                     }

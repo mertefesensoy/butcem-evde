@@ -105,7 +105,7 @@ private struct RecordRow: View {
 
     var body: some View {
         Button(action: edit) {
-            AmountRow(Text(verbatim: record.day.shortText(in: model.language)),
+            AmountRow(Text(verbatim: record.day.shortText(in: model.language)).foregroundStyle(Palette.gol),
                       NumberFormat(language: model.language).price(record.amount, in: .lira),
                       note: record.note.isEmpty ? nil : Text(verbatim: record.note))
                 .contentShape(Rectangle())

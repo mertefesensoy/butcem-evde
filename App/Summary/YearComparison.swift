@@ -1,7 +1,7 @@
 import MoneyCore
 import SwiftUI
 
-/// The last two years side by side; at accessibility text sizes one under the other. No arrows and no
+/// The last two years side by side; with large text one under the other. No arrows and no
 /// colours: which one is better is not for the app to say.
 struct YearComparison: View {
     let years: [YearSummary]
@@ -25,7 +25,7 @@ struct YearComparison: View {
     }
 
     var body: some View {
-        if years.count < 2 || typeSize.isAccessibilitySize {
+        if years.count < 2 || typeSize >= .xLarge {
             ForEach(lines) { line in
                 VStack(alignment: .leading, spacing: Space.tight) {
                     if years.count < 2 {
@@ -57,6 +57,8 @@ struct YearComparison: View {
                         ForEach(years) { year in
                             Text(verbatim: line.value(year))
                                 .monospacedDigit()
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                                 .accessibilityLabel(Text(verbatim: "\(line.name), \(year.year), \(line.value(year).spoken)"))
                         }
                     }

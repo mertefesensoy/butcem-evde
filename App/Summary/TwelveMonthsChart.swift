@@ -95,12 +95,12 @@ struct TwelveMonthsChart: View {
         return months.enumerated().filter { ($0.offset - months.count + 1) % 2 == 0 }.map { $0.element.month.shortName(in: language) }
     }
 
-    @ViewBuilder private var selection: some View {
-        let format = NumberFormat(language: language)
-        VStack(alignment: .leading, spacing: 2) {
+    /// The line under the bars. It keeps the room of its longest month, so that nothing below it moves at a tap.
+    private var selection: some View {
+        ZStack(alignment: .topLeading) {
+            if let longest = months.max(by: { text(of: $0).count < text(of: $1).count }) { amounts(of: longest).hidden() }
             if let month = months.first(where: { $0.month.shortName(in: language) == selected }) {
-                Text(verbatim: month.month.name(in: language)).fontWeight(.semibold)
-                Text("Gelir \(format.lira(month.income).unbroken), gider \(format.lira(month.spending).unbroken), yatırım \(format.lira(month.investment).unbroken)")
+                amounts(of: month)
             } else {
                 Text("Bir aya dokun, tutarlarını gör.").quiet()
             }
@@ -108,5 +108,17 @@ struct TwelveMonthsChart: View {
         .font(.subheadline)
         // The audio graph and the bars already say it.
         .accessibilityHidden(true)
+    }
+
+    private func amounts(of month: MonthSummary) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: month.month.name(in: language)).fontWeight(.semibold)
+            Text(verbatim: text(of: month))
+        }
+    }
+
+    private func text(of month: MonthSummary) -> String {
+        let format = NumberFormat(language: language)
+        return String(localized: "Gelir \(format.lira(month.income).unbroken), gider \(format.lira(month.spending).unbroken), yatırım \(format.lira(month.investment).unbroken)")
     }
 }

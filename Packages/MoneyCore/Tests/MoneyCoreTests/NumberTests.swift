@@ -210,6 +210,11 @@ struct NumberFormatTests {
         #expect(turkish.progress(WaterLevel(10_000, of: 10_000)) == "%100,0")
         #expect(turkish.progress(WaterLevel(12_000, of: 10_000)) == "%120,0")
         #expect(english.progress(WaterLevel(0, of: 10_000)) == "0.0%")
+        // The first money saved is never shown as nothing.
+        #expect(turkish.progress(WaterLevel(300, of: 900_000)) == "%0,03")
+        #expect(turkish.progress(WaterLevel(450, of: 900_000)) == "%0,1")
+        #expect(turkish.progress(WaterLevel(449, of: 900_000)) == "%0,05")
+        #expect(turkish.progress(WaterLevel(1, of: 9_000_000)) == "%0,00001")
     }
 
     @Test func axisFigures() {

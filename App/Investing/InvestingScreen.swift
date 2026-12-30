@@ -52,6 +52,7 @@ struct InvestingScreen: View {
                               ledger.settings.assetTarget > 0 ? format.lira(ledger.settings.assetTarget) : String(localized: "Yok"))
                 }
             }
+            holdings("Varlıklar", portfolio, isLast: crypto.isEmpty && cash.isEmpty)
             if let target = portfolio.target, let share = portfolio.targetShare {
                 Section {
                     let text = "\(format.whole(portfolio.value)) / \(format.lira(target))"
@@ -62,12 +63,11 @@ struct InvestingScreen: View {
                         ProgressView(value: min(1, max(0, share.drawable))).tint(Palette.yatirim).accessibilityHidden(true)
                     }
                 } header: {
-                    Text("Hedefe ilerleme").quiet()
+                    Text("Varlık hedeflerine ilerleme").quiet()
                 } footer: {
                     Text("\(portfolio.holdings.count) varlık, varlık başına \(format.lira(ledger.settings.assetTarget).unbroken)").quiet()
                 }
             }
-            holdings("Varlıklar", portfolio, isLast: crypto.isEmpty && cash.isEmpty)
             holdings("Kripto", crypto, isLast: cash.isEmpty)
             holdings("Nakit", cash, isLast: true)
         }

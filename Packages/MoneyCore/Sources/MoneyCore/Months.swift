@@ -62,6 +62,14 @@ extension Ledger {
         return (0...(last.index - first.index)).map { first.adding($0) }.map { found[$0] ?? MonthSummary(month: $0) }
     }
 
+    /// The months a list shows: without the empty ones after today and without empty years. A single record
+    /// with a wrong year would otherwise put hundreds of empty months around this one.
+    public func monthsToList(today: Day) -> [MonthSummary] {
+        let all = months(today: today), now = Month(today)
+        let years = Set(all.filter(\.hasRecords).map(\.month.year)).union([now.year])
+        return all.filter { $0.hasRecords || ($0.month <= now && years.contains($0.month.year)) }
+    }
+
     /// This month, with zeros when it has no records.
     public func thisMonth(today: Day) -> MonthSummary {
         months(today: today).first { $0.month == Month(today) } ?? MonthSummary(month: Month(today))

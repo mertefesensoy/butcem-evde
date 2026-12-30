@@ -30,7 +30,13 @@ extension String {
     var unbroken: String { replacingOccurrences(of: " TL", with: "\u{00A0}TL") }
 }
 
-/// A name and its amount. At accessibility text sizes the amount goes under the name.
+extension DynamicTypeSize {
+    /// From here on a name and its amount stand under each other. Two steps before the accessibility sizes: a
+    /// long amount leaves so little beside it there that names break inside a word.
+    var stacksRows: Bool { self >= .xxLarge }
+}
+
+/// A name and its amount. With large text (`stacksRows`) the amount goes under the name.
 /// VoiceOver reads it as one sentence.
 struct AmountRow: View {
     private let name: Text
@@ -58,7 +64,7 @@ struct AmountRow: View {
 
     var body: some View {
         Group {
-            if typeSize.isAccessibilitySize {
+            if typeSize.stacksRows {
                 VStack(alignment: .leading, spacing: Space.tight) {
                     VStack(alignment: .leading, spacing: 2) {
                         title
@@ -111,7 +117,7 @@ struct AmountRow: View {
     }
 }
 
-/// A bowl beside what it measures: a name, a note and an amount. At accessibility text sizes the bowl
+/// A bowl beside what it measures: a name, a note and an amount. With large text (`stacksRows`) the bowl
 /// goes on top. The amount or the note must say the bowl's number, because the bowl is only a picture.
 struct GaugeRow<Gauge: View>: View {
     private let name: Text
@@ -131,7 +137,7 @@ struct GaugeRow<Gauge: View>: View {
     }
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
+        let layout = typeSize.stacksRows
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.small))
             : AnyLayout(HStackLayout(alignment: .center, spacing: Space.medium))
         layout {
