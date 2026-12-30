@@ -138,6 +138,8 @@ private struct BackupReader {
     typealias Fields = [String: JSONValue]
     let today: Day
     var repairs = 0
+    /// Ids made for records that had none at all.
+    private var idsFromNothing: Set<String> = []
 
     init(today: Day) { self.today = today }
 
@@ -229,7 +231,12 @@ private struct BackupReader {
     mutating func id(_ fields: Fields) -> String {
         if case .string(let text)? = fields["id"], BackupReader.isValidID(text) { return text }
         repairs += 1
-        return madeUpID(fields)
+        let id = madeUpID(fields)
+        switch fields["id"] {
+        case nil, .null, .string(""): idsFromNothing.insert(id)
+        default: break
+        }
+        return id
     }
     /// Made from the contents (64-bit FNV-1a), so the same record always gets the same id.
     func madeUpID(_ fields: Fields) -> String {
@@ -237,21 +244,23 @@ private struct BackupReader {
         return "r-" + String(hash, radix: 36)
     }
 
-    /// Two records with one id: the same record twice counts once, different ones are both kept.
+    /// Two records with one id: the same record twice counts once, different ones are both kept. Equal
+    /// records that had no id are kept too: they may be two coffees on one day.
     mutating func unique<Record: Identifiable & Hashable & Renamable>(_ records: [Record]) -> [Record] {
-        var found: [String: Record] = [:], result: [Record] = []
+        var seen: Set<Record> = [], taken: Set<String> = [], nextNumber: [String: Int] = [:], result: [Record] = []
         for var record in records {
-            if let first = found[record.id] {
+            let isNew = seen.insert(record).inserted, id = record.id
+            if taken.contains(id) {
                 repairs += 1
-                if first == record { continue }
-                let id = record.id
-                var number = 2
-                while found[record.id] != nil {
+                if !isNew, !idsFromNothing.contains(id) { continue }
+                var number = nextNumber[id] ?? 2
+                while taken.contains(record.id) {
                     record.id = "\(id.prefix(50))-\(number)"
                     number += 1
                 }
+                nextNumber[id] = number
             }
-            found[record.id] = record
+            taken.insert(record.id)
             result.append(record)
         }
         return result
