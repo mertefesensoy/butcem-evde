@@ -98,7 +98,7 @@ private struct PlanRow: View {
         } label: {
             GaugeRow(Text(verbatim: status.debt.name),
                      status.isFinished ? String(localized: "Bitti") : format.price(status.remainingAmount, in: .lira),
-                     note: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(monthly)"),
+                     note: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(monthly.unbroken)"),
                      spokenNote: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(monthly.spoken)")) {
                 Bowl(level: status.level.fraction)
             }

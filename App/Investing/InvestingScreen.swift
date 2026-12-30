@@ -62,7 +62,7 @@ struct InvestingScreen: View {
                 } header: {
                     Text("Hedefe ilerleme").quiet()
                 } footer: {
-                    Text("\(portfolio.holdings.count) varlık, varlık başına \(format.lira(ledger.settings.assetTarget))").quiet()
+                    Text("\(portfolio.holdings.count) varlık, varlık başına \(format.lira(ledger.settings.assetTarget).unbroken)").quiet()
                 }
             }
             holdings("Varlıklar", portfolio, isLast: crypto.isEmpty && cash.isEmpty)

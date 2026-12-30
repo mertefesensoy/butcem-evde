@@ -26,6 +26,8 @@ extension Text {
 extension String {
     /// A finished amount as VoiceOver should say it: "70.100 lira". "Lira" is the word in both languages.
     var spoken: String { replacingOccurrences(of: " TL", with: " lira") }
+    /// A finished amount inside a sentence: the line never breaks between the number and its unit.
+    var unbroken: String { replacingOccurrences(of: " TL", with: "\u{00A0}TL") }
 }
 
 /// A name and its amount. At accessibility text sizes the amount goes under the name.
