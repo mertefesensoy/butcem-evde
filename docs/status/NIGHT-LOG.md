@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** the whole app is on `agent/join`, not yet on `night`, because its interface tests weren't green in the first full run. The causes are being repaired. About three hours were lost to a pause (03:56 to 07:08).
+**Now:** the whole app is on `agent/join`, not yet on `night`. Its build has no warnings and its functions are tested; the last repairs and the accessibility audits are running. No new work starts. About three hours were lost to a pause (03:56 to 07:08).
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -52,6 +52,11 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 09:51 | A second motion review, by an agent that built none of it: all but one of the first findings repaired, one new Medium (in a nearly full bowl the drop was a speck). Repaired, not compiled yet | | |
 | 09:53 | The rehearsal and the forms agent's last group both compile without warnings | [Rehearsal](https://github.com/mertefesensoy/sip/actions/runs/52697890007), [forms](https://github.com/mertefesensoy/sip/actions/runs/52697987447): tests running | |
 | 09:59 | Pictures of all 25 screens on the iPhone SE, light, dark and largest text. **"Bütçem Evde" fits under the icon**, so the label stays | [Run](https://github.com/mertefesensoy/sip/actions/runs/52695975182) | The tests of the same run |
+| 10:23 | **Second full run of the interface tests: 21 of 24 pass**, with all 174 tests of `MoneyCore` and all app tests. Two failures were real: the undo bar covered the last rows of every tab, and at the largest text the keyboard covered the value the app had read. The third was the test's own mistake. All three repaired | [Run](https://github.com/mertefesensoy/sip/actions/runs/52695975182); the rehearsal found the same three ([run](https://github.com/mertefesensoy/sip/actions/runs/52697890007)) | The repairs' own run |
+| 10:30 | Two groups of form improvements stay on their branches: one has two red tests, the other was never compiled | [Run](https://github.com/mertefesensoy/sip/actions/runs/52697987447) | Listed in the reviews |
+| 10:41 | First complete accessibility audit of all 25 screens at normal text. Real defects: three buttons on the damaged-file page were 18 points tall instead of 44, and four form titles were cut in large text. Both repaired. Most other findings are measured to be fine; the audit code is being corrected so that it can tell | [Rehearsal](https://github.com/mertefesensoy/sip/actions/runs/52697890007), red | |
+| 10:53 | The repairs' run: all three old failures pass, two new ones. One picture wasn't drawn in time by iOS. One search timed out: the system's stack dump shows the app waiting for XCTest's own log, with none of our code in it. The test now asks for less, and the picture is drawn again | [Run](https://github.com/mertefesensoy/sip/actions/runs/52702595350) | |
+| 11:16 | All 25 screens on the iPhone 17 Pro Max looked at, and six pictures for the App Store. The audit at the largest text ended red after 40 minutes: on eight screens it scrolled back and never reached the end. I looked at those pages myself: no text is cut except the four titles, repaired since | [Rehearsal](https://github.com/mertefesensoy/sip/actions/runs/52697890007) | A run with every repair ([run](https://github.com/mertefesensoy/sip/actions/runs/52710063799)); the audit's paging |
 
 ## Deviations
 
