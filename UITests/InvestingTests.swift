@@ -33,7 +33,7 @@ final class InvestingTests: XCTestCase {
     func testAPlanSaysHowMuchIsPaid() {
         let app = open(tab: "borc")
         XCTAssertTrue(text("Kalan borç, 70.100 lira", in: app).waitForExistence(timeout: 30))
-        let phone = text("Telefon taksiti, 9 taksitin 4 tanesi ödendi", in: app)
+        let phone = text("Telefon taksiti, 12.000,00 lira, 9 taksitin 4 tanesi ödendi", in: app)
         XCTAssertTrue(phone.waitForExistence(timeout: 10))
         phone.tap()
         XCTAssertTrue(text("10 Ocak 2027", in: app).waitForExistence(timeout: 10))

@@ -15,16 +15,21 @@ The demo asks "Bu kayıt silinsin mi?" before every deletion and can't undo. [FR
 
 ## Decision
 
-A record, an asset, a debt and a goal are deleted at once, and a bar with "Geri al" stays for ten seconds, or until the next change with VoiceOver or Switch Control on. **Only "Bütün verilerimi sil" asks,** because it is the only deletion that can't be undone.
+A record, an asset, a debt and a goal are deleted at once, and a bar with "Geri al" stays for ten seconds, or until the next change with VoiceOver or Switch Control on. **Only the bar has a time.** Every deletion since the app opened can still be undone afterwards, the last one first, by shaking the phone or with the three-finger swipe. **Only "Bütün verilerimi sil" asks,** because it is the only deletion that can't be undone.
+
+The list is emptied when other records take the place of the present ones: after a restore, after "Bütün verilerimi sil", and when the sample opens or closes.
 
 ## Consequences
 
 - One tap less, and a way back after the deletion instead of a question before it.
-- Undo is one step deep and gone after the app is closed. After that a backup is the only way back.
+- Undo is gone after the app is closed. After that a backup is the only way back.
+- An undo never overwrites anything. A main goal that was removed can't come back once a new one is typed.
+- Shaking the phone isn't something people find by themselves. For most of them the ten seconds of the bar are the way back.
 - This departs from the demo's behaviour, not from its calculations.
 
 ## Alternatives considered
 
+- **One step, gone with the bar.** The first version. A second wrong swipe, any other change, or eleven seconds lost a record for good, without a question. Apple's guidelines ask for several steps too.
 - **Keep the question and add undo.** Two protections for one mistake; people learn to tap a question away.
 - **Keep the question only for assets and debts,** which take longer to type again. One rule is easier to trust.
 
@@ -34,5 +39,6 @@ A record, an asset, a debt and a goal are deleted at once, and a bar with "Geri 
 - [Architecture decision records](README.md)
 - [Design, the rules every screen shares](../../design/README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

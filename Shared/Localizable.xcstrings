@@ -1013,6 +1013,17 @@
         }
       }
     },
+    "Bu sayı çok büyük. Kaç lira?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayı çok büyük. Kaç lira?"
+          }
+        }
+      }
+    },
     "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir.": {
       "extractionState": "manual",
       "localizations": {
@@ -1658,6 +1669,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geri al"
+          }
+        }
+      }
+    },
+    "Geri alınamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri alınamadı"
           }
         }
       }
@@ -3716,6 +3738,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "okunan %@"
+          }
+        }
+      }
+    },
+    "silindi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "silindi"
           }
         }
       }

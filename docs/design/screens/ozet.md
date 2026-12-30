@@ -28,7 +28,7 @@ At least 220 pt tall, the width of the section. **Its full height is everything 
 
 - The scene, the two inks and the white copy work as in [Hedef](hedef.md#the-text-and-the-water), with the same `Lake`. 0% is the card's bottom edge, 100% its top edge. No dotted line, no button, and a tap does nothing.
 - When a figure changes, the level moves in 400 ms without a bounce. Never a drop: [only the goal plays it](hedef.md#where-the-drop-falls).
-- **Largest text:** the card grows with its text and the water stays the same share of it. The top row becomes a column.
+- **Largest text:** the top row becomes a column. The card grows until the surface runs through neither text, because a debt with a line through it looks crossed out; the water stays the same share of the card.
 
 | State | The card |
 |---|---|

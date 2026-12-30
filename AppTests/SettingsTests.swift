@@ -62,7 +62,7 @@ struct SaveProblemTests {
     @Test(arguments: [StorageProblem.full, .other("")]) func onlySomebodyWhoTypedIsToldThatItIsStillHere(problem: StorageProblem) {
         let typed = "azdıkların burada duruyor"
         #expect(AppModel.SaveProblem(problem: problem, attempt: .change).text.contains(typed))
-        for attempt in [AppModel.SaveProblem.Attempt.deletion, .restore, .startOver] {
+        for attempt in [AppModel.SaveProblem.Attempt.deletion, .undo, .restore, .startOver] {
             #expect(!AppModel.SaveProblem(problem: problem, attempt: attempt).text.contains(typed))
         }
     }

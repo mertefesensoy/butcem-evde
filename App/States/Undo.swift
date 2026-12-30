@@ -3,7 +3,7 @@ import SwiftUI
 
 extension View {
     /// What belongs to the whole app: the alerts for a change that couldn't be saved and for a file that was
-    /// repaired, and how long a deletion can be undone. Once, around the tabs.
+    /// repaired, and how long the undo bar stays. Once, around the tabs.
     func showsUndoAndSaveProblems() -> some View { modifier(UndoAndSaveProblems()) }
 
     /// The bar "Market kaydı silindi, Geri al" at the bottom of this screen (FR-STO-004). On each tab's screen, inside
@@ -17,9 +17,10 @@ extension Ledger.Deletion {
         switch self {
         // The category alone would sound as if the category were gone.
         case .transaction(let record, at: _): String(localized: "\(record.category.label) kaydı")
-        case .asset(let asset, at: _): asset.name
-        case .debt(let debt, at: _): debt.name
-        case .goal(let goal, at: _): goal.name
+        // An old backup can hold records without a name.
+        case .asset(let asset, at: _): asset.name.isEmpty ? asset.kind.label : asset.name
+        case .debt(let debt, at: _): debt.name.isEmpty ? debt.kind.label : debt.name
+        case .goal(let goal, at: _): goal.name.isEmpty ? String(localized: "Hedef") : goal.name
         }
     }
 }
@@ -29,6 +30,8 @@ private struct UndoAndSaveProblems: ViewModifier {
     @Environment(\.undoManager) private var undoManager
     @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
     @Environment(\.accessibilitySwitchControlEnabled) private var isSwitchControlOn
+    /// How many deletions there were the last time: only a new one is announced.
+    @State private var known = 0
 
     func body(content: Content) -> some View {
         @Bindable var model = model
@@ -43,33 +46,43 @@ private struct UndoAndSaveProblems: ViewModifier {
                     Text("\(count) alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor.")
                 }
             }
-            .task(id: model.lastDeletion) { await offerUndo() }
+            .task(id: model.undoRound) { await offerUndo() }
     }
 
-    /// Runs again after every change of `lastDeletion`; the wait for the old one is cancelled then.
+    /// Runs again after every deletion and every undo; the wait for the old one is cancelled then.
     private func offerUndo() async {
-        undoManager?.removeAllActions(withTarget: model)
-        guard let deletion = model.lastDeletion else { return }
-        // For shaking the phone and for the three-finger swipe.
-        undoManager?.registerUndo(withTarget: model) { model in
-            MainActor.assumeIsolated { model.undoDeletionAloud() }
-        }
-        undoManager?.setActionName(String(localized: "Sil"))
-        AccessibilityNotification.Announcement(String(localized: "\(deletion.name) silindi. Geri alabilirsin.")).post()
+        let isNew = model.deletions.count > known
+        known = model.deletions.count
+        if let undoManager { model.registerUndo(with: undoManager) }
+        guard let deletion = model.offeredDeletion else { return }
+        if isNew { AccessibilityNotification.Announcement(String(localized: "\(deletion.name) silindi. Geri alabilirsin.")).post() }
         // Whoever needs longer to reach the bar gets as long as they need.
         if isVoiceOverOn || isSwitchControlOn { return }
         do {
             try await Task.sleep(for: .seconds(10))
-            model.forgetDeletion()
+            model.stopOfferingUndo()
         } catch {
             // Something else happened first.
         }
     }
 }
 
-private extension AppModel {
-    func undoDeletionAloud() {
+extension AppModel {
+    fileprivate func undoDeletionAloud() {
         if undoDeletion() { AccessibilityNotification.Announcement(String(localized: "Geri alındı.")).post() }
+    }
+
+    /// For shaking the phone and for the three-finger swipe. Call it again after every change of `undoRound`.
+    ///
+    /// Only the last deletion is registered. The undo manager puts everything that is registered in one go into
+    /// one group, and a single shake would bring all of it back.
+    func registerUndo(with manager: UndoManager) {
+        manager.removeAllActions(withTarget: self)
+        guard !deletions.isEmpty else { return }
+        manager.registerUndo(withTarget: self) { model in
+            MainActor.assumeIsolated { model.undoDeletionAloud() }
+        }
+        manager.setActionName(String(localized: "Sil"))
     }
 }
 
@@ -79,12 +92,12 @@ private struct ShowsUndoBar: ViewModifier {
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
             ZStack {
-                if let deletion = model.lastDeletion {
+                if let deletion = model.offeredDeletion {
                     UndoBar(name: deletion.name) { model.undoDeletionAloud() }.transition(.opacity)
                 }
             }
             // Only the bar fades: the list behind it moves as it always does.
-            .animation(.easeOut(duration: 0.2), value: model.lastDeletion)
+            .animation(.easeOut(duration: 0.2), value: model.offeredDeletion)
         }
     }
 }
@@ -96,22 +109,29 @@ private struct UndoBar: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
-        let layout = typeSize.isAccessibilitySize
+        let isLarge = typeSize.isAccessibilitySize
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: Space.medium))
+        let words = isLarge
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-            : AnyLayout(HStackLayout(spacing: Space.medium))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.tight))
         layout {
-            Text("\(name) silindi")
-                .fontWeight(.semibold)
-                // A name can be long, and at the largest text a few words fill the line.
-                .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            words {
+                // Two texts, so that a long name is cut and never what happened to it.
+                Text(verbatim: name).lineLimit(1).minimumScaleFactor(isLarge ? 0.6 : 1)
+                Text("silindi").lineLimit(1).layoutPriority(1)
+            }
+            .fontWeight(.semibold)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("\(name) silindi"))
+            .accessibilityAddTraits(.isStaticText)
             Button(action: undo) {
                 Text("Geri al").fontWeight(.semibold).foregroundStyle(Palette.gol).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         }
         .padding(.horizontal, Space.standard)
-        .padding(.vertical, typeSize.isAccessibilitySize ? Space.small : 3)
+        .padding(.vertical, isLarge ? Space.small : 3)
         .frame(minHeight: 50)
         .background(Color(.secondarySystemGroupedBackground), in: shape)
         .overlay { shape.strokeBorder(Color(.separator), lineWidth: 0.5) }

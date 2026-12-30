@@ -51,16 +51,18 @@ What was tried decides the words, because only somebody who typed something can 
 - Any other write problem: "Kaydedilmedi", "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene."
 - A deletion, also of everything: **"Silinemedi"**, "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç." After a swipe the row comes back.
 - A restore: [its own text](settings-restore-lock.md#restore).
+- An undo: **"Geri alınamadı"**, with the text of a deletion. The bar is there again.
 - "Boş başla" beside a damaged file: **"Yeni dosya açılamadı"**, "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat."
 
 ## Undo
 After any deletion, on every tab: a bar above the tab bar.
-- "**Market kaydı silindi**" and "Geri al". A record is its category and "kaydı"; an asset, a debt or a goal is its name alone.
+- "**Market kaydı** **silindi**" and "Geri al". A record is its category and "kaydı"; an asset, a debt or a goal is its name alone, and without a name its kind or "Hedef". Two texts on one line: a long name is cut with "…", "silindi" never.
 - `safeAreaInset(edge: .bottom)`, so the list can still scroll clear of it. Background `secondarySystemGroupedBackground`, corner radius 14, a hairline in `separator`, 16 pt from the sides, at least 50 pt tall. "Geri al" in `gol`, semibold, 44 pt. No glass, no countdown.
-- It stays 10 seconds, or until the next change. With VoiceOver or Switch Control on it stays until the next change.
-- One step. The deletion is also registered with the `UndoManager`, so shaking the phone and the three-finger swipe work.
+- **Only the bar has a time:** 10 seconds, or until the next change. With VoiceOver or Switch Control on it stays until the next change.
+- **Every deletion since the app opened can be undone,** the last one first, by shaking the phone or with the three-finger swipe (`UndoManager`), also when the bar is gone and after other changes. After "Geri al" the bar offers the deletion before, if its bar would still be there: two wrong swipes take two taps.
+- The list is emptied after a restore, after "Hepsini sil", and when the sample opens or closes. A main goal that was removed can't come back once a new one is typed, because it would overwrite it.
 - "Geri al" puts the record back in its place and shows it. VoiceOver hears "Market kaydı silindi. Geri alabilirsin." and then "Geri alındı."
-- **Largest text:** two lines, the button under the text.
+- **Largest text:** the name on one line, which shrinks a little before it is cut, "silindi" under it, then the button.
 - It fades in 200 ms; with Reduce Motion the same.
 
 ## Not here
@@ -87,12 +89,15 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 | Kilidi açınca kayıtların görünür. |
 | Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor. |
 | Silinemedi |
+| Geri alınamadı |
 | Yeni dosya açılamadı |
 | Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat. |
 | Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç. |
 | Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene. |
 | %@ kaydı |
 | %@ silindi |
+| silindi |
+| Hedef |
 | %@ silindi. Geri alabilirsin. |
 | Geri alındı. |
 
