@@ -38,7 +38,7 @@ struct RootView: View {
         TabView(selection: $tab) {
             SummaryScreen().tabItem { Label("Özet", systemImage: "house") }.tag(AppTab.summary)
             MonthsScreen().tabItem { Label("Aylar", systemImage: "calendar") }.tag(AppTab.months)
-            InvestingScreen().tabItem { Label("Yatırım", systemImage: "chart.line.uptrend.xyaxis") }.tag(AppTab.investing)
+            InvestingScreen().tabItem { Label("Yatırım", systemImage: "chart.pie") }.tag(AppTab.investing)
             GoalScreen().tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
             DebtsScreen().tabItem { Label("Borç", systemImage: "creditcard") }.tag(AppTab.debts)
         }
