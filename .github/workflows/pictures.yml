@@ -1,0 +1,57 @@
+# Throwaway: can the Home Screen be photographed with our icon on it, and can icons be tinted?
+name: Pictures
+on:
+  push:
+    branches: ['pictures/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  home:
+    name: Home Screen on iOS 26
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-build
+          run-id: 52682546320
+          github-token: ${{ github.token }}
+      - run: |
+          mv build/Build/Products/Debug-iphonesimulator/Sip.app . && find Sip.app -type f \( -name 'Sip*' -o -name '*.dylib' \) -exec chmod +x {} \;
+          /usr/libexec/PlistBuddy -c "Print CFBundleDisplayName" Sip.app/Info.plist
+      - name: Boot
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone SE (3rd generation)"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+      - name: Before
+        run: |
+          mkdir -p out; xcrun simctl io "$SIM" screenshot out/0-before.png
+          DATA="$HOME/Library/Developer/CoreSimulator/Devices/$SIM/data"; ls -la "$DATA/Library/SpringBoard"
+          plutil -convert xml1 -o out/IconState-before.xml "$DATA/Library/SpringBoard/IconState.plist" || true
+          xcrun simctl ui 2>&1 | head -40 || true
+          xcrun simctl spawn "$SIM" defaults read com.apple.springboard > out/springboard-defaults.txt || true
+      - name: Home Screen
+        run: bash scripts/ci/home-screen.sh "$SIM" Sip.app out se
+      - name: After
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun simctl io "$SIM" screenshot out/9-after.png || true
+          DATA="$HOME/Library/Developer/CoreSimulator/Devices/$SIM/data"; ls -la "$DATA/Library/SpringBoard"
+          plutil -convert xml1 -o out/IconState-after.xml "$DATA/Library/SpringBoard/IconState.plist" || true
+          xcrun simctl spawn "$SIM" launchctl print system > out/launchctl.txt 2>&1 || true
+      - name: Names of the tint setting
+        if: ${{ !cancelled() }}
+        run: |
+          ROOT=$(xcrun simctl list -j runtimes | python3 -c 'import json,sys; print([r["runtimeRoot"] for r in json.load(sys.stdin)["runtimes"] if r["version"].startswith("26.5")][0])')
+          find "$ROOT/System/Library" -maxdepth 4 \( -iname 'SpringBoardHome*' -o -iname 'SpringBoard.app' -o -iname 'SpringBoardFoundation*' \) | tee out/found.txt
+          for f in $(find "$ROOT/System/Library" -type f \( -name SpringBoardHome -o -name SpringBoard -o -name SpringBoardFoundation \)); do echo "== $f"; strings - "$f" | grep -iE "IconStyle|IconAppearance|TintColor.*(Icon|Home)|HomeScreen.*(Style|Appearance|Tint)" | sort -u | head -80; done > out/names.txt; wc -l out/names.txt
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: home
+          path: out
+          retention-days: 7
