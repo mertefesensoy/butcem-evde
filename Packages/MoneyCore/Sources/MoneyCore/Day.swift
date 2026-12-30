@@ -10,6 +10,9 @@ public enum Language: String, CaseIterable, Sendable {
         let first = code.split { $0 == "-" || $0 == "_" }.first.map { $0.lowercased() }
         self = first == "tr" ? .turkish : .english
     }
+
+    /// The language the running app or widget shows its texts in.
+    public static var ofApp: Language { Language(code: Bundle.main.preferredLocalizations.first ?? Language.turkish.rawValue) }
 }
 
 /// A day on the calendar, without a time or a time zone (FR-CAL-001). Stored as `yyyy-MM-dd`.

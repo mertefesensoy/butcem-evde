@@ -53,7 +53,7 @@ Its value in lira uses today's rate; the price, average cost and dividend stay i
 Rows become columns: name, value, note. "188.200 / 400.000 TL" may break at the slash.
 
 ## VoiceOver
-"Örnek Hisse B, 46.000 lira, eksi %12,4, hedefin %46,0 kadarı, kapalı". Without a rate: "Örnek Coin, 36.000 lira, kur bilgisi yok, dolar olarak eksi %16,7". The progress bar is hidden; its row says both numbers.
+"Örnek Hisse B, -%12,4 · hedefin %46,0 kadarı, 46.000 lira". Without a rate: "Örnek Coin, kur bilgisi yok · -%16,7 dolar olarak, 36.000 lira". The progress bar is hidden; its row says both numbers.
 
 ## Not here
 No live prices, no price chart, no ranking of best and worst, no "al" or "sat", no arrows, no bowls: a holding is never "done". The return after inflation, if it is built, is one row under Toplam getiri.

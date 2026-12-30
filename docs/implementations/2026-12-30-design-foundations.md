@@ -39,7 +39,7 @@ Several people build the screens at the same time. Without one source for colour
 
 **Shared parts are few.** Each is used by at least two screens, brings no texts of its own, and turns from a row into a column at accessibility text sizes. `GaugeRow` takes any gauge, so it doesn't depend on the bowl's file.
 
-**A brief says** what the person wants, the order on screen with real sample numbers, system components, both languages, the largest text, VoiceOver, empty and problem states, and what isn't there. The numbers were worked out from the sample ledger; the names and rules follow the core's code as it was at `c3891e5`.
+**A brief says** what the person wants, the order on screen with real sample numbers, system components, both languages, the largest text, VoiceOver, empty and problem states, and what isn't there. The numbers were worked out from the sample ledger; the names and rules follow the core's code as it was at `899eae4`: number and date formats, the restore plan, storage problems and the widget snapshot.
 
 ## 4. Mathematical / Statistical Details
 
@@ -74,8 +74,10 @@ Several people build the screens at the same time. Without one source for colour
 
 ## 6. Verification
 
-- [x] `node scripts/design/check-contrast.mjs`: 108 pairs pass, 5 known bad ones fail.
-- [x] `node scripts/design/texts.mjs`: no Turkish key with two English texts, no placeholder that differs.
+- [x] `node scripts/design/check-contrast.mjs`: 110 pairs pass, 5 known bad ones fail.
+- [x] `node scripts/design/texts.mjs`: no Turkish key with two English texts, no placeholder that differs. CI doesn't run it yet.
+- [x] All the briefs' texts together, plurals included, pass `scripts/strings/build.mjs` in a copy outside the repository.
+- [x] Every text quoted in a brief was compared with the tables; what is left over are names, dates and numbers.
 - [x] **Mutation check.** Each change below was made by hand, the script had to exit 1, and the change was taken back:
 
   | Change | What the script said |
@@ -91,6 +93,7 @@ Several people build the screens at the same time. Without one source for colour
 
 - [ ] The Swift compiles without warnings on GitHub's macOS machine.
 - [ ] Pictures of each screen in light, dark and at the largest text size agree with the briefs. Look at "Kaydet" in the dark forms and at the status bar on Hedef in dark.
+- [ ] On a locked iPhone, widgets hide what the [brief](../design/screens/widgets.md#amounts) says, with access while locked both on and off.
 - [ ] VoiceOver reads "-12.300 TL" as minus and "USD" in a way people understand. Needs an iPhone.
 
 **Not covered by the check:** colours that iOS chooses by itself (bars, alerts, disabled controls, tinted widgets), a section header where the token was forgotten, and whether a screen really puts a colour on the background it was approved for.
