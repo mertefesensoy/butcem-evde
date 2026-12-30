@@ -36,7 +36,6 @@ typed text ─▶ NumberInput ─▶ form ─▶ AppModel.change ─▶ LedgerSt
 - `SipApp` creates the one `AppModel`; every screen reads it from the environment.
 - `RootView` shows the tabs, or `LoadProblemScreen` when the ledger can't be read, and presents every form.
 - A screen opens a form with `@Environment(\.openForm)`: `openForm(.newRecord(.spending))`. The routes are in `App/Navigation/FormRoute.swift`; `FormSheet` draws them. "Para ekle" is the exception: it sits on the lake, so Hedef shows it.
-- `App/Placeholders.swift` has a stand-in for each part that isn't built yet. Whoever builds the real one deletes the stand-in in the same commit.
 
 ## 4. Launch arguments for tests and pictures
 
