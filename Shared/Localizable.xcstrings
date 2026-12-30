@@ -35,6 +35,149 @@
         }
       }
     },
+    "%@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@ · hedefin %@ kadarı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ of target"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · hedefin %@ kadarı"
+          }
+        }
+      }
+    },
+    "%@ ödemesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ payment"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ödemesi"
+          }
+        }
+      }
+    },
+    "%lld / %lld ödendi, ayda %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld paid, %@ a month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld ödendi, ayda %@"
+          }
+        }
+      }
+    },
+    "%lld varlık sayılmadı: kur bilgisi yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld asset isn't counted: no exchange rate."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld assets aren't counted: no exchange rate."
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld varlık sayılmadı: kur bilgisi yok."
+          }
+        }
+      }
+    },
+    "%lld varlık, varlık başına %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld asset, %@ per asset"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld assets, %@ per asset"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld varlık, varlık başına %@"
+          }
+        }
+      }
+    },
+    "Adet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adet"
+          }
+        }
+      }
+    },
     "Altın": {
       "extractionState": "manual",
       "localizations": {
@@ -65,6 +208,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Altın alımı"
+          }
+        }
+      }
+    },
+    "Alım ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a purchase"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alım ekle"
+          }
+        }
+      }
+    },
+    "Alınan temettü": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividends received"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alınan temettü"
+          }
+        }
+      }
+    },
+    "Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No exchange rate at purchase, so the gain in lira isn't known."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor."
+          }
+        }
+      }
+    },
+    "Alış kurunu yaz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the purchase rate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış kurunu yaz"
           }
         }
       }
@@ -239,6 +450,40 @@
         }
       }
     },
+    "Bitenler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid off"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitenler"
+          }
+        }
+      }
+    },
+    "Bitti": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
     "Borcun, varlıklarından %@ fazla.": {
       "extractionState": "manual",
       "localizations": {
@@ -320,6 +565,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu ayda kayıt yok."
+          }
+        }
+      }
+    },
+    "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't enter these as spending too: they are part of the credit card payment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir."
           }
         }
       }
@@ -473,6 +735,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dolar kurunu yaz"
+          }
+        }
+      }
+    },
+    "Dolar olarak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dollars %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolar olarak %@"
           }
         }
       }
@@ -638,6 +917,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eğitim"
+          }
+        }
+      }
+    },
+    "Fiyat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyat"
+          }
+        }
+      }
+    },
+    "Fiyatları güncelle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update prices"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatları güncelle"
           }
         }
       }
@@ -846,6 +1159,40 @@
         }
       }
     },
+    "Hedef hesabındaki varlıklar Hedef sekmesinde.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assets in the goal account are on the Goal tab."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef hesabındaki varlıklar Hedef sekmesinde."
+          }
+        }
+      }
+    },
+    "Hedefe ilerleme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress to target"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefe ilerleme"
+          }
+        }
+      }
+    },
     "Henüz kayıt yok": {
       "extractionState": "manual",
       "localizations": {
@@ -859,6 +1206,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz kayıt yok"
+          }
+        }
+      }
+    },
+    "Henüz varlık yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No assets yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz varlık yok"
           }
         }
       }
@@ -914,6 +1278,23 @@
         }
       }
     },
+    "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your stocks, gold, funds, currency, crypto and cash."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle."
+          }
+        }
+      }
+    },
     "Kalan borç": {
       "extractionState": "manual",
       "localizations": {
@@ -927,6 +1308,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kalan borç"
+          }
+        }
+      }
+    },
+    "Kalan taksit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalments left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan taksit"
+          }
+        }
+      }
+    },
+    "Kalan taksitlerin toplamı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The instalments still to pay"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan taksitlerin toplamı"
+          }
+        }
+      }
+    },
+    "Kalan toplam": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan toplam"
+          }
+        }
+      }
+    },
+    "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your card instalments and loans. Each instalment counts as paid once its date comes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır."
+          }
+        }
+      }
+    },
+    "Karta düşecek taksitler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalments coming to the card"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karta düşecek taksitler"
           }
         }
       }
@@ -1016,6 +1482,23 @@
         }
       }
     },
+    "Kredi kartı taksitleri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card instalments"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi kartı taksitleri"
+          }
+        }
+      }
+    },
     "Kredi kartı ödemesi": {
       "extractionState": "manual",
       "localizations": {
@@ -1050,6 +1533,23 @@
         }
       }
     },
+    "Krediler ve diğer borçlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loans and other debts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krediler ve diğer borçlar"
+          }
+        }
+      }
+    },
     "Kripto": {
       "extractionState": "manual",
       "localizations": {
@@ -1063,6 +1563,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kripto"
+          }
+        }
+      }
+    },
+    "Kripto, nakit ve hedef hesabı hariç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without crypto, cash and the goal account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kripto, nakit ve hedef hesabı hariç"
+          }
+        }
+      }
+    },
+    "Kâr / zarar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gain / loss"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kâr / zarar"
           }
         }
       }
@@ -1220,6 +1754,23 @@
         }
       }
     },
+    "Ortalama maliyet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average cost"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama maliyet"
+          }
+        }
+      }
+    },
     "Ortalamalar, kayıt girdiğin ay sayısına bölünür.": {
       "extractionState": "manual",
       "localizations": {
@@ -1233,6 +1784,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ortalamalar, kayıt girdiğin ay sayısına bölünür."
+          }
+        }
+      }
+    },
+    "Portföy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portfolio"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portföy"
+          }
+        }
+      }
+    },
+    "Portföy, eksik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portfolio, partial"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portföy, eksik"
           }
         }
       }
@@ -1301,6 +1886,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son 12 ayın geliri, gideri ve yatırımı"
+          }
+        }
+      }
+    },
+    "Son fiyat %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last price %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son fiyat %@"
+          }
+        }
+      }
+    },
+    "Son ödeme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last payment"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son ödeme"
+          }
+        }
+      }
+    },
+    "Sonraki ödeme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next payment"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki ödeme"
           }
         }
       }
@@ -1407,6 +2043,74 @@
         }
       }
     },
+    "Temettü dahil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dividends included"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temettü dahil"
+          }
+        }
+      }
+    },
+    "Toplam getiri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total return"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam getiri"
+          }
+        }
+      }
+    },
+    "Toplam getiri, eksik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total return, partial"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam getiri, eksik"
+          }
+        }
+      }
+    },
+    "Toplam maliyet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total cost"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam maliyet"
+          }
+        }
+      }
+    },
     "Transfer": {
       "extractionState": "manual",
       "localizations": {
@@ -1475,6 +2179,23 @@
         }
       }
     },
+    "Varlık başına hedef": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target per asset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık başına hedef"
+          }
+        }
+      }
+    },
     "Varlık ekle": {
       "extractionState": "manual",
       "localizations": {
@@ -1488,6 +2209,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varlık ekle"
+          }
+        }
+      }
+    },
+    "Varlıklar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlıklar"
           }
         }
       }
@@ -1594,6 +2332,23 @@
         }
       }
     },
+    "Yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yok"
+          }
+        }
+      }
+    },
     "Yıllık karşılaştırma": {
       "extractionState": "manual",
       "localizations": {
@@ -1607,6 +2362,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yıllık karşılaştırma"
+          }
+        }
+      }
+    },
+    "kur bilgisi yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no exchange rate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kur bilgisi yok"
+          }
+        }
+      }
+    },
+    "kur bilgisi yok · %@ dolar olarak": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no exchange rate · %@ in dollars"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kur bilgisi yok · %@ dolar olarak"
           }
         }
       }

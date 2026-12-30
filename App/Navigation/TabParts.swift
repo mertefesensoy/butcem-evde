@@ -61,6 +61,25 @@ struct EmptyPage: View {
     }
 }
 
+/// What every record row offers besides a tap: a swipe deletes at once and the undo bar brings it back
+/// (FR-STO-004); a long press and VoiceOver offer both.
+struct DeleteAndEdit: ViewModifier {
+    let edit: @MainActor () -> Void
+    let delete: @MainActor () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .swipeActions(edge: .trailing) {
+                Button("Sil", systemImage: "trash", role: .destructive) { delete() }
+            }
+            .contextMenu {
+                Button("Düzenle", systemImage: "pencil") { edit() }
+                Button("Sil", systemImage: "trash", role: .destructive) { delete() }
+            }
+            .accessibilityAction(named: Text("Düzenle")) { edit() }
+    }
+}
+
 extension View {
     /// "Ayarlar" leading, and a plus trailing that says what it adds.
     func tabToolbar(add title: LocalizedStringKey, action: @escaping @MainActor () -> Void) -> some View {

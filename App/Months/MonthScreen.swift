@@ -111,16 +111,8 @@ private struct RecordRow: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .swipeActions(edge: .trailing) {
-            Button("Sil", systemImage: "trash", role: .destructive, action: delete)
-        }
-        .contextMenu {
-            Button("Düzenle", systemImage: "pencil", action: edit)
-            Button("Sil", systemImage: "trash", role: .destructive, action: delete)
-        }
-        .accessibilityAction(named: Text("Düzenle")) { edit() }
+        .modifier(DeleteAndEdit(edit: edit) { model.deleteTransaction(record.id) })
     }
 
     private func edit() { openForm(.editRecord(id: record.id)) }
-    private func delete() { model.deleteTransaction(record.id) }
 }
