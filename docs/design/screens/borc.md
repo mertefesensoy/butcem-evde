@@ -44,7 +44,7 @@ A `GaugeRow`: a bowl, the plan's name, a note, and what is left. Largest remaini
 Bowl on top (it grows to at most 88 pt), then name, note, amount in one column. Bars keep the full width.
 
 ## VoiceOver
-"Telefon taksiti, 4 / 9 ödendi, ayda 2.400,00 lira, 12.000,00 lira" (`spokenNote`). The bowl is hidden, because the row says its number. A month: "Ocak 2027, 4.250,00 lira".
+"Telefon taksiti, 9 taksitin 4 tanesi ödendi, ayda 2.400,00 lira, 12.000,00 lira" (`spokenNote`). The bowl is hidden, because the row says its number. A month: "Ocak 2027, 4.250,00 lira".
 
 ## Not here
 No interest or early payment sums (the app doesn't know the rate), no red total, no "you're nearly there", no "pay" button, no countdown.

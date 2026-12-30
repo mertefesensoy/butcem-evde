@@ -99,7 +99,7 @@ private struct PlanRow: View {
             GaugeRow(Text(verbatim: status.debt.name),
                      status.isFinished ? String(localized: "Bitti") : format.price(status.remainingAmount, in: .lira),
                      note: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(monthly.unbroken)"),
-                     spokenNote: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(monthly.spoken)")) {
+                     spokenNote: Text("\(status.debt.count) taksitin \(status.paid) tanesi ödendi, ayda \(monthly.spoken)")) {
                 Bowl(level: status.level.fraction)
             }
             .modifier(DeleteAndEdit(edit: edit) { model.deleteDebt(status.id) })

@@ -12,5 +12,6 @@
   "Sonraki ödeme": {},
   "Son ödeme": {},
   "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.": {},
-  "Bitti": {}
+  "Bitti": {},
+  "%lld taksitin %lld tanesi ödendi, ayda %@": {}
 }
