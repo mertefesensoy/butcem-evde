@@ -11,11 +11,15 @@ struct AddMoneySheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 48
+    /// Room for the bar, the amount and three lines of explanation. What doesn't fit scrolls.
+    @ScaledMetric(relativeTo: .body) private var height: CGFloat = 300
     /// The keypad follows the phone's region, not the app's language.
     @State private var amount = NumberField(input: NumberInput(locale: .current))
     /// What was wrong when "Ekle" was tapped. Gone when the text changes.
     @State private var problem: NumberInput.Problem?
     @State private var writeProblem: StorageProblem?
+    /// Saved, and closing: a second tap on "Ekle" must not add the money again.
+    @State private var isDone = false
     @FocusState private var isTyping: Bool
 
     var body: some View {
@@ -47,8 +51,9 @@ struct AddMoneySheet: View {
                 }
             }
         }
-        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium])
-        .onAppear { isTyping = true }
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(height)])
+        // A sheet that isn't full height is glass on iOS 26, and the lake under it made the grey text unreadable.
+        .presentationBackground(Color(.systemGroupedBackground))
     }
 
     private var field: some View {
@@ -60,6 +65,8 @@ struct AddMoneySheet: View {
                     .minimumScaleFactor(0.5)
                     .keyboardType(.decimalPad)
                     .focused($isTyping)
+                    // Here and not on the sheet: that appears before this row exists, and the wish is lost.
+                    .task { isTyping = true }
                     .accessibilityValue([amount.text, understood ?? ""].filter { !$0.isEmpty }.joined(separator: ", ").spoken)
                 Text(verbatim: Currency.lira.rawValue)
                     .quiet()
@@ -107,9 +114,11 @@ struct AddMoneySheet: View {
     }
 
     private func add() {
+        if isDone { return }
         do {
             let value = try amount.required()
             if save(value) {
+                isDone = true
                 dismiss()
             } else {
                 // The alert over the tabs can't open while this sheet is up, so it is shown here.

@@ -58,19 +58,19 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 `ContentUnavailableView`, on the normal background: symbol `flag`, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
 
 ## Adding money
-"Para ekle" opens a sheet (`.medium`, `.large` at accessibility sizes): title "Para ekle", one amount field with the keypad up and the value it understood, "Vazgeç" and "Ekle". Footer: "Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", one amount field with the keypad up and the value it understood, "Vazgeç" and "Ekle". Footer: "Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
 It is saved first. Then the sheet closes, and when it is gone the moment starts: the old level and numbers stay until the drop lands at 380 ms.
 
 ### Where the drop falls
-At 72% of the width, beside the percentage, not over it. The mark's 100 grid is 240 pt here. Everything that moves is `derin`. Reduce Motion: old and new scene crossfade in 250 ms, with the sound and haptic at its start.
+At 72% of the width, beside the percentage, not over it. The mark's 100 grid is 240 pt here, 2.4 pt a step; with little air above the water it is smaller, so that the bead at its highest isn't cut off: a step is at most the air above the new level ÷ 54.6. Everything that moves is `derin`. Reduce Motion: old and new scene crossfade in 250 ms, with the sound and haptic at its start.
 
-**What plays it: "Para ekle" on the main goal, and on a further goal (in its bowl, 100 grid = the bowl's diameter).** A new record, a purchase or an edit doesn't, even of the kind Yatırım: none of them raises water the person is looking at. The level then moves in 400 ms without a bounce, drop or sound.
+**What plays it: "Para ekle" on the main goal, and on a further goal (in its bowl, 100 grid = the bowl's diameter, or less by the same rule).** A new record, a purchase or an edit doesn't, even of the kind Yatırım: none of them raises water the person is looking at. The level then moves in 400 ms without a bounce, drop or sound.
 
 ## Ayrıntılar, a pushed list
 
 1. **"Örnek araç"** as header: Fiyatı 900.000 TL · Elindeki katkı 350.000 TL · Hedef hesabı 45.300 TL · Kalan 504.700 TL · "Hedefi düzenle".
 2. **"Ne kadar sürer?":** Aylık birikim **12.000 TL**, a `Slider` over `SavingTrial` (100 to 30.000 TL in steps of 100), then **3 yıl 7 ay** in `.figureSmall` and "2030 Temmuz'da olur". Moving it only tries; nothing is saved. Without a saved amount it starts at what would take three years. Footer: "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır." Hidden at 100%.
-3. **"Hedef hesabı":** Kâr / zarar **+3.300 TL (%7,9)** · Örnek Hisse C, "300 × 151,00 TL", 45.300 TL (opens the asset form; swipe deletes) · "Varlık ekle". Empty: only the button, footer "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir."
+3. **"Hedef hesabı":** Kâr / zarar **+3.300 TL (+%7,9)** · Örnek Hisse C, "300 × 151,00 TL", 45.300 TL (opens the asset form; swipe deletes) · "Varlık ekle". Empty: only the button, footer "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir."
 4. **"Diğer hedefler":** a `GaugeRow` each: bowl, "Örnek tatil", "21.000 / 60.000 TL" and **%35,0**, and with a monthly saving "2028 Ocak'ta olur". A tap edits, a 44 pt `plus.circle` adds money, a swipe deletes with [undo](states.md#undo). Last row "Hedef ekle".
 
 ## VoiceOver

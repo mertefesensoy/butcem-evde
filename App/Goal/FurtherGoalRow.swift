@@ -13,13 +13,12 @@ struct FurtherGoalRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let old = player.old(for: now.id), start = old == nil ? nil : player.start
+        let old = player.old(for: now.id)
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.small))
             : AnyLayout(HStackLayout(spacing: Space.medium))
-        TimelineView(.animation(paused: start == nil)) { clock in
-            let time = start.map { clock.date.timeIntervalSince($0) }
-            let picture = GoalPicture(now: now, old: old, time: time, fades: reduceMotion)
+        TimelineView(.animation(paused: !player.isMoving(for: now.id))) { clock in
+            let picture = GoalPicture(now: now, old: old, time: player.time(at: clock.date), fades: reduceMotion)
             layout {
                 Button { openForm(.goal(id: now.id)) } label: {
                     row(picture.shown, drop: picture.drop)
@@ -65,7 +64,8 @@ struct FurtherGoalRow: View {
     }
 }
 
-/// A bowl that a drop can fall into. The mark's grid of 100 is the bowl's width.
+/// A bowl that a drop can fall into. The mark's grid of 100 is the bowl's width, or less when the bowl is so
+/// full that the bead would hit its edge.
 struct DropBowl: View {
     let level: Double
     let drop: Moment.Frame?
@@ -99,8 +99,10 @@ private struct BowlSplash: Shape {
     let drop: Moment.Frame
 
     func path(in rect: CGRect) -> Path {
-        let unit = rect.width / 100, ring = rect.width * Brand.bowlRing
-        let depth = (rect.height - 2 * ring) * CGFloat(1 - drop.level)
+        let ring = rect.width * Brand.bowlRing, inside = rect.height - 2 * ring
+        let depth = inside * CGFloat(1 - drop.level)
+        let unit = Brand.unit(rect.width / 100, air: inside * CGFloat(1 - drop.rest))
+        guard unit > 0 else { return Path() }
         let water = CGPoint(x: rect.midX, y: rect.minY + ring + depth)
         var path = drop.column > 0 ? Brand.column(height: CGFloat(drop.column), at: water, unit: unit) : Path()
         let bead: Path

@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'App');
 /** Milliseconds after the tap, from docs/design/screens/hedef.md. */
-const MOMENT = [0, 190, 380, 560, 900, 980];
+const MOMENT = [0, 190, 380, 560, 730, 900, 980];
 const GALLERY = 'araclar';
 const OPTION = { AppTab: '-tab', AppSheet: '-sheet' };
 
