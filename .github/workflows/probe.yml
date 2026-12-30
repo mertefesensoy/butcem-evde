@@ -1,0 +1,67 @@
+# Throwaway: does the demo, and does our generated project, build with Xcode 26.6 on macos-26?
+# The results are labelled with that SDK. They don't replace the iOS 27 build.
+name: macos-26 probe
+on:
+  push:
+    branches: ['probe/**']
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: sw_vers; xcodebuild -version; swift --version 2>&1 | head -1; xcodebuild -showsdks | grep -i iphone; xcrun simctl list devices available | grep -E 'iOS|iPhone'
+      - name: Demo build
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project demo/ios/ButceYatirim.xcodeproj -scheme ButceYatirim \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee demo-build.log | { grep -E "error:|warning:|\*\* " || true; } | sort | uniq -c
+      - name: Demo pictures
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e" || bash scripts/ci/simulator.sh "iPhone 17")
+          echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+          bash scripts/ci/pictures.sh "$SIM" build/Build/Products/Debug-iphonesimulator/ButceYatirim.app before iphone-ios26 \
+            "ozet=-ornek 1 -sekme 0" "aylar=-ornek 1 -sekme 1" "yatirim=-ornek 1 -sekme 2" "hedef=-ornek 1 -sekme 3" "borc=-ornek 1 -sekme 4"
+          uptime
+      - name: Demo tests
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project demo/ios/ButceYatirim.xcodeproj -scheme ButceYatirim -destination "id=$SIM" \
+            -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO 2>&1 | tee demo-test.log | grep -E "error:|Test Case|Executed|\*\* "
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: demo-ios26, path: "demo-*.log\nbefore", retention-days: 30 }
+  skeleton:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
+            -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log | { grep -E "error:|warning:|\*\* " || true; } | sort | uniq -c
+      - name: Texts
+        if: ${{ !cancelled() }}
+        run: node scripts/strings/build.mjs --used build/Build/Intermediates.noindex/Sip.build
+      - name: Tests
+        shell: bash
+        run: |
+          set -o pipefail
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e" || bash scripts/ci/simulator.sh "iPhone 17")
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+          xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" -derivedDataPath build ARCHS=arm64 \
+            2>&1 | tee test.log | grep -E "error:|Test Case|✔|✘|Executed|Test run|\*\* "
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: skeleton-ios26, path: "build.log\ntest.log", retention-days: 7 }
