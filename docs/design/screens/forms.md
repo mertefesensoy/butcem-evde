@@ -17,7 +17,7 @@ related: [DESIGN-RULES, SRS]
 - A sheet with its own `NavigationStack` and `Form`, inline title, "Vazgeç" leading and "Kaydet" trailing (`.confirmationAction`). Look at "Kaydet" in the dark picture: its text must not be white on light göl.
 - **"Kaydet" is always enabled.** If something is wrong, nothing is saved, the first wrong field gets the focus, its message appears under it in `kotu` with `exclamationmark.circle`, and VoiceOver hears it. No alert for a typing mistake. The message goes when the field changes.
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
-- With changes, a swipe down asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et".
+- With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
 - An existing record has "Sil" as its last row, red. It deletes at once and the undo bar appears behind the closing sheet: no question, because it can be undone.
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`.
 
@@ -53,7 +53,8 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 4. **Tarih:** compact `DatePicker`, today; from a past month in Aylar, that month's first day.
 5. **Açıklama:** one line, prompt "İsteğe bağlı".
 
-**Taps after the digits:** chip, Kaydet: 2. Another kind: 3. From the full list: "Tüm kategoriler", the category, Kaydet: 3.
+**Taps after the digits:** chip, Kaydet: 2. Another kind: 3. From the full list: "Tüm kategoriler", the category, Kaydet: 3. A kind with only one built-in category (Yatırım satışı, Devir) has it chosen already.
+**More than three:** another kind and the full list, 4. Diğer with another type than Transfer, 4. Another kind at the largest text, where the menu is a tap of its own, 4.
 
 - **"Tüm kategoriler"** pushes a list: "Yeni kategori" as a text field on top, then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
 - **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
@@ -83,7 +84,7 @@ Title "Alım ekle", the asset's name as the section's header. Alınan adet · Al
 ## Hedef
 "Birikim hedefi": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal has the same fields, with "Biriken (TL)" instead of "Elindeki katkı (TL)" and the footer "Aylık birikim isteğe bağlıdır."
 
-The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back.
+The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back. MoneyCore's `Deletion` covers further goals only, so keep the old `Goal` and undo with `ledger.put(oldGoal)`.
 
 ## Varlık başına hedef
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
