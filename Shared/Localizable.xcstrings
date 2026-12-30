@@ -1013,6 +1013,17 @@
         }
       }
     },
+    "Bu sayı çok büyük. Kaç lira?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayı çok büyük. Kaç lira?"
+          }
+        }
+      }
+    },
     "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir.": {
       "extractionState": "manual",
       "localizations": {

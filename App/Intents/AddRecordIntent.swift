@@ -1,5 +1,6 @@
 import AppIntents
 import MoneyCore
+import SwiftUI
 
 /// Adds a record from Shortcuts or Siri without opening the app (FR-INT-001).
 ///
@@ -35,13 +36,20 @@ struct AddRecordIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        // The shortest text of the number is what the person said: 0.1 stays 0.1.
-        guard case .success(let exact) = NumberInput(separator: ".").read(String(amount)), exact > 0 else {
-            throw $amount.needsValueError("Tutar sıfırdan büyük olmalı. Kaç lira?")
+        guard let exact = Self.exact(amount) else {
+            throw amount >= 1 ? $amount.needsValueError("Bu sayı çok büyük. Kaç lira?")
+                : $amount.needsValueError("Tutar sıfırdan büyük olmalı. Kaç lira?")
         }
         let record = try model.addRecord(exact, category: category, kind: kind.stored)
         let written = NumberFormat(language: model.language).price(record.amount, in: .lira)
         return .result(dialog: "\(record.category.label), \(written) eklendi.")
+    }
+
+    /// What the person said, or nil when that can't be an amount. The shortest text of the number is what they
+    /// said: 0.1 stays 0.1. From 10^16 on that text has an exponent, which no form accepts either.
+    static func exact(_ amount: Double) -> Decimal? {
+        guard case .success(let exact) = NumberInput(separator: ".").read(String(amount)), exact > 0 else { return nil }
+        return exact
     }
 }
 
@@ -135,5 +143,20 @@ struct SipShortcuts: AppShortcutsProvider {
             "\(.applicationName) ile kayıt ekle",
             "\(.applicationName) ile \(\.$category) ekle",
         ], shortTitle: "Kayıt ekle", systemImageName: "plus")
+    }
+}
+
+extension View {
+    /// iOS learns the categories of "… ile Market ekle" only when the app says so: at launch, and when they change.
+    func tellsSiriTheCategories(_ model: AppModel) -> some View { modifier(TellsSiriTheCategories(model: model)) }
+}
+
+private struct TellsSiriTheCategories: ViewModifier {
+    let model: AppModel
+
+    func body(content: Content) -> some View {
+        content.task(id: TransactionKind.counted.map { model.ledger.suggestedCategories(for: $0) }) {
+            SipShortcuts.updateAppShortcutParameters()
+        }
     }
 }

@@ -22,7 +22,7 @@ Kimseyle. Uygulama internete bağlanmaz. Hesap, reklam, analiz ya da izleme yokt
 Yalnızca sen istersen bir şey dışarı çıkar:
 
 - **Yedek al** dediğinde bir dosya oluşur ve seçtiğin yere gider. Bu dosya şifreli değildir.
-- **Siri ya da Kestirmeler** ile kayıt eklersen, söylediğini Apple kendi gizlilik kurallarıyla işler.
+- **Siri ya da Kestirmeler** ile kayıt eklersen, söylediğini Apple kendi gizlilik kurallarıyla işler. Siri kategorileri tanısın diye uygulama kategori adlarını iPhone'una bildirir; tutarları bildirmez.
 
 ## İzinler
 
