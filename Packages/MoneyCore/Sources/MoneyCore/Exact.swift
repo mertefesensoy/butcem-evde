@@ -97,15 +97,16 @@ extension Decimal {
         return result.isNaN ? nil : result
     }
 
-    /// A stored average or share: at least 10 places and at least 15 significant digits, so a repeating
-    /// decimal doesn't fill a form field with 38 digits.
+    /// A stored average or share, rounded to 15 significant digits but never to fewer than 2 places. That
+    /// keeps a repeating decimal from filling a form field, and 15 digits come back unchanged from the web
+    /// version, which holds every number as a `Double`.
     var tidied: Decimal {
         guard self != 0 else { return 0 }
         let text = magnitude.exactText
         let wholeDigits = text.prefix { $0 != "." }.count
         let leadingZeros = magnitude < 1 ? text.dropFirst(2).prefix { $0 == "0" }.count : 0
         let places = magnitude < 1 ? leadingZeros + 15 : 15 - wholeDigits
-        return rounded(max(10, places))
+        return rounded(max(2, places))
     }
 
     /// For drawing only: a level, an angle, a chart.
