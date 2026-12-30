@@ -31,6 +31,9 @@ Numbers are handed out in tens, so parallel work never collides: 0001 ground, 00
 | [0022](0022-text-on-the-lake.md) | Text on a lake stays where it is and changes colour at the waterline | proposed |
 | [0023](0023-delete-without-asking.md) | Deleting a record doesn't ask, it can be undone | proposed |
 | [0030](0030-the-drip.md) | The drip starts softer than the sketch, and is on by default | proposed |
+| [0040](0040-pictures-wait-for-the-app.md) | The app says which screen is up, and the pictures wait for it | proposed |
+| [0041](0041-pictures-on-ios-26.md) | Pictures on iOS 26, tests on iOS 27 | proposed |
+| [0080](0080-a-phone-without-a-passcode-opens.md) | When the phone loses its passcode, the locked app opens | proposed |
 | [0090](0090-what-a-locked-phone-shows.md) | A locked phone hides widget amounts as far as iOS lets one extension do it | proposed |
 | [0100](0100-siri-uses-the-apps-model.md) | Siri and Shortcuts add records through the app's own model | proposed |
 | [0101](0101-reminders-without-names.md) | One reminder for each day with instalments, without amounts or names | proposed |

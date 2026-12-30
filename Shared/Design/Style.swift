@@ -55,31 +55,57 @@ struct AmountRow: View {
     }
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
-        layout {
-            HStack(alignment: .firstTextBaseline, spacing: Space.small) {
-                if let dot {
-                    Circle().fill(dot).frame(width: dotSize, height: dotSize).accessibilityHidden(true)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    name
-                    if let note {
-                        note.quiet().font(.subheadline).accessibilityLabel(spokenNote ?? note)
+        Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Space.tight) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        title
+                        noteLine
                     }
+                    figure
+                }
+            } else {
+                // The note has the whole width, under the amount as well.
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .firstTextBaseline, spacing: Space.medium) {
+                        title.frame(maxWidth: .infinity, alignment: .leading)
+                        // Laid out first: it may shrink, so it would otherwise shrink before the name wraps.
+                        figure.layoutPriority(1)
+                    }
+                    noteLine
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Text(amount)
-                .fontWeight(.semibold)
-                .monospacedDigit()
-                .foregroundStyle(tone)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .accessibilityLabel(amount.spoken)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
+    }
+
+    private var title: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+            if let dot {
+                Circle().fill(dot).frame(width: dotSize, height: dotSize).accessibilityHidden(true)
+            }
+            name
+        }
+    }
+
+    @ViewBuilder private var noteLine: some View {
+        if let note {
+            note.quiet()
+                .font(.subheadline)
+                .padding(.leading, dot == nil ? 0 : dotSize + Space.small)
+                .accessibilityLabel(spokenNote ?? note)
+        }
+    }
+
+    private var figure: some View {
+        Text(amount)
+            .fontWeight(.semibold)
+            .monospacedDigit()
+            .foregroundStyle(tone)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .accessibilityLabel(amount.spoken)
     }
 }
 
