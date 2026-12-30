@@ -29,6 +29,9 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 08:04 | All branches joined on `agent/join`: lists, goal, forms, widgets, Siri, reminders, core, brand. One run replaces five that were waiting for a machine | [First joined run](https://github.com/mertefesensoy/sip/actions/runs/52684264632) waiting | |
 | 08:07 | **The owner's three decisions:** the app is called "Bütçem Evde", its icon is the lake in a frame with a ₺ wallet, and it is in Turkish only | One agent, branch `agent/butcem-evde` | Merge it, then the reviews |
 | 08:07 | The core is finished: 117 tests, eleven guards broken on purpose, ten caught at once and the eleventh after a new test | [Linux run](https://github.com/mertefesensoy/sip/actions/runs/52683924226) green | An attack round by somebody else |
+| 08:10 | First real pictures of Özet, Aylar, the month page, Yatırım and Borç, [run](https://github.com/mertefesensoy/sip/actions/runs/52682546320). Looked at all of them: the golden numbers are right; figures beside bars had shrunk to half and the sample notice filled the first screen at the largest text size. Both fixed | Pictures of the other screens |
+| 08:16 | The whole app compiled for the first time with goal, forms, settings, restore, lock, undo, widgets, Siri and reminders: no errors, no warnings, [run](https://github.com/mertefesensoy/sip/actions/runs/52685113299). `MoneyCore`'s tests ran on a Mac for the first time in the same run | App tests, UI tests, pictures on iOS 26 |
+| 08:21 | The CSV table for a spreadsheet (Stretch, core only) is green on Linux and waits on `agent/stretch` until every Must is reviewed | Merge the new name and icon |
 
 ## Deviations
 
