@@ -45,6 +45,7 @@ An agent that didn't build it scores critique and audit at 16 of 20 or higher, t
 <!-- backlinks:start -->
 - [Contributing](../../CONTRIBUTING.md)
 - [Documentation map](../README.md)
+- [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 - [Requirements traceability (generated)](TRACEABILITY.md)
 <!-- backlinks:end -->
