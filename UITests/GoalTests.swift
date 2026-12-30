@@ -103,6 +103,20 @@ final class GoalTests: XCTestCase {
         XCTAssertFalse(app.textFields.firstMatch.waitForExistence(timeout: 3), "the button under the drop opened its sheet")
     }
 
+    /// The list hands taps to its ordinary rows in its own way, so they need a test besides the plus button.
+    // covers: FR-LAK-004
+    @MainActor
+    func testATapOnAnOrdinaryRowDuringTheMomentOnlyFinishesIt() {
+        let app = open(details, "-moment", "190")
+        let edit = app.buttons["Hedefi düzenle"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 30))
+        edit.tap()
+        XCTAssertFalse(app.textFields.firstMatch.waitForExistence(timeout: 3), "the row opened its form")
+        let filled = element(app, saying: "%40,0")
+        for _ in 0..<6 where !filled.exists { app.swipeUp() }
+        XCTAssertTrue(filled.exists, "the tap didn't finish the moment")
+    }
+
     /// The lake's height is its scale, so the bar "Örnek tatil silindi" must not change it.
     // covers: FR-LAK-001, FR-STO-004
     @MainActor
@@ -186,8 +200,14 @@ final class GoalTests: XCTestCase {
     @MainActor
     func testPicturesOfTheMarkInLittleAir() {
         keep(open(lake, "-moment", "560", "-filled", "95"), "moment-lake-95")
-        for (filled, name) in [("0", "moment-bowl-40"), ("95", "moment-bowl-95")] {
-            let app = open(details, "-moment", "560", "-filled", filled)
+        // In a full bowl only the fall is seen: across the ring, into the water.
+        defer { XCUIDevice.shared.appearance = .light }
+        for (time, filled, name) in [
+            ("560", "0", "moment-bowl-40"), ("300", "85", "moment-bowl-85"), ("250", "100", "moment-bowl-100"),
+            ("250", "100", "moment-bowl-100-dark"),
+        ] {
+            XCUIDevice.shared.appearance = name.hasSuffix("dark") ? .dark : .light
+            let app = open(details, "-moment", time, "-filled", filled)
             let add = app.buttons["Örnek tatil: para ekle"]
             for _ in 0..<6 where !(add.exists && add.isHittable) { app.swipeUp() }
             keep(app, name)

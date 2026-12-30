@@ -10,7 +10,7 @@
 | His rules in `MoneyCore`, with every golden number unchanged | Swift 6.4 on Linux, [run](https://github.com/mertefesensoy/sip/actions/runs/52678660187) |
 | The six defects, each proven against his untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
 | Brand drawings, icon, wordmark, bowl and sound from one script, 110 colour pairs above the contrast limits | Checks in CI |
-| The screens | *open* |
+| The screens | *open: tests*. Reviewers who built none of it gave every screen at least 16 of 20 in critique and in audit ([reviews](docs/reviews/2026-12-30-reviews.md)). They were AI agents, and nobody has scored the latest changes |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
@@ -20,7 +20,7 @@
 
 The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/0120-name-butcem-evde.md)), the icon with the wallet ([ADR-0121](docs/architecture/adr/0121-lake-and-wallet-icon.md)) and Turkish only ([ADR-0122](docs/architecture/adr/0122-turkish-only.md)). [What changed](docs/implementations/2026-12-30-butcem-evde.md), and what of the old name remains and why.
 
-**The name under the icon:** "Bütçem Evde" fits on a 390 pt iPhone, light and dark. *Open: the picture on the iPhone SE.* At 29 pixels the ₺ in the icon is only a dark knot, but iPhones draw that size with 58 or 87 pixels, where it can be read ([sizes](docs/pictures/icon-small-sizes.png)).
+**The name under the icon:** "Bütçem Evde" fits on the iPhone SE, the smallest one, and on a 390 pt iPhone, light and dark ([picture](docs/pictures/after/home-screen-se.png)). So it needs no shorter label. At 29 pixels the ₺ in the icon is only a dark knot, but iPhones draw that size with 58 or 87 pixels, where it can be read ([sizes](docs/pictures/icon-small-sizes.png)).
 
 ## Waiting for your decision
 
@@ -36,12 +36,25 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
 | Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview is the protection | Keep |
 | One purchase without a rate makes that asset's whole lira cost unknown ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)) | Keep: a part of a cost would look like the whole |
+| A new debt starts today, and by his rule today counts as paid, so it begins with one instalment paid | Start new debts one month later. I left it as it is |
 | Two of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date. "250b" on the chart is short for "250 bin" | Ask him about "Son taksit" and "250 bin" |
+| Portrait only, as in the demo ([ADR-0024](docs/architecture/adr/0024-portrait-only.md)) | Keep for 1.0 |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
+
+## Not done
+
+| | Why |
+|---|---|
+| CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
+| Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
+| iPad layout (Stretch) | Not started |
+| Small repairs in the forms, such as cut titles at the largest text | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why); mostly written on `agent/forms`, never compiled |
+| Undo after "Para ekle" | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
+| Speed with thousands of records | Never measured |
 
 ## Not verified
 
-Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
+Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. On your iPhone: hold a finger on the Home Screen, "Edit", "Customize". iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
 
 **Ten minutes with your iPhone** (run it from Xcode, choose the sample data in Settings first):
 
@@ -71,7 +84,8 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **Three hours were lost.** The whole session stood still from 03:56 to 07:08. I don't know why; the computer's log shows no sleep.
 - **Two files of yours were overwritten.** At 07:20 an agent's test wrote over `a.exe` (26 December) and `o` (23 December) in your Windows temp folder. The names look like compiler leftovers, but the old contents are gone. I left both files as they are.
 - **I started some work earlier than you said.** While GitHub had no Mac for us, the core, design and brand work began before the demo's build was green. The reason is in the [night log](docs/status/NIGHT-LOG.md#deviations).
-- **The night ran past nine.** The interface tests ran completely for the first time at 09:16, and eight of 17 failed. The [night log](docs/status/NIGHT-LOG.md) has the causes.
+- **The night ran past nine.** The interface tests ran completely for the first time at 09:16, and eight of 17 failed. One cause was a real bug: on iOS 27, text fields had no name for VoiceOver. The [night log](docs/status/NIGHT-LOG.md) has the rest.
+- **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
 - **GitHub's `xcode-27` machines are scarce and slow this week** ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)).
 
 macOS minutes used: *open* (free, because the repository is public).
