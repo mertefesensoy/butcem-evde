@@ -42,9 +42,11 @@ enum Brand {
         return Path(ellipseIn: CGRect(x: point.x - radius, y: point.y - rise * unit - radius, width: 2 * radius, height: 2 * radius))
     }
 
-    /// The two short lines under the water. `spread` 0 to 1 opens them from the middle.
+    /// The two short lines under the water. `spread` 0 to 1 opens them from the middle; at 0 there is nothing.
     static func ripples(spread: CGFloat = 1, at point: CGPoint, unit: CGFloat) -> Path {
-        ripplesAtRest
+        // A line of no length with round ends would still be a dot.
+        guard spread > 0 else { return Path() }
+        return ripplesAtRest
             .applying(CGAffineTransform(a: unit * spread, b: 0, c: 0, d: unit, tx: point.x, ty: point.y))
             .strokedPath(StrokeStyle(lineWidth: 3.2 * unit, lineCap: .round))
     }

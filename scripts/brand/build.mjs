@@ -4,6 +4,7 @@
  *
  *   node scripts/brand/build.mjs          check only; exit 1 if a drawing is out of date
  *   node scripts/brand/build.mjs --write  write what is out of date
+ *   with --measure, also print how far each picture is from the geometry
  *
  * Contract
  *   in : the geometry below, and the colours in the front matter of DESIGN.md.
@@ -212,9 +213,11 @@ enum Brand {
         return Path(ellipseIn: CGRect(x: point.x - radius, y: point.y - rise * unit - radius, width: 2 * radius, height: 2 * radius))
     }
 
-    /// The two short lines under the water. \`spread\` 0 to 1 opens them from the middle.
+    /// The two short lines under the water. \`spread\` 0 to 1 opens them from the middle; at 0 there is nothing.
     static func ripples(spread: CGFloat = 1, at point: CGPoint, unit: CGFloat) -> Path {
-        ripplesAtRest
+        // A line of no length with round ends would still be a dot.
+        guard spread > 0 else { return Path() }
+        return ripplesAtRest
             .applying(CGAffineTransform(a: unit * spread, b: 0, c: 0, d: unit, tx: point.x, ty: point.y))
             .strokedPath(StrokeStyle(lineWidth: ${s(MARK.rippleWidth)} * unit, lineCap: .round))
     }
@@ -348,14 +351,26 @@ const pictures = {
         { path: [...circle(50, 50, BOWL.inside + BOWL.ring), ...circle(50, 50, BOWL.inside, -1)], fill: derin }]],
 };
 /**
- * How many pixels of two pictures, on white, are more than 48 of 255 apart. The kit's pictures were drawn
- * by another program that softens edges differently: 0, 0 and 32 pixels in the icons, up to 503 in the
- * others. Moving a part of the icon by half a pixel (0.05 steps) already gives 38 to 241.
+ * Compares a picture with the one drawn here, on white, by two rules.
+ *   far     pixels more than 48 of 255 apart: a shape has moved. The kit's pictures were drawn by another
+ *           program that softens edges differently: 0, 0 and 32 pixels in the icons, up to 503 in the
+ *           others. Moving a part of the icon by half a pixel (0.05 steps) already gives 38 to 241.
+ *   colour  the largest difference where the drawing is one flat colour, away from every edge. A brand
+ *           colour that changes by a few levels moves no edge, so only this rule sees it.
  */
-const LIMIT = { icon: 36, other: 600 };
+const LIMIT = { icon: 36, other: 600, colour: 2 };
 function difference(a, b) {
-    if (a.width !== b.width || a.height !== b.height) return Infinity;
-    let far = 0;
+    if (a.width !== b.width || a.height !== b.height) return { far: Infinity, colour: Infinity };
+    let far = 0, colour = 0;
+    const row = b.width * 4;
+    const flat = (i) => {
+        const x = (i / 4) % b.width, y = Math.floor(i / row);
+        if (!x || !y || x === b.width - 1 || y === b.height - 1) return false;
+        for (const step of [-row - 4, -row, -row + 4, -4, 4, row - 4, row, row + 4]) {
+            for (let c = 0; c < 4; c++) if (b.pixels[i + step + c] !== b.pixels[i + c]) return false;
+        }
+        return true;
+    };
     for (let i = 0; i < a.pixels.length; i += 4) {
         let worst = Math.abs(a.pixels[i + 3] - b.pixels[i + 3]);
         for (let c = 0; c < 3; c++) {
@@ -363,8 +378,9 @@ function difference(a, b) {
             worst = Math.max(worst, Math.abs(on(a.pixels) - on(b.pixels)));
         }
         if (worst > 48) far++;
+        if (worst > colour && flat(i)) colour = worst;
     }
-    return far;
+    return { far, colour };
 }
 
 // ── Write or check ───────────────────────────────────────────────────────────
@@ -382,8 +398,10 @@ for (const [file, text] of Object.entries(texts)) {
 for (const [name, [width, height, view, shapes]] of Object.entries(pictures)) {
     const file = `brand/png/${name}.png`;
     const drawn = { width, height, pixels: draw(shapes, view, width, height) };
-    const far = exists(file) ? difference(readPNG(read(file)), drawn) : Infinity;
+    const { far, colour } = exists(file) ? difference(readPNG(read(file)), drawn) : { far: Infinity, colour: Infinity };
+    if (process.argv.includes('--measure')) console.log(`  ${file}: ${far} pixels far off, colours within ${colour.toFixed(1)} of 255`);
     if (far > (name.includes('icon') ? LIMIT.icon : LIMIT.other)) stale(file, `differs from the geometry in ${far} pixels`, () => writePNG(drawn));
+    else if (colour > LIMIT.colour) stale(file, `has a colour ${colour.toFixed(0)} of 255 off`, () => writePNG(drawn));
 }
 for (const name of Object.keys(ICONS)) {
     const from = `brand/png/sip-icon-${name}.png`, to = `App/Assets.xcassets/AppIcon.appiconset/${name}.png`;

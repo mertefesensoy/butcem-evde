@@ -66,7 +66,7 @@ Measured from the finished 16-bit samples. "Highest pitch" comes from the time b
 
 `ffmpeg` gives the same peak for the chosen file (−7.0 dB, true peak −7.0 dBFS) and numpy the same shares (40.0% above 800 Hz).
 
-**Picture check.** A pixel is far off when it differs by more than 48 of 255. The kit's icons have 0, 0 and 32 such pixels, all at edges; the limit is 36. Moving a part by half a pixel gives between 38 and 241. The kit's other pictures have rougher edges (up to 503) and a limit of 600.
+**Picture check,** two rules. *Shape:* a pixel is far off when it differs by more than 48 of 255. The kit's icons have 0, 0 and 32 such pixels, all at edges; the limit is 36. Moving a part by half a pixel gives between 38 and 241. The kit's other pictures have rougher edges (up to 503) and a limit of 600. *Colour:* where the drawing is flat, with all eight neighbours the same, no channel may differ by more than 2. The kit is at 0, and at 1 in one picture. The first version had only the shape rule, and a colour could have changed by 48 levels without the icon following.
 
 ## 5. Design Decisions
 
@@ -90,7 +90,7 @@ Measured from the finished 16-bit samples. "Highest pitch" comes from the time b
   - the wrong picture as the dark app icon
   - a 13 by 7 pixel hole in the icon's bead, in both copies
   - the bead moved by 0.05 steps in the geometry
-  - `derin` changed by one step in DESIGN.md
+  - `derin` changed by one level in DESIGN.md (the SVGs and the Swift), and by 10 levels (the pictures too)
   - one byte of `drip.wav` changed
   - the sound 2 dB louder, longer than 0.2 s, without its last fade, or starting at full height
 - [x] The app icon's light, dark and tinted pictures compile without a warning about them, Xcode 27.2, [run 52676676406](https://github.com/mertefesensoy/sip/actions/runs/52676676406). That job failed for another reason, a warning about stripping signed binaries
