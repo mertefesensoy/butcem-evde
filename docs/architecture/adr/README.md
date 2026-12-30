@@ -23,4 +23,5 @@ Numbers are handed out in tens, so parallel work never collides: 0001 ground, 00
 <!-- backlinks:start -->
 - [Contributing](../../../CONTRIBUTING.md)
 - [Documentation map](../../README.md)
+- [Working in parallel](../../process/PARALLEL-WORK.md)
 <!-- backlinks:end -->

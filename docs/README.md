@@ -18,6 +18,7 @@ owner: Mert Efe Şensoy
 | [Roadmap](roadmap/ROADMAP.md) | What comes when |
 | [Test strategy](testing/TEST-STRATEGY.md) · [Traceability](testing/TRACEABILITY.md) | How we know it works |
 | [CI](process/CI.md) | What runs where, and how to read it |
+| [Working in parallel](process/PARALLEL-WORK.md) | How several sessions share the repository |
 | [Night log](status/NIGHT-LOG.md) | What happened on the night of 2026-12-30 |
 | [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md) | How to change it, and what changed |
 
