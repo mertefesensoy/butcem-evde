@@ -41,4 +41,23 @@ final class InvestingTests: XCTestCase {
         phone.tap()
         XCTAssertTrue(text("10 Ocak 2027", in: app).waitForExistence(timeout: 10))
     }
+
+    /// Around the `NavigationStack` the bar's inset didn't reach the list, and the last lines stayed under the bar.
+    // covers: FR-STO-004
+    @MainActor
+    func testTheListScrollsClearOfTheUndoBar() throws {
+        let app = open(tab: "borc")
+        let plan = text("Telefon taksiti", in: app), bar = app.buttons["Geri al"]
+        XCTAssertTrue(plan.waitForExistence(timeout: 30))
+        plan.swipeLeft()
+        app.buttons["Sil"].firstMatch.tap()
+        XCTAssertTrue(bar.waitForExistence(timeout: 5))
+        for _ in 0..<3 { app.swipeUp(velocity: .fast) }
+        let last = text("Bu taksitleri ayrıca gider olarak girme", in: app)
+        XCTAssertTrue(last.waitForExistence(timeout: 2))
+        let end = last.frame.maxY
+        // The bar goes after ten seconds, and a slow machine can need longer than that to get here.
+        try XCTSkipUnless(bar.exists, "too slow: the bar is gone")
+        XCTAssertLessThan(end, bar.frame.minY, "the bar covers the end of the list")
+    }
 }

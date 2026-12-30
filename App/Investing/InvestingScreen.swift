@@ -16,6 +16,7 @@ struct InvestingScreen: View {
                     list
                 }
             }
+            .showsUndoBar()
             .navigationTitle("Yatırım")
             .tabToolbar(add: "Varlık ekle", action: add)
         }

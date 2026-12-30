@@ -18,6 +18,7 @@ struct DebtsScreen: View {
                     list
                 }
             }
+            .showsUndoBar()
             .navigationTitle("Borç")
             .tabToolbar(add: "Borç ekle") { openForm(.newDebt) }
         }

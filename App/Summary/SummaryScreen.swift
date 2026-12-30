@@ -12,6 +12,7 @@ struct SummaryScreen: View {
                 SampleNotice()
                 if model.ledger.isEmpty { start } else { figures }
             }
+            .showsUndoBar()
             .navigationTitle("Özet")
             .tabToolbar(add: "Kayıt ekle") { openForm(.newRecord(.spending)) }
         }

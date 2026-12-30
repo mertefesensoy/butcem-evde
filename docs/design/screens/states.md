@@ -57,7 +57,7 @@ What was tried decides the words, because only somebody who typed something can 
 ## Undo
 After any deletion, on every tab: a bar above the tab bar.
 - "**Market kaydı** **silindi**" and "Geri al". A record is its category and "kaydı"; an asset, a debt or a goal is its name alone, and without a name its kind or "Hedef". Two texts on one line: a long name is cut with "…", "silindi" never.
-- `safeAreaInset(edge: .bottom)`, so the list can still scroll clear of it. Background `secondarySystemGroupedBackground`, corner radius 14, a hairline in `separator`, 16 pt from the sides, at least 50 pt tall. "Geri al" in `gol`, semibold, 44 pt. No glass, no countdown.
+- `safeAreaInset(edge: .bottom)` on each page's own list, so it can still scroll clear of the bar; around the `NavigationStack` the inset doesn't reach the list. Background `secondarySystemGroupedBackground`, corner radius 14, a hairline in `separator`, 16 pt from the sides, at least 50 pt tall. "Geri al" in `gol`, semibold, 44 pt. No glass, no countdown.
 - **Only the bar has a time:** 10 seconds, or until the next change. With VoiceOver or Switch Control on it stays until the next change.
 - **Every deletion since the app opened can be undone,** the last one first, by shaking the phone or with the three-finger swipe (`UndoManager`), also when the bar is gone and after other changes. After "Geri al" the bar offers the deletion before, if its bar would still be there: two wrong swipes take two taps.
 - The list is emptied after a restore, after "Hepsini sil", and when the sample opens or closes. A main goal that was removed can't come back once a new one is typed, because it would overwrite it.

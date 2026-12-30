@@ -6,8 +6,9 @@ extension View {
     /// repaired, and how long the undo bar stays. Once, around the tabs.
     func showsUndoAndSaveProblems() -> some View { modifier(UndoAndSaveProblems()) }
 
-    /// The bar "Market kaydı silindi, Geri al" at the bottom of this screen (FR-STO-004). On each tab's screen, inside
-    /// the `TabView`: around it, the bar would cover the tab bar.
+    /// The bar "Market kaydı silindi, Geri al" at the bottom of this page (FR-STO-004). On the list itself: around the
+    /// `NavigationStack` the inset doesn't reach the list, so its last row stays under the bar, and around the
+    /// `TabView` the bar would cover the tab bar.
     func showsUndoBar() -> some View { modifier(ShowsUndoBar()) }
 }
 

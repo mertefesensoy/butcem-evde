@@ -51,17 +51,12 @@ final class FormsTests: XCTestCase {
     }
 
     @MainActor
-    func testPicturesInTheDarkAndAtTheLargestText() {
-        XCUIDevice.shared.appearance = .dark
-        defer { XCUIDevice.shared.appearance = .light }
+    func testThePageAtTheLargestText() {
         let app = open("yeni-kayit", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
         XCTAssertTrue(app.textFields["Tutar"].waitForExistence(timeout: 60))
         app.textFields["Tutar"].typeText("2400")
-        keepPicture("yeni-kayit-dark-ax5")
-        let normal = open("yeni-kayit")
-        XCTAssertTrue(normal.textFields["Tutar"].waitForExistence(timeout: 60))
-        normal.buttons["Kira"].tap()
-        keepPicture("yeni-kayit-dark")
+        // Dark mode is in the pictures job: a test can't switch it, the app stays light.
+        keepPicture("yeni-kayit-ax5")
     }
 
     /// The last number of a long form, at the largest text: the keyboard must not cover it.

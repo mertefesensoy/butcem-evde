@@ -29,6 +29,7 @@ struct MonthScreen: View {
                 }
             }
         }
+        .showsUndoBar()
         .navigationTitle(Text(verbatim: month.name(in: model.language)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

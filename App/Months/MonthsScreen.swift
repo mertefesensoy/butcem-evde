@@ -20,6 +20,7 @@ struct MonthsScreen: View {
                     list
                 }
             }
+            .showsUndoBar()
             .navigationTitle("Aylar")
             .tabToolbar(add: "Kayıt ekle") { openForm(.newRecord(.spending)) }
             .navigationDestination(for: Month.self) { MonthScreen(month: $0) }
