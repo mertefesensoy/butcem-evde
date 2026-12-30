@@ -33,6 +33,8 @@ struct FurtherGoalRow: View {
                         }
                         .contentShape(Rectangle())
                         .foregroundStyle(Color.primary)
+                        // Inside a button iOS centres the lines of a text on each other.
+                        .multilineTextAlignment(.leading)
                 }
                 Button(action: addMoney) {
                     Label("\(name): para ekle", systemImage: "plus.circle")
