@@ -59,6 +59,8 @@ struct AddMoneySheet: View {
                     .focused($isTyping)
                     // Here and not on the sheet: that appears before this row exists, and the wish is lost.
                     .task { isTyping = true }
+                    // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
+                    .accessibilityLabel(Text("Tutar"))
                     .accessibilityValue([amount.text, understood ?? ""].filter { !$0.isEmpty }.joined(separator: ", ").spoken)
                 Text(verbatim: Currency.lira.rawValue)
                     .quiet()
