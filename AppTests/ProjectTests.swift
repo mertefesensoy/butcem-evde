@@ -7,6 +7,8 @@ import Testing
     #expect(AppGroup.container != nil, "the build carries no app group entitlement, so widgets would have nothing to read")
 }
 
-@Test func theAppIsCalledSip() {
-    #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String == "Şıp")
+@Test func theNameUnderTheIcon() {
+    #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String == "Bütçem Evde")
+    #expect(Bundle.main.localizedInfoDictionary?["CFBundleDisplayName"] as? String == "Bütçem Evde")
+    #expect(Bundle.main.bundleIdentifier == "com.mertefesensoy.butcemevde")
 }

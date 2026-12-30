@@ -44,30 +44,30 @@ A `GaugeRow`: a bowl, the plan's name, a note, and what is left. Largest remaini
 Bowl on top (it grows to at most 88 pt), then name, note, amount in one column. Bars keep the full width.
 
 ## VoiceOver
-"Telefon taksiti, 4 / 9 ödendi, ayda 2.400,00 lira, 12.000,00 lira" (`spokenNote`). The bowl is hidden, because the row says its number. A month: "Ocak 2027, 4.250,00 lira".
+"Telefon taksiti, 9 taksitin 4 tanesi ödendi, ayda 2.400,00 lira, 12.000,00 lira" (`spokenNote`). The bowl is hidden, because the row says its number. A month: "Ocak 2027, 4.250,00 lira".
 
 ## Not here
 No interest or early payment sums (the app doesn't know the rate), no red total, no "you're nearly there", no "pay" button, no countdown.
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Kalan taksitlerin toplamı | The instalments still to pay |
-| Kredi kartı taksitleri | Card instalments |
-| Kalan toplam | Total left |
-| %@ ödemesi | %@ payment |
-| Karta düşecek taksitler | Instalments coming to the card |
-| Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir. | Don't enter these as spending too: they are part of the credit card payment. |
-| Krediler ve diğer borçlar | Loans and other debts |
-| Bitenler | Paid off |
-| %lld / %lld ödendi, ayda %@ | %lld of %lld paid, %@ a month |
-| Kalan taksit | Instalments left |
-| Sonraki ödeme | Next payment |
-| Son ödeme | Last payment |
-| Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır. | Add your card instalments and loans. Each instalment counts as paid once its date comes. |
+| Türkçe |
+|---|
+| Kalan taksitlerin toplamı |
+| Kredi kartı taksitleri |
+| Kalan toplam |
+| %@ ödemesi |
+| Karta düşecek taksitler |
+| Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir. |
+| Krediler ve diğer borçlar |
+| Bitenler |
+| %lld / %lld ödendi, ayda %@ |
+| Kalan taksit |
+| Sonraki ödeme |
+| Son ödeme |
+| Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır. |
 
-"Bitti" on a finished plan is the shared key "Bitti", which is "Done" in English too.
+"Bitti" on a finished plan is the shared key "Bitti".
 
 ## Backlinks
 <!-- backlinks:start -->

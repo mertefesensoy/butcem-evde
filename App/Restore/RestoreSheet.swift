@@ -36,7 +36,7 @@ struct RestoreSheet: View {
                 }
                 if summary.repairs > 0 {
                     Section {
-                        Text("\(summary.repairs) alan okunamadı ve güvenli bir değerle dolduruldu.")
+                        Text("Yedekteki \(summary.repairs) alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et.")
                     } header: {
                         Text("Onarılanlar").quiet()
                     }

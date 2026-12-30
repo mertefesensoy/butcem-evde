@@ -67,7 +67,7 @@ struct PurchaseForm: View {
                         AmountRow(Text("Yeni ort. maliyet"), NumberFormat(language: model.language).price(average, in: currency))
                     }
                 } footer: {
-                    Text("Aylık yatırım tutarına eklemek için ayrıca kayıt gir.").quiet()
+                    Text("Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.").quiet()
                 }
             }
             .formPage("Alım ekle", hasChanges: draft != start, startsAt: .quantity, edit: draft.change)

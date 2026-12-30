@@ -9,7 +9,7 @@ related: [IMPL-2026-12-30-demo-baseline]
 
 # Babam için: uygulamana ne oldu?
 
-Yazdığın bütçe uygulaması artık **Şıp** adında bir iPhone uygulamasına dönüşüyor. Hesap kuralları senin kuralların. Bu sayfa neyin değiştiğini, nedenini ve senin verdiğin adların yeni kodda nerede olduğunu anlatır.
+Yazdığın bütçe uygulaması artık **Bütçem Evde** adında bir iPhone uygulamasına dönüşüyor. Hesap kuralları senin kuralların. Bu sayfa neyin değiştiğini, nedenini ve senin verdiğin adların yeni kodda nerede olduğunu anlatır.
 
 Senin kodun `demo/` klasöründe, tek harfi değişmeden duruyor.
 
@@ -35,7 +35,7 @@ Ekranların bugüne kadar gerçek iPhone araçlarıyla hiç derlenmemişti. Bu g
 | Dolarla alınan varlığın maliyeti bugünkü kurla hesaplanıyordu | Her alımın kuru ayrı saklanıyor | Bugünkü kur kullanılınca kurdan gelen kazanç görünmüyordu. Eski kayıtlarda kur yoksa uygulama tahmin etmiyor, "kur bilgisi yok" diyor |
 | "12.345" yazınca 12345 okunuyordu | Telefonun klavyesindeki ayraca göre okunuyor ve yazarken anlaşılan sayı gösteriliyor | Klavyesinde yalnızca nokta olan birinin 12,345 adet fonu on iki bin olabiliyordu |
 | Para, bilgisayarın yaklaşık sayılarıyla tutuluyordu (`Double`) | Tam ondalık sayılarla tutuluyor (`Decimal`) | Yaklaşık sayılarda küçük farklar birikir: 0,1 ile 0,2 toplanınca tam 0,3 çıkmaz |
-| "Gider", "Hisse" gibi sözcükler hem ekranda hem dosyada aynıydı | Dosyada yine senin sözcüklerin var, ekrandaki yazı ayrı | Uygulama İngilizce de olunca eski yedekler bozulmasın diye |
+| "Gider", "Hisse" gibi sözcükler hem ekranda hem dosyada aynıydı | Dosyada yine senin sözcüklerin var, ekrandaki yazı ayrı | Uygulamaya bir gün başka bir dil eklenirse eski yedekler bozulmasın diye |
 | Yedek yüklenince kayıtlar hemen birleşiyordu | Önce neyin ekleneceği ve değişeceği gösteriliyor | Yanlış dosya seçince ayarların haber vermeden değişiyordu |
 | Dosyanın koruması açıkça seçilmemişti | Dosya, telefon kilitliyken okunamıyor | Kilit ekranı araçları yalnızca küçük, ayrı bir özet dosyasını okuyor |
 

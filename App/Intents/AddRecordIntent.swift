@@ -37,7 +37,7 @@ struct AddRecordIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         // The shortest text of the number is what the person said: 0.1 stays 0.1.
         guard case .success(let exact) = NumberInput(separator: ".").read(String(amount)), exact > 0 else {
-            throw $amount.needsValueError("Sıfırdan büyük bir tutar söyle.")
+            throw $amount.needsValueError("Tutar sıfırdan büyük olmalı. Kaç lira?")
         }
         let record = try model.addRecord(exact, category: category, kind: kind.stored)
         let written = NumberFormat(language: model.language).price(record.amount, in: .lira)
@@ -52,7 +52,7 @@ extension AppModel {
         var localizedStringResource: LocalizedStringResource {
             switch self {
             case .cannotRead: "Kayıtların okunamadı. Uygulamayı aç."
-            case .cannotSave: "Kaydedilemedi. Uygulamayı aç."
+            case .cannotSave: "Kaydedilemedi. Uygulamayı açıp oradan ekle."
             }
         }
     }

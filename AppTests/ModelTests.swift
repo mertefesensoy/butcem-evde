@@ -224,7 +224,7 @@ struct ModelTests {
         phone.files.writeError = nil
         #expect(model.restore(plan))
         #expect(model.ledger.recordCount == 139 && phone.savedLedger == model.ledger)
-        #expect(model.backupFileName == "Şıp yedek 2026-12-29.json")
+        #expect(model.backupFileName == "Bütçem Evde yedek 2026-12-29.json")
         #expect(throws: AppModel.RestoreProblem.notABackup) { try model.restorePlan(from: Data("{}".utf8)) }
         #expect(throws: AppModel.RestoreProblem.unknownVersion) { try model.restorePlan(from: Data(#"{"surum":2}"#.utf8)) }
         #expect(throws: AppModel.RestoreProblem.self) { try model.restorePlan(from: phone.files.folder.appendingPathComponent("yok.json")) }

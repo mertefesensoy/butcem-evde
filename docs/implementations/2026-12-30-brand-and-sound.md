@@ -98,7 +98,7 @@ Measured from the finished 16-bit samples. "Highest pitch" comes from the time b
 - [x] The app icon's light, dark and tinted pictures compile without a warning about them, Xcode 27.2, [run 52676676406](https://github.com/mertefesensoy/sip/actions/runs/52676676406). That job failed for another reason, a warning about stripping signed binaries
 - [ ] The Swift files compile (iOS job)
 - [ ] The bowl looks right in the app and in a tinted and a Lock Screen widget
-- [ ] A layered `AppIcon.icon` is accepted by the build. Not tried yet
+- [ ] A layered `AppIcon.icon` is accepted by the build. Not tried yet. The icon and the wordmark of this record were replaced the same day: [Bütçem Evde](2026-12-30-butcem-evde.md)
 - [ ] Needs an iPhone: the drip can be heard and isn't annoying, the silent switch mutes it, music keeps playing, and it lands with the haptic
 
 ## 7. Related Docs

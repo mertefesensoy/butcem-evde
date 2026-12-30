@@ -96,7 +96,7 @@ struct BackupTests {
         for word in [#""kat":"Maaş""#, #""tur":"Gelir""#, #""s":"Altın""#] { #expect(english.contains(word)) }
     }
 
-    @Test func thePersonSeesTheAppsName() { #expect(Backup.fileName(today: goldenDay) == "Şıp yedek 2026-12-29.json") }
+    @Test func thePersonSeesTheAppsName() { #expect(Backup.fileName(today: goldenDay) == "Bütçem Evde yedek 2026-12-29.json") }
 
     // MARK: Files from the other versions
 

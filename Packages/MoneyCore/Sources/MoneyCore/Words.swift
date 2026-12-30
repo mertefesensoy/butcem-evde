@@ -59,11 +59,19 @@ public struct TransactionCategory: Hashable, Sendable, Identifiable {
     /// English screen and "Kira" on a Turkish one stay one category.
     public init(typed text: String, for kind: TransactionKind, label: (BuiltInCategory) -> String) {
         let typed = text.trimmed
-        if let match = kind.builtInCategories.first(where: { label($0).lowercased() == typed.lowercased() }) {
+        if let match = kind.builtInCategories.first(where: { TransactionCategory.folded(label($0)) == TransactionCategory.folded(typed) }) {
             self.init(match)
         } else {
             self.init(stored: typed)
         }
+    }
+
+    /// Lower case with one kind of i. Plain lower case turns "İ" into an i with a second dot and "I" into "i",
+    /// so "İNTERNET" and "SAĞLIK" would match no Turkish label.
+    private static func folded(_ text: String) -> String {
+        var result = String.UnicodeScalarView()
+        for scalar in text.lowercased().unicodeScalars where scalar != "\u{307}" { result.append(scalar == "ı" ? "i" : scalar) }
+        return String(result)
     }
 
     public static let other = TransactionCategory(.other)

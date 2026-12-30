@@ -13,7 +13,11 @@ extension Decimal {
     ///
     /// Returns nil when the text is anything else, or is 10^18 or more. Digits after the 38th are rounded,
     /// because `Decimal` holds 38.
-    public init?(exact text: some StringProtocol) {
+    public init?(exact text: some StringProtocol) { self.init(exact: text, wholeDigits: Decimal.maxWholeDigits) }
+
+    /// With another limit, for sums and products that the core wrote itself: they may be larger than any
+    /// number that is typed.
+    init?(exact text: some StringProtocol, wholeDigits: Int) {
         var rest = text.utf8[...]
         var negative = false
         if let sign = rest.first, sign == UInt8(ascii: "-") || sign == UInt8(ascii: "+") {
@@ -49,7 +53,7 @@ extension Decimal {
             let size = rest.reduce(0) { min($0 * 10 + Int($1 - 48), 100_000) }
             exponent += down ? -size : size
         }
-        guard digits.count + exponent <= Decimal.maxWholeDigits || digits.isEmpty else { return nil }
+        guard digits.count + exponent <= wholeDigits || digits.isEmpty else { return nil }
 
         // Keep 38 significant digits and 38 places after the point; round the rest half away from zero.
         let cut = max(digits.count - 38, -38 - exponent, 0)
@@ -65,6 +69,8 @@ extension Decimal {
         }
         while digits.last == 0 { digits.removeLast(); exponent += 1 }
         guard !digits.isEmpty else { self = 0; return }
+        // Rounding up may have reached the limit.
+        guard digits.count + exponent <= wholeDigits else { return nil }
 
         let low = digits.suffix(19), high = digits.dropLast(19)
         func whole(_ part: ArraySlice<UInt8>) -> Decimal {

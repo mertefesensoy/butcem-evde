@@ -123,9 +123,9 @@ private struct LockSection: View {
             Text("Kilit").quiet()
         } footer: {
             if let biometry {
-                Text("Açılışta \(biometry) sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
+                Text("Açılışta \(biometry) istenir; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
             } else {
-                Text("Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
+                Text("Açılışta telefonunun parolası istenir. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
             }
         }
         .task { biometry = DeviceOwner.biometryName }
@@ -156,7 +156,7 @@ private struct ReminderSection: View {
     var body: some View {
         @Bindable var device = model.device
         Section {
-            Toggle("Taksit hatırlatmaları", isOn: Binding { model.device.areRemindersOn } set: { change(to: $0) })
+            Toggle("Taksitleri hatırlat", isOn: Binding { model.device.areRemindersOn } set: { change(to: $0) })
             if device.areRemindersOn {
                 Picker("Ne zaman", selection: $device.reminderLead) {
                     ForEach(DeviceSettings.ReminderLead.allCases) { lead in
@@ -226,7 +226,7 @@ private struct BackupSection: View {
             if model.isSample {
                 Text("Örnek açıkken yedek alınmaz ve yüklenmez.").quiet()
             } else {
-                Text("Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır.").quiet()
+                Text("Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır.").quiet()
             }
         }
     }

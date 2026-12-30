@@ -2,7 +2,7 @@ import MoneyCore
 import Testing
 @testable import Sip
 
-/// Covers FR-NTF-001: which days get a reminder. That iOS shows them needs an iPhone.
+/// Which days get a reminder. That iOS shows them needs an iPhone.
 struct ReminderTests {
     private let today = Day(year: 2026, month: 12, day: 29)!
 
@@ -10,6 +10,7 @@ struct ReminderTests {
         ReminderPlan(ledger, today: day, lead: lead, isPastHour: isPastHour)
     }
 
+    // covers: FR-NTF-001
     @Test func oneReminderForEachDay() throws {
         let first = try #require(plan(.sample(today: today), today).reminders.first)
         #expect(first.day == Day(year: 2027, month: 1, day: 10)!)
@@ -18,12 +19,14 @@ struct ReminderTests {
     }
 
     /// An instalment due today counts as paid, but its reminder at ten hasn't come yet.
+    // covers: FR-NTF-001
     @Test func todaysReminderSurvivesAnEarlyStart() {
         let due = Day(year: 2027, month: 1, day: 10)!, ledger = Ledger.sample(today: today)
         #expect(plan(ledger, due, .sameDay).reminders.first?.day == due)
         #expect(plan(ledger, due, .sameDay, isPastHour: true).reminders.first?.day != due)
     }
 
+    // covers: FR-NTF-001
     @Test func iOSKeepsNoMoreThanSixtyFour() {
         var ledger = Ledger()
         for day in 1...28 {
@@ -32,6 +35,7 @@ struct ReminderTests {
         #expect(plan(ledger, today).reminders.count == ReminderPlan.limit)
     }
 
+    // covers: FR-NTF-001
     @Test func nothingLeftMeansNoReminder() {
         #expect(plan(Ledger(), today).reminders.isEmpty)
     }
