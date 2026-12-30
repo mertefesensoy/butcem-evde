@@ -89,8 +89,13 @@ struct RestoreSheet: View {
     }
 
     private func restore() {
+        let hadUnreadableFile = model.loadProblem != nil
         if model.restore(plan) {
             onRestored(summary)
+            dismiss()
+        } else if hadUnreadableFile, model.loadProblem == nil {
+            // The damaged file is aside, but the backup couldn't be written. The page under this sheet is gone
+            // now, and the sheet with it, so the alert over the tabs says why.
             dismiss()
         } else {
             failure = model.takeSaveProblem()
@@ -163,7 +168,8 @@ private struct RestoresBackup: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .fileImporter(isPresented: $isPicking, allowedContentTypes: [.json]) { open($0) }
+            // Plain text too: a file that was sent through another app may have lost its type. What is in it decides.
+            .fileImporter(isPresented: $isPicking, allowedContentTypes: [.json, .plainText]) { open($0) }
             .sheet(item: $opened) { RestoreSheet($0.plan, fileName: $0.fileName, language: model.language, onRestored: onRestored) }
             .alert("Yedek açılamadı", isPresented: Binding { problem != nil } set: { if !$0 { problem = nil } }, presenting: problem) { _ in
                 Button("Tamam", role: .cancel) {}

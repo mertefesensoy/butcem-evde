@@ -7,6 +7,8 @@ final class FormFocus {
     private(set) var problem: FieldProblem?
     /// The field that should take the keyboard. It answers with `take(_:)` as soon as it is on screen.
     private(set) var wanted: FormField?
+    /// The form did its work and is closing. A second tap while it does would write a deleted record back.
+    @ObservationIgnored var isDone = false
 
     init(startsAt field: FormField? = nil) { wanted = field }
 
@@ -96,9 +98,11 @@ private struct FormPage: ViewModifier {
     }
 
     private func save() {
+        if focus.isDone { return }
         do throws(FieldProblem) {
             let change = try edit()
             if model.change(change) {
+                focus.isDone = true
                 onSaved()
                 dismiss()
             } else {
@@ -125,12 +129,19 @@ struct DeleteRow: View {
     let delete: @MainActor (AppModel) -> Bool
     @State private var failure: AppModel.SaveProblem?
     @Environment(AppModel.self) private var model
+    @Environment(FormFocus.self) private var focus
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         Section {
             Button(role: .destructive) {
-                if delete(model) { dismiss() } else { failure = model.takeSaveProblem() }
+                if focus.isDone { return }
+                if delete(model) {
+                    focus.isDone = true
+                    dismiss()
+                } else {
+                    failure = model.takeSaveProblem()
+                }
             } label: {
                 Text(title).foregroundStyle(Palette.kotu).frame(maxWidth: .infinity)
             }
