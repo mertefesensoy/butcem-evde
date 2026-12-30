@@ -67,7 +67,7 @@ public final class LedgerStore {
     public func save(_ ledger: Ledger) throws(StorageProblem) {
         switch state {
         case .notLoaded: throw .other("save before load")
-        case .blocked: break
+        case .blocked(let problem): throw problem
         case .new: try checkStillMissing()
         case .ready(let original?): try keep(original)
         case .ready: break

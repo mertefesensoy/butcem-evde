@@ -28,7 +28,7 @@ public struct Backup: Hashable, Sendable {
     /// How many fields or records were damaged and fell back to a safe value (FR-BAK-004).
     public let repairs: Int
 
-    public static let version = 2
+    public static let version = 1
 
     /// The name a person sees in Files.
     public static func fileName(today: Day) -> String { "Şıp yedek \(today).json" }
@@ -99,7 +99,7 @@ public struct Backup: Hashable, Sendable {
     static func read(_ data: Data, today: Day, isLedgerFile: Bool) throws(BackupProblem) -> Backup {
         guard let document = try? JSONValue(data), let fields = document.object, case .number(let version)? = fields["surum"],
               let version = Decimal(exact: version) else { throw .notABackup }
-        guard version >= 0 else { throw .unknownVersion }
+        guard version == Decimal(Backup.version) else { throw .unknownVersion }
 
         var reader = BackupReader(today: today)
         let transactions = reader.records(fields["tx"]), assets = reader.records(fields["as"])

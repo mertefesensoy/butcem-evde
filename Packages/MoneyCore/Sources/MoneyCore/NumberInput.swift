@@ -46,7 +46,7 @@ public struct NumberInput: Hashable, Sendable {
 
         let others: [Character] = [".", ","].filter { $0 != separator }
         let used = others.filter { cleaned.contains($0) }
-        if used.isEmpty, cleaned.count(where: { $0 == separator }) < 1 {
+        if used.isEmpty, cleaned.count(where: { $0 == separator }) <= 1 {
             guard let plain = number(cleaned, decimal: separator, group: nil) else { return .failure(.notANumber) }
             return checked(plain)
         }
