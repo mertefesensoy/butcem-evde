@@ -2,7 +2,8 @@
 #   checks  documents, texts, contrast, brand, project file (seconds)
 #   core    MoneyCore's tests on Linux (about two minutes)
 #   ios     the app, its widgets and their tests on the iOS SDK: on night, and on an agent's branch when
-#           the last commit's message contains [ios], because machines are scarce
+#           the last commit's message contains [ios], because machines are scarce. An agent's branch also
+#           gets a small set of pictures; the full set is pictures.yml
 # No pull_request trigger: it would run everything twice.
 
 name: CI
@@ -42,6 +43,12 @@ jobs:
       - name: Brand
         if: ${{ !cancelled() && hashFiles('scripts/brand/build.mjs') != '' }}
         run: node scripts/brand/build.mjs
+      - name: Texts in the design briefs
+        if: ${{ !cancelled() && hashFiles('scripts/design/texts.mjs') != '' }}
+        run: node scripts/design/texts.mjs
+      - name: No network
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/check-no-network.mjs
 
   core:
     name: MoneyCore (Linux)
@@ -75,13 +82,13 @@ jobs:
         run: node scripts/strings/build.mjs --write
       # No simulator is running yet: a booted one slows the compiler about tenfold on this image.
       - name: Build
+        id: build
         timeout-minutes: 20
         shell: bash
         run: |
           set -o pipefail
-          # COPY_PHASE_STRIP=NO: Xcode otherwise warns that it can't strip the signed widget extension.
           xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
-            COPY_PHASE_STRIP=NO -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log \
+            -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log \
             | { grep -E "error:|warning:|\*\* " || true; } | sort | uniq -c
       - name: No warnings
         shell: bash
@@ -91,6 +98,17 @@ jobs:
       - name: Every text on screen is in both languages
         if: ${{ !cancelled() }}
         run: node scripts/strings/build.mjs --used build/Build/Intermediates.noindex/Sip.build
+      # About two more minutes, so only on night or when the commit's message contains [release].
+      - name: The release build has no test code and no networking
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && (github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[release]')) }}
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild build -project Sip.xcodeproj -scheme Sip -configuration Release -derivedDataPath build ARCHS=arm64 \
+            -destination "generic/platform=iOS Simulator" 2>&1 | tee build-release.log \
+            | { grep -E "error:|\*\* " || true; } | sort | uniq -c
+          bash scripts/ci/check-release.sh build/Build/Products/Release-iphonesimulator/Sip.app build/Build/Products/Debug-iphonesimulator/Sip.app
       # Saved before the simulator starts, because a hung runner keeps no log.
       - uses: actions/upload-artifact@v7
         if: always()
@@ -98,18 +116,48 @@ jobs:
           name: ios-build
           path: |
             build.log
+            build-release.log
             build/Build/Products/Debug-iphonesimulator/Sip.app
           retention-days: 7
+      - name: Boot the small iPhone
+        id: boot
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+          xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
+      # Before the tests, because the screen's author waits for them. On night pictures.yml takes the full set.
+      - name: Pictures, small iPhone, Turkish
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' && github.ref != 'refs/heads/night' }}
+        timeout-minutes: 25
+        run: bash scripts/ci/screens.sh "$SIM" build/Build/Products/Debug-iphonesimulator/Sip.app pictures small tr light dark light-xxl
+      - name: Contact sheets
+        if: ${{ !cancelled() && hashFiles('pictures/*.png') != '' }}
+        shell: bash
+        run: |
+          python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow
+          /tmp/pillow/bin/python scripts/ci/contact-sheets.py pictures contact-sheets
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && hashFiles('pictures/*.png') != '' }}
+        with:
+          name: pictures
+          path: |
+            pictures
+            contact-sheets
+          retention-days: 14
       - name: Test
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
         timeout-minutes: 25
         shell: bash
         run: |
           set -o pipefail
-          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e")
-          xcrun simctl bootstatus "$SIM" -b | tail -2; uptime
+          # The interface tests get the list of built screens from here (UITests/Screens.swift).
+          export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --built | paste -sd, -)
           xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
             -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
-            | grep -E "error:|Test Case|✔|✘|Executed|Test run|\*\* "
+            | grep -E "error:|Test Case|✔|✘|Executed|Test run|AUDIT|\*\* "
       - uses: actions/upload-artifact@v7
         if: always()
         with:
