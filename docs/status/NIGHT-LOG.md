@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** wave 2 is on `night` except storage, backup and the pictures workflow. Next: the skeleton's tests on iOS, then the screens. About three hours were lost to a pause (03:56 to 07:08).
+**Now:** the whole app is on `agent/join`, not yet on `night`, because its interface tests weren't green in the first full run. The causes are being repaired. About three hours were lost to a pause (03:56 to 07:08).
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -37,6 +37,14 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 08:30 | The app with the new name builds without warnings. The layered icon is accepted by `actool`, but the flat version Xcode makes from it has a bright rim that isn't in the owner's drawing: the three PNGs stay | [Run](https://github.com/mertefesensoy/sip/actions/runs/52687018975), cancelled after its build to free a Mac | |
 | 08:32 | First pictures of all 25 screens on the iPhone 17 Pro Max, light, dark and largest text. Looked at all of them: right figures, nothing cut off. Defects: "Para ekle" is see-through over the lake, date rows break in two, month names print over each other at the largest text, the debt on the lake card shrinks. The one failed picture was a blinking cursor | [Run](https://github.com/mertefesensoy/sip/actions/runs/52685113299) | Fix them; reviews of design, HIG and extreme data |
 | 08:33 | GitHub gave the iPhone SE no Mac within 15 minutes and cancelled its pictures | | It decides the name under the icon, so it comes back with the next joined run |
+| 08:40 | Pictures of all screens on the small iPhone (390 pt), light and largest text, looked at. Nothing overlaps; form titles are cut at the largest text | [Run](https://github.com/mertefesensoy/sip/actions/runs/52685113299), old name; next build stopped by a missing argument in a test ([run](https://github.com/mertefesensoy/sip/actions/runs/52688499632)) | The reviews |
+| 08:42 | Review against Apple's guidelines, by an agent who built none of it: 2 Critical. The privacy manifest didn't name the app's use of `UserDefaults`, and the app has no privacy policy inside it. The motion review's findings are repaired and wait for a second look | | Manifest corrected at 09:14; the policy page is being built |
+| 09:00 | The night was meant to end here and didn't: the screens weren't green | | |
+| 09:16 | **First full run of the interface tests: 9 of 17 pass.** Six of the eight failures have one cause, a real bug: on iOS 27.2 text fields with their own prompt had no name for VoiceOver. Apple's accessibility audit said the same 27 times | [Run](https://github.com/mertefesensoy/sip/actions/runs/52687650605): build without warnings, `MoneyCore` 170 tests on the Mac, app tests 103 of 104 | Name the fields |
+| 09:18 | Design review: every screen 16/20 or higher in both parts, no Critical, 2 High. Attack with extreme data: no Critical, 2 High (debt names break inside a word at the largest ordinary text size; the net worth widget cuts from one million) | | Repair, highest first |
+| 09:21 | The name fits under the icon on a 390 pt iPhone, light and dark. The SE is still open | Picture from the CI agent's run | |
+| 09:22 | The one pull request is open, as a draft: `night` doesn't hold the app yet | [Pull request](https://github.com/mertefesensoy/sip/pull/1) | Merge `agent/join` when its tests are green |
+| 09:25 | Fields named; the findings on Özet, Aylar, Yatırım, Borç and the shared rows repaired | [Run](https://github.com/mertefesensoy/sip/actions/runs/52694518166) waiting | Forms: undo and privacy page. Goal: tab label contrast and widgets |
 
 ## Deviations
 

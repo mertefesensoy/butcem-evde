@@ -80,7 +80,7 @@ struct HoldingRow: View {
         Button("Düzenle", action: edit)
     }
 
-    /// "-180 USD (-%16,7)", in the asset's own currency.
+    /// "-180 USD (-%16,7)", in the asset's own currency, for the note under a gain in lira.
     private var ownGain: String {
         let amount = format.signedAmount(holding.ownGain, in: asset.currency)
         guard let share = holding.ownGainRatio else { return amount }
