@@ -36,7 +36,6 @@ struct TransactionForm: View {
             .listSectionSpacing(.compact)
             .formPage(draft.isNew ? "Yeni kayıt" : "Kaydı düzenle", hasChanges: draft.differs(from: start),
                       startsAt: draft.isNew && !showsAll ? .amount : nil,
-                      onSaved: { if start.isNew { UINotificationFeedbackGenerator().notificationOccurred(.success) } },
                       edit: draft.change)
             .navigationDestination(isPresented: $showsAll) {
                 CategoryPage(kind: draft.kind, own: draft.ownCategories(in: model.ledger), chosen: draft.category) {

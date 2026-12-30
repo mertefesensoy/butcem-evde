@@ -24,7 +24,9 @@ related: [SRS]
 | Widgets | Should | planned |
 | App Intents, instalment reminders | Should | planned |
 | Store pack | Should | planned |
-| CSV export, return after inflation, iPad layout | Stretch | planned |
+| CSV export | Stretch | Core green and the settings row written on `agent/stretch`; waits until every Must is reviewed |
+| Return after inflation | Stretch | Needs a decision: it needs the day of every purchase, and neither old backups nor the asset form have it, so today it would say "unknown" for every asset |
+| iPad layout | Stretch | planned |
 
 ## Later, not planned in detail
 

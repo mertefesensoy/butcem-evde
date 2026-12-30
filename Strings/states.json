@@ -14,7 +14,6 @@
   "Telefon kilitli": {},
   "Kilidi açınca kayıtların görünür.": {},
   "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.": {},
-  "Kayıt silinmedi, olduğu gibi duruyor.": {},
   "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.": {},
   "%@ silindi": {},
   "%@ silindi. Geri alabilirsin.": {},
@@ -25,5 +24,11 @@
   "Tamam": {},
   "Yeniden dene": {},
   "Kayıtların şu anda açılamıyor": {},
-  "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.": {}
+  "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.": {},
+  "Silinemedi": {},
+  "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç.": {},
+  "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.": {},
+  "Yeni dosya açılamadı": {},
+  "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat.": {},
+  "%@ kaydı": {}
 }

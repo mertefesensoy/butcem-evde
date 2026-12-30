@@ -202,7 +202,7 @@ private struct BackupSection: View {
     @State private var isSaving = false
     @State private var isPicking = false
     @State private var done: Done?
-    @State private var failure: String?
+    @State private var hasFailed = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -210,10 +210,10 @@ private struct BackupSection: View {
             Button { save() } label: { Label("Yedek al", systemImage: "square.and.arrow.up") }
                 .disabled(model.isSample)
                 .fileExporter(isPresented: $isSaving, document: backup, contentType: .json, defaultFilename: model.backupFileName) { saved($0) }
-                .alert("Yedek kaydedilemedi", isPresented: Binding { failure != nil } set: { if !$0 { failure = nil } }, presenting: failure) { _ in
+                .alert("Yedek kaydedilemedi", isPresented: $hasFailed) {
                     Button("Tamam", role: .cancel) {}
                 } message: {
-                    Text(verbatim: $0)
+                    Text("Dosya yazılamadı. Başka bir yer seçip yeniden dene.")
                 }
             if done == .saved { Text("Yedek kaydedildi.").quiet() }
             Button { isPicking = true } label: { Label("Yedek yükle", systemImage: "square.and.arrow.down") }
@@ -241,7 +241,7 @@ private struct BackupSection: View {
         switch result {
         case .success: say(.saved)
         case .failure(let error as CocoaError) where error.code == .userCancelled: break
-        case .failure(let error): failure = error.localizedDescription
+        case .failure: hasFailed = true
         }
     }
 
