@@ -3,7 +3,7 @@
 contact-sheets.py --pages <attachments dir> <out dir>
 
 One sheet per screen, so a person sees a screen in every look at a glance, and _overview.png with every
-screen once in light and dark. Reads <screen>-<small|large>-<light|dark>-<tr|en>[-xxl].png below the first
+screen once in light and dark. Reads <screen>-<small|large|se>-<light|dark>-<tr|en>[-xxl].png below the first
 folder (screens.sh makes them). moment-<milliseconds> are frames of one strip, moment.png. One from the folder failed is marked: it shows what went wrong.
 
 With --pages: one sheet per screen from top to bottom, first at the normal text size, then at the largest.
@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 WIDTH, GAP, CAPTION = 390, 16, 34  # one picture is as wide as the small iPhone in points
 LOOKS = [("light", ""), ("dark", ""), ("light", "-xxl"), ("dark", "-xxl")]
-NAME = re.compile(r"^(.+)-(small|large)-(light|dark)-(tr|en)(-xxl)?\.png$")
+NAME = re.compile(r"^(.+)-(small|large|se)-(light|dark)-(tr|en)(-xxl)?\.png$")
 PAGE = re.compile(r"^(.+?)(-xxl)?-page(\d)_")
 FONT = ImageFont.load_default(size=20)
 
@@ -71,7 +71,7 @@ def main(source, out):
         rows = [
             [(f"{device} {look}{size} {language}{mark(of[device, look, size, language])}", of[device, look, size, language])
              for look, size in LOOKS for language in ("tr", "en") if (device, look, size, language) in of]
-            for device in ("small", "large")
+            for device in ("small", "large", "se")
         ]
         sheet(rows, Path(out) / f"{screen}.png")
     # The overview takes the first device and language there is, eight screens to a row.

@@ -1,9 +1,11 @@
 # Every push to night or to an agent's branch.
-#   checks  documents, texts, contrast, brand, project file (seconds)
-#   core    MoneyCore's tests on Linux (about two minutes)
-#   ios     the app, its widgets and their tests on the iOS SDK: on night, and on an agent's branch when
-#           the last commit's message contains [ios], because machines are scarce. An agent's branch also
-#           gets a small set of pictures; the full set is pictures.yml
+#   checks    documents, texts, contrast, brand, project file (seconds)
+#   core      MoneyCore's tests on Linux (about two minutes)
+#   ios       builds the app and its widgets with the iOS 27 SDK and tests them on iOS 27.2
+#   pictures  opens the app that ios built on iOS 26.5, where machines are easier to get, and takes pictures
+# ios and pictures run on night, and on an agent's branch when the last commit's message contains [ios],
+# because machines are scarce. An agent gets a small set of pictures; night, agent/join and a message with
+# [pictures] get all of them.
 # No pull_request trigger: it would run everything twice.
 
 name: CI
@@ -71,7 +73,7 @@ jobs:
 
   ios:
     name: App (iOS)
-    if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]')
+    if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]')
     runs-on: xcode-27
     timeout-minutes: 60
     env:
@@ -112,16 +114,26 @@ jobs:
             -destination "generic/platform=iOS Simulator" 2>&1 | tee build-release.log \
             | { grep -E "error:|\*\* " || true; } | sort | uniq -c
           bash scripts/ci/check-release.sh build/Build/Products/Release-iphonesimulator/Sip.app build/Build/Products/Debug-iphonesimulator/Sip.app
-      # Saved before the simulator starts, because a hung runner keeps no log.
+      # A tar, because an artifact loses the permission to run the app.
+      - name: Pack the app
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: tar -czf Sip.app.tgz -C build/Build/Products/Debug-iphonesimulator Sip.app
+      # Before the simulator starts: the pictures wait for it, and a hung runner keeps no log.
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-build
           path: |
+            Sip.app.tgz
             build.log
             build-release.log
-            build/Build/Products/Debug-iphonesimulator/Sip.app
           retention-days: 7
+          overwrite: true
+      # On Linux they run in every push; this is Apple's Foundation, the one people will have.
+      - name: MoneyCore's tests on the Mac
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: swift test --package-path Packages/MoneyCore
       - name: Boot the small iPhone
         id: boot
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -131,25 +143,6 @@ jobs:
           SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
-      # Before the tests, because the screen's author waits for them. On night pictures.yml takes the full set.
-      - name: Pictures, small iPhone, Turkish
-        if: ${{ !cancelled() && steps.boot.outcome == 'success' && github.ref != 'refs/heads/night' }}
-        timeout-minutes: 25
-        run: bash scripts/ci/screens.sh "$SIM" build/Build/Products/Debug-iphonesimulator/Sip.app pictures small tr light dark light-xxl
-      - name: Contact sheets
-        if: ${{ !cancelled() && hashFiles('pictures/*.png') != '' }}
-        shell: bash
-        run: |
-          python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow
-          /tmp/pillow/bin/python scripts/ci/contact-sheets.py pictures contact-sheets
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && hashFiles('pictures/*.png') != '' }}
-        with:
-          name: pictures
-          path: |
-            pictures
-            contact-sheets
-          retention-days: 14
       - name: Test
         if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
         timeout-minutes: 25
@@ -169,13 +162,14 @@ jobs:
             test.log
             tests.xcresult
           retention-days: 7
+          overwrite: true
       # What the audits saw, from the top of each screen to its end.
       - name: Pages
         if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('tests.xcresult/Info.plist') != '' }}
         shell: bash
         run: |
           xcrun xcresulttool export attachments --path tests.xcresult --output-path attachments
-          [ -x /tmp/pillow/bin/python ] || { python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow; }
+          python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow
           if grep -q -- '-page1' attachments/manifest.json; then /tmp/pillow/bin/python scripts/ci/contact-sheets.py --pages attachments pages
           else echo "::warning::The tests kept no pages"; fi
       - uses: actions/upload-artifact@v7
@@ -184,3 +178,76 @@ jobs:
           name: pages
           path: pages
           retention-days: 14
+          overwrite: true
+
+  # Waits on Linux, so that no Mac stands idle: five waiting for the sixth would be a deadlock.
+  # The pictures then start as soon as the app exists, not when its tests are over.
+  built:
+    name: App for the pictures
+    if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/ci/wait-for-app.sh "App (iOS)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  pictures:
+    name: Pictures (iOS 26, ${{ matrix.device }})
+    needs: built
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ${{ fromJSON((github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[pictures]')) && '["small","large","se"]' || '["small"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-build
+      - run: tar -xzf Sip.app.tgz
+      - name: Boot
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          case ${{ matrix.device }} in small) NAME="iPhone 17e" ;; large) NAME="iPhone 17 Pro Max" ;; se) NAME="iPhone SE (3rd generation)" ;; esac
+          SIM=$(bash scripts/ci/simulator.sh "$NAME"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+      - name: Pictures
+        run: bash scripts/ci/screens.sh "$SIM" Sip.app pictures ${{ matrix.device }} tr light dark light-xxl
+      - name: Home Screen
+        if: ${{ !cancelled() && env.SIM != '' && matrix.device != 'large' }}
+        timeout-minutes: 10
+        run: bash scripts/ci/home-screen.sh "$SIM" Sip.app pictures ${{ matrix.device }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pictures-${{ matrix.device }}
+          path: pictures
+          retention-days: 14
+          overwrite: true
+
+  sheets:
+    name: Contact sheets
+    needs: pictures
+    if: ${{ !cancelled() && needs.pictures.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: pictures-*
+          path: pictures
+      - run: python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow && /tmp/pillow/bin/python scripts/ci/contact-sheets.py pictures contact-sheets
+      - uses: actions/upload-artifact@v7
+        with:
+          name: contact-sheets
+          path: contact-sheets
+          retention-days: 30
+          overwrite: true
