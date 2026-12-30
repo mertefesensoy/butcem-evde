@@ -135,7 +135,7 @@ struct CategoryQuery: EntityStringQuery {
     }
 }
 
-struct SipShortcuts: AppShortcutsProvider {
+struct RecordShortcuts: AppShortcutsProvider {
     static let shortcutTileColor: ShortcutTileColor = .teal
 
     static var appShortcuts: [AppShortcut] {
@@ -156,7 +156,7 @@ private struct TellsSiriTheCategories: ViewModifier {
 
     func body(content: Content) -> some View {
         content.task(id: TransactionKind.counted.map { model.ledger.suggestedCategories(for: $0) }) {
-            SipShortcuts.updateAppShortcutParameters()
+            RecordShortcuts.updateAppShortcutParameters()
         }
     }
 }

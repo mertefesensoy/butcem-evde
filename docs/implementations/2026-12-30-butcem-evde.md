@@ -109,7 +109,6 @@ iPhones draw these icons with two or three pixels per point, so a 29 pt icon in 
 | Store pack | 9 | none | | |
 | Widgets | 1 | "Sip" | `Widgets/SipWidgetsBundle.swift`, the file's name | the name of a source file; the built app doesn't have it |
 | Widgets | 1 | "Sip" | `Widgets/SipWidgetsBundle.swift`, line 6: `struct SipWidgetsBundle: WidgetBundle {` | a type in the code |
-| App | 58 | "Sip" | `App/Intents/AddRecordIntent.swift`, line 130: `struct SipShortcuts: AppShortcutsProvider {` | a type in the code |
 | App | 58 | "Sip" | `App/SipApp.swift`, the file's name | the name of a source file; the built app doesn't have it |
 | App | 58 | "Sip" | `App/SipApp.swift`, line 6: `struct SipApp: App {` | a type in the code |
 | App and widgets | 26 | "sip" | `Shared/Widgets/SnapshotEntry.swift`, line 38: `static func url(_ tab: String) -> URL? { URL(string: "sip:\(tab)") }` | the link from a widget to a tab; iOS opens it, nobody reads it |

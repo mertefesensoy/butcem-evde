@@ -6,7 +6,7 @@ import Testing
 @MainActor
 struct LakeCardTests {
     /// The surface never cuts through a text, at any level, and the texts neither meet nor leave the card.
-    // covers: FR-LAK-002, NFR-A11Y-001
+    // covers: FR-LAK-002, NFR-A11Y-003
     @Test(arguments: [0, 0.01, 0.2, 0.35, 0.5, 0.754, 0.9, 0.99, 1], [(60.0, 180.0), (110, 260), (40, 40)])
     func noTextIsCrossedOut(level: Double, heights: (Double, Double)) {
         let first = CGFloat(heights.0), second = CGFloat(heights.1)
