@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """contact-sheets.py <pictures dir> <out dir>
+contact-sheets.py --pages <attachments dir> <out dir>
 
 One sheet per screen, so a person sees a screen in every look at a glance, and _overview.png with every
 screen once in light and dark. Reads <screen>-<small|large>-<light|dark>-<tr|en>[-xxl].png below the first
-folder (screens.sh makes them). Needs Pillow. Exit 1 if there are no pictures or a name can't be read.
+folder (screens.sh makes them).
+
+With --pages: one sheet per screen from top to bottom, first at the normal text size, then at the largest.
+Reads what `xcresulttool export attachments` wrote for UITests/AccessibilityTests.swift.
+
+Needs Pillow. Exit 1 if there are no pictures or a name can't be read.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -14,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 WIDTH, GAP, CAPTION = 390, 16, 34  # one picture is as wide as the small iPhone in points
 LOOKS = [("light", ""), ("dark", ""), ("light", "-xxl"), ("dark", "-xxl")]
 NAME = re.compile(r"^(.+)-(small|large)-(light|dark)-(tr|en)(-xxl)?\.png$")
+PAGE = re.compile(r"^(.+?)(-xxl)?-page(\d)_")
 FONT = ImageFont.load_default(size=20)
 
 
@@ -70,5 +78,25 @@ def main(source, out):
         sheet(overview, Path(out) / "_overview.png")
 
 
+def pages(source, out):
+    screens = {}
+    for test in json.loads((Path(source) / "manifest.json").read_text(encoding="utf8")):
+        for attachment in test["attachments"]:
+            found = PAGE.match(attachment["suggestedHumanReadableName"])
+            if found:
+                screen, size, page = found.groups()
+                rows = screens.setdefault(screen, {"": {}, "-xxl": {}})
+                rows[size or ""][int(page)] = Path(source) / attachment["exportedFileName"]
+    if not screens:
+        sys.exit(f"no pages in {source}")
+    Path(out).mkdir(parents=True, exist_ok=True)
+    for screen, rows in screens.items():
+        sheet([[(f"{'largest text' if size else 'normal text'}, page {n}", path) for n, path in sorted(of.items())]
+               for size, of in rows.items()], Path(out) / f"{screen}-pages.png")
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    if sys.argv[1] == "--pages":
+        pages(*sys.argv[2:4])
+    else:
+        main(*sys.argv[1:3])

@@ -166,3 +166,18 @@ jobs:
             test.log
             tests.xcresult
           retention-days: 7
+      # What the audits saw, from the top of each screen to its end.
+      - name: Pages
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('tests.xcresult/Info.plist') != '' }}
+        shell: bash
+        run: |
+          xcrun xcresulttool export attachments --path tests.xcresult --output-path attachments
+          [ -x /tmp/pillow/bin/python ] || { python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow; }
+          if grep -q -- '-page1' attachments/manifest.json; then /tmp/pillow/bin/python scripts/ci/contact-sheets.py --pages attachments pages
+          else echo "::warning::The tests kept no pages"; fi
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && hashFiles('pages/*.png') != '' }}
+        with:
+          name: pages
+          path: pages
+          retention-days: 14
