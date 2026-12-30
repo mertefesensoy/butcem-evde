@@ -8,6 +8,7 @@ extension View {
         // view of its own, because two can't hang on one.
         saveProblemAlert("Kaydedilmedi", problem, after: [.change, .restore])
             .background { Color.clear.saveProblemAlert("Silinemedi", problem, after: [.deletion]) }
+            .background { Color.clear.saveProblemAlert("Geri alınamadı", problem, after: [.undo]) }
             .background { Color.clear.saveProblemAlert("Yeni dosya açılamadı", problem, after: [.startOver]) }
     }
 
@@ -34,7 +35,7 @@ extension AppModel.SaveProblem {
     /// What is safe, and what to do. Only somebody who typed something can keep what they typed.
     var text: String {
         switch attempt {
-        case .deletion:
+        case .deletion, .undo:
             String(localized: "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç.")
         case .restore:
             String(localized: "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.")
