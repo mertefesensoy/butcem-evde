@@ -18,6 +18,7 @@ final class MonthsTests: XCTestCase {
     /// Asks only the buttons. XCTest writes a line to the log for every element it compares, and when nobody reads the log
     /// fast enough, a search through the whole page waits for it until it times out (run 52702595350: the app's main
     /// thread stood in `writev`, called by XCTest).
+    @MainActor
     private func button(_ part: String, in app: XCUIApplication) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
     }
