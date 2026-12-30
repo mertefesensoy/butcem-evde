@@ -25,6 +25,7 @@ The owner decided three things on the day of the build: the name ([ADR-0120](../
 | `scripts/brand/build.mjs`, `raster.mjs` | The new icon in three looks and the new wordmark, from one geometry. The rasteriser learned strokes and clipping |
 | `scripts/brand/gabarito.json`, `outlines.py` | The eight letters as outlines, with the font's version, licence and SHA-256, and the script that took them out of the font |
 | `scripts/brand/name.mjs` | The search for the old name and for wrong spellings of the new one. CI runs it through `build.mjs` |
+| `scripts/brand/small-sizes.mjs`, `docs/pictures/icon-small-sizes.png` | The icon at 60, 40 and 29 px, to look at |
 | `brand/`, `App/Assets.xcassets/AppIcon.appiconset` | The drawings; the şıp wordmark is gone, and the files lost the prefix `sip-` |
 | `Shared/Brand/BrandShapes.swift`, `WordmarkInLake.swift` | The new wordmark. The mark, bowl and colours are the same |
 | `scripts/xcode/project.mjs`, `Sip.xcodeproj`, `Config/*.entitlements`, `MoneyCore.swift` | Name, bundle ids, app group, languages |
@@ -61,34 +62,65 @@ A quadratic curve with ends P, R and control point Q is the cubic with control p
 | The search runs inside the brand check | A step of its own in `ci.yml` | That file was being rewritten on another branch |
 | English texts are deleted from the fragments | Keep them, unused | Half of them would be out of date by the time somebody needs them; the history has them |
 | "bütçe" stays in the store keywords | Drop it, because "Bütçem" is in the title | It is another word form, and Apple doesn't say that it matches Turkish forms |
+| Three PNGs | A layered `.icon` | Xcode draws a shine into the layered one ([ADR-0121](../architecture/adr/0121-lake-and-wallet-icon.md)) |
 | No name on the launch screen | A splash with the wordmark | The app never had one: iOS shows a plain page for a moment. The owner allowed one, but didn't ask for it |
 
 ## 6. Verification
 
 - [x] `icon-light.svg` equals the owner's file. The three PNGs were compared with Chrome's drawings of the SVGs: under 0.03% of the pixels differ by more than 48 of 255, all of them on edges, where the two soften differently
 - [x] The wordmark in `BrandShapes.swift` was read back out of the Swift file and drawn: no pixel differs from the kit's picture
-- [x] Looked at: the icon at 60, 40 and 29 px in the three looks, enlarged, beside the owner's page of small sizes. The ₺, the clasp and the bead can be told apart at 29 px; the banknote's dot is one or two pixels there
 - [x] Every script check in `ci.yml` passes here
-- [ ] MoneyCore's tests on Linux, with the golden numbers. The branch changes only the app group and the backup's file name there
-- [ ] The app builds, and the tests pass
-- [ ] Home Screen, light, dark and tinted, and the name's length on the smallest iPhone
-- [ ] A layered `.icon`
+- [x] MoneyCore's tests on Linux, with the golden numbers: green in [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). This work changes only the app group and the backup's file name there
+- [x] The app builds without a warning, Xcode 27.2, iOS 27.2 SDK, [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). In the built app the display name is "Bütçem Evde", the identifier `com.mertefesensoy.butcemevde`, and Turkish the only language
+- [ ] The tests pass on the simulator
+- [x] A layered `.icon` was tried and dropped. Three layers, one picture per look; stacked, they equal the flat pictures within 1 of 255. `actool` 27.2 compiled them without a warning, and all nine pictures were in the app ([run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975)). But Xcode's own flat icon, which iOS 17 to 25 show, got a bright rim: up to (180, 205, 210) where the frame is (11, 79, 92). A build with only PNGs has no rim there. How iOS 26 draws the layers wasn't needed for the decision
 - [ ] Needs an iPhone: does Siri understand "Bütçem Evde ile kayıt ekle"?
+
+### The owner's CHECK list
+
+| Check | Result |
+|---|---|
+| The icon at 60, 40 and 29 px | Looked at, see [below](#the-icon-at-small-sizes). At exactly 29 px the ₺ can't be read |
+| The icon on the Home Screen in light, dark and tinted | Open. CI photographs light and dark; it has no picture of tinted yet |
+| "Bütçem Evde" under the icon on the smallest iPhone | Open. The first Home Screen picture on the iPhone SE decides |
+| Search for "Şıp", "şıp" and "sip" | Done, [every match below](#what-remains-of-the-old-name) |
+| Trademark and App Store name | On the owner's list in [MORNING.md](../../MORNING.md) |
+| Golden numbers and CI | The golden numbers are green, [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). The iOS jobs are open |
+
+### The icon at small sizes
+
+![The icon at 60, 40 and 29 px in light, dark and tinted](../pictures/icon-small-sizes.png)
+
+`node scripts/brand/small-sizes.mjs` draws it from the pictures the app ships: light, dark and tinted from top to bottom; 60, 40 and 29 px from left to right, each at its true size and five times as large. iOS uses its own filter and lays a tint over the third look, so a phone will differ a little.
+
+- **60 px:** everything can be read, also the clasp's dot.
+- **40 px:** the lake, the bead, the wallet and both bars of the ₺ can be told apart. The banknote is a green strip with a light dot.
+- **29 px:** the lake, the bead and the wallet hold in all three looks. The ₺ is a dark knot: its two bars run together, and only somebody who knows it sees a ₺. The clasp is a coloured spot.
+
+iPhones draw these icons with two or three pixels per point, so a 29 pt icon in Settings has 58 or 87 px, and the smallest one, 20 pt in a notification, has at least 40 px.
 
 ### What remains of the old name
 
-`node scripts/brand/name.mjs --list` prints this at any time.
+`node scripts/brand/name.mjs --table` prints this table at any time, for the app, the widgets, the String Catalog and the store pack. The line numbers are those of the day.
 
-| Where | What | Why it stays |
-|---|---|---|
-| `App/SipApp.swift`, `App/Intents/AddRecordIntent.swift`, `Widgets/SipWidgetsBundle.swift` | `SipApp`, `SipShortcuts`, `SipWidgetsBundle` | Types in the code; nobody sees them |
-| `Shared/Widgets/SnapshotEntry.swift` | `sip:` | The link from a widget to a tab. iOS opens it, nobody reads it |
-| String Catalog, `Strings/`, `Config/`, store pack | nothing | |
-| `DESIGN.md`, `PRODUCT.md`, `CLAUDE.md` | "şıp" as the drop's sound, and the rule itself | The owner allowed the first |
-| [ADR-0120](../architecture/adr/0120-name-butcem-evde.md), this record, the search, the store check | The old name, to say or test what was replaced | |
-| The night log and the records finished before | "Şıp" | They tell what happened before the change |
+| Place | Text files read | Match | Where | Why it stays |
+|---|---|---|---|---|
+| String Catalog | 16 | none | | |
+| Store pack | 9 | none | | |
+| Widgets | 1 | "Sip" | `Widgets/SipWidgetsBundle.swift`, the file's name | the name of a source file; the built app doesn't have it |
+| Widgets | 1 | "Sip" | `Widgets/SipWidgetsBundle.swift`, line 6: `struct SipWidgetsBundle: WidgetBundle {` | a type in the code |
+| App | 58 | "Sip" | `App/Intents/AddRecordIntent.swift`, line 130: `struct SipShortcuts: AppShortcutsProvider {` | a type in the code |
+| App | 58 | "Sip" | `App/SipApp.swift`, the file's name | the name of a source file; the built app doesn't have it |
+| App | 58 | "Sip" | `App/SipApp.swift`, line 6: `struct SipApp: App {` | a type in the code |
+| App and widgets | 26 | "sip" | `Shared/Widgets/SnapshotEntry.swift`, line 38: `static func url(_ tab: String) -> URL? { URL(string: "sip:\(tab)") }` | the link from a widget to a tab; iOS opens it, nobody reads it |
+| App and widgets | 26 | "sip" | `Shared/Widgets/SnapshotEntry.swift`, line 39: `static func tab(in url: URL) -> String? { url.scheme == "sip" ? url.ab` | the link from a widget to a tab; iOS opens it, nobody reads it |
+| Settings of the targets | 3 | "Sip" | `Config/Sip.entitlements`, the file's name | the name of a source file; the built app doesn't have it |
+| Settings of the targets | 3 | "Sip" | `Config/SipWidgets-Info.plist`, the file's name | the name of a source file; the built app doesn't have it |
+| Settings of the targets | 3 | "Sip" | `Config/SipWidgets.entitlements`, the file's name | the name of a source file; the built app doesn't have it |
 
-The search leaves out what the owner said keeps its name and what no person sees: the repository's address, `Sip.xcodeproj`, the targets, `Sip.app` and the module `Sip` in tests and scripts. `docs/architecture/adr/0004-identifiers.md` keeps the old identifiers, because it records them.
+The target is still called `Sip`, so inside the built app the executable and `CFBundleName` are `Sip` and `SipWidgets`. iOS shows `CFBundleDisplayName`, which is "Bütçem Evde" for both; a test reads it for the app.
+
+`node scripts/brand/name.mjs --list` also shows the matches nobody sees in the app: the drop's sound in `DESIGN.md` and `PRODUCT.md`, the rule itself in `CLAUDE.md`, [ADR-0120](../architecture/adr/0120-name-butcem-evde.md), this record, the planted mistakes of the checks, and the night plan, which was finished before the change. Outside those four places the search looks for "Şıp" and "Butcem Evde" but not for "sip": the repository, `Sip.xcodeproj`, the targets and the module keep that name, as the owner said.
 
 ## 7. Related Docs
 
