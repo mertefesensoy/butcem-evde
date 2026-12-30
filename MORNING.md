@@ -40,6 +40,16 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Portrait only, as in the demo ([ADR-0024](docs/architecture/adr/0024-portrait-only.md)) | Keep for 1.0 |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
 
+## Not done
+
+| | Why |
+|---|---|
+| CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
+| Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
+| iPad layout (Stretch) | Not started |
+| Undo after "Para ekle" | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
+| Speed with thousands of records | Never measured |
+
 ## Not verified
 
 Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
@@ -72,7 +82,8 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **Three hours were lost.** The whole session stood still from 03:56 to 07:08. I don't know why; the computer's log shows no sleep.
 - **Two files of yours were overwritten.** At 07:20 an agent's test wrote over `a.exe` (26 December) and `o` (23 December) in your Windows temp folder. The names look like compiler leftovers, but the old contents are gone. I left both files as they are.
 - **I started some work earlier than you said.** While GitHub had no Mac for us, the core, design and brand work began before the demo's build was green. The reason is in the [night log](docs/status/NIGHT-LOG.md#deviations).
-- **The night ran past nine.** The interface tests ran completely for the first time at 09:16, and eight of 17 failed. The [night log](docs/status/NIGHT-LOG.md) has the causes.
+- **The night ran past nine.** The interface tests ran completely for the first time at 09:16, and eight of 17 failed. One cause was a real bug: on iOS 27, text fields had no name for VoiceOver. The [night log](docs/status/NIGHT-LOG.md) has the rest.
+- **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
 - **GitHub's `xcode-27` machines are scarce and slow this week** ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)).
 
 macOS minutes used: *open* (free, because the repository is public).

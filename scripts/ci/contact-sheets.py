@@ -89,13 +89,15 @@ def main(source, out):
 
 def pages(source, out):
     screens = {}
-    for test in json.loads((Path(source) / "manifest.json").read_text(encoding="utf8")):
-        for attachment in test["attachments"]:
-            found = PAGE.match(attachment["suggestedHumanReadableName"])
-            if found:
-                screen, size, page = found.groups()
-                rows = screens.setdefault(screen, {"": {}, "-xxl": {}})
-                rows[size or ""][int(page)] = Path(source) / attachment["exportedFileName"]
+    # One folder per result bundle. A screen that hung is in two of them, and the later one counts.
+    for manifest in sorted(Path(source).rglob("manifest.json")):
+        for test in json.loads(manifest.read_text(encoding="utf8")):
+            for attachment in test["attachments"]:
+                found = PAGE.match(attachment["suggestedHumanReadableName"])
+                if found:
+                    screen, size, page = found.groups()
+                    rows = screens.setdefault(screen, {"": {}, "-xxl": {}})
+                    rows[size or ""][int(page)] = manifest.parent / attachment["exportedFileName"]
     if not screens:
         sys.exit(f"no pages in {source}")
     Path(out).mkdir(parents=True, exist_ok=True)

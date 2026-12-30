@@ -47,6 +47,8 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 09:25 | Fields named; the findings on Özet, Aylar, Yatırım, Borç and the shared rows repaired | [Run](https://github.com/mertefesensoy/sip/actions/runs/52694518166) waiting | Forms: undo and privacy page. Goal: tab label contrast and widgets |
 | 09:31 | Merged on `agent/join`: every deletion since the app opened can be undone; the selected tab's label is readable over the water; audits that look at each page once; the lake card's surface crosses out no text; Siri is told the categories | [Run](https://github.com/mertefesensoy/sip/actions/runs/52695386752): `MoneyCore` green, "Checks" red because a new line used a type name with the old app name in it. The type has another name now | |
 | 09:36 | Merged: the privacy policy can be read inside the app (the review's second Critical), and widgets that show large amounts at every text size | Eight checks green locally | A run with everything, and pictures on all three iPhones |
+| 09:42 | Both agents' second groups compile. One warning, in the audit code, corrected | [Run](https://github.com/mertefesensoy/sip/actions/runs/52695975182): build green, tests and pictures running | |
+| 09:48 | **Closing.** The owner set the goal with its stop time of 09:00, so no new work starts. Merged: the goal's rows, a release check on the finished program, audits that go on after a hanging screen. The forms agent's last group stays on its own branch until it has compiled | A rehearsal on `agent/join` with every job `night` will run | Green, then `night` |
 
 ## Deviations
 

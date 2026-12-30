@@ -176,20 +176,19 @@ jobs:
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          set -o pipefail
           # The audits get their list of screens from here (UITests/Screens.swift): all of them, or the tabs
-          # and the screens that the commit message names.
-          only=AccessibilityTests
+          # and the screens that the commit message names. With all of them, the largest text has its own job.
+          failed=0 sizes="normal largest"
           if [ "$AUDITS" = all ]; then
-            export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --audits | paste -sd, -)
-            only=AccessibilityTests/testEveryScreenPassesTheAudit
+            screens=$(node scripts/ci/screens.mjs --audits | paste -sd, -) sizes=normal
           else
-            export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --audits "$MESSAGE" | paste -sd, -)
+            screens=$(node scripts/ci/screens.mjs --audits "$MESSAGE" | paste -sd, -)
           fi
-          echo "Audits: $TEST_RUNNER_SCREENS"
-          xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" -only-testing:SipUITests/$only \
-            -derivedDataPath build ARCHS=arm64 -resultBundlePath audits.xcresult 2>&1 | tee audit.log \
-            | grep --line-buffered -E "error:|Test Case|Executed|AUDIT|\*\* "
+          for size in $sizes; do
+            bash scripts/ci/audit.sh $size "$screens" -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
+              -derivedDataPath build ARCHS=arm64 || failed=1
+          done
+          exit $failed
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -197,14 +196,14 @@ jobs:
           path: |
             build-release.log
             test.log
-            audit.log
+            audits-*.log
             tests.xcresult
           retention-days: 7
           overwrite: true
       # What the audits saw, from the top of each screen to its end.
       - name: Pages
-        if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('audits.xcresult/Info.plist') != '' }}
-        run: bash scripts/ci/pages.sh audits.xcresult pages
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('audits-*.xcresult/Info.plist') != '' }}
+        run: bash scripts/ci/pages.sh pages audits-*.xcresult
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && hashFiles('pages/*.png') != '' }}
         with:
@@ -236,21 +235,18 @@ jobs:
         timeout-minutes: 50
         shell: bash
         run: |
-          set -o pipefail
-          export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --audits | paste -sd, -)
-          xcodebuild test-without-building -xctestrun Products/*.xctestrun -destination "id=$SIM" \
-            -only-testing:SipUITests/AccessibilityTests/testEveryScreenPassesTheAuditAtTheLargestText \
-            -resultBundlePath tests.xcresult 2>&1 | tee test.log | grep --line-buffered -E "error:|Test Case|Executed|AUDIT|\*\* "
+          bash scripts/ci/audit.sh largest "$(node scripts/ci/screens.mjs --audits | paste -sd, -)" \
+            -xctestrun Products/*.xctestrun -destination "id=$SIM"
       - name: Pages
-        if: ${{ !cancelled() && hashFiles('tests.xcresult/Info.plist') != '' }}
-        run: bash scripts/ci/pages.sh tests.xcresult pages
+        if: ${{ !cancelled() && hashFiles('audits-*.xcresult/Info.plist') != '' }}
+        run: bash scripts/ci/pages.sh pages audits-*.xcresult
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: pages-largest
           path: |
             pages
-            test.log
+            audits-*.log
           retention-days: 14
           overwrite: true
 

@@ -62,6 +62,7 @@ Look at `_overview.png` first, then at `<screen>.png`. Originals are called `<sc
 - The test swipes on until the texts stay where they are, and looks at a page only when nothing moves any more. Before that, a blinking cursor made it look at the same page eight times, and it measured the contrast of texts that were still springing back.
 - A page takes about eight seconds. The audit gives up after 15; then each of its checks gets one more try alone, and a check that still doesn't finish is a failure with the page's name.
 - "Can this text grow" is asked at the normal size. The audit often says no to a text that does grow, so the test opens the screen once more at the largest text and measures: at least 1.3 times as high, or it's a failure.
+- When the simulator hangs on a screen, XCTest ends the whole test. `scripts/ci/audit.sh` then names that screen, which is a failure in any case, and goes on with the rest; the screen that hung gets its next chance last. Three tries at most.
 - What we accept is in `UITests/AuditExceptions.swift`, each with its reason. A contrast finding is accepted when the text really lies under a bar or the keyboard, and for three named buttons in the navigation bar when the page's own picture measures at least 4.5 to 1. The log says the measured contrast for every other one.
 - When a finding names no element, the log lists every text on that page with its place (`AUDIT on the page`).
 - The artifacts `pages` and `pages-largest` show each page the audit looked at.
