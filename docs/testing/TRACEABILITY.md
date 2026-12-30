@@ -68,7 +68,7 @@ _None._
 | [FR-LAK-002](../srs/SRS.md#fr-lak-002) | The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt i… | Must | 1.0 | planned | — | — |
 | [FR-LAK-003](../srs/SRS.md#fr-lak-003) | The bowl gauge fills to the percentage of its inside height, full always means done, and it is never used for … | Must | 1.0 | planned | — | [IMPL-2026-12-30-brand-and-sound](../implementations/2026-12-30-brand-and-sound.md) |
 | [FR-LAK-004](../srs/SRS.md#fr-lak-004) | When money goes into savings or a goal, one drop falls, lands at 380 ms with a sound, a light haptic and the n… | Must | 1.0 | planned | — | — |
-| [FR-LAK-005](../srs/SRS.md#fr-lak-005) | The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. | Must | 1.0 | planned | — | [IMPL-2026-12-30-brand-and-sound](../implementations/2026-12-30-brand-and-sound.md) |
+| [FR-LAK-005](../srs/SRS.md#fr-lak-005) | The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. | Must | 1.0 | planned | [drip.mjs](../../scripts/sound/drip.mjs) | [ADR-0030](../architecture/adr/0030-the-drip.md), [IMPL-2026-12-30-brand-and-sound](../implementations/2026-12-30-brand-and-sound.md) |
 | [FR-SEC-001](../srs/SRS.md#fr-sec-001) | An optional Face ID lock, off by default, covers the app until the person unlocks it, with the passcode as fal… | Must | 1.0 | planned | — | — |
 | [FR-SEC-002](../srs/SRS.md#fr-sec-002) | The app switcher shows a cover instead of amounts. | Must | 1.0 | planned | — | — |
 | [FR-SEC-003](../srs/SRS.md#fr-sec-003) | The app makes no network call and links no third-party code. | Must | 1.0 | planned | — | — |

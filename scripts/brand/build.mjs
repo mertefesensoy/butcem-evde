@@ -12,6 +12,7 @@
  *        brand/png/*.png and the app icon's pictures, compared pixel by pixel with a drawing made here.
  *        The kit's own pictures pass, so they stay as they came; a picture that no longer matches the
  *        geometry is drawn again by raster.mjs. The app icon's pictures are copies of the kit's.
+ *        Also checks App/Sounds/drip.wav, which scripts/sound/drip.mjs writes.
  *   No dependencies; Node >= 22.
  *   covers: NFR-BRD-001
  */
@@ -19,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { draw, outline, readPNG, writePNG } from './raster.mjs';
+import { check as checkSound } from '../sound/drip.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WRITE = process.argv.includes('--write');
@@ -387,8 +389,10 @@ for (const name of Object.keys(ICONS)) {
     const from = `brand/png/sip-icon-${name}.png`, to = `App/Assets.xcassets/AppIcon.appiconset/${name}.png`;
     if (!exists(to) || !read(to).equals(read(from))) stale(to, `is not ${from}`, () => read(from));
 }
+// The drop's sound is part of the brand and has its own script, which writes it.
+problems.push(...checkSound().problems);
 if (problems.length) {
     console.log(problems.map((p) => `✖ ${p}`).join('\n'));
     process.exit(1);
 }
-console.log(`✔ brand: ${Object.keys(texts).length} files and ${Object.keys(pictures).length + 3} pictures match one geometry`);
+console.log(`✔ brand: ${Object.keys(texts).length} files and ${Object.keys(pictures).length + 3} pictures match one geometry, and the sound is up to date`);
