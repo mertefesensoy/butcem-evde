@@ -46,6 +46,9 @@ jobs:
       - name: Texts in the design briefs
         if: ${{ !cancelled() && hashFiles('scripts/design/texts.mjs') != '' }}
         run: node scripts/design/texts.mjs
+      - name: Store texts
+        if: ${{ !cancelled() }}
+        run: node scripts/store/check.mjs
       - name: No network
         if: ${{ !cancelled() }}
         run: node scripts/ci/check-no-network.mjs

@@ -1,0 +1,1 @@
+taksit,gider,gelir,harcama,tasarruf,hedef,yatırım,borç,altın,hisse,kredi,varlık

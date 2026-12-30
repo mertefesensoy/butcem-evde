@@ -1,0 +1,1 @@
+expense,income,spending,instalment,debt,saving,net worth,investment,gold,loan,offline
