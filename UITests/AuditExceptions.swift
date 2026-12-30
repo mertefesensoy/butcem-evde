@@ -50,6 +50,22 @@ struct AuditException {
                 return ["Tutar", "TL"].allSatisfy({ page.labels.contains($0) }) && page.labels.contains { $0.hasPrefix("Hedef hesabına nakit olarak eklenir.") }
                     && ["Vazgeç", "Para ekle", "Ekle"].allSatisfy { name in page.inBars.contains { $0.label == name } }
             },
+            // Run 52730900202, page 3 of Ayarlar; run 52697890007, page 3 of Kategori. Each run's own picture shows the
+            // words that its log lists for VoiceOver, and in both a text has scrolled half under the title.
+            AuditException(why: "nothing on this page is hidden from VoiceOver; its picture was compared with its texts word for word") { finding, page in
+                let compared = [
+                    "ayarlar": ["Hatırlatmalar", "Taksitleri hatırlat", "Bildirimde tutar yazmaz."],
+                    "kategoriler": ["Eğitim", "Tatil ve eğlence", "Vergi ve sigorta"],
+                ]
+                guard finding.type == .elementDetection, finding.element == nil, !page.textsUnderBars.isEmpty else { return false }
+                return compared[page.screen.name]?.allSatisfy { page.labels.contains($0) } == true
+            },
+            // Run 52730900202, at the largest text: 5.3 to 1. The other footers have the same grey on the same ground,
+            // and the audit has nothing to say about them.
+            AuditException(why: "its picture has at least the 4.5 to 1 that WCAG asks for, like every other footer with these colours") { finding, page in
+                finding.type == .contrast && page.screen.name == "para-ekle" && (finding.contrast?.ratio ?? 0) >= 4.5
+                    && finding.element?.label.hasPrefix("Hedef hesabına nakit olarak eklenir.") == true
+            },
             // The audit goes through all text sizes at the top of a screen and doubts one text there without saying which.
             // The recording has every size on iOS 27.2; at the largest one, the pictures of iOS 26.5 were looked at too.
             // The four are named by what stands on them, so look at them again when that changes.
@@ -244,6 +260,12 @@ struct AuditedPage {
     /// Within 16 points of a bar: iOS's fade reaches a little beyond it.
     func isBesideBar(_ frame: CGRect) -> Bool { bars.contains { $0.insetBy(dx: 0, dy: -16).intersects(frame) } }
 
+    /// Texts and buttons that are on the display and under no bar.
+    var textsInTheOpen: [Finding.Element] {
+        let hasColours: [XCUIElement.ElementType] = [.staticText, .button, .textField]
+        return found.filter { hasColours.contains($0.type) && isOnDisplay($0.frame) && !isUnderBar($0.frame) }
+    }
+
     /// What can be tapped and is smaller than the 44 points that Apple asks for, whether or not the audit says so.
     var smallControls: [Finding.Element] {
         let isRead: [XCUIElement.ElementType] = [.staticText, .image, .other]
@@ -256,8 +278,9 @@ struct AuditedPage {
     @MainActor
     func contrast(of element: Finding.Element) -> MeasuredContrast? {
         let hasColours: [XCUIElement.ElementType] = [.staticText, .button, .textField]
+        // Rows of a list touch, or overlap by less than a point. That isn't another text in the same place.
         let isAlone = !(found + inBars).contains {
-            hasColours.contains($0.type) && $0.label != element.label && $0.frame.intersects(element.frame)
+            hasColours.contains($0.type) && $0.label != element.label && $0.frame.insetBy(dx: 1, dy: 1).intersects(element.frame)
         }
         return isAlone ? contrast(in: element.frame).map { MeasuredContrast(ratio: $0, page: number) } : nil
     }

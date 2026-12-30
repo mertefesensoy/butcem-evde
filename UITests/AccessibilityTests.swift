@@ -81,7 +81,7 @@ final class AccessibilityTests: XCTestCase {
 
     /// The audit gives up after about 15 seconds, and a busy machine needs longer for a full page (run
     /// 52682546320). Then each type gets one more try alone, which is quicker. One that doesn't finish even so
-    /// is a failure: nobody has looked.
+    /// is a failure: nobody has looked. Only contrast can be judged without the audit (`measureContrast`).
     @MainActor
     private func audit(_ app: XCUIApplication, _ page: AuditedPage, for types: XCUIAccessibilityAuditType, _ findings: Findings) {
         func run(_ types: XCUIAccessibilityAuditType) throws {
@@ -95,9 +95,30 @@ final class AccessibilityTests: XCTestCase {
         } catch {
             print("AUDIT again, one type at a time: \(page.place): \(error.localizedDescription)")
             for (type, name) in XCUIAccessibilityAuditType.names where types.contains(type) {
-                do { try run(type) } catch { XCTFail("\(page.place): the audit for \(name) didn't finish: \(error.localizedDescription)") }
+                do { try run(type) } catch {
+                    if type == .contrast { measureContrast(page) } else { fail("\(page.place): the audit for \(name) didn't finish: \(error.localizedDescription)") }
+                }
             }
         }
+    }
+
+    /// In place of an audit for contrast that didn't finish: every text of the page has to have the 4.5 to 1 that
+    /// WCAG asks for in the picture. One that can't be measured fails too. What lies under a bar isn't asked, as
+    /// with the audit's own findings; it was on the page before, or comes on the next one.
+    @MainActor
+    private func measureContrast(_ page: AuditedPage) {
+        let texts = page.textsInTheOpen
+        var lowest = Double.infinity
+        for text in texts {
+            guard let ratio = page.contrast(of: text)?.ratio else {
+                fail("\(page.place): the audit for contrast didn't finish, and \"\(text.label)\" can't be measured")
+                continue
+            }
+            lowest = min(lowest, ratio)
+            if ratio < 4.5 { fail(String(format: "%@: \"%@\" has a contrast of only %.1f to 1", page.place, text.label, ratio)) }
+        }
+        guard !texts.isEmpty else { return fail("\(page.place): the audit for contrast didn't finish, and there is no text to measure") }
+        print(String(format: "AUDIT measured: %@: contrast of %d texts, because the audit didn't finish; the lowest has %.1f to 1", page.place, texts.count, lowest))
     }
 
     @MainActor
