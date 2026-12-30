@@ -14,7 +14,7 @@ struct FormSheet: View {
 private struct OpenedForm: View {
     private enum Page {
         case transaction(TransactionDraft)
-        case asset(AssetDraft, id: String?)
+        case asset(AssetDraft, id: String?, startsAt: FormField?)
         case purchase(PurchaseDraft)
         case prices(PricesDraft)
         case debt(DebtDraft)
@@ -35,9 +35,9 @@ private struct OpenedForm: View {
         case .editRecord(let id):
             ledger.transactions.first { $0.id == id }.map { .transaction(TransactionDraft($0, input: input)) }
         case .newAsset(let kind, inGoalAccount: let inGoalAccount):
-            .asset(AssetDraft(new: kind, inGoalAccount: inGoalAccount, input: input), id: nil)
-        case .editAsset(let id):
-            asset(id).map { .asset(AssetDraft($0, input: input), id: id) }
+            .asset(AssetDraft(new: kind, inGoalAccount: inGoalAccount, input: input), id: nil, startsAt: .name)
+        case .editAsset(let id, atRate: let atRate):
+            asset(id).map { .asset(AssetDraft($0, input: input), id: id, startsAt: atRate ? .rate : nil) }
         case .purchase(let id):
             asset(id).map { .purchase(PurchaseDraft($0, today: today, input: input)) }
         case .prices:
@@ -66,10 +66,10 @@ private struct OpenedForm: View {
             TransactionForm(draft, showsAll: LaunchOptions.current.sheet == .categories).ready(.newRecord)
         case .transaction(let draft):
             TransactionForm(draft).ready(.editRecord)
-        case .asset(let draft, id: nil):
-            AssetForm(draft, startsAt: .name).ready(.newAsset)
-        case .asset(let draft, id: let id):
-            AssetForm(draft, id: id).ready(.editAsset)
+        case .asset(let draft, id: nil, startsAt: let field):
+            AssetForm(draft, startsAt: field).ready(.newAsset)
+        case .asset(let draft, id: let id, startsAt: let field):
+            AssetForm(draft, id: id, startsAt: field).ready(.editAsset)
         case .purchase(let draft):
             PurchaseForm(draft).ready(.purchase)
         case .prices(let draft):
