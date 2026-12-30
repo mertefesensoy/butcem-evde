@@ -4,15 +4,18 @@ import XCTest
 final class GoalTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
+    /// Opens the app on a screen (App/Debug/LaunchOptions.swift) and waits until that very screen is up: the
+    /// tab behind a sheet says that it's ready too.
     @MainActor
-    private func open(_ more: [String] = [], still: Bool = true) -> XCUIApplication {
+    private func open(_ option: String, _ name: String, _ more: [String] = [], still: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-sample", "1", "-today", "2026-12-29", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
         app.launchArguments += still ? ["-still", "1"] : []
-        app.launchArguments += more
+        app.launchArguments += [option, name] + more
         app.launch()
+        let isUp = app.descendants(matching: .any).matching(identifier: "ready").matching(NSPredicate(format: "label == %@", name)).firstMatch
         // The first start after a boot can take minutes on CI.
-        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "ready").firstMatch.waitForExistence(timeout: 240))
+        XCTAssertTrue(isUp.waitForExistence(timeout: 240), "\(name) was never ready")
         return app
     }
 
@@ -24,7 +27,7 @@ final class GoalTests: XCTestCase {
     // covers: FR-GOL-003, FR-LAK-004
     @MainActor
     func testAddingMoneyRaisesTheLake() {
-        let app = open(["-tab", "hedef"], still: false)
+        let app = open("-tab", "hedef", still: false)
         XCTAssertTrue(element(app, saying: "%43,9").waitForExistence(timeout: 30))
         app.buttons["Para ekle"].tap()
         let amount = app.textFields.firstMatch
@@ -39,7 +42,7 @@ final class GoalTests: XCTestCase {
     // covers: FR-GOL-003
     @MainActor
     func testAnEmptyAmountIsNotAdded() {
-        let app = open(["-sheet", "para-ekle"])
+        let app = open("-sheet", "para-ekle")
         XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 30))
         app.buttons["Ekle"].tap()
         XCTAssertTrue(app.staticTexts["Bu alan boş."].waitForExistence(timeout: 10))
@@ -48,7 +51,7 @@ final class GoalTests: XCTestCase {
     // covers: FR-GOL-004, FR-LAK-004
     @MainActor
     func testAddingMoneyToAFurtherGoalFillsItsBowl() {
-        let app = open(["-sheet", "ayrintilar"], still: false)
+        let app = open("-sheet", "ayrintilar", still: false)
         let add = app.buttons["Örnek tatil: para ekle"]
         for _ in 0..<6 where !(add.exists && add.isHittable) { app.swipeUp() }
         add.tap()
@@ -64,25 +67,24 @@ final class GoalTests: XCTestCase {
     // covers: FR-LAK-004, FR-LAK-001
     @MainActor
     func testPicturesOfTheMoment() {
-        func picture(_ name: String, _ arguments: [String]) {
-            let app = open(arguments)
+        func picture(_ title: String, _ option: String, _ name: String, _ more: [String] = []) {
+            let app = open(option, name, more)
             let shot = XCTAttachment(screenshot: app.screenshot())
-            shot.name = name
+            shot.name = title
             shot.lifetime = .keepAlways
             add(shot)
         }
         for time in [0, 190, 380, 560, 900, 980] {
-            picture("moment-\(time)", ["-tab", "hedef", "-moment", "\(time)"])
+            picture("moment-\(time)", "-tab", "hedef", ["-moment", "\(time)"])
         }
         let largest = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-        for (name, page) in [("hedef", ["-tab", "hedef"]), ("para-ekle", ["-sheet", "para-ekle"]), ("ayrintilar", ["-sheet", "ayrintilar"])] {
-            picture(name, page)
-            picture(name + "-xxl", page + largest)
+        let pages = [("-tab", "hedef"), ("-sheet", "para-ekle"), ("-sheet", "ayrintilar")]
+        for (option, name) in pages {
+            picture(name, option, name)
+            picture(name + "-xxl", option, name, largest)
         }
         XCUIDevice.shared.appearance = .dark
         defer { XCUIDevice.shared.appearance = .light }
-        picture("hedef-dark", ["-tab", "hedef"])
-        picture("para-ekle-dark", ["-sheet", "para-ekle"])
-        picture("ayrintilar-dark", ["-sheet", "ayrintilar"])
+        for (option, name) in pages { picture(name + "-dark", option, name) }
     }
 }
