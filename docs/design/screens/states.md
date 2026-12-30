@@ -25,7 +25,7 @@ related: [DESIGN-RULES, SRS]
 Only Özet offers the sample. In a `ContentUnavailableView` the description is `.quiet()` and the button a `FilledButton`. The toolbar stays.
 
 ## Sample
-First section on Özet, Aylar, Yatırım and Borç: "Örnek verilere bakıyorsun. Değişiklikler kaydedilmez." and the button "Örneği kapat". On the goal lake it is one line, "Örnek veriler" with "Kapat" ([Hedef](hedef.md#states)). Everything can be tried; nothing is written, to the file or to the widgets. Closing it brings the person's own records back at once.
+First section on Özet, Aylar, Yatırım and Borç: one row, "Örnek veriler" with "Değişiklikler kaydedilmez." below it and the button "Örneği kapat". On the goal lake it is one line, "Örnek veriler" with "Kapat" ([Hedef](hedef.md#states)). Everything can be tried; nothing is written, to the file or to the widgets. Closing it brings the person's own records back at once.
 
 ## Damaged file
 Replaces the whole app, tabs included.
@@ -67,7 +67,7 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 |---|---|
 | Henüz kayıt yok | No records yet |
 | Bir gelir ya da gider yazınca ayların burada görünür. | Your months appear here once you enter an income or a spending. |
-| Örnek verilere bakıyorsun. Değişiklikler kaydedilmez. | You're looking at sample data. Changes aren't saved. |
+| Değişiklikler kaydedilmez. | Changes aren't saved. |
 | Kayıtların okunamadı | Your records couldn't be read |
 | Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı. | The file seems damaged. It is still there as it was; nothing was written over it. |
 | Dosyayı paylaş | Share the file |

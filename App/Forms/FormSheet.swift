@@ -20,10 +20,14 @@ private struct OpenedForm: View {
         case debt(DebtDraft)
         case goal(GoalDraft)
         case assetTarget(NumberField)
-        /// The record is gone, or the page isn't built yet.
+        case settings
+        /// Only for its picture: a restore starts in the settings, with a file.
+        case restore(RestorePlan)
+        /// The record is gone.
         case nothing
     }
     @State private var page: Page
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
     init(_ route: FormRoute, in ledger: Ledger, today: Day) {
@@ -54,8 +58,10 @@ private struct OpenedForm: View {
             .goal(GoalDraft(ledger.goal, input: input))
         case .goal(let id):
             ledger.extraGoals.first { $0.id == id }.map { .goal(GoalDraft($0, input: input)) }
-        case .settings, .restore:
-            nil
+        case .settings:
+            .settings
+        case .restore:
+            OpenedForm.pictureOfRestore(today: today)
         }
         _page = State(initialValue: page ?? .nothing)
     }
@@ -82,8 +88,20 @@ private struct OpenedForm: View {
             GoalForm(draft).ready(.goalForm)
         case .assetTarget(let target):
             AssetTargetForm(target).ready(.assetGoal)
+        case .settings:
+            SettingsScreen().ready(.settings)
+        case .restore(let plan):
+            RestoreSheet(plan, fileName: model.backupFileName, language: model.language).ready(.restore)
         case .nothing:
             Color.clear.task { dismiss() }
         }
+    }
+
+    private static func pictureOfRestore(today: Day) -> Page? {
+        #if DEBUG
+        return RestorePlan.example(today: today).map { .restore($0) }
+        #else
+        return nil
+        #endif
     }
 }

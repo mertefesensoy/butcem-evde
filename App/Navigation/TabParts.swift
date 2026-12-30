@@ -4,15 +4,29 @@ import SwiftUI
 // What the tabs that are lists share (docs/design/README.md, docs/design/screens/states.md). Hedef is a
 // lake and draws its own.
 
-/// The first section of a list while the sample is open. Draws nothing otherwise.
+/// The first section of a list while the sample is open, in the lake's words. Draws nothing otherwise.
 struct SampleNotice: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         if model.isSample {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.small))
+                : AnyLayout(HStackLayout(spacing: Space.medium))
             Section {
-                Text("Örnek verilere bakıyorsun. Değişiklikler kaydedilmez.").font(.subheadline)
-                Button("Örneği kapat") { model.closeSample() }
+                layout {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Örnek veriler").font(.subheadline.weight(.semibold))
+                        Text("Değişiklikler kaydedilmez.").quiet().font(.footnote)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityElement(children: .combine)
+                    Button { model.closeSample() } label: {
+                        Text("Kapat").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(Text("Örneği kapat"))
+                }
             }
         }
     }

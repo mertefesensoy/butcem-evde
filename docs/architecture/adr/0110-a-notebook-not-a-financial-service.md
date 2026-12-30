@@ -31,6 +31,7 @@ Apple's guideline 3.2.1(viii) wants money management apps from the financial ins
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Günaydın Mert](../../../MORNING.md)
 - [Architecture decision records](README.md)
 - [Store pack](../../implementations/2026-12-30-store-pack.md)
 - [Store pack](../../../store/README.md)
