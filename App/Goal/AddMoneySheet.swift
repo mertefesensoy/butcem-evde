@@ -10,7 +10,6 @@ struct AddMoneySheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 48
     /// Room for the bar, the amount and three lines of explanation. What doesn't fit scrolls.
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 300
     /// The keypad follows the phone's region, not the app's language.
@@ -20,13 +19,15 @@ struct AddMoneySheet: View {
     @State private var failure: AppModel.SaveProblem?
     /// Saved, and closing: a second tap on "Ekle" must not add the money again.
     @State private var isDone = false
-    @FocusState private var isTyping: Bool
+    /// Goes up whenever the amount should take the keypad.
+    @State private var asksForKeypad = 0
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    field
+                    AddedAmount(amount: $amount, understood: understood, problem: problem.map { message($0) }, asksForKeypad: asksForKeypad)
+                        .onChange(of: amount.text) { problem = nil }
                 } header: {
                     if goal.id != Goal.mainID { Text(goal.name).quiet().textCase(nil) }
                 } footer: {
@@ -46,39 +47,6 @@ struct AddMoneySheet: View {
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(height)])
         // A sheet that isn't full height is glass on iOS 26, and the lake under it made the grey text unreadable.
         .presentationBackground(Color(.systemGroupedBackground))
-    }
-
-    private var field: some View {
-        VStack(alignment: .leading, spacing: Space.tight) {
-            HStack(alignment: .firstTextBaseline, spacing: Space.small) {
-                TextField(text: $amount.text, prompt: Text(verbatim: "0").quiet()) { Text("Tutar") }
-                    .font(.system(size: amountSize, weight: .bold))
-                    .monospacedDigit()
-                    .minimumScaleFactor(0.5)
-                    .keyboardType(.decimalPad)
-                    .focused($isTyping)
-                    // Here and not on the sheet: that appears before this row exists, and the wish is lost.
-                    .task { isTyping = true }
-                    // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
-                    .accessibilityLabel(Text("Tutar"))
-                    .accessibilityValue([amount.text, understood ?? ""].filter { !$0.isEmpty }.joined(separator: ", ").spoken)
-                Text(verbatim: Currency.lira.rawValue)
-                    .quiet()
-                    .font(.title2.weight(.semibold))
-                    .accessibilityHidden(true)
-            }
-            // The line is always there, so nothing jumps with the first digit.
-            Group {
-                if let problem {
-                    Label { Text(message(problem)) } icon: { Image(systemName: "exclamationmark.circle") }
-                        .foregroundStyle(Palette.kotu)
-                } else {
-                    Text(verbatim: understood ?? " ").quiet().accessibilityHidden(true)
-                }
-            }
-            .font(.footnote)
-        }
-        .onChange(of: amount.text) { problem = nil }
     }
 
     /// "= 12.345 TL" from the first digit on (FR-NUM-003), or why it can't be read.
@@ -116,8 +84,57 @@ struct AddMoneySheet: View {
             }
         } catch {
             problem = error
-            isTyping = true
+            asksForKeypad += 1
             AccessibilityNotification.Announcement(message(error)).post()
         }
+    }
+}
+
+/// The amount and, under it, how it was read. It has the keypad at once.
+private struct AddedAmount: View {
+    @Binding var amount: NumberField
+    let understood: String?
+    let problem: String?
+    let asksForKeypad: Int
+    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 48
+    /// Here and not in the sheet, like in every form: from there the keypad didn't open on iOS 26.
+    @FocusState private var isTyping: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.tight) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+                TextField(text: $amount.text, prompt: Text(verbatim: "0").quiet()) { Text("Tutar") }
+                    .font(.system(size: size, weight: .bold))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .keyboardType(.decimalPad)
+                    .focused($isTyping)
+                    .task(id: asksForKeypad) { await takeTheKeypad() }
+                    // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
+                    .accessibilityLabel(Text("Tutar"))
+                    .accessibilityValue([amount.text, understood ?? ""].filter { !$0.isEmpty }.joined(separator: ", ").spoken)
+                Text(verbatim: Currency.lira.rawValue)
+                    .quiet()
+                    .font(.title2.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            // The line is always there, so nothing jumps with the first digit.
+            Group {
+                if let problem {
+                    Label { Text(problem) } icon: { Image(systemName: "exclamationmark.circle") }
+                        .foregroundStyle(Palette.kotu)
+                } else {
+                    Text(verbatim: understood ?? " ").quiet().accessibilityHidden(true)
+                }
+            }
+            .font(.footnote)
+        }
+    }
+
+    /// Asks again when the sheet has finished opening, in case the first wish was lost on the way.
+    private func takeTheKeypad() async {
+        isTyping = true
+        try? await Task.sleep(for: .milliseconds(600))
+        if !Task.isCancelled, !isTyping { isTyping = true }
     }
 }
