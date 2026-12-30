@@ -33,6 +33,7 @@ People judge the screens from pictures, because nobody here can run the app. The
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Architecture decision records](README.md)
 - [Launch options, pictures, audits and the no-network check](../../implementations/2026-12-30-ci-and-pictures.md)
 - [Continuous integration](../../process/CI.md)
 <!-- backlinks:end -->
