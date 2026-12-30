@@ -84,6 +84,8 @@ struct AmountRow: View {
                 }
             }
         }
+        // Inside a button iOS centres the lines of a text that wraps.
+        .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
