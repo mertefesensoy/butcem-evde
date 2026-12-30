@@ -15,6 +15,10 @@ struct AuditException {
                 guard let element = finding.element else { return !page.textsUnderBars.isEmpty }
                 return !page.isPartOfBar(element) && page.isUnderBar(element.frame)
             },
+            // ReadingLine and AddMoneySheet keep a line under a number, so that nothing jumps when it fills.
+            AuditException(why: "an empty line that only keeps its place, so it has no colour to measure") { finding, _ in
+                finding.type == .contrast && finding.element.map { $0.type == .staticText && $0.label.isBlank && !$0.label.isEmpty } == true
+            },
             // The log has the number each time. In dark, the pictures of run 52687650605 gave 13.9 to 1 for "Vazgeç"
             // and "Kaydet" and 6.5 to 1 for "Ayrıntılar".
             AuditException(why: "a button on the navigation bar's glass, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
@@ -86,6 +90,7 @@ struct MeasuredContrast {
 struct AuditedPage {
     let screen: Screen
     let number: Int
+    let size: String
     let place: String
     let picture: XCUIScreenshot
     /// Every labelled element that has nothing inside it, outside the bars.
@@ -124,6 +129,7 @@ struct AuditedPage {
     private init(_ app: XCUIApplication, _ screen: Screen, number: Int, size: String) {
         self.screen = screen
         self.number = number
+        self.size = size
         place = "\(screen.name) \(size) page \(number)"
         var display = CGRect.zero, bars: [CGRect] = [], hasKeyboard = false
         var found: [Finding.Element] = [], inBars: [Finding.Element] = [], heights: [String: CGFloat] = [:]
@@ -136,7 +142,7 @@ struct AuditedPage {
                 bars.append(CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: display.maxY - frame.minY))
             }
             let inBar = inBar || type == .navigationBar || type == .tabBar
-            if !element.label.isEmpty, element.identifier != "ready" {
+            if !element.label.isBlank, element.identifier != "ready" {
                 let one = Finding.Element(label: element.label, type: type, frame: frame)
                 if inBar {
                     inBars.append(one)
@@ -215,6 +221,10 @@ struct AuditedPage {
         }
         return 0.2126 * part(0) + 0.7152 * part(8) + 0.0722 * part(16)
     }
+}
+
+private extension String {
+    var isBlank: Bool { allSatisfy(\.isWhitespace) }
 }
 
 extension XCUIAccessibilityAuditType {

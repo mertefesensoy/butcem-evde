@@ -60,12 +60,14 @@ Look at `_overview.png` first, then at `<screen>.png`. Originals are called `<sc
 | `night`, `agent/join`, or `[audits]` in the message | All | Normal text in the App job; largest text in its own job on `macos-26`, iOS 26.5 |
 
 - The test swipes on until the texts stay where they are, and looks at a page only when nothing moves any more. Before that, a blinking cursor made it look at the same page eight times, and it measured the contrast of texts that were still springing back.
+- The audits open the app with `-nokeyboard 1`, so a form is audited as it is when the keyboard is closed. An open one hides half a form, a swipe can start on it, and the audit has findings about iOS's own keys. The form tests and the pictures do show the keyboard.
 - A page takes about eight seconds. The audit gives up after 15; then each of its checks gets one more try alone, and a check that still doesn't finish is a failure with the page's name.
 - "Can this text grow" and "is it cut off" are asked only at the top of a screen. For these two the audit goes through all text sizes, and a scrolled list loses its place at the first step; the audit then doubts texts that have left the display, often without naming one, and the next swipe starts far above. The recording of run 52687650605 shows it.
 - The audit often says no to a text that does grow. So the test opens the screen once more at the largest text and measures: at least 1.3 times as high, or it's a failure. Below the first page it measures every text in this way, asked or not. `AUDIT not measured` names those that look different at the largest text, such as the year table in Özet.
 - **No test looks for cut-off texts below the first page.** Look at `pages-largest`, and at every `lineLimit` in the code.
 - When the simulator hangs on a screen, XCTest ends the whole test. `scripts/ci/audit.sh` then names that screen, which is a failure in any case, and goes on with the rest; the screen that hung gets its next chance last. Three tries at most.
-- What we accept is in `UITests/AuditExceptions.swift`, each with its reason. A contrast finding is accepted when the text really lies under a bar or the keyboard, and for three named buttons in the navigation bar when the page's own picture measures at least 4.5 to 1. The log says the measured contrast for every other one.
+- What we accept is in `UITests/AuditExceptions.swift`, each with its reason. A contrast finding is accepted when the text really lies under a bar, and for six named buttons in the navigation bar when a picture of the same run measures at least 4.5 to 1.
+- The log says the measured contrast of every contrast finding, and on which page it was measured. It isn't measured where a text of another element lies in the same place, because then nobody can say whose colour it was. A button in the bar with something scrolled behind it is measured on the first page without that.
 - When a finding names no element, the log lists every text on that page with its place (`AUDIT on the page`).
 - The artifacts `pages` and `pages-largest` show each page the audit looked at.
 

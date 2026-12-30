@@ -25,6 +25,7 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 | `App/Debug/LaunchOptions.swift` | The tab and sheet names, and the launch arguments, read only in DEBUG builds. |
 | `App/Debug/ScreenReady.swift` | `.ready(…)`, by which a screen says that it is up, and `.stillWhenAsked()`. |
 | `AppTests/LaunchOptionsTests.swift` | Arguments are read, unknown names are errors, no two screens share a name. |
+| `App/Forms/FormRows.swift` | The name beside a date is no longer hidden from VoiceOver. |
 | `UITests/` | Opens any built screen, audits each page of it at two text sizes, tries the tab bar, and lists accepted findings in one file. |
 | `scripts/ci/screens.mjs` | Finds the built screens in the code. |
 | `scripts/ci/screens.sh` | Takes the pictures, among them the signature moment and the widgets. |
@@ -45,6 +46,7 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 - **One list.** The names are the enum's raw values, and "built" means that some view calls `.ready` with that case. Pictures, audits and the tab bar test all start from it.
 - **The audit scrolls.** Apple's audit sees only what is on the display, so the test runs it, swipes, waits until nothing moves, and runs it again until the texts stay where they are.
 - **An exception has to prove itself.** The audit reports contrast without an element where text lies under iOS's glass bars. The test reads the frames on the display first and accepts that finding only when such a text exists. "This text doesn't grow" is measured at the largest text, and a button's contrast in the page's picture.
+- **What belongs to a bar is read from the element tree, not from the place.** A text that has scrolled behind a bar lies inside the bar's frame just like the bar's own buttons. Going by the place alone, the test took "Açıklama" under the keypad for a key and measured the black digits: 21.0 to 1. So it also refuses to measure where a text of another element lies.
 - **Allowed modules, not forbidden ones.** The network check knows what may be imported. A framework nobody thought of fails like a third-party one.
 
 ## 5. Design Decisions
@@ -55,6 +57,7 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 | An unknown screen name stops the app | Open Özet | A picture of the wrong screen would be worse than none |
 | One workflow for tests and pictures | A `pictures.yml` that builds again | A second build needs a second `xcode-27` machine, and those are what we wait for |
 | The audit is asked about text sizes only at the top of a screen; below, every text is measured | An exception for each finding without an element | The audit pushes those texts off the display itself, so it can't answer. Measuring found every text that both sizes had in the logs to be at least 1.6 times as high |
+| The audits close the keyboard, in the app itself (`-nokeyboard 1`) | Accept what lies under the keyboard; close it with a swipe | Accepting hides half of every form from the audit. A swipe down can close the sheet as well, and a number keypad has no key that closes it |
 | The Home Screen's own list of icons is edited | Swipe to the app's page | `simctl` can't swipe, and an interface test would need the iOS 27 machine |
 
 ## 6. Verification
@@ -81,7 +84,11 @@ Nothing here needs a physical device.
 
 What the first audits of all 25 screens taught (run 52687650605): the test looked at the same page up to eight times, because a cursor or a scroll bar made two pictures differ, and it measured lists that were still springing back, about 22 points beside the text. Most contrast findings in the middle of a screen come from that. Real ones were the text fields: with a prompt of their own they had no name for VoiceOver.
 
-The next audits (run 52695975182, normal text) left five findings on the last pages of Özet and Yatırım, four of them without an element. The recording of run 52687650605 shows why: the audit goes through all text sizes, the list jumps up at the first step, and the texts in question leave the display. At the largest text they are whole: the last line of Özet is 167 points high, which is three lines, and it needs three. The fifth finding, "potentially inaccessible text", most likely means the texts that the app hides from VoiceOver on purpose beside the chart and in the year table; the audit doesn't name them.
+The next audits (run 52695975182, normal text) left five findings on the last pages of Özet and Yatırım, four of them without an element. The recording of run 52687650605 shows why: the audit goes through all text sizes, the list jumps up at the first step, and the texts in question leave the display. At the largest text the last line of Özet is whole: 167 points high, which is three lines, and it needs three. On Yatırım nobody has measured whether a text gets cut off, and its amounts may shrink to half their size (`Shared/Design/Style.swift`).
+
+At the largest text (run 52697890007, still with the question about clipped texts on every page) eight screens never came to their end within 20 pages: that question sent the list back after every swipe. 16 of the 21 contrast findings below the first page name a place where another text, or none, stands in the picture. So this question is now asked at the normal text and at the top only, and the test compares the places of the texts before and after each audit: a screen whose list has moved fails at once. "Two swipes bring nothing new" would be the wrong sign for the end: Ayarlar showed the same texts on pages 5, 6 and 7, and more on page 8.
+
+What nobody checks since then is whether a text below the first page is cut off. The pictures show it, and the heights are measured, but no test fails for it.
 
 ### What each job takes
 
@@ -96,6 +103,8 @@ The next audits (run 52695975182, normal text) left five findings on the last pa
 | 75 pictures and the Home Screen, iPhone SE (52695975182) | `macos-26` | 1 min | 16 min |
 | Tests, and 25 screens audited at the normal text, some pages repeatedly (52687650605) | `xcode-27` | 13 s | 43 min: tests and audits 35 min, of which audits 22 min |
 | 13 screens audited at the largest text, then the simulator hung (52687650605) | `macos-26` | 1 min | audits 39 min, 12 of them for one start of the app |
+| 25 screens audited at the largest text, eight of them for 20 pages (52697890007) | `macos-26` | | 52 min: boot 2 min, audits 46 min for 207 pages |
+| 81 pictures, large iPhone (52697890007) | `macos-26` | | 19 min |
 
 Both kinds of machine have a load of 200 to 480 while a simulator runs. The gain of `macos-26` is that it takes work off `xcode-27`.
 
