@@ -518,6 +518,17 @@
         }
       }
     },
+    "Ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
+          }
+        }
+      }
+    },
     "Ay": {
       "extractionState": "manual",
       "localizations": {
@@ -892,17 +903,6 @@
         }
       }
     },
-    "Borcu düzenle": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borcu düzenle"
-          }
-        }
-      }
-    },
     "Borcun, varlıklarından %@ fazla.": {
       "extractionState": "manual",
       "localizations": {
@@ -998,6 +998,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu geri alınamaz. Yedeğin yoksa önce yedek al."
+          }
+        }
+      }
+    },
+    "Bu geri alınamaz. Önce yedek alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu geri alınamaz. Önce yedek alabilirsin."
           }
         }
       }
@@ -1537,6 +1548,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fiyat"
+          }
+        }
+      }
+    },
+    "Fiyatlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatlar"
           }
         }
       }
@@ -2454,13 +2476,13 @@
         }
       }
     },
-    "Kilit açılmadı.": {
+    "Kilit açılmadı, yeniden dene.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kilit açılmadı."
+            "value": "Kilit açılmadı, yeniden dene."
           }
         }
       }
@@ -3323,6 +3345,17 @@
         }
       }
     },
+    "Varlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık"
+          }
+        }
+      }
+    },
     "Varlık başına hedef": {
       "extractionState": "manual",
       "localizations": {
@@ -3341,6 +3374,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varlık ekle"
+          }
+        }
+      }
+    },
+    "Varlık hedefi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık hedefi"
           }
         }
       }
@@ -3374,17 +3418,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varlıklarının toplamı %@"
-          }
-        }
-      }
-    },
-    "Varlığı düzenle": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varlığı düzenle"
           }
         }
       }
@@ -3797,6 +3830,17 @@
         }
       }
     },
+    "ve %lld fark daha": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld fark daha"
+          }
+        }
+      }
+    },
     "ve %lld kayıt daha": {
       "extractionState": "manual",
       "localizations": {
@@ -3980,6 +4024,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi %@"
+          }
+        }
+      }
+    },
+    "“%@” ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ekle"
           }
         }
       }

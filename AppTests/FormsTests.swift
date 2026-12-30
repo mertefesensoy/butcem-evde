@@ -121,6 +121,15 @@ struct TransactionDraftTests {
         #expect(draft(.income).ownCategories(in: ledger).isEmpty)
     }
 
+    /// A search that finds nothing offers the word itself as a new category.
+    // covers: FR-TRX-005
+    @Test func aSearchFindsCategoriesInBothLists() {
+        let own = [TransactionCategory(stored: "Kedi maması")], builtIn = [BuiltInCategory.rent, .groceries].map { TransactionCategory($0) }
+        #expect(CategoryPage.found(own, "kedi") == own && CategoryPage.found(builtIn, "kedi").isEmpty)
+        #expect(CategoryPage.found(own, "bahçe").isEmpty && CategoryPage.found(builtIn, "bahçe").isEmpty)
+        #expect(CategoryPage.found(builtIn, "") == builtIn)
+    }
+
     @Test func onlyWhatWouldBeLostCountsAsAChange() {
         let start = draft()
         var changed = start
@@ -128,6 +137,35 @@ struct TransactionDraftTests {
         #expect(!changed.differs(from: start))
         changed.amount.text = "5"
         #expect(changed.differs(from: start))
+    }
+}
+
+/// The limits of names and notes, and what a form tells the rest of the app.
+struct FormTextTests {
+    /// What the field shows is what the record keeps, also with a character that is several units long.
+    // covers: FR-TRX-001
+    @Test func nothingIsCutAfterSaving() {
+        #expect(String(repeating: "a", count: 81).cut(to: TextLimit.short).count == 80)
+        #expect("kısa".cut(to: TextLimit.short) == "kısa")
+        let family = "👨‍👩‍👧", long = String(repeating: "a", count: 78) + family
+        #expect(long.cut(to: TextLimit.short) == String(repeating: "a", count: 78))
+        for text in [String(repeating: "ş", count: 200), long + long] {
+            let note = text.cut(to: TextLimit.note), name = text.cut(to: TextLimit.short)
+            #expect(LedgerTransaction(day: today, category: TransactionCategory(.rent), note: note, amount: 1).note == note)
+            #expect(Goal(id: "x", name: name).name == name)
+        }
+    }
+
+    /// A tapped widget or reminder closes a form, unless something is typed in it.
+    // covers: FR-WID-001, FR-NTF-001
+    @MainActor
+    @Test func aFormSaysWhetherItHoldsTypedText() {
+        let focus = FormFocus()
+        #expect(!focus.holdsTypedText)
+        focus.hasChanges = true
+        #expect(focus.holdsTypedText)
+        focus.isDone = true
+        #expect(!focus.holdsTypedText, "saved, or thrown away on purpose")
     }
 }
 
@@ -298,6 +336,19 @@ struct OtherDraftTests {
         }
         draft.count.text = "600"
         #expect(try draft.debt().count == 600)
+    }
+
+    /// A due date that has come counts as paid, so a new debt mustn't start with one.
+    // covers: FR-DBT-001
+    @Test(arguments: [("2026-12-29", "2027-01-29"), ("2027-01-31", "2027-02-28")])
+    func aNewDebtStartsNextMonth(opened: String, first: String) throws {
+        let day = try #require(Day(opened))
+        var draft = DebtDraft(newOn: day, input: comma)
+        #expect(draft.firstPayment == Day(first))
+        draft.name = "Telefon"
+        draft.monthly.text = "2400"
+        draft.count.text = "9"
+        #expect(draft.status(today: day)?.paid == 0)
     }
 
     @Test func aGoalNeedsANameAndAPrice() throws {

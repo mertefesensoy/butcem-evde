@@ -86,7 +86,8 @@ private struct FigureButton: View {
     }
 
     var body: some View {
-        Button(action: open) { AmountRow(name, figure).contentShape(Rectangle()) }
+        // The name has the colour of a button, as on Yatırım.
+        Button(action: open) { AmountRow(name.foregroundStyle(Palette.gol), figure).contentShape(Rectangle()) }
             .foregroundStyle(Color.primary)
     }
 }

@@ -11,6 +11,10 @@ final class FormFocus {
     private(set) var current: FormField?
     /// The form did its work and is closing. A second tap while it does would write a deleted record back.
     @ObservationIgnored var isDone = false
+    /// Something is typed that isn't in the ledger. The page keeps it up to date.
+    @ObservationIgnored var hasChanges = false
+    /// Closing the form now would lose something.
+    var holdsTypedText: Bool { hasChanges && !isDone }
 
     init(startsAt field: FormField? = nil) { wanted = field }
 
@@ -94,7 +98,10 @@ private struct FormPage: ViewModifier {
                 Button("Vazgeç") { if hasChanges { asksToDiscard = true } else { dismiss() } }
                     .confirmationDialog("Yazdıkların silinsin mi?", isPresented: $asksToDiscard, titleVisibility: .visible) {
                         // Not "Sil", which deletes the record at the end of this form.
-                        Button("Yazdıklarımı sil", role: .destructive) { dismiss() }
+                        Button("Yazdıklarımı sil", role: .destructive) {
+                            focus.isDone = true
+                            dismiss()
+                        }
                         Button("Yazmaya devam et", role: .cancel) {}
                     }
             }
@@ -114,6 +121,10 @@ private struct FormPage: ViewModifier {
         }
         .interactiveDismissDisabled(hasChanges)
         .onPullDown(isWatched: hasChanges) { asksToDiscard = true }
+        .onChange(of: hasChanges, initial: true) { _, hasChanges in
+            focus.hasChanges = hasChanges
+            model.formInFront = focus
+        }
         .saveProblemAlert($failure)
     }
 
@@ -136,15 +147,17 @@ private struct FormPage: ViewModifier {
             }
         } catch {
             focus.point(at: error)
-            announce(error.reason.text(NumberFormat(language: model.language)))
+            AccessibilityNotification.Announcement(urgent: error.reason.text(NumberFormat(language: model.language))).post()
         }
     }
+}
 
-    /// The keyboard moves at the same moment, and VoiceOver would talk about that instead.
-    private func announce(_ message: String) {
+extension AccessibilityNotification.Announcement {
+    /// For a moment when the focus moves too, and VoiceOver would talk about that instead.
+    init(urgent message: String) {
         var announcement = AttributedString(message)
         announcement.accessibilitySpeechAnnouncementPriority = .high
-        AccessibilityNotification.Announcement(announcement).post()
+        self.init(announcement)
     }
 }
 

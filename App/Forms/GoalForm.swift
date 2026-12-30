@@ -68,7 +68,7 @@ struct GoalForm: View {
     }
 }
 
-/// "Varlık başına hedef": the amount every asset is measured against.
+/// "Varlık hedefi": the amount every asset is measured against.
 struct AssetTargetForm: View {
     @State private var target: NumberField
     private let start: NumberField
@@ -87,7 +87,7 @@ struct AssetTargetForm: View {
                     Text("Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak.").quiet()
                 }
             }
-            .formPage("Varlık başına hedef", hasChanges: target != start, startsAt: .target, edit: change)
+            .formPage("Varlık hedefi", hasChanges: target != start, startsAt: .target, edit: change)
         }
     }
 

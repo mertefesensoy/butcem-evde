@@ -11,6 +11,8 @@ struct CategoryChips: View {
     let choose: @MainActor (TransactionCategory) -> Void
     let showAll: @MainActor () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// Enough for every built-in name. One long name of the person's own would push out half of the others.
+    @ScaledMetric(relativeTo: .body) private var widestChip: CGFloat = 220
 
     var body: some View {
         if typeSize.isAccessibilitySize {
@@ -36,7 +38,7 @@ struct CategoryChips: View {
     }
 
     private func flow(_ categories: [TransactionCategory]) -> some View {
-        ChipFlow(rows: 3) {
+        ChipFlow(rows: 3, widest: widestChip) {
             ForEach(categories) { category in
                 Chip(title: Text(verbatim: category.label), isChosen: category == chosen) { choose(category) }
             }
@@ -77,7 +79,7 @@ private struct Chip: View {
                     Image(systemName: "checkmark").resizable().scaledToFit().fontWeight(.bold).frame(width: mark)
                         .accessibilityHidden(true)
                 }
-                title
+                title.lineLimit(1)
             }
             .padding(.horizontal, isChosen ? Space.medium : Space.medium + (mark + Space.tight) / 2)
             .padding(.vertical, Space.small)
@@ -98,9 +100,11 @@ private struct Chip: View {
 struct ChipFlow: Layout {
     var rows: Int
     var gap: CGFloat = Space.small
+    /// A wider chip gets this much, and its text ends with "…".
+    var widest = CGFloat.infinity
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let ideal = subviews.map { $0.sizeThatFits(.unspecified).width }
+        let ideal = subviews.map { min(widest, $0.sizeThatFits(.unspecified).width) }
         let width = proposal.width ?? ChipFlow.narrowestWidth(ideal, rows: rows, gap: gap)
         let placed = lines(of: subviews, in: width)
         let height = placed.reduce(0) { $0 + $1.height } + gap * CGFloat(max(0, placed.count - 1))
@@ -125,10 +129,10 @@ struct ChipFlow: Layout {
     }
 
     private func lines(of subviews: Subviews, in width: CGFloat) -> [Line] {
-        // A name wider than the screen wraps inside its chip.
+        let room = min(width, widest)
         let sizes = subviews.map { view in
             let ideal = view.sizeThatFits(.unspecified)
-            return ideal.width <= width ? ideal : view.sizeThatFits(ProposedViewSize(width: width, height: nil))
+            return ideal.width <= room ? ideal : view.sizeThatFits(ProposedViewSize(width: room, height: nil))
         }
         return ChipFlow.rows(sizes.map(\.width), in: width, gap: gap).map { row in
             Line(items: row.map { ($0, sizes[$0]) },

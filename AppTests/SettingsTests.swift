@@ -47,6 +47,22 @@ struct RestoreSummaryTests {
         #expect(lines[3].name == sample.assets[0].name && lines[3].backup == "Yeni ad")
     }
 
+    /// One difference is shown. The others are at least counted.
+    // covers: FR-BAK-002
+    @Test func furtherDifferencesOfARecordAreCounted() throws {
+        var other = sample
+        other.transactions[0].amount += 1
+        other.transactions[1].amount += 1
+        other.transactions[1].note = "Aralık"
+        other.transactions[1].category = TransactionCategory(.health)
+        #expect(try summary(other, into: sample).records.map(\.more) == [0, 2])
+    }
+
+    @Test func theFilesNameHasNoEnding() {
+        #expect(RestoreSheet.shortName("Bütçem Evde yedek 2026-12-29.json") == "Bütçem Evde yedek 2026-12-29")
+        #expect(RestoreSheet.shortName("yedek.JSON") == "yedek" && RestoreSheet.shortName("yedek.txt") == "yedek.txt")
+    }
+
     // covers: FR-BAK-002
     @Test func aLongListIsCutAndSaysHowManyMore() throws {
         var other = sample

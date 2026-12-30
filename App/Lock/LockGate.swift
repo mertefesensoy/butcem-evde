@@ -108,6 +108,9 @@ private struct LiveCover: View {
     var body: some View {
         CoverPage(isLocked: lock.isLocked, hasFailed: lock.hasFailed) { Task { await lock.unlock() } }
             .transaction { $0.animation = nil }
+            .onChange(of: lock.hasFailed) {
+                if lock.hasFailed { AccessibilityNotification.Announcement(urgent: String(localized: "Kilit açılmadı, yeniden dene.")).post() }
+            }
     }
 }
 
@@ -126,13 +129,13 @@ struct CoverPage: View {
                 // It doesn't grow with the text: it is a sign, not something to read.
                 .frame(maxWidth: 200)
                 .accessibilityElement()
-                .accessibilityLabel(Text("Bütçem Evde kilitli"))
+                .accessibilityLabel(isLocked ? Text("Bütçem Evde kilitli") : Text(verbatim: "Bütçem Evde"))
         }
         // Over the page, so that the word stays where it is when the button goes.
         .overlay(alignment: .bottom) {
             if isLocked {
                 VStack(spacing: Space.medium) {
-                    if hasFailed { Text("Kilit açılmadı.").quiet() }
+                    if hasFailed { Text("Kilit açılmadı, yeniden dene.").quiet().multilineTextAlignment(.center) }
                     FilledButton(Text("Kilidi aç"), action: unlock)
                 }
                 .padding(Space.large)

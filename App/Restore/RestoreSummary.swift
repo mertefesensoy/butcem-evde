@@ -11,6 +11,8 @@ struct RestoreSummary: Equatable {
         var day: String?
         let now: String
         let backup: String
+        /// How many other fields differ.
+        var more = 0
     }
 
     let added: Int, replaced: Int, unchanged: Int
@@ -48,8 +50,8 @@ struct RestoreSummary: Equatable {
         let language: Language
 
         private func line(_ id: String, _ name: String, _ fields: [(old: String, new: String)]) -> Line {
-            let shown = fields.first { $0.old != $0.new } ?? fields[0]
-            return Line(id: id, name: name, now: shown.old, backup: shown.new)
+            let different = fields.filter { $0.old != $0.new }, shown = different.first ?? fields[0]
+            return Line(id: id, name: name, now: shown.old, backup: shown.new, more: max(0, different.count - 1))
         }
         private func pair<Value>(_ old: Value, _ new: Value, _ text: (Value) -> String) -> (old: String, new: String) { (text(old), text(new)) }
         private func orNone(_ text: String) -> String { text.isEmpty ? String(localized: "Yok") : text }

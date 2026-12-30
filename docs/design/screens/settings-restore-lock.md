@@ -14,7 +14,7 @@ related: [DESIGN-RULES, SRS]
 ## Ayarlar
 A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at once.
 
-1. **"Hedefler ve kur":** Birikim hedefi **900.000 TL** · Varlık başına hedef **100.000 TL** · Dolar kuru **40,00 TL**. Each opens its [form](forms.md); the value is "Yok" when empty.
+1. **"Hedefler ve kur":** Birikim hedefi **900.000 TL** · Varlık başına hedef **100.000 TL** · Dolar kuru **40,00 TL**. Each opens its [form](forms.md), so its name is in göl; the value is "Yok" when empty.
 2. **"Ses":** toggle "Damla sesi", on. Footer "Hedefine para eklediğinde çalar. Sessiz modda çalmaz."
 3. **"Kilit":** toggle "Face ID ile aç", off. Footer "Açılışta Face ID sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez." On a phone with Touch ID the word is Touch ID, without either it is "Parola ile aç".
 4. **"Hatırlatmalar"** (wave 4): toggle "Taksitleri hatırlat", off; when on, a `Picker` "Ne zaman": "Aynı gün", "1 gün önce", "3 gün önce". Footer "Bildirimde tutar yazmaz." Permission is asked when the toggle is turned on. Refused in iOS: the toggle goes back off, with "Bildirimlere iOS ayarlarından izin ver." and the button "iOS ayarlarını aç". The same two stand there while the toggle is on and somebody turned the notifications off in iOS later; the app asks iOS each time it comes to the front. A tapped reminder opens Borç, and one that comes while the app is open shows its banner.
@@ -31,9 +31,9 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 ## Restore
 `fileImporter`, then a sheet "Yedeği yükle", "Vazgeç" and "Yükle". **Nothing is written before "Yükle".**
 
-1. The file's name and "243 kayıt".
-2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez."
-3. **"Değişecek kayıtlar",** when there are any: each with its name, a transaction also with its day, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
+1. The file's name without ".json" and "243 kayıt".
+2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez." and "Bu geri alınamaz. Önce yedek alabilirsin." The second one isn't there when the records can't be read, because then there is nothing to back up.
+3. **"Değişecek kayıtlar",** when there are any: each with its name, a transaction also with its day, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". When more than one field differs, "ve 2 fark daha" under it. Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
 4. **"Değişecek ayarlar":** the name, "Şimdi 40,00 TL", "Yedekte 41,20 TL". Also the main goal's name, price, monthly saving and contribution. A toggle "Bunları da yükle", on (`includesSettings`); off, they stay listed, in `ikincil`.
 5. **"Onarılanlar",** when there are any: "Yedekteki 2 alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et."
 
@@ -49,7 +49,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 ## The lock and the cover
 **Cover** (always, lock on or off): as soon as the scene isn't active, `systemBackground` with the one-colour wordmark **bütçem evde** in `halka`, 200 pt wide, centred. No animation, and it covers open sheets too, so it is a window above everything.
 
-**Lock** (when on): the same cover with `FilledButton` "Kilidi aç" at the bottom. Asks once by itself on opening and when the app returns from the background, not after Control Centre. `deviceOwnerAuthentication`, so the passcode is the fallback. Refused or cancelled: stays, with "Kilit açılmadı." above the button; it doesn't ask again by itself.
+**Lock** (when on): the same cover with `FilledButton` "Kilidi aç" at the bottom. Asks once by itself on opening and when the app returns from the background, not after Control Centre. `deviceOwnerAuthentication`, so the passcode is the fallback. Refused or cancelled: stays, with "Kilit açılmadı, yeniden dene." above the button, which VoiceOver says too; it doesn't ask again by itself.
 - Turning the lock on or off asks first. No passcode on the phone: the toggle stays off, with "Önce telefonuna bir parola koy."
 - An alert or an error waits behind the lock and is shown after it opens.
 
@@ -57,7 +57,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 A toggle's words wrap above the switch. In the preview "Şimdi" and "Yedekte" are two lines. On the lock the wordmark doesn't grow, the button does.
 
 ## VoiceOver
-The covered content is hidden (`accessibilityHidden`), the cover says "Bütçem Evde kilitli". "Değişecek, 3 kayıt". A change reads "Market, şimdi 11.700 lira, yedekte 12.100 lira".
+The covered content is hidden (`accessibilityHidden`), the lock says "Bütçem Evde kilitli" and the plain cover "Bütçem Evde". "Değişecek, 3 kayıt". A change reads "Market, şimdi 11.700 lira, yedekte 12.100 lira".
 
 ## Not here
 No account, no appearance or language setting (iOS has them), no app rating, no merge choices per record, no PIN of our own.
@@ -127,7 +127,9 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene. |
 | Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol. |
 | Kilidi aç |
-| Kilit açılmadı. |
+| Kilit açılmadı, yeniden dene. |
+| Bu geri alınamaz. Önce yedek alabilirsin. |
+| ve %lld fark daha |
 | Önce telefonuna bir parola koy. |
 | Bütçem Evde kilitli |
 

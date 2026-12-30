@@ -38,7 +38,7 @@ struct PricesDraft: Equatable {
     }
 }
 
-/// "Fiyatları güncelle".
+/// "Fiyatlar".
 struct PricesForm: View {
     @State private var draft: PricesDraft
     private let start: PricesDraft
@@ -69,7 +69,7 @@ struct PricesForm: View {
                     }
                 }
             }
-            .formPage("Fiyatları güncelle", hasChanges: draft != start, fields: draft.fields,
+            .formPage("Fiyatlar", hasChanges: draft != start, fields: draft.fields,
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }

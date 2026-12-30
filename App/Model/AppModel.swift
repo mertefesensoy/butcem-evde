@@ -33,6 +33,10 @@ final class AppModel {
     /// The tab that a widget or a reminder asks for. `RootView` goes there and sets it back to nil. It waits here,
     /// because behind the lock there is no `RootView` yet.
     var askedTab: AppTab?
+    /// The form that opened last, as long as it exists. It tells this by itself.
+    @ObservationIgnored weak var formInFront: FormFocus?
+    /// Whether closing the sheet over the tabs would lose something that was typed.
+    var holdsTypedText: Bool { formInFront?.holdsTypedText == true }
     /// Lock, sound and reminders. They belong to this phone and are in no backup.
     let device: DeviceSettings
     /// The language of the texts, for `NumberFormat`, months and durations.

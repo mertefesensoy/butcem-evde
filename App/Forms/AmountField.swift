@@ -8,6 +8,7 @@ struct AmountField: View {
     @State private var width: CGFloat = 0
     @Environment(AppModel.self) private var model
     @Environment(FormFocus.self) private var focus
+    @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var isFocused: Bool
 
     private static let unit = Currency.lira.rawValue
@@ -33,7 +34,8 @@ struct AmountField: View {
             }
             // The line keeps its height when the digits get smaller.
             .frame(maxWidth: .infinity, minHeight: largest * 1.2)
-            ReadingLine(reading: reading, alignment: .center)
+            // At the largest text an empty line would push the first category behind the keypad.
+            if !typeSize.isAccessibilitySize || reading != .nothing { ReadingLine(reading: reading, alignment: .center) }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .contentShape(Rectangle())

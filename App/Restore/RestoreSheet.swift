@@ -13,10 +13,15 @@ struct RestoreSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     init(_ plan: RestorePlan, fileName: String, language: Language, onRestored: @escaping @MainActor (RestoreSummary) -> Void = { _ in }) {
-        self.fileName = fileName
+        self.fileName = RestoreSheet.shortName(fileName)
         summary = RestoreSummary(plan, language: language)
         self.onRestored = onRestored
         _plan = State(initialValue: plan)
+    }
+
+    /// The file's name without its ending: at the largest text a line would break inside ".json".
+    nonisolated static func shortName(_ fileName: String) -> String {
+        fileName.lowercased().hasSuffix(".json") ? String(fileName.dropLast(5)) : fileName
     }
 
     var body: some View {
@@ -66,7 +71,11 @@ struct RestoreSheet: View {
         } header: {
             Text("Ne olacak?").quiet()
         } footer: {
-            Text("Sende olup yedekte olmayan kayıtlar silinmez.").quiet()
+            VStack(alignment: .leading, spacing: Space.tight) {
+                Text("Sende olup yedekte olmayan kayıtlar silinmez.").quiet()
+                // With a file that can't be read there is nothing to back up.
+                if model.loadProblem == nil { Text("Bu geri alınamaz. Önce yedek alabilirsin.").quiet() }
+            }
         }
     }
 
@@ -138,6 +147,7 @@ private struct ChangeRow: View {
             }
             .font(.subheadline)
             .monospacedDigit()
+            if line.more > 0 { Text("ve \(line.more) fark daha").quiet().font(.footnote) }
         }
         .foregroundStyle(isLeftOut ? Palette.ikincil : Color.primary)
         .accessibilityElement(children: .combine)

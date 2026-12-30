@@ -19,6 +19,9 @@ related: [DESIGN-RULES, SRS]
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
 - With changes, "Vazgeç" and pulling the sheet down ask: "Yazdıkların silinsin mi?", "Yazdıklarımı sil" (destructive) and "Yazmaya devam et". Without changes both just close. SwiftUI only keeps the sheet open (`interactiveDismissDisabled(hasChanges)`); that someone tried comes from UIKit, through `onPullDown`.
 - An existing record has "Sil" as its last row, red. It deletes at once and the undo bar appears behind the closing sheet: no question, because it can be undone.
+- **Titles** are short, because at the largest text a bar cuts more than about 13 characters.
+- **Names and notes** take 80 and 120 characters, as many as a record keeps. More can't be typed.
+- **A tapped widget or reminder** closes a form that holds nothing new and shows its tab. A changed form stays, and the tab waits behind it.
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
 - A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
 - A date stands on one line with its name, and under it only at accessibility sizes.
@@ -60,7 +63,8 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 **Taps after the digits:** chip, Kaydet: 2. Another kind: 3. From the full list: "Tüm kategoriler", the category, Kaydet: 3. A kind with only one built-in category (Yatırım satışı, Devir) has it chosen already.
 **More than three:** another kind and the full list, 4. Diğer with another type than Transfer, 4. Another kind at the largest text, where the menu is a tap of its own, 4.
 
-- **"Tüm kategoriler"** pushes a list: "Yeni kategori" as a text field on top, then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
+- **"Tüm kategoriler"** pushes a list: your own words, then the built-in ones, then "Yeni kategori" as a text field, with search ("Ara"). A search that finds nothing offers the word itself: "“Kreş” ekle". Choosing one goes back, and it is then the first chip, chosen.
+- A chip is at most 220 pt wide (scaled with the text) and ends with "…", so that one long word of your own doesn't push out the others.
 - **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
 - Each kind remembers its own chosen category while the form is open.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
@@ -69,7 +73,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - "Kaydı düzenle" is the same form with the values filled in and the keypad down.
 
 ## Varlık
-"Yeni varlık" / "Varlığı düzenle". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ort. birim maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
+"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ort. birim maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
 
 - Alış kuru, footer: "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir." It may stay empty, and never holds today's rate as a suggestion.
 - An old dollar asset opens with it empty and "kur bilgisi yok" as the prompt.
@@ -79,18 +83,18 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
 
 <a id="prices"></a>
-## Fiyatları güncelle
+## Fiyatlar
 "Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin (USD)" 7,5), the day of the last change under it ("29 Aralık 2026"). Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
 
 ## Borç
-"Yeni borç" / "Borcu düzenle". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."
+"Yeni borç" / "Borç". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi, which starts on the same day next month: a due date that has come counts as paid. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."
 
 ## Hedef
 "Birikim hedefi": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal has the same fields, with "Biriken (TL)" instead of "Elindeki katkı (TL)" and the footer "Aylık birikim isteğe bağlıdır."
 
 The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back.
 
-## Varlık başına hedef
+## Varlık hedefi
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
 
 ## Not here
@@ -121,13 +125,15 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Kategori |
 | Tüm kategoriler |
 | Yeni kategori |
+| Ara |
+| “%@” ekle |
 | Bir kategori seç. |
 | Açıklama |
 | İsteğe bağlı |
 | Hareket türü |
 | Bunlar gelir, gider ve yatırım toplamlarına katılmaz. |
 | Yeni varlık |
-| Varlığı düzenle |
+| Varlık |
 | Ad veya kod |
 | Para birimi |
 | Ort. birim maliyet |
@@ -142,11 +148,13 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Alış fiyatı (USD) |
 | Yeni ort. maliyet |
 | Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle. |
+| Fiyatlar |
+| Varlık hedefi |
 | Dolar kuru (TL) |
 | Birim fiyatlar |
 | Fiyatları sen yazarsın; uygulama internete bağlanmaz. |
 | Yeni borç |
-| Borcu düzenle |
+| Borç |
 | Ad |
 | Aylık taksit (TL) |
 | Toplam taksit sayısı |

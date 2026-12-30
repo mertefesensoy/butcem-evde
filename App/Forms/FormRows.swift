@@ -68,6 +68,8 @@ struct TextRow: View {
     @Binding var text: String
     let field: FormField
     var prompt: LocalizedStringKey?
+    /// What a record keeps of it. More can't be typed, so that nothing is cut without a word.
+    var limit = TextLimit.short
     @Environment(AppModel.self) private var model
     @Environment(FormFocus.self) private var focus
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -93,7 +95,11 @@ struct TextRow: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { isFocused = true }
-        .onChange(of: text) { focus.edited(field) }
+        .onChange(of: text) {
+            let kept = text.cut(to: limit)
+            if kept != text { text = kept }
+            focus.edited(field)
+        }
         .onChange(of: isFocused) { focus.keyboard(isAt: field, isFocused) }
         .id(field)
     }

@@ -36,6 +36,8 @@ struct RootView: View {
         guard let asked = model.askedTab else { return }
         model.askedTab = nil
         tab = asked
+        // The tab would change behind the sheet, and nothing would seem to happen. What was typed stays.
+        if !model.holdsTypedText { form = nil }
     }
 
     private var tabs: some View {

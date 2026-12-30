@@ -29,6 +29,8 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | `App/Forms/FormSheet.swift` | Opens the form for a `FormRoute` and keeps what it was opened with |
 | `App/Forms/FormField.swift` | The places in a form that can be wrong, the messages, and `Reading`: what stands under a number |
 | `App/Forms/FormPage.swift` | The frame of every form: "Vazgeç", "Kaydet", the first wrong field, a failed write; and the row that deletes |
+| `App/Forms/AmountField.swift`, `CategoryChips.swift`, `CategoryPage.swift` | At the largest text no empty line under the amount; one long chip leaves room for the others; a search without a match offers the word |
+| `App/Restore/RestoreSheet.swift`, `RestoreSummary.swift` | Says that there is no way back, and how many other fields of a record differ |
 | `App/Forms/PullDown.swift` | Tells a form that somebody pulled it down while it holds changes |
 | `App/Forms/FormRows.swift` | The rows: number, text, day, and their layout at accessibility sizes |
 | `App/Forms/TransactionDraft.swift`, `TransactionForm.swift` | "Yeni kayıt" and "Kaydı düzenle" |
@@ -97,6 +99,10 @@ Planned before the code, one commit for each group.
 | The policy's text is a copy in the code, and a test compares it with `store/legal` | A link to a published page; the String Catalog; the file as a resource | There is no address yet, and it can be read offline. In the catalog one document would be thirty loose texts. Whether Xcode copies a Markdown file from a synchronized folder can't be tried here |
 | "Kaydet" writes `Palette.golUstu` on göl by itself | Leaving the text to iOS | In dark mode göl is light, and white on it can't be read |
 | "Yazdıklarımı sil" when typed text is thrown away | "Sil" | "Sil" at the end of the same form deletes the record |
+| A new debt starts on the same day next month | Today, as before | Today counts as paid, so whoever left the date alone had one instalment too few |
+| A sheet that holds nothing new closes when a widget or a reminder is tapped | Leaving it; closing every sheet | The tab changed behind it, unseen. What was typed must stay |
+| Names and notes stop at the length a record keeps | Cutting when saving, as before | Nobody saw that something was missing |
+| "Yeni kategori" stands below the lists | On top | Two text fields under each other looked the same, and the search now offers the new word itself |
 | Arrows only in forms with more than one field to type in | In all | "Yeni kayıt" goes on with a chip, and the bar would cover chips on the small iPhone |
 | What was tried decides the alert's words: a change, a deletion, an undo, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
 | Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |

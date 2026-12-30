@@ -61,7 +61,6 @@
   "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene.": {},
   "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.": {},
   "Kilidi aç": {},
-  "Kilit açılmadı.": {},
   "Önce telefonuna bir parola koy.": {},
   "Yok": {},
   "Vazgeç": {},
@@ -79,5 +78,8 @@
   "Bütçem Evde kilitli": {},
   "Dosya yazılamadı. Başka bir yer seçip yeniden dene.": {},
   "Gizlilik politikası": {},
-  "Destek": {}
+  "Destek": {},
+  "Kilit açılmadı, yeniden dene.": {},
+  "Bu geri alınamaz. Önce yedek alabilirsin.": {},
+  "ve %lld fark daha": {}
 }

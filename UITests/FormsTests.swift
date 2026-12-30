@@ -50,6 +50,24 @@ final class FormsTests: XCTestCase {
         keepPicture("yeni-kayit-kategori-yok")
     }
 
+    /// A word that is in no list is one tap away from being a category.
+    // covers: FR-TRX-005
+    @MainActor
+    func testASearchedWordCanBecomeACategory() {
+        let app = open("kategoriler")
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 60))
+        search.tap()
+        search.typeText("Bahar")
+        let add = app.buttons["“Bahar” ekle"]
+        XCTAssertTrue(add.waitForExistence(timeout: 10))
+        keepPicture("kategoriler-arama")
+        add.tap()
+        let chip = app.buttons["Bahar"]
+        XCTAssertTrue(chip.waitForExistence(timeout: 10))
+        XCTAssertTrue(chip.isSelected)
+    }
+
     @MainActor
     func testPicturesInTheDarkAndAtTheLargestText() {
         XCUIDevice.shared.appearance = .dark
