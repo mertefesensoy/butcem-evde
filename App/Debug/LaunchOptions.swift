@@ -49,7 +49,7 @@ enum AppSheet: String, CaseIterable, Sendable {
     }
 }
 
-/// What tests and pictures ask the app for when they start it (docs/architecture/ARCHITECTURE.md, section 3).
+/// What tests and pictures ask the app for when they start it (docs/architecture/ARCHITECTURE.md, section 4).
 ///
 /// Every build has the type, so callers need no `#if`. Only a DEBUG build reads the arguments; in a
 /// release build `current` is always the plain start.

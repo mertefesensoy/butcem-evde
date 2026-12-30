@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# screens.sh <simulator id> <Sip.app> <out dir> <small|large> <tr|en> <look>...
+#
+# Takes a picture of every built screen (screens.mjs) in each look: light, dark, light-xxl (the largest
+# accessibility text size), dark-xxl. Saves <out dir>/<screen>-<device>-<light|dark>-<language>[-xxl].png.
+# The simulator must be booted.
+#
+# A picture counts only when
+#   1. the app has said that this very screen is up (tmp/ready.txt, see App/Debug/ScreenReady.swift),
+#   2. two pictures in a row are identical,
+#   3. it isn't blank under the status bar, and
+#   4. it isn't the same as another screen's.
+# Waiting for 2 alone isn't enough: on a slow runner two white launch screens in a row passed as steady
+# (run 52676557559). Exit 1 if any screen has no such picture; the others are still taken.
+set -euo pipefail
+SIM=$1 APP=$2 OUT=$3 DEVICE=$4 LANGUAGE=$5; shift 5
+here=$(cd "$(dirname "$0")" && pwd)
+case $LANGUAGE in tr) LOCALE=tr_TR ;; en) LOCALE=en_US ;; *) echo "unknown language $LANGUAGE"; exit 1 ;; esac
+
+SCREENS=$(node "$here/screens.mjs" --built)
+if [ -z "$SCREENS" ]; then echo "::warning::No screen calls .ready() yet, so there are no pictures."; exit 0; fi
+
+BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+mkdir -p "$OUT"
+work=$(mktemp -d)
+trap 'rm -rf "$work"; xcrun simctl ui "$SIM" content_size large; xcrun simctl ui "$SIM" appearance light' EXIT
+xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+xcrun simctl install "$SIM" "$APP"
+READY="$(xcrun simctl get_app_container "$SIM" "$BID" data)/tmp/ready.txt"
+
+# launch <name> <-tab|-sheet>: sets PID
+launch() {
+  rm -f "$READY"
+  PID=$(xcrun simctl launch --terminate-running-process "$SIM" "$BID" -sample 1 -today 2026-12-29 -still 1 "$2" "$1" \
+    -AppleLanguages "($LANGUAGE)" -AppleLocale "$LOCALE" | awk '{print $NF}')
+}
+
+# wait_ready <name> <seconds>: sets WHY when it fails
+wait_ready() {
+  local end=$((SECONDS + $2))
+  until grep -qx -- "$1" "$READY" 2>/dev/null; do
+    if ! kill -0 "$PID" 2>/dev/null; then WHY="the app stopped"; return 1; fi
+    if [ $SECONDS -ge $end ]; then WHY="never ready in $2 s; ready were: $(paste -sd' ' "$READY" 2>/dev/null || echo none)"; return 1; fi
+    sleep 0.5
+  done
+}
+
+# is_blank <png>: true when everything under the status bar is one colour
+is_blank() {
+  sips -z 86 40 -s format bmp "$1" --out "$work/tiny.bmp" >/dev/null
+  python3 - "$work/tiny.bmp" <<'PY'
+import struct, sys
+data = open(sys.argv[1], "rb").read()
+start, = struct.unpack_from("<I", data, 10)
+width, height = struct.unpack_from("<ii", data, 18)
+size = struct.unpack_from("<H", data, 28)[0] // 8
+row = (width * size + 3) // 4 * 4
+rows = range(abs(height)) if height > 0 else range(abs(height) - 1, -1, -1)  # from the bottom up
+below = list(rows)[: abs(height) * 9 // 10]
+colours = {data[start + y * row + x * size : start + y * row + x * size + 3] for y in below for x in range(width)}
+sys.exit(0 if len(colours) < 4 else 1)
+PY
+}
+
+# take <name> <file> <list of this look's hashes>: sets WHY when it fails
+take() {
+  local before="" now twin
+  WHY="never the same twice"
+  for _ in $(seq 20); do
+    xcrun simctl io "$SIM" screenshot "$2" >/dev/null 2>&1 || { WHY="simctl gave no picture"; sleep 1; continue; }
+    now=$(shasum "$2" | cut -d' ' -f1)
+    if [ "$now" = "$before" ]; then
+      twin=$(awk -v h="$now" '$1 == h { print $2 }' "$3")
+      if is_blank "$2"; then WHY="blank"
+      elif [ -n "$twin" ]; then WHY="the same picture as $twin"
+      else echo "$now $1" >> "$3"; return 0; fi
+    fi
+    before=$now; sleep 1
+  done
+  return 1
+}
+
+# The first start after a boot can take minutes. It isn't part of any picture.
+first=$(echo "$SCREENS" | head -1)
+xcrun simctl ui "$SIM" content_size large
+started=$SECONDS
+# shellcheck disable=SC2086 # name and option are two words
+launch $first
+wait_ready "${first% *}" 420 || { echo "::error::The app never opened: $WHY"; exit 1; }
+echo "$(date +%T) the app opened after $((SECONDS - started)) s; load $(sysctl -n vm.loadavg)"
+
+failed=0
+for look in "$@"; do
+  xcrun simctl ui "$SIM" appearance "${look%-xxl}"
+  suffix=""; size=large
+  if [ "$look" != "${look%-xxl}" ]; then suffix=-xxl; size=accessibility-extra-extra-extra-large; fi
+  xcrun simctl ui "$SIM" content_size $size
+  seen="$work/$look"; : > "$seen"
+  while read -r name option <&3; do
+    file="$OUT/$name-$DEVICE-${look%-xxl}-$LANGUAGE$suffix.png"
+    started=$SECONDS
+    launch "$name" "$option"
+    if wait_ready "$name" 120 && take "$name" "$file" "$seen"; then
+      echo "$(date +%T) $file $((SECONDS - started)) s"
+    else
+      failed=1; echo "::error::$file: $WHY"
+    fi
+  done 3<<< "$SCREENS"
+done
+exit $failed
