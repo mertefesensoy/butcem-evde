@@ -92,5 +92,6 @@ No chart, button, wordmark, icon, date of the last update, or sentence that trie
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Widgets, Siri and reminders](../../implementations/2026-12-30-widgets-siri-reminders.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
