@@ -56,12 +56,31 @@ final class AccessibilityTests: XCTestCase {
                 XCTFail("\(page.place): still something new, so nobody looked at the end of this screen")
                 break
             }
-            app.swipeUp()
-            let next = AuditedPage.atRest(app, screen, number: page.number + 1, size: size)
-            if next.texts == page.texts { break }
+            guard let next = nextPage(app, after: page) else { break }
             page = next
         }
         return page.number
+    }
+
+    /// Swipes on. Nil when the screen has ended. A busy Mac can lose a swipe or bring it late: in run 52771219805
+    /// Özet seemed to end after its first page. So nothing may have moved after a second look, which shows a late
+    /// swipe before the next one could skip a page, and after a second swipe either.
+    @MainActor
+    private func nextPage(_ app: XCUIApplication, after page: AuditedPage) -> AuditedPage? {
+        func look() -> AuditedPage { AuditedPage.atRest(app, page.screen, number: page.number + 1, size: page.size) }
+        app.swipeUp()
+        let first = look()
+        if first.texts != page.texts { return first }
+        let second = look()
+        if second.texts != page.texts {
+            print("AUDIT \(page.place): the swipe came late")
+            return second
+        }
+        app.swipeUp()
+        let third = look()
+        if third.texts == page.texts { return nil }
+        print("AUDIT \(page.place): the first swipe got lost")
+        return third
     }
 
     /// Whether the list still stands where it stood before the audit. If not, the next swipe only makes up for it:

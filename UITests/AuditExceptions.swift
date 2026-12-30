@@ -32,10 +32,12 @@ struct AuditException {
                 return ["Vazgeç", "Kaydet", "Ayrıntılar", "Ekle", "Bitti", "Yükle"].contains(button.label) && contrast.ratio >= 4.5
             },
             // Run 52697890007. Borç has the same "Kalan borç", and there the audit has nothing to say about it.
+            // The numbers are from the log, which rounds a frame outwards, so the frame is rounded here too.
             AuditException(why: "it is whole: one line of this style is 60 points high at the largest text, and it is as wide as its words need") { finding, page in
                 guard finding.type == .textClipped, page.screen.name == "ozet", let text = finding.element else { return false }
                 let widths: [String: CGFloat] = ["Kalan borç": 219, "70.100 TL": 235]
-                return widths[text.label].map { text.frame.width >= $0 && text.frame.height >= 60 } == true
+                let frame = text.frame.integral
+                return widths[text.label].map { frame.width >= $0 && frame.height >= 60 } == true
             },
             // The sheet is as high as its content needs. Look at it again when that changes: this can't measure it.
             AuditException(why: "the recording of run 52707617621 shows it whole at every text size, and the sheet grows with it") { finding, page in

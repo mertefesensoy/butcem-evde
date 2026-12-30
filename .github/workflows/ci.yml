@@ -158,6 +158,10 @@ jobs:
           SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
+      - name: Wait until the Mac is quiet
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
+        timeout-minutes: 12
+        run: bash scripts/ci/settle.sh
       # The audits come after the tests of what people do, so that a long audit can't take those along.
       - name: Test
         if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
@@ -165,6 +169,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          # Says what the app was doing when a test waits for it. It has no say in the result.
+          mkdir -p stalls; bash scripts/ci/watch-stalls.sh test.log stalls > stalls/watch.log 2>&1 & watcher=$!
+          trap 'kill $watcher 2>/dev/null || true; cat stalls/watch.log' EXIT
           xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
             -skip-testing:SipUITests/AccessibilityTests \
             -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
@@ -197,6 +204,7 @@ jobs:
             build-release.log
             test.log
             audits-*.log
+            stalls
             tests.xcresult
           retention-days: 7
           overwrite: true
@@ -236,6 +244,9 @@ jobs:
         run: |
           SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+      - name: Wait until the Mac is quiet
+        timeout-minutes: 12
+        run: bash scripts/ci/settle.sh
       - name: Audit
         timeout-minutes: 50
         shell: bash

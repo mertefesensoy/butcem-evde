@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** the work of this night has ended. The whole app is on `night`, but its last run isn't green: one interface test and a part of the audits at the largest text ([MORNING.md](../../MORNING.md)).
+**Now:** the whole app is on `night`. One interface test and a part of the audits at the largest text were red; both are being repaired, and a full run follows.
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -76,6 +76,7 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 21:45 | Largest text, part 1: nine of 13 screens, then the simulator stopped answering. It failed for two texts on Özet that are whole in the pictures: my exception for them never applied, because I had copied its limits from rounded numbers. And Özet was seen only on its first page, because a lost swipe looks like the end of a screen. Both are mistakes in the test ([record](../implementations/2026-12-30-ci-and-pictures.md)) | [Run](https://github.com/mertefesensoy/sip/actions/runs/52771219805), attempt 3 | |
 | 21:55 | **A correction of 18:20:** there were five long stalls today, not three, and the burst of iOS's own processes is seen in three of them. Three of 33 test runs that open Ayrıntılar stalled at the start, and no other screen did. So a fault there isn't ruled out ([CI](../process/CI.md)) | | |
 | 22:00 | **The end. `night` isn't green.** On the tested commit 7eb5fa8 the build, 174 core tests, 132 app tests, the audits at the normal size, all 244 pictures and part 2 of the largest text are green. Red are one of 29 interface tests, because the app stalled at its start, and part 1 of the largest text. The app job got no Mac for its restarts. The same app passed all 29 in run 52730900202. I said beforehand that this run is the last, so nothing is repaired after it | [Run](https://github.com/mertefesensoy/sip/actions/runs/52771219805) | [MORNING.md](../../MORNING.md) |
+| 22:08 | **I go on after all.** The owner's end instruction says to leave `night` green, and that counts for more than the stop I had set myself at 22:00. New: a page of an audit counts as the last one only after a second swipe, the exception on Özet compares rounded numbers, a dead simulator is restarted, the tests wait until the Mac is quiet (its load was above 100 when they started), and a stall is recorded. No test got easier and the app's code is unchanged ([plan](../implementations/2026-12-30-ci-and-pictures.md)) | | One full run on `night` |
 
 ## Deviations
 
