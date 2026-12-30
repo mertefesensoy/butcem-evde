@@ -29,7 +29,7 @@
 
 ## Not verified
 
-Nothing ran on a real iPhone, and nobody has heard the sound. iOS 17 to 25 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
+Nothing ran on a real iPhone, and nobody has heard the sound. iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
 
 **Ten minutes with your iPhone:** *open*
 
