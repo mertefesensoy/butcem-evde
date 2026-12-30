@@ -131,5 +131,6 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
