@@ -127,7 +127,25 @@ For `docs/BABAM-ICIN.md`.
 
 ### Mutation checks
 
-Filled in after the run.
+Each guard was broken in a commit of its own on `agent/core`, seen to fail on Linux, and restored by the next commit. "Caught by" names the test closest to the rule; several broke others too.
+
+| Guard | Broken how | Caught by |
+|-------|-----------|-----------|
+| Rate missing, no purchases known | Cost 0 instead of unknown | `aMissingPurchaseRateIsNeverGuessed` |
+| Rate missing on one purchase | That purchase skipped | `onePurchaseWithoutARateMakesTheCostUnknown` |
+| The keypad's own separator | Rule 1 of ADR-0013 switched off | `twelveAndABitIsNeverTwelveThousand` |
+| Two possible readings | The larger one taken | `whatCouldBeAThousandTimesMoreIsAnError` |
+| Unreadable file never overwritten | Saving allowed after a failed load | `aDamagedFileIsNeverOverwritten`, `aLockedPhoneIsNotADamagedFile`, `aNewerFileIsNeverOverwritten` |
+| A file that appears after "no file" | Not checked before the first write | `aFileThatAppearsLaterIsNotOverwritten` |
+| The original kept before a repair | Not kept | `theOriginalIsKeptBeforeARepairIsWritten` |
+| Only `surum` 1 is opened | Any version accepted | `onlyVersionOneIsOpened` |
+| We write `surum` 1 | 2 written | `theFileIsExactlyThis`, `theDemoOpensOurBackup` |
+| What a backup doesn't say erases nothing | A missing dollar rate replaces ours | `whatTheFileDoesntSayErasesNothing` |
+| Full means done | 1 drawn when the nearest `Double` is 1 | **Nothing, at first.** `aHairBelowTheGoalIsNotFull` was written for it, and caught it |
+
+Runs: [five guards](https://github.com/mertefesensoy/sip/actions/runs/52681992439), [six guards, five caught](https://github.com/mertefesensoy/sip/actions/runs/52682189631), [the lake again, caught](https://github.com/mertefesensoy/sip/actions/runs/52682456896).
+
+The guards in `App/Model` were not broken on purpose: each try costs a macOS run.
 
 ## 7. Related Docs
 
