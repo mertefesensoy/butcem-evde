@@ -1,13 +1,15 @@
 ---
 id: ADR-0004
 title: Bundle id com.mertefesensoy.sip and its app group
-status: proposed
+status: superseded
 date: 2026-12-30
 owner: Mert Efe Şensoy
 related: [ADR-0003]
 ---
 
 # ADR-0004: Bundle id `com.mertefesensoy.sip` and its app group
+
+> Superseded by [ADR-0120](0120-name-butcem-evde.md) on the same day: the owner chose the name Bütçem Evde and `com.mertefesensoy.butcemevde`.
 
 ## Context
 
@@ -34,6 +36,6 @@ Nothing has been registered with Apple.
 
 ## Backlinks
 <!-- backlinks:start -->
-- [Günaydın Mert](../../../MORNING.md)
+- [The app is called Bütçem Evde, with new identifiers](0120-name-butcem-evde.md)
 - [Architecture decision records](README.md)
 <!-- backlinks:end -->

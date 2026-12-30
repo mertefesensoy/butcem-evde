@@ -1,18 +1,12 @@
 {
-  "Uygulamayı açmadan gelir, gider ya da yatırım ekler.": "Adds an income, a spending or an investment without opening the app.",
-  "Kaç lira?": "How many lira?",
-  "Hangi kategori?": "Which category?",
-  "Kategori": "Category",
-  "${amount} lira, ${category} ekle": "Add ${amount} lira, ${category}",
-  "Sıfırdan büyük bir tutar söyle.": "Say an amount above zero.",
-  "%@, %@ eklendi.": "Added %@, %@.",
-  "Kayıtların okunamadı. Uygulamayı aç.": "Your records couldn't be read. Open the app.",
-  "Kaydedilemedi. Uygulamayı aç.": "It couldn't be saved. Open the app.",
-  "%lld taksitin günü.": {
-    "tr": "%lld taksitin günü.",
-    "en": {
-      "one": "%lld instalment is due.",
-      "other": "%lld instalments are due."
-    }
-  }
+  "Uygulamayı açmadan gelir, gider ya da yatırım ekler.": {},
+  "Kaç lira?": {},
+  "Hangi kategori?": {},
+  "Kategori": {},
+  "${amount} lira, ${category} ekle": {},
+  "Sıfırdan büyük bir tutar söyle.": {},
+  "%@, %@ eklendi.": {},
+  "Kayıtların okunamadı. Uygulamayı aç.": {},
+  "Kaydedilemedi. Uygulamayı aç.": {},
+  "%lld taksitin günü.": {}
 }

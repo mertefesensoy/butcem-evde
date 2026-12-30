@@ -73,20 +73,20 @@ No chart, button, wordmark, icon, date of the last update, or sentence that trie
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| %@ kaldı | %@ left |
-| Hedef %@ | Goal %@ |
-| Taksitler | Instalments |
-| Sıradaki taksit | Next instalment |
-| %lld taksit | one: %lld instalment / other: %lld instalments |
-| ve %lld taksit daha | one: and %lld more instalment / other: and %lld more instalments |
-| Taksit yok | No instalments |
-| Kilidi açınca görünür | Shown when unlocked |
-| Güncellemek için uygulamayı aç | Open the app to update |
-| Hedefinin ne kadarının tamam olduğunu gör. | See how much of your goal is done. |
-| Net varlığını gör. | See your net worth. |
-| Sıradaki taksitlerini ve gününü gör. | See your next instalments and their day. |
+| Türkçe |
+|---|
+| %@ kaldı |
+| Hedef %@ |
+| Taksitler |
+| Sıradaki taksit |
+| %lld taksit |
+| ve %lld taksit daha |
+| Taksit yok |
+| Kilidi açınca görünür |
+| Güncellemek için uygulamayı aç |
+| Hedefinin ne kadarının tamam olduğunu gör. |
+| Net varlığını gör. |
+| Sıradaki taksitlerini ve gününü gör. |
 
 ## Backlinks
 <!-- backlinks:start -->

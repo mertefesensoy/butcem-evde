@@ -46,16 +46,16 @@ No lake, no pie, no budget limit per category, no comparison with the month befo
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Gelir %@, gider %@ | Income %@, spending %@ |
-| Kayıt yok | No records |
-| Ay sonucu | Month's result |
-| Gelirden gider çıkınca kalan | What is left of income after spending |
-| Giderler | Spending |
-| Gelirler | Income |
-| Yatırımlar | Investing |
-| Diğer hareketler | Other entries |
+| Türkçe |
+|---|
+| Gelir %@, gider %@ |
+| Kayıt yok |
+| Ay sonucu |
+| Gelirden gider çıkınca kalan |
+| Giderler |
+| Gelirler |
+| Yatırımlar |
+| Diğer hareketler |
 
 ## Backlinks
 <!-- backlinks:start -->

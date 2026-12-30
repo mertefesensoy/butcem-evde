@@ -53,7 +53,7 @@ At least 220 pt tall, the width of the section. **Its full height is everything 
 No income: no bowl, "Tasarruf oranı" with "Gelir yazılmamış". Spent more than earned: an empty bowl and the real number, "-%12,0". No records this month: one row, "Bu ayda kayıt yok."
 
 ## 5. "Son 12 ay (TL)"
-Swift Charts, grouped `BarMark`s, always in the order Gelir, Gider, Yatırım, so the place says it as well as the colour. Legend above, leading. Height 210 pt, every second month named; at accessibility sizes 280, with one line under it, "Ocak 2026 – Aralık 2026", because names under the bars would print over each other. The axis is short, `compact(_:)`: "80b" in Turkish, "80K" in English; from a million "1,2 mn", "1.2M".
+Swift Charts, grouped `BarMark`s, always in the order Gelir, Gider, Yatırım, so the place says it as well as the colour. Legend above, leading. Height 210 pt, every second month named; at accessibility sizes 280, with one line under it, "Ocak 2026 – Aralık 2026", because names under the bars would print over each other. The axis is short, `compact(_:)`: "80b"; from a million "1,2 mn".
 `chartXSelection` on a month writes under the chart: "**Kasım 2026**", then "Gelir 84.736 TL, Gider 55.808 TL, Yatırım 10.240 TL". Before that: "Bir aya dokun, tutarlarını gör."
 Chart's label: "Son 12 ayın geliri, gideri ve yatırımı". Fewer than 12 months: the empty ones stay, at zero.
 
@@ -70,7 +70,7 @@ A `Grid`: names leading, years as trailing columns with `.headline`.
 One year only: the header is "2026 yılı" and there is one column. A year without income has no rate: "Gelir yazılmamış". Footer: "Ortalamalar, kayıt girdiğin ay sayısına bölünür." At accessibility sizes each line is a name with "2025: 69.746 TL" and "2026: 79.838 TL" under it. No arrows, no colour for better or worse.
 
 ## Empty ledger
-No card. Section "Buradan başla": "İlk kaydı ekle", "Varlık ekle", "Borç ekle", footer "Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır." Then "Örnek verilerle gez", footer "Örnek veriler uydurmadır ve kaydedilmez."
+No card. Section "Buradan başla": "İlk kaydı ekle", "Varlık ekle", "Borç ekle", footer "Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır." and under it "Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez." That is the only place in the app that uses the second meaning of the name, and it holds only while there is no network and no account. Then "Örnek verilerle gez", footer "Örnek veriler uydurmadır ve kaydedilmez."
 
 ## VoiceOver
 The card is one element: "Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su %75,4." Empty: "Net varlık, -12.300 lira. Borcun, varlıklarından 12.300 lira fazla." Then the sections in order. The bowl is hidden; its row reads "Tasarruf oranı, %36,6".
@@ -80,29 +80,30 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Net varlık | Net worth |
-| Net varlık, eksik | Net worth, partial |
-| Varlıklarının toplamı %@ | You own %@ in all |
-| Borç yok | No debt |
-| Borcun, varlıklarından %@ fazla. | You owe %@ more than you own. |
-| Su %@ | Water at %@ |
-| Nelerden oluşuyor? | What it is made of |
-| %@ hesabı | %@ account |
-| Son 12 ay (TL) | Last 12 months (TL) |
-| Son 12 ayın geliri, gideri ve yatırımı | Income, spending and investing over the last 12 months |
-| Bir aya dokun, tutarlarını gör. | Tap a month to see its amounts. |
-| Gelir %@, Gider %@, Yatırım %@ | Income %@, Spending %@, Investing %@ |
-| Yıllık karşılaştırma | Year by year |
-| %@ yılı | %@ |
-| Aylık ort. gelir | Monthly avg. income |
-| Aylık ort. gider | Monthly avg. spending |
-| Aylık ort. yatırım | Monthly avg. investing |
-| Ortalamalar, kayıt girdiğin ay sayısına bölünür. | Averages are divided by the number of months with records. |
-| Buradan başla | Start here |
-| İlk kaydı ekle | Add your first record |
-| Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır. | Your net worth, savings rate and remaining debt are worked out from what you enter. |
+| Türkçe |
+|---|
+| Net varlık |
+| Net varlık, eksik |
+| Varlıklarının toplamı %@ |
+| Borç yok |
+| Borcun, varlıklarından %@ fazla. |
+| Su %@ |
+| Nelerden oluşuyor? |
+| %@ hesabı |
+| Son 12 ay (TL) |
+| Son 12 ayın geliri, gideri ve yatırımı |
+| Bir aya dokun, tutarlarını gör. |
+| Gelir %@, Gider %@, Yatırım %@ |
+| Yıllık karşılaştırma |
+| %@ yılı |
+| Aylık ort. gelir |
+| Aylık ort. gider |
+| Aylık ort. yatırım |
+| Ortalamalar, kayıt girdiğin ay sayısına bölünür. |
+| Buradan başla |
+| İlk kaydı ekle |
+| Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır. |
+| Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez. |
 
 ## Backlinks
 <!-- backlinks:start -->
