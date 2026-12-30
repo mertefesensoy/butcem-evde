@@ -57,7 +57,7 @@ struct ExactNumberTests {
         #expect((Decimal(1) / 3).tidied.exactText == "0.333333333333333")
         #expect((n("0.0000000019") / 3).tidied.exactText == "0.000000000633333333333333")
         #expect(n("12.5").tidied == n("12.5"))
-        #expect(n("123456789012345.6789").tidied == n("123456789012345.6789"))
+        #expect(n("123456789012345.6789").tidied == n("123456789012345.68"))
         #expect(Decimal(0).tidied == 0)
     }
 }

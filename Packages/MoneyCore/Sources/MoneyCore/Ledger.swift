@@ -123,12 +123,16 @@ extension Ledger {
         case goal(Goal, at: Int)
     }
 
+    @discardableResult
     public mutating func deleteTransaction(_ id: String) -> Deletion? {
         transactions.take(id).map { .transaction($0, at: $1) }
     }
+    @discardableResult
     public mutating func deleteAsset(_ id: String) -> Deletion? { assets.take(id).map { .asset($0, at: $1) } }
+    @discardableResult
     public mutating func deleteDebt(_ id: String) -> Deletion? { debts.take(id).map { .debt($0, at: $1) } }
     /// Only a further goal can be deleted. The main one is cleared by saving an empty `Goal`.
+    @discardableResult
     public mutating func deleteGoal(_ id: String) -> Deletion? { extraGoals.take(id).map { .goal($0, at: $1) } }
 
     /// Puts a deleted record back in its place. If a record with its id has come back in the meantime,

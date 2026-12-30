@@ -160,25 +160,28 @@ struct LedgerTests {
     }
 
     // covers: FR-STO-004
-    @Test func aDeletedRecordComesBackInItsPlace() throws {
+    @Test func aDeletedRecordComesBackInItsPlace() {
         var ledger = sample
         let deletions = [
-            try #require(ledger.deleteTransaction(sample.transactions[3].id)), try #require(ledger.deleteAsset(sample.assets[0].id)),
-            try #require(ledger.deleteDebt(sample.debts[2].id)), try #require(ledger.deleteGoal(sample.extraGoals[0].id)),
-        ]
+            ledger.deleteTransaction(sample.transactions[3].id), ledger.deleteAsset(sample.assets[0].id),
+            ledger.deleteDebt(sample.debts[2].id), ledger.deleteGoal(sample.extraGoals[0].id),
+        ].compactMap { $0 }
+        #expect(deletions.count == 4)
         #expect(ledger.recordCount == sample.recordCount - 3)
         #expect(ledger.extraGoals.isEmpty)
         for deletion in deletions { ledger.undo(deletion) }
         #expect(ledger == sample)
-        #expect(ledger.deleteAsset("nobody") == nil)
-        #expect(ledger.deleteGoal(Goal.mainID) == nil)
+        let nothing = [ledger.deleteAsset("nobody"), ledger.deleteGoal(Goal.mainID)].compactMap { $0 }
+        #expect(nothing.isEmpty)
+        #expect(ledger == sample)
     }
 
     // covers: FR-STO-004
     @Test func undoNeverDoublesOrCrashes() throws {
         var ledger = sample
         let last = try #require(sample.transactions.last)
-        let deletion = try #require(ledger.deleteTransaction(last.id))
+        let deleted = ledger.deleteTransaction(last.id)
+        let deletion = try #require(deleted)
         ledger.put(last) // it came back another way
         ledger.undo(deletion)
         #expect(ledger.transactions.count == sample.transactions.count)
