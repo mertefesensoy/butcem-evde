@@ -11,7 +11,8 @@
 | The six defects, each proven against his untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
 | Brand drawings, icon, wordmark, bowl and sound from one script, 110 colour pairs above the contrast limits | Checks in CI |
 | The app: builds without warnings, its tests pass, and Apple's accessibility audit finds nothing unexplained on 25 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 174 core tests, 132 app tests, 29 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/52730900202) |
-| The same audit at the largest text size, and every screen photographed on three iPhone sizes | *open* |
+| Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 244 pictures. I looked at all of them | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52730900202) |
+| The audit at the largest text size | *Partly.* 12 screens were walked to their ends, with three findings: two mistakes of the audit, and one page it didn't finish. The test now measures that page itself. The other 13 screens haven't been audited with today's test, because GitHub had no Mac for them |
 | The design of the screens | Reviewers who built none of it gave every screen at least 16 of 20 in critique and in audit ([reviews](docs/reviews/2026-12-30-reviews.md)). They were AI agents, and nobody has scored the latest changes |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
@@ -54,7 +55,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Undo after "Para ekle" | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
 | Speed with thousands of records | Never measured |
 
-**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Twelve kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run.
+**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Fourteen kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run.
 
 ## Not verified
 
@@ -90,8 +91,9 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **I started some work earlier than you said.** While GitHub had no Mac for us, the core, design and brand work began before the demo's build was green. The reason is in the [night log](docs/status/NIGHT-LOG.md#deviations).
 - **The night ran past nine.** The interface tests ran completely for the first time at 09:16, and eight of 17 failed. One cause was a real bug: on iOS 27, text fields had no name for VoiceOver. Later two more tests failed by turns although the app was right: the test tool had the app write thousands of log lines, and on a slow machine the app waited for them. That is switched off in the tests. The [night log](docs/status/NIGHT-LOG.md) has the rest.
 - **iOS 26 and iOS 27 draw some things differently.** The large set of pictures comes from iOS 26.5, because those machines are easier to get. On iOS 27.2 the month names under the chart in Özet stood over each other, which I saw only at 13:27 in a recording. It is repaired, and the picture at normal text shows it. At the largest text I have no new picture from iOS 27, so look at that chart on your phone too.
+- **Findings were lost.** Around 13:10 I cancelled a run whose last step hung, and its log was gone with it. The log is saved first now.
 - **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
-- **GitHub's `xcode-27` machines are scarce and slow this week** ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)).
+- **GitHub's Macs are scarce this week**, the `xcode-27` ones ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)) and in the afternoon the `macos-26` ones too. A job that gets none within 15 minutes is dropped and shows as "cancelled"; restarting it is all it needs. The laptop was also in standby from 15:16 to 16:05.
 
 macOS minutes used: *open* (free, because the repository is public).
 
