@@ -1,0 +1,116 @@
+import Foundation
+
+/// One month's totals. Sales, transfers and carry-overs aren't in them (FR-TRX-002).
+public struct MonthSummary: Identifiable, Hashable, Sendable {
+    public let month: Month
+    public internal(set) var income: Decimal = 0
+    public internal(set) var spending: Decimal = 0
+    public internal(set) var investment: Decimal = 0
+    public internal(set) var hasRecords = false
+    public var id: Int { month.index }
+    /// Income minus spending. Investing isn't spending.
+    public var left: Decimal { income - spending }
+    /// (Income − spending) ÷ income. Nil without income (FR-TRX-003).
+    public var savingsRate: Decimal? { income > 0 ? left.divided(by: income) : nil }
+    public init(month: Month) { self.month = month }
+}
+
+/// One year's totals and its averages over the months that have records (FR-TRX-004).
+public struct YearSummary: Identifiable, Hashable, Sendable {
+    public let year: Int
+    public internal(set) var income: Decimal = 0
+    public internal(set) var spending: Decimal = 0
+    public internal(set) var investment: Decimal = 0
+    public internal(set) var monthsWithRecords = 0
+    public var id: Int { year }
+    public var savingsRate: Decimal? { income > 0 ? (income - spending).divided(by: income) : nil }
+    public var averageIncome: Decimal { average(income) }
+    public var averageSpending: Decimal { average(spending) }
+    public var averageInvestment: Decimal { average(investment) }
+    private func average(_ total: Decimal) -> Decimal { monthsWithRecords > 0 ? total / Decimal(monthsWithRecords) : 0 }
+}
+
+/// What one category adds up to in a month.
+public struct CategoryTotal: Identifiable, Hashable, Sendable {
+    public let category: TransactionCategory
+    public let total: Decimal
+    /// By day, the earliest first.
+    public let transactions: [LedgerTransaction]
+    /// Compared with the month's largest category in the same list: 0 to 1, for a bar.
+    public let shareOfLargest: Double
+    public var id: String { category.id }
+}
+
+extension Ledger {
+    /// Every month from the first record to today's month, or to the last record if that is later, with
+    /// the empty ones in between.
+    public func months(today: Day) -> [MonthSummary] {
+        var found: [Month: MonthSummary] = [:]
+        for transaction in transactions {
+            var summary = found[transaction.month] ?? MonthSummary(month: transaction.month)
+            summary.hasRecords = true
+            switch transaction.kind {
+            case .income: summary.income += transaction.amount
+            case .spending: summary.spending += transaction.amount
+            case .investment: summary.investment += transaction.amount
+            case .sale, .transfer, .carryOver: break
+            }
+            found[transaction.month] = summary
+        }
+        let now = Month(today)
+        let first = min(found.keys.min() ?? now, now), last = max(found.keys.max() ?? now, now)
+        return (0...(last.index - first.index)).map { first.adding($0) }.map { found[$0] ?? MonthSummary(month: $0) }
+    }
+
+    /// This month, with zeros when it has no records.
+    public func thisMonth(today: Day) -> MonthSummary {
+        months(today: today).first { $0.month == Month(today) } ?? MonthSummary(month: Month(today))
+    }
+
+    /// Always twelve, ending with today's month.
+    public func lastTwelveMonths(today: Day) -> [MonthSummary] {
+        let known = Dictionary(uniqueKeysWithValues: months(today: today).map { ($0.month, $0) })
+        return (0..<12).map { Month(today).adding($0 - 11) }.map { known[$0] ?? MonthSummary(month: $0) }
+    }
+
+    /// The last two years that have records, the earlier one first.
+    public func years(today: Day) -> [YearSummary] {
+        var found: [Int: YearSummary] = [:]
+        for month in months(today: today) where month.hasRecords {
+            var year = found[month.month.year] ?? YearSummary(year: month.month.year)
+            year.income += month.income
+            year.spending += month.spending
+            year.investment += month.investment
+            year.monthsWithRecords += 1
+            found[month.month.year] = year
+        }
+        return Array(found.values.sorted { $0.year < $1.year }.suffix(2))
+    }
+
+    /// A month's categories for these kinds, the largest first, each with its records.
+    public func categories(in month: Month, kinds: [TransactionKind]) -> [CategoryTotal] {
+        let groups = Dictionary(grouping: transactions.filter { $0.month == month && kinds.contains($0.kind) }, by: \.category)
+            .map { ($0.key, $0.value.sum(\.amount), $0.value.sorted { $0.day < $1.day }) }
+            .sorted { ($0.1, $1.0.stored) > ($1.1, $0.0.stored) }
+        let largest = max(groups.first?.1 ?? 1, 1)
+        return groups.map { category, total, transactions in
+            CategoryTotal(category: category, total: total, transactions: transactions,
+                          shareOfLargest: min(1, max(0, (total / largest).drawable)))
+        }
+    }
+
+    /// The categories used most, then the built-in ones; at most fifteen. For spending, "Diğer" is always
+    /// among the first three (FR-TRX-005).
+    public func suggestedCategories(for kind: TransactionKind) -> [TransactionCategory] {
+        var uses: [TransactionCategory: Int] = [:]
+        for transaction in transactions where transaction.kind == kind { uses[transaction.category, default: 0] += 1 }
+        let used = uses.sorted { ($0.value, $1.key.stored) > ($1.value, $0.key.stored) }.map(\.key)
+        let unused = kind.builtInCategories.map { TransactionCategory($0) }.filter { uses[$0] == nil }
+        var list = Array((used + unused).filter { $0 != .other }.prefix(14))
+        if kind == .spending { list.insert(.other, at: min(2, list.count)) }
+        return list
+    }
+
+    /// The day a new record starts with: today in this month, otherwise the month's first day.
+    public func newRecordDay(in month: Month, today: Day) -> Day { month == Month(today) ? today : month.day(1) }
+}
