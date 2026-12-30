@@ -51,16 +51,19 @@ jobs:
           retention-days: 7
 
   take:
-    name: Take (${{ matrix.device }}, ${{ matrix.language }})
+    name: Take (${{ matrix.device }}, ${{ matrix.language }}, ${{ matrix.runner }})
     needs: build
-    runs-on: xcode-27
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 3 # ci.yml needs a machine on night too, and the account has five
       matrix:
-        device: [small, large]
-        language: [tr, en]
+        device: [small]
+        language: [tr]
+        runner: [xcode-27, macos-26]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.runner == 'macos-26' && '26.6' || '27.2' }}.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
@@ -81,7 +84,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: pictures-${{ matrix.device }}-${{ matrix.language }}
+          name: pictures-${{ matrix.device }}-${{ matrix.language }}-${{ matrix.runner }}
           path: pictures
           if-no-files-found: ignore
           retention-days: 14
