@@ -15,6 +15,10 @@ struct AuditException {
                 guard let element = finding.element else { return !page.textsUnderBars.isEmpty }
                 return !page.isPartOfBar(element) && page.isUnderBar(element.frame)
             },
+            // Run 52707617621: "Fon" on the second page of Özet, 22 points high and 22 points above the top edge.
+            AuditException(why: "it isn't on the display, so there is no colour to see") { finding, page in
+                finding.type == .contrast && finding.element.map { !page.isOnDisplay($0.frame) } == true
+            },
             // ReadingLine and AddMoneySheet keep a line under a number, so that nothing jumps when it fills.
             AuditException(why: "an empty line that only keeps its place, so it has no colour to measure") { finding, _ in
                 finding.type == .contrast && finding.element.map { $0.type == .staticText && $0.label.isBlank && !$0.label.isEmpty } == true
@@ -31,6 +35,11 @@ struct AuditException {
                 guard finding.type == .textClipped, page.screen.name == "ozet", let text = finding.element else { return false }
                 let widths: [String: CGFloat] = ["Kalan borç": 219, "70.100 TL": 235]
                 return widths[text.label].map { text.frame.width >= $0 && text.frame.height >= 60 } == true
+            },
+            // The sheet is as high as its content needs. Look at it again when that changes: this can't measure it.
+            AuditException(why: "the recording of run 52707617621 shows it whole at every text size, and the sheet grows with it") { finding, page in
+                finding.type == .textClipped && page.screen.name == "para-ekle"
+                    && finding.element?.label.hasPrefix("Hedef hesabına nakit olarak eklenir.") == true
             },
             AuditException(why: "iOS draws the buttons of a navigation bar and limits how far they grow") { finding, page in
                 finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isPartOfBar($0) } == true
@@ -198,6 +207,8 @@ struct AuditedPage {
     func isPartOfBar(_ element: Finding.Element) -> Bool {
         inBars.contains { $0.name == element.name && $0.frame.intersects(element.frame) }
     }
+
+    func isOnDisplay(_ frame: CGRect) -> Bool { frame.intersects(display) }
 
     func isUnderBar(_ frame: CGRect) -> Bool { bars.contains { $0.intersects(frame) } }
 

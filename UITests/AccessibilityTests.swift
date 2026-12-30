@@ -107,7 +107,7 @@ final class AccessibilityTests: XCTestCase {
         if finding.type == .contrast, let element = finding.element {
             finding.contrast = page.contrast(of: element) ?? (page.isPartOfBar(element) ? findings.buttons[element.name] : nil)
             what += finding.contrast.map { String(format: " Measured in the picture of page %d: %.1f to 1.", $0.page, $0.ratio) }
-                ?? " Not measured: another text lies in its place."
+                ?? (page.isOnDisplay(element.frame) ? " Not measured: another text lies in its place." : " Not measured: it isn't on the display.")
         }
         // Without an element, nobody knows whether it's the same one on the next page.
         let key = finding.element == nil ? "\(finding.key) \(page.number)" : finding.key

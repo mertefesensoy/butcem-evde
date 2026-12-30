@@ -70,14 +70,16 @@ Nothing here needs a physical device.
 - [x] `home-screen.sh` against a fake `simctl`: it works when nothing hangs; when the Home Screen hangs once, it boots the simulator again and goes on; it fails when that never helps, and when our icon isn't the first one.
 - [x] `home-icon.py` on seven real pictures: yes for the four with today's icon, no for the black display and the two with the old icon. On changed ones: no for another app in the first place, and no when the name under the icon is the same with and without the app.
 - [ ] `home-screen.sh` with the second boot, and `home-icon.py`, on a Mac.
-- [ ] The audits that ask about text sizes only at the top, on a Mac: nothing has compiled them yet.
+- [x] The audits that ask about text sizes only at the top, with the keyboard closed, on a Mac ([run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621), normal text): 25 screens on 40 pages. In the pages every list moves forwards only and comes to its end. Three findings were left (below).
+- [ ] The same at the largest text, with the check that the list stays in place and the exceptions made after that run. No compiler has seen those yet.
 - [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
 - [x] Real pictures on iOS 27.2 ([run 52682546320](https://github.com/mertefesensoy/sip/actions/runs/52682546320), six screens) and on iOS 26.5 ([run 52682658358](https://github.com/mertefesensoy/sip/actions/runs/52682658358), five stand-ins). I looked at the overviews and, for iOS 27.2, at the sheet of every real screen: right screen, right look.
 - [x] The picture jobs of `ci.yml` on `macos-26`: large ([run 52685113299](https://github.com/mertefesensoy/sip/actions/runs/52685113299), 74 of 75 pictures; the last one failed on a blinking cursor, which `screens.sh` has since learned to ignore) small (the same run, and [run 52687650605](https://github.com/mertefesensoy/sip/actions/runs/52687650605)), and SE ([run 52695975182](https://github.com/mertefesensoy/sip/actions/runs/52695975182)).
 - [x] The Home Screen, light and dark: "Bütçem Evde" is whole on the small iPhone (run 52687650605) and on the SE (run 52695975182).
 - [x] Tests that Xcode 27 built run under Xcode 26 on iOS 26.5 (run 52687650605).
 - [x] `audit.sh` against a fake `xcodebuild`: it goes on after a hang, fails for it, gives up after three tries, and names what nobody looked at.
-- [ ] `audit.sh` on a Mac.
+- [x] `audit.sh` on a Mac, when nothing hangs (run 52707617621).
+- [ ] `audit.sh` on a Mac, going on after a real hang.
 - [ ] The audits with every screen in one run, without findings.
 - [ ] The dark and the tinted icon on the Home Screen. The dark picture has a dark wallpaper but light icons.
 - [ ] `check-release.sh` on a real release build.
@@ -88,7 +90,11 @@ The next audits (run 52695975182, normal text) left five findings on the last pa
 
 At the largest text (run 52697890007, still with the question about clipped texts on every page) eight screens never came to their end within 20 pages: that question sent the list back after every swipe. For 16 of the 21 contrast findings below the first page, the frame doesn't match where the text stands in the picture. So this question is now asked at the top only, and the test compares the places of the texts before and after each audit: a screen whose list has moved by more than 2 points fails at once and says how far. On the first page the question stays at both text sizes, because the two audits don't replace each other: six findings at the largest text had no counterpart at the normal one. "Two swipes bring nothing new" would be the wrong sign for the end: Ayarlar showed the same texts on pages 5, 6 and 7, and more on page 8.
 
-What nobody checks since then is whether a text below the first page is cut off. The pictures show it, and the heights are measured, but no test fails for it.
+**"Potentially inaccessible text" without a name.** A text that is hidden from VoiceOver and that no other element covers sets it off. Run 52707617621 audited Kayıt and Borç kaydı twice with one build: with the name of the date row hidden, both had the finding; with the name shown, neither had. Beside the other names lies a field that covers them and says the name itself. iOS calls the button of a date "Tarih Seçici", so its name is now read out before it.
+
+The same run left three findings. In Para ekle "TL" is hidden and stands beside the field, not in it; by the same rule that is ours, but nobody has tried the repair yet. Para ekle's explanation "may be clipped", but the recording shows it whole at every text size. "Fon" in Özet lies above the edge of the display. The last two are exceptions now.
+
+What nobody checks is whether a text below the first page is cut off. The pictures show it, and the heights are measured, but no test fails for it.
 
 ### What each job takes
 
@@ -105,6 +111,7 @@ What nobody checks since then is whether a text below the first page is cut off.
 | 13 screens audited at the largest text, then the simulator hung (52687650605) | `macos-26` | 1 min | audits 39 min, 12 of them for one start of the app |
 | 25 screens audited at the largest text, eight of them for 20 pages (52697890007) | `macos-26` | | 52 min: boot 2 min, audits 46 min for 207 pages |
 | 81 pictures, large iPhone (52697890007) | `macos-26` | | 19 min |
+| 25 screens audited at the normal text, 40 pages, keyboard closed (52707617621) | `xcode-27` | 5 s | 24 min |
 
 Both kinds of machine have a load of 200 to 480 while a simulator runs. The gain of `macos-26` is that it takes work off `xcode-27`.
 
