@@ -1,7 +1,7 @@
 ---
 id: TRACEABILITY
 title: Requirements traceability (generated)
-status: approved
+status: generated
 date: 2026-12-30
 owner: Mert Efe Şensoy
 related: [SRS, TEST-STRATEGY]
