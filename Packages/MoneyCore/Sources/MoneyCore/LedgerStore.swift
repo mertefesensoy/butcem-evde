@@ -68,8 +68,9 @@ public final class LedgerStore {
         switch state {
         case .notLoaded: throw .other("save before load")
         case .blocked(let problem): throw problem
-        case .new: break
-                case .ready: break
+        case .new: try checkStillMissing()
+        case .ready(let original?): try keep(original)
+        case .ready: break
         }
         do {
             try files.write(Backup.write(ledger), to: file, protection: .complete)

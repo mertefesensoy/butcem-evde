@@ -85,7 +85,7 @@ public struct Asset: Identifiable, Hashable, Sendable {
         if lots.isEmpty { return nil }
         var total: Decimal = 0
         for lot in lots where lot.unitPrice != 0 {
-            guard let rate = lot.rate else { continue }
+            guard let rate = lot.rate else { return nil }
             total += lot.quantity * lot.unitPrice * rate
         }
         return total
