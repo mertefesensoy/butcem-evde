@@ -892,17 +892,6 @@
         }
       }
     },
-    "Borcu düzenle": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borcu düzenle"
-          }
-        }
-      }
-    },
     "Borcun, varlıklarından %@ fazla.": {
       "extractionState": "manual",
       "localizations": {
@@ -1537,6 +1526,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fiyat"
+          }
+        }
+      }
+    },
+    "Fiyatlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatlar"
           }
         }
       }
@@ -3312,6 +3312,17 @@
         }
       }
     },
+    "Varlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık"
+          }
+        }
+      }
+    },
     "Varlık başına hedef": {
       "extractionState": "manual",
       "localizations": {
@@ -3330,6 +3341,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varlık ekle"
+          }
+        }
+      }
+    },
+    "Varlık hedefi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık hedefi"
           }
         }
       }
@@ -3363,17 +3385,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varlıklarının toplamı %@"
-          }
-        }
-      }
-    },
-    "Varlığı düzenle": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varlığı düzenle"
           }
         }
       }

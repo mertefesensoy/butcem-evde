@@ -37,10 +37,9 @@ struct LoadProblemScreen: View {
                 Text("Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.").quiet()
             } actions: {
                 tryAgain
-                Button("Yedek yükle") { isPicking = true }.frame(minHeight: 44)
+                Button { isPicking = true } label: { Text("Yedek yükle").isTallEnoughToTap() }
                 share
-                Button("Boş başla") { asksToStartOver = true }
-                    .frame(minHeight: 44)
+                Button { asksToStartOver = true } label: { Text("Boş başla").isTallEnoughToTap() }
                     .confirmationDialog("Yeni bir dosyayla başlansın mı?", isPresented: $asksToStartOver, titleVisibility: .visible) {
                         Button("Boş başla") { model.startOverKeepingDamagedFile() }
                         Button("Vazgeç", role: .cancel) {}
@@ -72,6 +71,6 @@ struct LoadProblemScreen: View {
     private var tryAgain: some View { FilledButton(Text("Yeniden dene")) { model.load() } }
 
     private var share: some View {
-        ShareLink(item: model.file) { Text("Dosyayı paylaş") }.frame(minHeight: 44)
+        ShareLink(item: model.file) { Text("Dosyayı paylaş").isTallEnoughToTap() }
     }
 }

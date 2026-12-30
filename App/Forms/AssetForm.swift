@@ -86,7 +86,7 @@ struct AssetDraft: Equatable {
     }
 }
 
-/// "Yeni varlık" and "Varlığı düzenle".
+/// "Yeni varlık" and "Varlık". Short, because iOS cuts a longer title between the two buttons in large text.
 struct AssetForm: View {
     @State private var draft: AssetDraft
     private let start: AssetDraft
@@ -128,7 +128,7 @@ struct AssetForm: View {
                 Section { Toggle("Hedef hesabına ait", isOn: $draft.inGoalAccount) }
                 if let id { DeleteRow { $0.deleteAsset(id) } }
             }
-            .formPage(start.isNew ? "Yeni varlık" : "Varlığı düzenle", hasChanges: draft != start, startsAt: field,
+            .formPage(start.isNew ? "Yeni varlık" : "Varlık", hasChanges: draft != start, startsAt: field,
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }

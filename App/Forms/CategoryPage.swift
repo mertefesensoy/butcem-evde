@@ -20,7 +20,7 @@ struct CategoryPage: View {
                         .frame(minHeight: 44)
                         .accessibilityLabel(Text("Yeni kategori"))
                     if !typed.withoutEdges.isEmpty {
-                        Button("Ekle", action: add).buttonStyle(.borderless).frame(minHeight: 44)
+                        Button(action: add) { Text("Ekle").isTallEnoughToTap() }.buttonStyle(.borderless)
                     }
                 }
             }

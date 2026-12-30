@@ -58,7 +58,7 @@ struct DebtDraft: Equatable {
     }
 }
 
-/// "Yeni borç" and "Borcu düzenle".
+/// "Yeni borç" and "Borç".
 struct DebtForm: View {
     @State private var draft: DebtDraft
     private let start: DebtDraft
@@ -90,7 +90,7 @@ struct DebtForm: View {
                 }
                 if let id = draft.original { DeleteRow { $0.deleteDebt(id) } }
             }
-            .formPage(draft.original == nil ? "Yeni borç" : "Borcu düzenle", hasChanges: draft != start,
+            .formPage(draft.original == nil ? "Yeni borç" : "Borç", hasChanges: draft != start,
                       startsAt: draft.original == nil ? .name : nil, edit: draft.change)
         }
     }

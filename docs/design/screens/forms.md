@@ -67,7 +67,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - "Kaydı düzenle" is the same form with the values filled in and the keypad down.
 
 ## Varlık
-"Yeni varlık" / "Varlığı düzenle". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ort. birim maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
+"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ort. birim maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
 
 - Alış kuru, footer: "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir." It may stay empty, and never holds today's rate as a suggestion.
 - An old dollar asset opens with it empty and "kur bilgisi yok" as the prompt.
@@ -77,18 +77,18 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
 
 <a id="prices"></a>
-## Fiyatları güncelle
+## Fiyatlar
 "Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin (USD)" 7,5), the day of the last change under it ("29 Aralık 2026"). Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
 
 ## Borç
-"Yeni borç" / "Borcu düzenle". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."
+"Yeni borç" / "Borç". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."
 
 ## Hedef
 "Birikim hedefi": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal has the same fields, with "Biriken (TL)" instead of "Elindeki katkı (TL)" and the footer "Aylık birikim isteğe bağlıdır."
 
 The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back.
 
-## Varlık başına hedef
+## Varlık hedefi
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
 
 ## Not here
@@ -121,7 +121,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Hareket türü |
 | Bunlar gelir, gider ve yatırım toplamlarına katılmaz. |
 | Yeni varlık |
-| Varlığı düzenle |
+| Varlık |
 | Ad veya kod |
 | Para birimi |
 | Ort. birim maliyet |
@@ -140,7 +140,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Birim fiyatlar |
 | Fiyatları sen yazarsın; uygulama internete bağlanmaz. |
 | Yeni borç |
-| Borcu düzenle |
+| Borç |
 | Ad |
 | Aylık taksit (TL) |
 | Toplam taksit sayısı |

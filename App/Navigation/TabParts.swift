@@ -23,7 +23,7 @@ struct SampleNotice: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)
                     Button { model.closeSample() } label: {
-                        Text("Kapat").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                        Text("Kapat").isTallEnoughToTap()
                     }
                     .accessibilityLabel(Text("Örneği kapat"))
                 }
@@ -64,7 +64,7 @@ struct EmptyPage: View {
                     }
                     // Someone deleted everything in the sample: the way out must stay.
                     if model.isSample {
-                        Button("Örneği kapat") { model.closeSample() }.frame(minHeight: 44)
+                        Button { model.closeSample() } label: { Text("Örneği kapat").isTallEnoughToTap() }
                     }
                 }
                 .padding(.vertical, Space.standard)
@@ -95,6 +95,10 @@ struct DeleteAndEdit: ViewModifier {
 }
 
 extension View {
+    /// For the label of a button that is only text (NFR-A11Y-003). A frame around the button itself adds empty
+    /// space, and only the words can be tapped.
+    func isTallEnoughToTap() -> some View { frame(minWidth: 44, minHeight: 44).contentShape(Rectangle()) }
+
     /// "Ayarlar" leading, and a plus trailing that says what it adds.
     func tabToolbar(add title: LocalizedStringKey, action: @escaping @MainActor () -> Void) -> some View {
         modifier(TabToolbar(title: title, action: action))
