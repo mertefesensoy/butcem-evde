@@ -13,6 +13,7 @@
  *        brand/png/*.png and the app icon's pictures, compared pixel by pixel with a drawing made here.
  *        The pictures of the mark and the bowl came with the kit and pass, so they stay as they came; a
  *        picture that no longer matches the geometry is drawn again by raster.mjs. The app icon's pictures are copies of the kit's.
+ *        App/AppIcon.icon, the same icon in layers for iOS 26 and later: frame, lake scene, wallet on top.
  *        Also checks App/Sounds/drip.wav, which scripts/sound/drip.mjs writes, and the app's name (name.mjs).
  *   No dependencies; Node >= 22.
  *   covers: NFR-BRD-001
@@ -395,6 +396,26 @@ const pictures = {
         { path: [...circle(50, 50, BOWL.inside + BOWL.ring), ...circle(50, 50, BOWL.inside, -1)], fill: derin }]],
 };
 /**
+ * The app icon in layers, for Xcode's actool. Apple publishes no description of icon.json; these keys are the
+ * ones that Icon Composer writes in public projects. Groups and layers are listed from front to back. Glass,
+ * shadow and highlights are off, so that every look stays the owner's drawing. Each layer is one picture per
+ * look, because the wallet and the lake have more than one colour.
+ */
+const LAYERED = 'App/AppIcon.icon';
+const solid = (hex) => ({ solid: `srgb:${[1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(5)).join(',')},1.00000` });
+const perLook = (value) => Object.keys(ICONS).map((look) => (look === 'light' ? { value: value(look) } : { appearance: look, value: value(look) }));
+texts[`${LAYERED}/icon.json`] = `${JSON.stringify({
+    'fill-specializations': perLook((look) => solid(ICONS[look].frame)).filter(({ appearance }) => appearance !== 'tinted'),
+    groups: [{
+        layers: ['wallet', 'scene', 'frame'].map((name) => ({ glass: false, 'image-name-specializations': perLook((look) => `${name}-${look}.png`), name })),
+        shadow: { kind: 'none', opacity: 0.5 }, specular: false, translucency: { enabled: false, value: 0.5 },
+    }],
+    'supported-platforms': { squares: ['iOS'] },
+}, null, 2)}\n`;
+const layers = Object.fromEntries(Object.entries(ICONS).flatMap(([look, c]) =>
+    Object.entries(iconLayers(c)).map(([name, shapes]) => [`${LAYERED}/Assets/${name}-${look}.png`, [1024, 1024, square, shapes]])));
+
+/**
  * Compares a picture with the one drawn here, on white, by two rules.
  *   far     pixels more than 48 of 255 apart: a shape has moved. The kit's pictures were drawn by another
  *           program that softens edges differently: up to 503 pixels in the mark and the bowl. The icon
@@ -439,12 +460,12 @@ const exists = (file) => fs.existsSync(path.join(ROOT, file));
 for (const [file, text] of Object.entries(texts)) {
     if (!exists(file) || read(file).toString('utf8').replace(/\r\n/g, '\n') !== text) stale(file, 'is out of date', () => text);
 }
-for (const [name, [width, height, view, shapes]] of Object.entries(pictures)) {
-    const file = `brand/png/${name}.png`;
+const files = { ...Object.fromEntries(Object.entries(pictures).map(([name, picture]) => [`brand/png/${name}.png`, picture])), ...layers };
+for (const [file, [width, height, view, shapes]] of Object.entries(files)) {
     const drawn = { width, height, pixels: draw(shapes, view, width, height) };
     const { far, colour } = exists(file) ? difference(readPNG(read(file)), drawn) : { far: Infinity, colour: Infinity };
     if (process.argv.includes('--measure')) console.log(`  ${file}: ${far} pixels far off, colours within ${colour.toFixed(1)} of 255`);
-    if (far > (name.includes('icon') ? LIMIT.icon : LIMIT.other)) stale(file, `differs from the geometry in ${far} pixels`, () => writePNG(drawn));
+    if (far > (/icon/i.test(file) ? LIMIT.icon : LIMIT.other)) stale(file, `differs from the geometry in ${far} pixels`, () => writePNG(drawn));
     else if (colour > LIMIT.colour) stale(file, `has a colour ${colour.toFixed(0)} of 255 off`, () => writePNG(drawn));
 }
 for (const name of Object.keys(ICONS)) {
@@ -459,4 +480,4 @@ if (problems.length) {
     console.log(problems.map((p) => `✖ ${p}`).join('\n'));
     process.exit(1);
 }
-console.log(`✔ brand: ${Object.keys(texts).length} files and ${Object.keys(pictures).length + 3} pictures match one geometry, the sound is up to date, and the name is right`);
+console.log(`✔ brand: ${Object.keys(texts).length} files and ${Object.keys(files).length + 3} pictures match one geometry, the sound is up to date, and the name is right`);
