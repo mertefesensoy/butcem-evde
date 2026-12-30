@@ -9,7 +9,7 @@ related: [ADR-0120, ADR-0121, ADR-0122, IMPL-2026-12-30-brand-and-sound]
 
 # 2026-12-30: The name Bütçem Evde, the wallet icon, and Turkish only
 
-**Status:** In progress. The script checks pass; the iOS build, its tests and the Home Screen pictures are still to come.
+**Status:** In progress. The script checks and the iOS build pass, and the name fits on the Home Screen; the tests aren't green yet.
 **Branch:** `agent/butcem-evde`
 
 ---
@@ -81,8 +81,8 @@ A quadratic curve with ends P, R and control point Q is the cubic with control p
 | Check | Result |
 |---|---|
 | The icon at 60, 40 and 29 px | Looked at, see [below](#the-icon-at-small-sizes). At exactly 29 px the ₺ can't be read |
-| The icon on the Home Screen in light, dark and tinted | Open. CI photographs light and dark; it has no picture of tinted yet |
-| "Bütçem Evde" under the icon on the smallest iPhone | Open. The first Home Screen picture on the iPhone SE decides |
+| The icon on the Home Screen in light, dark and tinted | Light: seen on the iPhone SE and at 390 pt. Dark and tinted: open, the simulator keeps every icon light. The owner can look on a phone |
+| "Bütçem Evde" under the icon on the smallest iPhone | It fits, light and dark ([picture](../pictures/after/home-screen-se.png)). No shorter label |
 | Search for "Şıp", "şıp" and "sip" | Done, [every match below](#what-remains-of-the-old-name) |
 | Trademark and App Store name | On the owner's list in [MORNING.md](../../MORNING.md) |
 | Golden numbers and CI | The golden numbers are green, [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). The iOS jobs are open |

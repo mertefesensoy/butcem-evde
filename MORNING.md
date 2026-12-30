@@ -20,7 +20,7 @@
 
 The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/0120-name-butcem-evde.md)), the icon with the wallet ([ADR-0121](docs/architecture/adr/0121-lake-and-wallet-icon.md)) and Turkish only ([ADR-0122](docs/architecture/adr/0122-turkish-only.md)). [What changed](docs/implementations/2026-12-30-butcem-evde.md), and what of the old name remains and why.
 
-**The name under the icon:** "Bütçem Evde" fits on a 390 pt iPhone, light and dark. *Open: the picture on the iPhone SE.* At 29 pixels the ₺ in the icon is only a dark knot, but iPhones draw that size with 58 or 87 pixels, where it can be read ([sizes](docs/pictures/icon-small-sizes.png)).
+**The name under the icon:** "Bütçem Evde" fits on the iPhone SE, the smallest one, and on a 390 pt iPhone, light and dark ([picture](docs/pictures/after/home-screen-se.png)). So it needs no shorter label. At 29 pixels the ₺ in the icon is only a dark knot, but iPhones draw that size with 58 or 87 pixels, where it can be read ([sizes](docs/pictures/icon-small-sizes.png)).
 
 ## Waiting for your decision
 
@@ -54,7 +54,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 
 ## Not verified
 
-Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
+Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. On your iPhone: hold a finger on the Home Screen, "Edit", "Customize". iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
 
 **Ten minutes with your iPhone** (run it from Xcode, choose the sample data in Settings first):
 
