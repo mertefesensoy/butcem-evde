@@ -1,0 +1,39 @@
+import XCTest
+
+/// Covers FR-AST-001, FR-AST-005, FR-DBT-001 and FR-DBT-002 as a person meets them, on the sample ledger of
+/// 29 December 2026.
+final class InvestingTests: XCTestCase {
+    @MainActor
+    private func open(tab: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-tab", tab]
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func text(_ part: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    }
+
+    @MainActor
+    func testAnAssetOpensToItsFigures() {
+        let app = open(tab: "yatirim")
+        XCTAssertTrue(text("Portföy, 188.200 lira", in: app).waitForExistence(timeout: 30))
+        XCTAssertTrue(text("+25.100 lira", in: app).exists)
+        let stock = text("Örnek Hisse A", in: app)
+        XCTAssertTrue(stock.waitForExistence(timeout: 10))
+        stock.tap()
+        XCTAssertTrue(text("Ortalama maliyet", in: app).waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testAPlanSaysHowMuchIsPaid() {
+        let app = open(tab: "borc")
+        XCTAssertTrue(text("Kalan borç, 70.100 lira", in: app).waitForExistence(timeout: 30))
+        let phone = text("Telefon taksiti, 4 / 9 ödendi", in: app)
+        XCTAssertTrue(phone.waitForExistence(timeout: 10))
+        phone.tap()
+        XCTAssertTrue(text("10 Ocak 2027", in: app).waitForExistence(timeout: 10))
+    }
+}

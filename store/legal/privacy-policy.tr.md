@@ -1,0 +1,42 @@
+# Şıp gizlilik politikası
+
+**Taslak.** Yayımlamadan önce köşeli parantezli yerler doldurulmalı.
+Yürürlük tarihi: [TARİH] · Yayımlayan: [AD]
+
+**Kısaca:** Şıp senden hiçbir bilgi toplamaz. Yazdıkların telefonunda kalır.
+
+## Hangi bilgileri yazarsın
+
+Gelir, gider, yatırım, borç ve hedef kayıtları, bunların notları ve ayarların. Hepsini kendin yazarsın. Bir banka hesabı, kart numarası ya da kimlik bilgisi istenmez.
+
+## Nerede durur
+
+- Kayıtların, telefonunun içinde, uygulamanın kendi klasöründe durur. Telefonunda parola varsa, telefon kilitliyken bu dosya okunamaz.
+- Araç takımları (widget) için küçük, ayrı bir dosya vardır. İçinde hedefin, net varlığın ve gelecek 62 günün taksitleri bulunur. Şıp'ın kilidini açarsan bu dosyada tutar ve ad olmaz.
+- iPhone'un kendi yedeği (iCloud ya da bilgisayar) açıksa, bu dosyalar başka uygulamalarınki gibi o yedeğe girebilir. O yedeği Apple ve sen yönetirsiniz.
+
+## Kiminle paylaşılır
+
+Kimseyle. Uygulama internete bağlanmaz. Hesap, reklam, analiz ya da izleme yoktur; başka şirketlerin kodunu içermez.
+
+Yalnızca sen istersen bir şey dışarı çıkar:
+
+- **Yedek al** dediğinde bir dosya oluşur ve seçtiğin yere gider. Bu dosya şifreli değildir.
+- **Siri ya da Kestirmeler** ile kayıt eklersen, söylediğini Apple kendi gizlilik kurallarıyla işler.
+
+## İzinler
+
+- **Face ID:** yalnızca uygulama kilidini açarsan. Yüzünü iOS tanır; Şıp yalnızca "açıldı" ya da "açılmadı" cevabını alır.
+- **Bildirimler:** yalnızca taksit hatırlatmalarını açarsan. Bildirimler telefonunda hazırlanır, içlerinde tutar ya da ad yazmaz.
+
+## Silme
+
+Tek tek kayıtları ya da ayarlardan bütün verilerini silebilirsin. Uygulamayı kaldırınca telefondaki dosyalar da silinir. Paylaştığın yedekler senin koyduğun yerde kalır.
+
+## Çocuklar
+
+Uygulama kimseden bilgi toplamadığı için çocuklardan da toplamaz.
+
+## Değişiklikler ve iletişim
+
+Bu metin değişirse yeni tarihiyle aynı adreste yayımlanır. Soruların için: [DESTEK E-POSTASI]

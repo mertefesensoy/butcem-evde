@@ -15,6 +15,12 @@ final class AppModel {
     private(set) var today: Day
     /// Why there are no records to show. The states screen replaces the whole app then. Nil in the sample.
     var loadProblem: StorageProblem? { sample == nil ? ownProblem : nil }
+    /// How many damaged fields of the person's file got a safe value while it was loaded, for an alert. Set it
+    /// to 0 when the alert closes. The file as it was is kept before the next save. Always 0 in the sample.
+    var repairs: Int {
+        get { sample == nil ? ownRepairs : 0 }
+        set { if sample == nil { ownRepairs = newValue } }
+    }
     /// The last change that couldn't be saved, for an alert. Set it to nil when the alert closes.
     var saveProblem: SaveProblem?
     /// What the undo bar offers to put back. Gone after the next change.
@@ -34,6 +40,7 @@ final class AppModel {
     private var own = Ledger()
     private var sample: Ledger?
     private var ownProblem: StorageProblem?
+    private var ownRepairs = 0
     @ObservationIgnored private let store: LedgerStore
     @ObservationIgnored private let clock: () -> Day
     @ObservationIgnored private let publish: @MainActor (WidgetSnapshot) -> Bool
@@ -150,11 +157,14 @@ final class AppModel {
     /// Reads the file: at launch, and for "try again".
     func load() {
         do {
-            own = try store.load(today: today).ledger
+            let loaded = try store.load(today: today)
+            own = loaded.ledger
+            ownRepairs = loaded.repairs
             ownProblem = nil
             updateWidgets()
         } catch {
             ownProblem = error
+            ownRepairs = 0
         }
     }
 

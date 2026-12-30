@@ -22,13 +22,15 @@ The brand kit arrived as seven SVG files and their pictures. The app needs the s
 
 | File | Change |
 |------|--------|
-| `scripts/brand/build.mjs` | Holds the geometry; writes and checks the SVGs, the Swift shapes and the icon pictures, and runs the sound's check |
+| `scripts/brand/build.mjs` | Holds the geometry; writes and checks the SVGs, the Swift shapes, the layered icon and the icon pictures, and runs the sound's check |
 | `scripts/brand/raster.mjs` | Draws flat shapes to pixels and reads and writes PNG, with Node alone |
 | `Shared/Brand/BrandShapes.swift` | Generated: colours, the mark's parts, the wordmark, the bowl's proportions |
 | `Shared/Brand/Bowl.swift` | The gauge ([FR-LAK-003](../srs/SRS.md#fr-lak-003)) |
 | `Shared/Brand/WordmarkInLake.swift` | The wordmark standing on the lake, for a cover or a first screen |
 | `scripts/sound/drip.mjs` | Synthesises, measures and checks the drip |
 | `App/Sounds/drip.wav`, `App/Sounds/DropSound.swift` | The sound and its player ([FR-LAK-005](../srs/SRS.md#fr-lak-005)) |
+| `App/AppIcon.icon` | Generated: the app icon in three flat layers |
+| `AppTests/BrandTests.swift` | The bowl's level, the mark, the wordmark, the icon's name and the drip; keeps a picture of the drawings with the results |
 
 **No file of the kit changed.** The script writes all seven SVGs byte for byte as they came, and the kit's pictures pass its pixel check.
 
@@ -38,9 +40,9 @@ The brand kit arrived as seven SVG files and their pictures. The app needs the s
 
 **The moment's parts** (`Brand.column`, `Brand.bead`, `Brand.ripples`) return a `Path` and are placed by the point where the column's axis meets the waterline, so they ride on a lake whose level moves. `unit` is the length of one grid step on screen. At rest they add up to the mark, and `BrandMark` is made of them.
 
-**`Bowl(level:label:oneColour:)`** clamps the level to 0...1 and reads "not a number" as 0. With a label it is one VoiceOver element that reads the label and the percentage; without one it is hidden. In accented and vibrant widgets it turns one-colour by itself.
+**`Bowl(level:label:oneColour:)`** clamps the level to 0...1 and reads "not a number" as 0. The water's height comes from one pure function, `BowlWater.height(at:in:)`, which the drawing itself uses and the tests call. With a label the bowl is one VoiceOver element that reads the label and the percentage, written by `NumberFormat.progress`, so it never says 100 before a goal is done; without one it is hidden. In accented and vibrant widgets it turns one-colour by itself.
 
-**`DropSound`** loads the file once, plays it through an ambient audio session, and does nothing when the setting `dropSound` is off. Never set means on ([ADR-0030](../architecture/adr/0030-the-drip.md)). `prepare()` goes before the drop falls, because waking the audio hardware takes time.
+**`DropSound`** loads the file once, plays it through an ambient audio session, and does nothing when the setting `dropSound` is off. Never set means on ([ADR-0030](../architecture/adr/0030-the-drip.md)). `prepare()` goes before the drop falls, because waking the audio hardware takes time. `load()` is the part that only reads the file, so that a test can check the sound without the hardware.
 
 ## 4. Mathematical / Statistical Details
 

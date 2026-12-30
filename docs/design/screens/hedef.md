@@ -118,5 +118,6 @@ The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 - [Özet, the summary](ozet.md)
 - [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Hedef, the lake and the signature moment](../../implementations/2026-12-30-goal-lake.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

@@ -11,7 +11,8 @@
 #   3. it isn't blank under the status bar, and
 #   4. it isn't the same as another screen's.
 # Waiting for 2 alone isn't enough: on a slow runner two white launch screens in a row passed as steady
-# (run 52676557559). Exit 1 if any screen has no such picture; the others are still taken.
+# (run 52676557559). Exit 1 if any screen has no such picture; the others are still taken, and the last
+# picture of the failed one goes to <out dir>/failed.
 set -euo pipefail
 SIM=$1 APP=$2 OUT=$3 DEVICE=$4 LANGUAGE=$5; shift 5
 here=$(cd "$(dirname "$0")" && pwd)
@@ -28,11 +29,11 @@ xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --bat
 xcrun simctl install "$SIM" "$APP"
 READY="$(xcrun simctl get_app_container "$SIM" "$BID" data)/tmp/ready.txt"
 
-# launch <name> <-tab|-sheet>: sets PID
+# launch <name> <-tab|-sheet>: sets PID, or WHY when it fails
 launch() {
   rm -f "$READY"
   PID=$(xcrun simctl launch --terminate-running-process "$SIM" "$BID" -sample 1 -today 2026-12-29 -still 1 "$2" "$1" \
-    -AppleLanguages "($LANGUAGE)" -AppleLocale "$LOCALE" | awk '{print $NF}')
+    -AppleLanguages "($LANGUAGE)" -AppleLocale "$LOCALE" | awk '{print $NF}') || { WHY="simctl couldn't start the app"; return 1; }
 }
 
 # wait_ready <name> <seconds>: sets WHY when it fails
@@ -45,10 +46,9 @@ wait_ready() {
   done
 }
 
-# is_blank <png>: true when everything under the status bar is one colour
-is_blank() {
-  sips -z 86 40 -s format bmp "$1" --out "$work/tiny.bmp" >/dev/null
-  python3 - "$work/tiny.bmp" <<'PY'
+# colours <png>: prints how many colours there are under the status bar, counted in a very small copy
+colours() {
+  sips -z 86 40 -s format bmp "$1" --out "$work/tiny.bmp" >/dev/null && python3 - "$work/tiny.bmp" <<'PY'
 import struct, sys
 data = open(sys.argv[1], "rb").read()
 start, = struct.unpack_from("<I", data, 10)
@@ -58,20 +58,21 @@ row = (width * size + 3) // 4 * 4
 rows = range(abs(height)) if height > 0 else range(abs(height) - 1, -1, -1)  # from the bottom up
 below = list(rows)[: abs(height) * 9 // 10]
 colours = {data[start + y * row + x * size : start + y * row + x * size + 3] for y in below for x in range(width)}
-sys.exit(0 if len(colours) < 4 else 1)
+print(len(colours))
 PY
 }
 
 # take <name> <file> <list of this look's hashes>: sets WHY when it fails
 take() {
-  local before="" now twin
+  local before="" now twin count
   WHY="never the same twice"
   for _ in $(seq 20); do
     xcrun simctl io "$SIM" screenshot "$2" >/dev/null 2>&1 || { WHY="simctl gave no picture"; sleep 1; continue; }
     now=$(shasum "$2" | cut -d' ' -f1)
     if [ "$now" = "$before" ]; then
       twin=$(awk -v h="$now" '$1 == h { print $2 }' "$3")
-      if is_blank "$2"; then WHY="blank"
+      count=$(colours "$2") || { WHY="the colours couldn't be counted"; return 1; }
+      if [ "$count" -lt 4 ]; then WHY="blank"
       elif [ -n "$twin" ]; then WHY="the same picture as $twin"
       else echo "$now $1" >> "$3"; return 0; fi
     fi
@@ -85,8 +86,7 @@ first=$(echo "$SCREENS" | head -1)
 xcrun simctl ui "$SIM" content_size large
 started=$SECONDS
 # shellcheck disable=SC2086 # name and option are two words
-launch $first
-wait_ready "${first% *}" 420 || { echo "::error::The app never opened: $WHY"; exit 1; }
+launch $first && wait_ready "${first% *}" 420 || { echo "::error::The app never opened: $WHY"; exit 1; }
 echo "$(date +%T) the app opened after $((SECONDS - started)) s; load $(sysctl -n vm.loadavg)"
 
 failed=0
@@ -99,11 +99,11 @@ for look in "$@"; do
   while read -r name option <&3; do
     file="$OUT/$name-$DEVICE-${look%-xxl}-$LANGUAGE$suffix.png"
     started=$SECONDS
-    launch "$name" "$option"
-    if wait_ready "$name" 120 && take "$name" "$file" "$seen"; then
+    if launch "$name" "$option" && wait_ready "$name" 120 && take "$name" "$file" "$seen"; then
       echo "$(date +%T) $file $((SECONDS - started)) s"
     else
       failed=1; echo "::error::$file: $WHY"
+      if [ -f "$file" ]; then mkdir -p "$OUT/failed"; mv "$file" "$OUT/failed/"; fi
     fi
   done 3<<< "$SCREENS"
 done

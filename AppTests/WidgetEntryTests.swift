@@ -1,0 +1,38 @@
+import Foundation
+import MoneyCore
+import Testing
+@testable import Sip
+
+/// Covers FR-WID-001: which days a widget is drawn for, and when it stops trusting its figures.
+struct WidgetEntryTests {
+    private let today = Day(year: 2026, month: 12, day: 29)!
+    private var now: Date { today.date() }
+
+    @Test func aTimelineChangesOnPaymentDays() {
+        let snapshot = WidgetSnapshot(.sample(today: today), today: today)
+        let entries = SnapshotEntry.timeline(for: snapshot, from: now)
+        #expect(entries.first?.date == now)
+        #expect(entries.map(\.day) == entries.map(\.day).sorted())
+        #expect(entries.contains { $0.day == Day(year: 2027, month: 1, day: 10)! && $0.snapshot != nil })
+        // The last entry asks to open the app, because the snapshot knows no later instalments.
+        #expect(entries.last?.day == snapshot.lastDay.adding(days: 1))
+        #expect(entries.last?.snapshot == nil)
+    }
+
+    @Test func anInstalmentLeavesTheDebtOnItsDay() throws {
+        let snapshot = WidgetSnapshot(.sample(today: today), today: today)
+        let before = try #require(snapshot.remainingDebt(on: today)), after = try #require(snapshot.remainingDebt(on: Day(year: 2027, month: 1, day: 10)!))
+        #expect(before == 70_100)
+        #expect(after == 70_100 - 8_150)
+        #expect(snapshot.netWorth(on: today) == 214_400)
+    }
+
+    @Test func withoutASnapshotItAsksToOpenTheApp() {
+        #expect(SnapshotEntry.timeline(for: nil, from: now).map(\.snapshot) == [nil])
+    }
+
+    @Test func aLinkNamesItsTab() throws {
+        let url = try #require(WidgetLink.url("borc"))
+        #expect(WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) == .debts)
+    }
+}

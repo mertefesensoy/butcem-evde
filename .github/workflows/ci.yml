@@ -46,6 +46,9 @@ jobs:
       - name: Texts in the design briefs
         if: ${{ !cancelled() && hashFiles('scripts/design/texts.mjs') != '' }}
         run: node scripts/design/texts.mjs
+      - name: Store texts
+        if: ${{ !cancelled() }}
+        run: node scripts/store/check.mjs
       - name: No network
         if: ${{ !cancelled() }}
         run: node scripts/ci/check-no-network.mjs
@@ -157,7 +160,7 @@ jobs:
           export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --built | paste -sd, -)
           xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
             -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
-            | grep -E "error:|Test Case|✔|✘|Executed|Test run|AUDIT|\*\* "
+            | grep --line-buffered -E "error:|Test Case|✔|✘|Executed|Test run|AUDIT|\*\* "
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -166,3 +169,18 @@ jobs:
             test.log
             tests.xcresult
           retention-days: 7
+      # What the audits saw, from the top of each screen to its end.
+      - name: Pages
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('tests.xcresult/Info.plist') != '' }}
+        shell: bash
+        run: |
+          xcrun xcresulttool export attachments --path tests.xcresult --output-path attachments
+          [ -x /tmp/pillow/bin/python ] || { python3 -m venv /tmp/pillow && /tmp/pillow/bin/pip install --quiet pillow; }
+          if grep -q -- '-page1' attachments/manifest.json; then /tmp/pillow/bin/python scripts/ci/contact-sheets.py --pages attachments pages
+          else echo "::warning::The tests kept no pages"; fi
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && hashFiles('pages/*.png') != '' }}
+        with:
+          name: pages
+          path: pages
+          retention-days: 14

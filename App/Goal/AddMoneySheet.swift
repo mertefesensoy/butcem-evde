@@ -1,0 +1,125 @@
+import MoneyCore
+import SwiftUI
+
+/// "Para ekle": an amount alone (FR-GOL-003), for the main goal or a further one.
+struct AddMoneySheet: View {
+    let goal: Goal
+    /// Saves the amount and returns whether that worked.
+    let save: @MainActor (Decimal) -> Bool
+
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 48
+    /// The keypad follows the phone's region, not the app's language.
+    @State private var amount = NumberField(input: NumberInput(locale: .current))
+    /// What was wrong when "Ekle" was tapped. Gone when the text changes.
+    @State private var problem: NumberInput.Problem?
+    @State private var writeProblem: StorageProblem?
+    @FocusState private var isTyping: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    field
+                } header: {
+                    if goal.id != Goal.mainID { Text(goal.name).quiet().textCase(nil) }
+                } footer: {
+                    if goal.id == Goal.mainID {
+                        Text("Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür.").quiet()
+                    }
+                }
+            }
+            .navigationTitle("Para ekle")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Vazgeç") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Ekle", action: add) }
+            }
+            .alert("Kaydedilmedi", isPresented: isWriteProblemShown, presenting: writeProblem) { _ in
+                Button("Tamam") {}
+            } message: { problem in
+                if problem == .full {
+                    Text("Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.")
+                } else {
+                    Text("Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.")
+                }
+            }
+        }
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium])
+        .onAppear { isTyping = true }
+    }
+
+    private var field: some View {
+        VStack(alignment: .leading, spacing: Space.tight) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+                TextField(text: $amount.text, prompt: Text(verbatim: "0").quiet()) { Text("Tutar") }
+                    .font(.system(size: amountSize, weight: .bold))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .keyboardType(.decimalPad)
+                    .focused($isTyping)
+                    .accessibilityValue([amount.text, understood ?? ""].filter { !$0.isEmpty }.joined(separator: ", ").spoken)
+                Text(verbatim: Currency.lira.rawValue)
+                    .quiet()
+                    .font(.title2.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            // The line is always there, so nothing jumps with the first digit.
+            Group {
+                if let problem {
+                    Label { Text(message(problem)) } icon: { Image(systemName: "exclamationmark.circle") }
+                        .foregroundStyle(Palette.kotu)
+                } else {
+                    Text(verbatim: understood ?? " ").quiet().accessibilityHidden(true)
+                }
+            }
+            .font(.footnote)
+        }
+        .onChange(of: amount.text) { problem = nil }
+    }
+
+    /// "= 12.345 TL" from the first digit on (FR-NUM-003), or why it can't be read.
+    private var understood: String? {
+        guard !amount.isEmpty else { return nil }
+        switch amount.value {
+        case .success(let value): return "= \(format.quantity(value)) \(Currency.lira.rawValue)"
+        case .failure(let problem): return message(problem)
+        }
+    }
+
+    private var format: NumberFormat { NumberFormat(language: model.language) }
+
+    private func message(_ problem: NumberInput.Problem) -> String {
+        switch problem {
+        case .empty: String(localized: "Bu alan boş.")
+        case .notANumber: String(localized: "Bu bir sayı olarak okunamadı.")
+        case .zero: String(localized: "Sıfırdan büyük bir sayı yaz.")
+        case .tooLarge: String(localized: "Bu sayı çok büyük.")
+        case .ambiguous(let small, let large):
+            String(localized: "İki türlü okunabiliyor: \(format.quantity(small)) ya da \(format.quantity(large)). Binlik ayırmadan yaz.")
+        }
+    }
+
+    private var isWriteProblemShown: Binding<Bool> {
+        Binding { writeProblem != nil } set: { if !$0 { writeProblem = nil } }
+    }
+
+    private func add() {
+        do {
+            let value = try amount.required()
+            if save(value) {
+                dismiss()
+            } else {
+                // The alert over the tabs can't open while this sheet is up, so it is shown here.
+                writeProblem = model.saveProblem?.problem ?? .other("")
+                model.saveProblem = nil
+            }
+        } catch {
+            problem = error
+            isTyping = true
+            AccessibilityNotification.Announcement(message(error)).post()
+        }
+    }
+}
