@@ -43,7 +43,7 @@ struct GoalFigures: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if model.isSample {
+            if model.isSample && !LaunchOptions.current.plain {
                 sampleLine.accessibilitySortPriority(4)
             }
             price.accessibilitySortPriority(2)

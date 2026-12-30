@@ -47,6 +47,7 @@ DEBUG builds read these; a release build ignores them.
 | `-today 2026-12-29` | Use this day instead of the clock |
 | `-tab ozet` | Open on this tab: `ozet`, `aylar`, `yatirim`, `hedef`, `borc` |
 | `-sheet <name>` | Open this form or sheet; the names are listed in `App/Debug/LaunchOptions.swift` |
+| `-plain 1` | The sample without its notice, for the App Store pictures |
 | `-moment 380` | Hold the signature moment as it is this many milliseconds after the tap |
 | `-still 1` | No animation, for steady pictures |
 

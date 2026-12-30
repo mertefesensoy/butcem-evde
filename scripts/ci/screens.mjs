@@ -13,8 +13,8 @@
  *        `.ready(.<case>)` in the app's Swift files. A screen counts as built when it makes that call,
  *        so nobody keeps a second list. The case has to be written out: `.ready(someVariable)` isn't seen.
  *   out: the list. Exit 1 when the two enums can't be read.
- *   Two things aren't screens: the widget gallery, which exists only for its pictures and isn't audited,
- *   and the signature moment, which is a strip of frames of Hedef.
+ *   Three things aren't screens: the widget gallery, which exists only for its pictures and isn't audited,
+ *   the signature moment, which is a strip of frames of Hedef, and the App Store's pictures.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +24,11 @@ const APP = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 
 /** Milliseconds after the tap, from docs/design/screens/hedef.md. */
 const MOMENT = [0, 190, 380, 560, 730, 900, 980];
 const GALLERY = 'araclar';
+/** The App Store's 6.9-inch pictures (store/README.md): the picture, the screen that gets ready, how it opens. */
+const STORE = [
+    ['store-1-hedef', 'hedef', '-tab hedef'], ['store-2-ozet', 'ozet', '-tab ozet'], ['store-3-ay', 'ay', '-sheet ay'],
+    ['store-4-borc', 'borc', '-tab borc'], ['store-5-yatirim', 'yatirim', '-tab yatirim'], ['store-6-damla', 'hedef', '-tab hedef -moment 560'],
+];
 const OPTION = { AppTab: '-tab', AppSheet: '-sheet' };
 
 const screens = [];
@@ -65,6 +70,9 @@ if (mode === '--audits') {
     }
     if (hasMoment && calls.has('goal') && `${device} ${look} ${language}` === 'small light tr') {
         for (const at of MOMENT) console.log(`moment-${String(at).padStart(3, '0')} hedef -tab hedef -moment ${at}`);
+    }
+    if (`${device} ${look} ${language}` === 'large light tr') {
+        for (const [picture, screen, how] of STORE) if (built.some((s) => s.name === screen)) console.log(`${picture} ${screen} ${how} -plain 1`);
     }
 } else {
     for (const s of screens) console.log(`${s.built ? '✔' : '·'} ${s.option} ${s.name}${s.built ? '' : `   not built: no view calls .ready(.${s.swift})`}`);
