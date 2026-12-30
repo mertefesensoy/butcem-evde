@@ -31,7 +31,14 @@ typed text ─▶ NumberInput ─▶ form ─▶ AppModel.change ─▶ LedgerSt
 4. **Stored words are not labels** ([FR-BAK-003](../srs/SRS.md#fr-bak-003)). Enum raw values are the Turkish words in the backup; labels come from the String Catalog.
 5. **Exact numbers** ([FR-NUM-001](../srs/SRS.md#fr-num-001)). `Decimal` everywhere; `Double` only for a level or an angle on screen.
 
-## 3. Launch arguments for tests and pictures
+## 3. How screens fit together
+
+- `SipApp` creates the one `AppModel`; every screen reads it from the environment.
+- `RootView` shows the tabs, or `LoadProblemScreen` when the ledger can't be read, and presents every form.
+- A screen opens a form with `@Environment(\.openForm)`: `openForm(.newRecord(.spending))`. The routes are in `App/Navigation/FormRoute.swift`; `FormSheet` draws them. "Para ekle" is the exception: it sits on the lake, so Hedef shows it.
+- `App/Placeholders.swift` has a stand-in for each part that isn't built yet. Whoever builds the real one deletes the stand-in in the same commit.
+
+## 4. Launch arguments for tests and pictures
 
 DEBUG builds read these; a release build ignores them.
 
@@ -41,6 +48,7 @@ DEBUG builds read these; a release build ignores them.
 | `-today 2026-12-29` | Use this day instead of the clock |
 | `-tab ozet` | Open on this tab: `ozet`, `aylar`, `yatirim`, `hedef`, `borc` |
 | `-sheet <name>` | Open this form or sheet; the names are listed in `App/Debug/LaunchOptions.swift` |
+| `-moment 380` | Hold the signature moment as it is this many milliseconds after the tap |
 | `-still 1` | No animation, for steady pictures |
 
 When a screen has finished laying out, it exposes the accessibility identifier `ready`.

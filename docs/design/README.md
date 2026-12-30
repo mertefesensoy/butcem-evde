@@ -43,6 +43,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - `MoneyCore`'s `NumberFormat` writes every figure. Lira is `214.400 TL` in Turkish and `214,400 TL` in English; a percentage is `%43,9` and `43.9%`. Never put a literal `%` in a text: pass the finished percentage as `%@`.
 - **Rows and headings show whole lira,** `lira(_:)`, with `signedLira(_:)` for a result or a gain. **A single record, a price and an instalment show kuruş,** `price(_:in:)`: `2.400,00 TL`, `7,50 USD`. A lake's or a bowl's percentage is `progress(_:)`, which never says 100 before it is done.
 - Every amount says `TL` or `USD`, except on a chart's axis, `compact(_:)`: `80b`, `80K`.
+- **Dates and durations are the core's too,** in the app's language and never the phone's region: `Day.shortText` "15 Aralık" / "15 December", `Day.longText` "29 Aralık 2026" / "29 December 2026", `Month.name` "Aralık 2026", `Month.shortName` "Ara" / "Dec", `Month.whenText` "2030 Temmuz'da" / "in July 2030", `MonthSpan.text` "3 yıl 7 ay" / "3 years 7 months".
 - Text styles: `.figure` for the one number a screen is about, `.figureSmall` for a pair of numbers, otherwise the row's own style with `.monospacedDigit()`.
 - An amount never breaks or ends in "…": one line, `minimumScaleFactor(0.5)`.
 - **Something missing** is a word, never 0 or a guess: "kur bilgisi yok", "Gelir yazılmamış". A dash alone isn't enough.
@@ -68,7 +69,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 ## 5. VoiceOver
 
-- A row is one element, read as a sentence: "Kalan borç, 70.100 lira". `String.spoken` turns "TL" into "lira", which is the word in both languages. A percentage is spoken as it is written.
+- A row is one element, read as a sentence: "Kalan borç, 70.100 lira". `String.spoken` turns "TL" into "lira", which is the word in both languages. A note with an amount in it needs `spokenNote`, the same text with spoken amounts. A percentage, a minus and USD are spoken as they are written; how that sounds needs an iPhone. The readings in the briefs leave out what iOS adds by itself, such as "button" or "collapsed".
 - Dots, bars, bowls and charts next to a written number are hidden. A chart has a summary label and keeps the system's audio graph.
 - Headings are headings: section headers already are.
 - A change the person made and can't hear is announced: `AccessibilityNotification.Announcement`.
@@ -78,7 +79,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - Turkish is the key and is written first. "Sen". Short.
 - State the number and stop. No "harika", "dikkat", "maalesef", exclamation marks, or advice.
 - A year goes into a text as a `String`; as an `Int` it would be written "2.030".
-- Turkish endings change with the word before them. Don't build "Ocak" + "'ta" in code; the twelve forms are twelve texts.
+- Turkish endings change with the word before them. Don't build "Ocak" + "'ta" in a view; `Month.whenText` does it.
 - Copy texts from the tables. The same Turkish key with a different English fails CI, so shared words are in [texts.md](texts.md). `node scripts/design/texts.mjs hedef texts` prints the tables of those pages as JSON for your `Strings/` file.
 
 ## Backlinks
@@ -94,4 +95,5 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - [Widgets](screens/widgets.md)
 - [Yatırım, the investments](screens/yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
+- [Özet, Aylar, Yatırım and Borç](../implementations/2026-12-30-list-screens.md)
 <!-- backlinks:end -->

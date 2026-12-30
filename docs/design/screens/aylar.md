@@ -39,7 +39,7 @@ The tab opens on this list and remembers the open month while the app runs. No c
 Rows become columns, the bowl goes above its text, bars keep the full width. The disclosure arrow stays trailing. Nothing is hidden.
 
 ## VoiceOver
-"Aralık, artı 30.940 lira, gelir 84.500 lira, gider 53.560 lira". A category: "Kira, 23.400 lira, kapalı". A record: "15 Aralık, 14.300 lira", actions "Düzenle" and "Sil". Year headers are headings.
+"Aralık, Gelir 84.500 lira, gider 53.560 lira, +30.940 lira" (`spokenNote`). A category: "Kira, 23.400 lira". A record: "15 Aralık, 14.300,00 lira", actions "Düzenle" and "Sil". Year headers are headings.
 
 ## Not here
 No lake, no pie, no budget limit per category, no comparison with the month before, no colour for "too much". Card instalments don't appear by themselves: they are inside the card payment the person wrote down.
@@ -61,5 +61,6 @@ No lake, no pie, no budget limit per category, no comparison with the month befo
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Özet, Aylar, Yatırım and Borç](../../implementations/2026-12-30-list-screens.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

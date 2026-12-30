@@ -33,6 +33,12 @@ Replaces the whole app, tabs included.
 - `FilledButton` "Yeniden dene", then as text buttons "Yedek yükle", "Dosyayı paylaş" (`ShareLink` with the file as it is) and "Boş başla".
 - "Yedek yükle" and "Boş başla" first move the damaged file aside; they never delete it. "Boş başla" asks: "Yeni bir dosyayla başlansın mı?", "Okunamayan dosya silinmez, telefonunda kalır."
 
+## A file from a newer version
+The same screen without "Boş başla" and "Yedek yükle" (`StorageProblem.newerVersion`): symbol `arrow.down.app`, **"Uygulamayı güncelle"**, "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar." Buttons "Yeniden dene" and "Dosyayı paylaş".
+
+## Repaired fields
+The file opened, but some fields couldn't be read (`Loaded.repairs`). An alert, once: **"Bazı alanlar okunamadı"**, "2 alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor.", "Tamam".
+
 ## Phone locked
 iOS keeps the file closed while the phone is locked. It can only be seen for a moment.
 - `ContentUnavailableView`: `lock`, "Telefon kilitli", "Kilidi açınca kayıtların görünür." No button: it loads by itself when iOS says the file is available, and again when the app becomes active.
@@ -68,6 +74,10 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 | Boş başla | Start empty |
 | Yeni bir dosyayla başlansın mı? | Start with a new file? |
 | Okunamayan dosya silinmez, telefonunda kalır. | The unreadable file isn't deleted; it stays on your phone. |
+| Uygulamayı güncelle | Update the app |
+| Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar. | Your records were written by a newer version of the app. They are still there as they were. |
+| Bazı alanlar okunamadı | Some fields couldn't be read |
+| %lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor. | one: %lld field couldn't be read and was given a safe value. The file as it was is kept on your phone. / other: %lld fields couldn't be read and were given safe values. The file as it was is kept on your phone. |
 | Telefon kilitli | The phone is locked |
 | Kilidi açınca kayıtların görünür. | Your records appear when you unlock it. |
 | Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor. | Your phone is out of space. Free some up and save again; what you typed is still here. |
@@ -87,5 +97,6 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 - [Settings, backup, restore and the lock](settings-restore-lock.md)
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
