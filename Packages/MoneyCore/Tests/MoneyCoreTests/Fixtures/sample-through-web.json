@@ -1,0 +1,1161 @@
+{
+ "surum": 1,
+ "tx": [
+  {
+   "id": "sample-1",
+   "d": "2025-09-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 60000
+  },
+  {
+   "id": "sample-2",
+   "d": "2025-09-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 18000
+  },
+  {
+   "id": "sample-3",
+   "d": "2025-09-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 12000
+  },
+  {
+   "id": "sample-4",
+   "d": "2025-09-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 11700
+  },
+  {
+   "id": "sample-5",
+   "d": "2025-09-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 700
+  },
+  {
+   "id": "sample-6",
+   "d": "2025-09-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 5000
+  },
+  {
+   "id": "sample-7",
+   "d": "2025-09-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 15500
+  },
+  {
+   "id": "sample-8",
+   "d": "2025-09-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2500
+  },
+  {
+   "id": "sample-9",
+   "d": "2025-10-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 61200
+  },
+  {
+   "id": "sample-10",
+   "d": "2025-10-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 18360
+  },
+  {
+   "id": "sample-11",
+   "d": "2025-10-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 8160
+  },
+  {
+   "id": "sample-12",
+   "d": "2025-10-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 11016
+  },
+  {
+   "id": "sample-13",
+   "d": "2025-10-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 714
+  },
+  {
+   "id": "sample-14",
+   "d": "2025-10-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 9996
+  },
+  {
+   "id": "sample-15",
+   "d": "2025-10-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 14280
+  },
+  {
+   "id": "sample-16",
+   "d": "2025-10-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2550
+  },
+  {
+   "id": "sample-17",
+   "d": "2025-11-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 62400
+  },
+  {
+   "id": "sample-18",
+   "d": "2025-11-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 18720
+  },
+  {
+   "id": "sample-19",
+   "d": "2025-11-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 8320
+  },
+  {
+   "id": "sample-20",
+   "d": "2025-11-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 10296
+  },
+  {
+   "id": "sample-21",
+   "d": "2025-11-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 728
+  },
+  {
+   "id": "sample-22",
+   "d": "2025-11-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 8944
+  },
+  {
+   "id": "sample-23",
+   "d": "2025-11-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 13000
+  },
+  {
+   "id": "sample-24",
+   "d": "2025-11-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2600
+  },
+  {
+   "id": "sample-25",
+   "d": "2025-12-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 63600
+  },
+  {
+   "id": "sample-26",
+   "d": "2025-12-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 19080
+  },
+  {
+   "id": "sample-27",
+   "d": "2025-12-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 12720
+  },
+  {
+   "id": "sample-28",
+   "d": "2025-12-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 9540
+  },
+  {
+   "id": "sample-29",
+   "d": "2025-12-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 742
+  },
+  {
+   "id": "sample-30",
+   "d": "2025-12-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 7844
+  },
+  {
+   "id": "sample-31",
+   "d": "2025-12-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 11660
+  },
+  {
+   "id": "sample-32",
+   "d": "2025-12-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2650
+  },
+  {
+   "id": "sample-33",
+   "d": "2026-01-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 64800
+  },
+  {
+   "id": "sample-34",
+   "d": "2026-01-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 19440
+  },
+  {
+   "id": "sample-35",
+   "d": "2026-01-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 8640
+  },
+  {
+   "id": "sample-36",
+   "d": "2026-01-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 12636
+  },
+  {
+   "id": "sample-37",
+   "d": "2026-01-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 756
+  },
+  {
+   "id": "sample-38",
+   "d": "2026-01-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 6696
+  },
+  {
+   "id": "sample-39",
+   "d": "2026-01-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 19980
+  },
+  {
+   "id": "sample-40",
+   "d": "2026-01-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2700
+  },
+  {
+   "id": "sample-41",
+   "d": "2026-02-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 66000
+  },
+  {
+   "id": "sample-42",
+   "d": "2026-02-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 19800
+  },
+  {
+   "id": "sample-43",
+   "d": "2026-02-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 8800
+  },
+  {
+   "id": "sample-44",
+   "d": "2026-02-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 11880
+  },
+  {
+   "id": "sample-45",
+   "d": "2026-02-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 770
+  },
+  {
+   "id": "sample-46",
+   "d": "2026-02-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 5500
+  },
+  {
+   "id": "sample-47",
+   "d": "2026-02-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 18700
+  },
+  {
+   "id": "sample-48",
+   "d": "2026-02-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2750
+  },
+  {
+   "id": "sample-49",
+   "d": "2026-03-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 67200
+  },
+  {
+   "id": "sample-50",
+   "d": "2026-03-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 20160
+  },
+  {
+   "id": "sample-51",
+   "d": "2026-03-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 13440
+  },
+  {
+   "id": "sample-52",
+   "d": "2026-03-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 11088
+  },
+  {
+   "id": "sample-53",
+   "d": "2026-03-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 784
+  },
+  {
+   "id": "sample-54",
+   "d": "2026-03-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 10976
+  },
+  {
+   "id": "sample-55",
+   "d": "2026-03-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 17360
+  },
+  {
+   "id": "sample-56",
+   "d": "2026-03-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2800
+  },
+  {
+   "id": "sample-57",
+   "d": "2026-04-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 68400
+  },
+  {
+   "id": "sample-58",
+   "d": "2026-04-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 20520
+  },
+  {
+   "id": "sample-59",
+   "d": "2026-04-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 9120
+  },
+  {
+   "id": "sample-60",
+   "d": "2026-04-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 10260
+  },
+  {
+   "id": "sample-61",
+   "d": "2026-04-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 798
+  },
+  {
+   "id": "sample-62",
+   "d": "2026-04-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 9804
+  },
+  {
+   "id": "sample-63",
+   "d": "2026-04-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 15960
+  },
+  {
+   "id": "sample-64",
+   "d": "2026-04-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2850
+  },
+  {
+   "id": "sample-65",
+   "d": "2026-05-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 69600
+  },
+  {
+   "id": "sample-66",
+   "d": "2026-05-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 20880
+  },
+  {
+   "id": "sample-67",
+   "d": "2026-05-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 9280
+  },
+  {
+   "id": "sample-68",
+   "d": "2026-05-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 13572
+  },
+  {
+   "id": "sample-69",
+   "d": "2026-05-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 812
+  },
+  {
+   "id": "sample-70",
+   "d": "2026-05-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 8584
+  },
+  {
+   "id": "sample-71",
+   "d": "2026-05-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 14500
+  },
+  {
+   "id": "sample-72",
+   "d": "2026-05-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2900
+  },
+  {
+   "id": "sample-73",
+   "d": "2026-06-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 70800
+  },
+  {
+   "id": "sample-74",
+   "d": "2026-06-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 21240
+  },
+  {
+   "id": "sample-75",
+   "d": "2026-06-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 14160
+  },
+  {
+   "id": "sample-76",
+   "d": "2026-06-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 12744
+  },
+  {
+   "id": "sample-77",
+   "d": "2026-06-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 826
+  },
+  {
+   "id": "sample-78",
+   "d": "2026-06-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 7316
+  },
+  {
+   "id": "sample-79",
+   "d": "2026-06-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 12980
+  },
+  {
+   "id": "sample-80",
+   "d": "2026-06-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 2950
+  },
+  {
+   "id": "sample-81",
+   "d": "2026-07-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 72000
+  },
+  {
+   "id": "sample-82",
+   "d": "2026-07-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 21600
+  },
+  {
+   "id": "sample-83",
+   "d": "2026-07-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 9600
+  },
+  {
+   "id": "sample-84",
+   "d": "2026-07-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 11880
+  },
+  {
+   "id": "sample-85",
+   "d": "2026-07-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 840
+  },
+  {
+   "id": "sample-86",
+   "d": "2026-07-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 6000
+  },
+  {
+   "id": "sample-87",
+   "d": "2026-07-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 22200
+  },
+  {
+   "id": "sample-88",
+   "d": "2026-07-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 3000
+  },
+  {
+   "id": "sample-89",
+   "d": "2026-08-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 73200
+  },
+  {
+   "id": "sample-90",
+   "d": "2026-08-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 21960
+  },
+  {
+   "id": "sample-91",
+   "d": "2026-08-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 9760
+  },
+  {
+   "id": "sample-92",
+   "d": "2026-08-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 10980
+  },
+  {
+   "id": "sample-93",
+   "d": "2026-08-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 854
+  },
+  {
+   "id": "sample-94",
+   "d": "2026-08-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 11956
+  },
+  {
+   "id": "sample-95",
+   "d": "2026-08-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 20740
+  },
+  {
+   "id": "sample-96",
+   "d": "2026-08-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 3050
+  },
+  {
+   "id": "sample-97",
+   "d": "2026-09-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 74400
+  },
+  {
+   "id": "sample-98",
+   "d": "2026-09-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 22320
+  },
+  {
+   "id": "sample-99",
+   "d": "2026-09-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 14880
+  },
+  {
+   "id": "sample-100",
+   "d": "2026-09-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 14508
+  },
+  {
+   "id": "sample-101",
+   "d": "2026-09-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 868
+  },
+  {
+   "id": "sample-102",
+   "d": "2026-09-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 10664
+  },
+  {
+   "id": "sample-103",
+   "d": "2026-09-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 19220
+  },
+  {
+   "id": "sample-104",
+   "d": "2026-09-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 3100
+  },
+  {
+   "id": "sample-105",
+   "d": "2026-10-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 75600
+  },
+  {
+   "id": "sample-106",
+   "d": "2026-10-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 22680
+  },
+  {
+   "id": "sample-107",
+   "d": "2026-10-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 10080
+  },
+  {
+   "id": "sample-108",
+   "d": "2026-10-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 13608
+  },
+  {
+   "id": "sample-109",
+   "d": "2026-10-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 882
+  },
+  {
+   "id": "sample-110",
+   "d": "2026-10-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 9324
+  },
+  {
+   "id": "sample-111",
+   "d": "2026-10-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 17640
+  },
+  {
+   "id": "sample-112",
+   "d": "2026-10-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 3150
+  },
+  {
+   "id": "sample-113",
+   "d": "2026-11-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 76800
+  },
+  {
+   "id": "sample-114",
+   "d": "2026-11-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 23040
+  },
+  {
+   "id": "sample-115",
+   "d": "2026-11-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 10240
+  },
+  {
+   "id": "sample-116",
+   "d": "2026-11-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 12672
+  },
+  {
+   "id": "sample-117",
+   "d": "2026-11-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 896
+  },
+  {
+   "id": "sample-118",
+   "d": "2026-11-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 7936
+  },
+  {
+   "id": "sample-119",
+   "d": "2026-11-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 16000
+  },
+  {
+   "id": "sample-120",
+   "d": "2026-11-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 3200
+  },
+  {
+   "id": "sample-121",
+   "d": "2026-12-01",
+   "tur": "Gelir",
+   "kat": "Maaş",
+   "not": "",
+   "a": 78000
+  },
+  {
+   "id": "sample-122",
+   "d": "2026-12-01",
+   "tur": "Gider",
+   "kat": "Kira",
+   "not": "",
+   "a": 23400
+  },
+  {
+   "id": "sample-123",
+   "d": "2026-12-02",
+   "tur": "Yatırım",
+   "kat": "Hisse alımı",
+   "not": "",
+   "a": 15600
+  },
+  {
+   "id": "sample-124",
+   "d": "2026-12-05",
+   "tur": "Gider",
+   "kat": "Market",
+   "not": "",
+   "a": 11700
+  },
+  {
+   "id": "sample-125",
+   "d": "2026-12-10",
+   "tur": "Gider",
+   "kat": "Elektrik",
+   "not": "",
+   "a": 910
+  },
+  {
+   "id": "sample-126",
+   "d": "2026-12-12",
+   "tur": "Gelir",
+   "kat": "Ek gelir",
+   "not": "",
+   "a": 6500
+  },
+  {
+   "id": "sample-127",
+   "d": "2026-12-15",
+   "tur": "Gider",
+   "kat": "Kredi kartı ödemesi",
+   "not": "",
+   "a": 14300
+  },
+  {
+   "id": "sample-128",
+   "d": "2026-12-20",
+   "tur": "Gider",
+   "kat": "Ulaşım ve araç",
+   "not": "",
+   "a": 3250
+  }
+ ],
+ "as": [
+  {
+   "id": "sample-asset-1",
+   "k": "Örnek Hisse A",
+   "s": "Hisse",
+   "cur": "TL",
+   "q": 400,
+   "o": 95,
+   "f": 128,
+   "t": 1800,
+   "h": false,
+   "pd": "2026-12-29"
+  },
+  {
+   "id": "sample-asset-2",
+   "k": "Örnek Hisse B",
+   "s": "Hisse",
+   "cur": "TL",
+   "q": 250,
+   "o": 210,
+   "f": 184,
+   "t": 0,
+   "h": false,
+   "pd": "2026-12-29"
+  },
+  {
+   "id": "sample-asset-3",
+   "k": "Örnek Fon",
+   "s": "Fon",
+   "cur": "TL",
+   "q": 3000,
+   "o": 12,
+   "f": 14.6,
+   "t": 0,
+   "h": false,
+   "pd": "2026-12-29"
+  },
+  {
+   "id": "sample-asset-4",
+   "k": "Gram altın",
+   "s": "Altın",
+   "cur": "TL",
+   "q": 8,
+   "o": 4800,
+   "f": 5900,
+   "t": 0,
+   "h": false,
+   "pd": "2026-12-29"
+  },
+  {
+   "id": "sample-asset-5",
+   "k": "Örnek Coin",
+   "s": "Kripto",
+   "cur": "USD",
+   "q": 120,
+   "o": 9,
+   "f": 7.5,
+   "t": 0,
+   "h": false,
+   "pd": "2026-12-29"
+  },
+  {
+   "id": "sample-asset-6",
+   "k": "Vadesiz hesap",
+   "s": "Nakit",
+   "cur": "TL",
+   "q": 15000,
+   "o": 1,
+   "f": 1,
+   "t": 0,
+   "h": false,
+   "pd": "2026-12-29"
+  },
+  {
+   "id": "sample-asset-7",
+   "k": "Örnek Hisse C",
+   "s": "Hisse",
+   "cur": "TL",
+   "q": 300,
+   "o": 140,
+   "f": 151,
+   "t": 0,
+   "h": true,
+   "pd": "2026-12-29"
+  }
+ ],
+ "de": [
+  {
+   "id": "sample-debt-1",
+   "k": "Telefon taksiti",
+   "o": "Kredi kartı",
+   "n": 9,
+   "a": 2400,
+   "d": "2026-09-10"
+  },
+  {
+   "id": "sample-debt-2",
+   "k": "Beyaz eşya",
+   "o": "Kredi kartı",
+   "n": 6,
+   "a": 1850,
+   "d": "2026-11-10"
+  },
+  {
+   "id": "sample-debt-3",
+   "k": "İhtiyaç kredisi",
+   "o": "Kredi",
+   "n": 24,
+   "a": 3900,
+   "d": "2026-02-10"
+  }
+ ],
+ "ay": [
+  {
+   "id": "genel",
+   "usd": 40,
+   "vh": 100000,
+   "hk": "Örnek araç",
+   "hf": 900000,
+   "hm": 12000,
+   "ha": 350000
+  },
+  {
+   "id": "sample-goal-1",
+   "usd": 0,
+   "vh": 0,
+   "hk": "Örnek tatil",
+   "hf": 60000,
+   "hm": 3000,
+   "ha": 21000
+  }
+ ]
+}

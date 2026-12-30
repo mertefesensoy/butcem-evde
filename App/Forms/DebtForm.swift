@@ -1,0 +1,96 @@
+import MoneyCore
+import SwiftUI
+
+/// A debt while its form is open.
+struct DebtDraft: Equatable {
+    /// Nil for a new one.
+    let original: String?
+    private let id: String
+    var kind: DebtKind
+    var name: String
+    var monthly: NumberField
+    var count: NumberField
+    var firstPayment: Day
+
+    init(newOn today: Day, input: NumberInput) {
+        original = nil
+        id = Ledger.newID()
+        kind = .card
+        name = ""
+        monthly = NumberField(input: input)
+        count = monthly
+        firstPayment = today
+    }
+
+    init(_ debt: Debt, input: NumberInput) {
+        original = debt.id
+        id = debt.id
+        kind = debt.kind
+        name = debt.name
+        monthly = NumberField(debt.monthly, input: input)
+        count = NumberField(Decimal(debt.count), input: input)
+        firstPayment = debt.firstPayment
+    }
+
+    /// What was typed, or the first field that is wrong.
+    func debt() throws(FieldProblem) -> Debt {
+        let name = try name.needed(.name), monthly = try monthly.needed(.monthly), count = try instalments()
+        return Debt(id: id, name: name, kind: kind, count: count, monthly: monthly, firstPayment: firstPayment)
+    }
+
+    private func instalments() throws(FieldProblem) -> Int {
+        if count.isEmpty { throw FieldProblem(.count, .number(.empty)) }
+        guard let count = count.readable, let whole = Int(count.exactText), Debt.countRange.contains(whole) else {
+            throw FieldProblem(.count, .notACount)
+        }
+        return whole
+    }
+
+    /// How far the plan is, as soon as the instalment and the count can be read. It needs no name.
+    func status(today: Day) -> DebtStatus? {
+        guard let monthly = monthly.readable, monthly > 0, let count = try? instalments() else { return nil }
+        return Debt(id: id, name: name, kind: kind, count: count, monthly: monthly, firstPayment: firstPayment).status(today: today)
+    }
+
+    func change() throws(FieldProblem) -> (inout Ledger) -> Void {
+        let debt = try debt()
+        return { $0.put(debt) }
+    }
+}
+
+/// "Yeni borç" and "Borcu düzenle".
+struct DebtForm: View {
+    @State private var draft: DebtDraft
+    private let start: DebtDraft
+    @Environment(AppModel.self) private var model
+
+    init(_ draft: DebtDraft) {
+        start = draft
+        _draft = State(initialValue: draft)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Picker("Tür", selection: $draft.kind) {
+                        ForEach(DebtKind.allCases) { Text(verbatim: $0.label).tag($0) }
+                    }
+                    TextRow(name: "Ad", text: $draft.name, field: .name)
+                    NumberRow(name: Text("Aylık taksit (TL)"), number: $draft.monthly, field: .monthly, unit: .lira)
+                    NumberRow(name: Text("Toplam taksit sayısı"), number: $draft.count, field: .count, keyboard: .numberPad)
+                    DayRow(name: "İlk ödeme tarihi", day: $draft.firstPayment)
+                    if let status = draft.status(today: model.today) {
+                        let left = NumberFormat(language: model.language).lira(status.remainingAmount)
+                        AmountRow(Text("\(status.paid) / \(status.debt.count) ödendi"), String(localized: "Kalan \(left)"))
+                    }
+                } footer: {
+                    Text("Tarihi gelen taksitler ödenmiş sayılır.").quiet()
+                }
+                if let id = draft.original { DeleteRow { $0.deleteDebt(id) } }
+            }
+            .formPage(draft.original == nil ? "Yeni borç" : "Borcu düzenle", hasChanges: draft != start,
+                      startsAt: draft.original == nil ? .name : nil, edit: draft.change)
+        }
+    }
+}

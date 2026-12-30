@@ -34,6 +34,11 @@ public struct Payment: Hashable, Sendable {
     public let number: Int, count: Int
 }
 
+extension Sequence<Payment> {
+    /// What several instalments add up to.
+    public var total: Decimal { sum(\.amount) }
+}
+
 /// Everything the Borç screen shows.
 public struct DebtOverview: Hashable, Sendable {
     /// All that is left to pay, in lira.

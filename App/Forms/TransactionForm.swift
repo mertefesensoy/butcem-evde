@@ -1,0 +1,100 @@
+import MoneyCore
+import SwiftUI
+
+/// "Yeni kayıt" and "Kaydı düzenle": the amount first, then a category, then "Kaydet" (FR-TRX-006).
+struct TransactionForm: View {
+    @State private var draft: TransactionDraft
+    @State private var showsAll: Bool
+    private let start: TransactionDraft
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// - Parameter showsAll: opens on the list of all categories, for its picture.
+    init(_ draft: TransactionDraft, showsAll: Bool = false) {
+        start = draft
+        _draft = State(initialValue: draft)
+        _showsAll = State(initialValue: showsAll)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                kind
+                Section { AmountField(amount: $draft.amount) }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                if draft.group == .others { otherKind }
+                CategorySection(draft: $draft, showAll: { showsAll = true })
+                Section {
+                    DayRow(name: "Tarih", day: $draft.day)
+                    TextRow(name: "Açıklama", text: $draft.note, field: .note, prompt: "İsteğe bağlı")
+                }
+                if !draft.isNew {
+                    DeleteRow { [id = draft.id] in $0.deleteTransaction(id) }
+                }
+            }
+            .listSectionSpacing(.compact)
+            .formPage(draft.isNew ? "Yeni kayıt" : "Kaydı düzenle", hasChanges: draft.differs(from: start),
+                      startsAt: draft.isNew && !showsAll ? .amount : nil,
+                      onSaved: { if start.isNew { UINotificationFeedbackGenerator().notificationOccurred(.success) } },
+                      edit: draft.change)
+            .navigationDestination(isPresented: $showsAll) {
+                CategoryPage(kind: draft.kind, own: draft.ownCategories(in: model.ledger), chosen: draft.category) {
+                    draft.chooseFromList($0)
+                    showsAll = false
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var kind: some View {
+        let picker = Picker("Tür", selection: $draft.group) {
+            ForEach(TransactionDraft.Group.allCases) { Text(verbatim: $0.label).tag($0) }
+        }
+        if typeSize.isAccessibilitySize {
+            // Segments don't grow with the text.
+            Section { picker.pickerStyle(.menu) }
+        } else {
+            Section { picker.pickerStyle(.segmented).labelsHidden() }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+        }
+    }
+
+    private var otherKind: some View {
+        Section {
+            Picker("Hareket türü", selection: $draft.kind) {
+                ForEach(TransactionKind.uncounted) { Text(verbatim: $0.label).tag($0) }
+            }
+            .pickerStyle(.menu)
+        } footer: {
+            Text("Bunlar gelir, gider ve yatırım toplamlarına katılmaz.").quiet()
+        }
+    }
+}
+
+private struct CategorySection: View {
+    @Binding var draft: TransactionDraft
+    let showAll: @MainActor () -> Void
+    @Environment(AppModel.self) private var model
+    @Environment(FormFocus.self) private var focus
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let isLarge = typeSize.isAccessibilitySize
+        Section {
+            CategoryChips(categories: draft.offered(in: model.ledger), chosen: draft.category, choose: { draft.choose($0) }, showAll: showAll)
+                .listRowBackground(isLarge ? nil : Color.clear)
+                .listRowInsets(isLarge ? nil : EdgeInsets())
+            if let reason = focus.reason(for: .category) {
+                FieldMessage(reason.text(NumberFormat(language: model.language)))
+                    .listRowBackground(isLarge ? nil : Color.clear)
+                    .listRowInsets(isLarge ? nil : EdgeInsets())
+                    .id(FormField.category)
+            }
+        }
+        .listRowSeparator(isLarge ? .automatic : .hidden)
+        .onChange(of: draft.category) { focus.edited(.category) }
+        .onChange(of: draft.kind) { focus.edited(.category) }
+    }
+}

@@ -30,7 +30,7 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 
 ## Accidents
 
-- **07:21, two of the owner's files were overwritten.** The brand agent's first mutation check wrote to the Windows temp folder and replaced `C:/Users/senso/AppData/Local/Temp/a.exe` (from 26 December) and `C:/Users/senso/AppData/Local/Temp/o` (from 23 December). Their old contents are gone; the names look like compiler output. Both files were left as they are now. Agents no longer use that folder.
+- **07:20, two of the owner's files were overwritten.** The brand agent's first mutation check wrote to the Windows temp folder and replaced two files there, `a.exe` (from 26 December) and `o` (from 23 December). Their old contents are gone; the names look like compiler output. Both were left as they are now. Agents no longer use that folder.
 
 ## Runner problems
 
@@ -41,6 +41,7 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 ## Backlinks
 <!-- backlinks:start -->
 - [Şıp: read this first](../../CLAUDE.md)
+- [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 <!-- backlinks:end -->

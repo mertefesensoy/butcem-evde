@@ -108,20 +108,9 @@ No chart, bowl, icon or picture of the goal on the lake, no edit controls, no pr
 | %@ / %@ | %@ / %@ |
 | %@: para ekle | Add money to %@ |
 | %@. Biriken %@. | %@. Saved %@. |
-| %@ Ocak'ta olur | There by January %@ |
-| %@ Şubat'ta olur | There by February %@ |
-| %@ Mart'ta olur | There by March %@ |
-| %@ Nisan'da olur | There by April %@ |
-| %@ Mayıs'ta olur | There by May %@ |
-| %@ Haziran'da olur | There by June %@ |
-| %@ Temmuz'da olur | There by July %@ |
-| %@ Ağustos'ta olur | There by August %@ |
-| %@ Eylül'de olur | There by September %@ |
-| %@ Ekim'de olur | There by October %@ |
-| %@ Kasım'da olur | There by November %@ |
-| %@ Aralık'ta olur | There by December %@ |
+| %@ olur | You get there %@ |
 
-The year goes in as a `String`: an `Int` in a `Text` would be written "2.030".
+The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 
 ## Backlinks
 <!-- backlinks:start -->
@@ -129,5 +118,6 @@ The year goes in as a `String`: an `Int` in a `Text` would be written "2.030".
 - [Özet, the summary](ozet.md)
 - [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Hedef, the lake and the signature moment](../../implementations/2026-12-30-goal-lake.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

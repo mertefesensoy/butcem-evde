@@ -1,0 +1,66 @@
+import XCTest
+
+final class FormsTests: XCTestCase {
+    @MainActor
+    private func open(_ sheet: String, _ more: String...) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-sheet", sheet] + more
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func keepPicture(_ name: String) {
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = name
+        picture.lifetime = .keepAlways
+        add(picture)
+    }
+
+    /// The keypad is up, the understood value is spoken, and a chip and "Kaydet" are all it takes.
+    // covers: FR-TRX-006, FR-NUM-003
+    @MainActor
+    func testANewRecordTakesTwoTapsAfterTheDigits() {
+        let app = open("yeni-kayit")
+        let amount = app.textFields["Tutar"]
+        XCTAssertTrue(amount.waitForExistence(timeout: 60))
+        // Typing fails here when the field didn't take the keyboard by itself.
+        amount.typeText("1250,5")
+        XCTAssertEqual(amount.value as? String, "1250,5, okunan 1.250,5 lira")
+        keepPicture("yeni-kayit")
+        app.buttons["Market"].tap()
+        XCTAssertTrue(app.buttons["Market"].isSelected)
+        app.buttons["Kaydet"].tap()
+        XCTAssertTrue(amount.waitForNonExistence(timeout: 10))
+    }
+
+    /// A refused form stays open, says why, and says it at the field.
+    // covers: FR-TRX-006
+    @MainActor
+    func testAMissingCategoryIsSaidUnderTheChips() {
+        let app = open("yeni-kayit")
+        let amount = app.textFields["Tutar"]
+        XCTAssertTrue(amount.waitForExistence(timeout: 60))
+        app.buttons["Kaydet"].tap()
+        XCTAssertTrue(app.staticTexts["Bu alan boş."].waitForExistence(timeout: 5))
+        amount.typeText("5")
+        XCTAssertFalse(app.staticTexts["Bu alan boş."].exists)
+        app.buttons["Kaydet"].tap()
+        XCTAssertTrue(app.staticTexts["Bir kategori seç."].waitForExistence(timeout: 5))
+        keepPicture("yeni-kayit-kategori-yok")
+    }
+
+    @MainActor
+    func testPicturesInTheDarkAndAtTheLargestText() {
+        XCUIDevice.shared.appearance = .dark
+        defer { XCUIDevice.shared.appearance = .light }
+        let app = open("yeni-kayit", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        XCTAssertTrue(app.textFields["Tutar"].waitForExistence(timeout: 60))
+        app.textFields["Tutar"].typeText("2400")
+        keepPicture("yeni-kayit-dark-ax5")
+        let normal = open("yeni-kayit")
+        XCTAssertTrue(normal.textFields["Tutar"].waitForExistence(timeout: 60))
+        normal.buttons["Kira"].tap()
+        keepPicture("yeni-kayit-dark")
+    }
+}
