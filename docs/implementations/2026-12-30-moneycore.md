@@ -1,7 +1,7 @@
 ---
 id: IMPL-2026-12-30-moneycore
 title: MoneyCore, the rules without an interface
-status: in-progress
+status: implemented
 date: 2026-12-30
 owner: Mert Efe Şensoy
 related: [SRS, ARCHITECTURE, ADR-0002, ADR-0010, ADR-0011, ADR-0012, ADR-0013, ADR-0014, ADR-0015, ADR-0016, ADR-0017]
@@ -9,7 +9,7 @@ related: [SRS, ARCHITECTURE, ADR-0002, ADR-0010, ADR-0011, ADR-0012, ADR-0013, A
 
 # 2026-12-30: MoneyCore, the rules without an interface
 
-**Status:** In progress
+**Status:** Complete on Linux. The last change to `AppModel`, the repair count, had not been seen compiled on iOS when this was written.
 **Branch:** `agent/core`
 
 ---
@@ -117,10 +117,11 @@ For `docs/BABAM-ICIN.md`.
 
 ## 6. Verification
 
-- [ ] `swift test --package-path Packages/MoneyCore` on Linux, golden numbers included
-- [ ] `swift test --package-path Packages/DemoDefects` on Linux: the six defects are real, and both cores open each other's backups
-- [ ] `ModelTests` in the iOS simulator
-- [ ] Each guard has been seen to fail (below)
+- [x] `swift test --package-path Packages/MoneyCore` on Linux, golden numbers included: 117 tests ([run](https://github.com/mertefesensoy/sip/actions/runs/52682684242))
+- [x] `swift test --package-path Packages/DemoDefects` on Linux: the six defects are real, and both cores open each other's backups (same run)
+- [x] `ModelTests` in the iOS simulator, the first ten tests ([run](https://github.com/mertefesensoy/sip/actions/runs/52680527913))
+- [ ] `repairsAreToldOnce`, written after that run, in the iOS simulator. Look for it in the joined app's run
+- [x] Eleven guards of the core have been seen to fail (below)
 - [x] The web version's own code opens `sample.json` and gets a net worth of 214.400 and a debt of 70.100. Run by hand with Node on 2026-12-30; the script isn't in the repository, its output is `sample-through-web.json`
 
 **Not verified:**
