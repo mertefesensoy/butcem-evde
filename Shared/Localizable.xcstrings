@@ -144,17 +144,6 @@
         }
       }
     },
-    "%@, %@ eklendi.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %@ eklendi."
-          }
-        }
-      }
-    },
     "%@, ayda %@": {
       "extractionState": "manual",
       "localizations": {
@@ -173,6 +162,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@. Biriken %@."
+          }
+        }
+      }
+    },
+    "%@: %@, %@ eklendi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@ eklendi."
           }
         }
       }
@@ -943,6 +943,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Boş başla"
+          }
+        }
+      }
+    },
+    "Boş bırakırsan kategoriden anlaşılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boş bırakırsan kategoriden anlaşılır."
           }
         }
       }
