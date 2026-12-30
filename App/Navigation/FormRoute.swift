@@ -10,7 +10,8 @@ enum FormRoute: Hashable, Identifiable {
     case editRecord(id: String)
     /// From Hedef the asset belongs to the goal account from the start.
     case newAsset(AssetKind, inGoalAccount: Bool = false)
-    case editAsset(id: String)
+    /// `atRate` starts at the purchase rate, for a dollar asset that has none.
+    case editAsset(id: String, atRate: Bool = false)
     case purchase(assetID: String)
     case prices
     case assetGoal
