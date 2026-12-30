@@ -43,6 +43,7 @@ CI fails when a Swift file uses `.secondary`, `.tertiary` or a colour written as
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Design system: Şıp](../../../DESIGN.md)
 - [Architecture decision records](README.md)
 - [Design, the rules every screen shares](../../design/README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
