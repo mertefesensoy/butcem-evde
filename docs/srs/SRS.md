@@ -257,6 +257,8 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Şıp](../../PRODUCT.md)
 - [Documentation map](../README.md)
 - [Architecture](../architecture/ARCHITECTURE.md)
+- [The drip starts softer than the sketch, and is on by default](../architecture/adr/0030-the-drip.md)
+- [Brand drawings, the bowl and the drip](../implementations/2026-12-30-brand-and-sound.md)
 - [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 - [Continuous integration](../process/CI.md)
