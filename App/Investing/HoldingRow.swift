@@ -24,8 +24,14 @@ struct HoldingRow: View {
     private func edit() { openForm(.editAsset(id: asset.id)) }
 
     private var title: some View {
-        AmountRow(Text(verbatim: asset.name), holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
+        AmountRow(name, holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
                   note: asset.kind == .cash ? nil : note)
+    }
+
+    /// Cash opens its form at a tap, so its name has the colour of a button.
+    private var name: Text {
+        let name = Text(verbatim: asset.name)
+        return asset.kind == .cash ? name.foregroundStyle(Palette.gol) : name
     }
 
     /// The gain keeps its colour inside the quiet line; its sign says the same.
@@ -59,7 +65,9 @@ struct HoldingRow: View {
                       note: asset.currency == .dollar ? Text("Dolar olarak \(ownGain)") : nil, tone: Palette.tone(gain))
         } else {
             AmountRow(Text("Toplam maliyet"), format.amount(holding.ownCost, in: asset.currency))
-            AmountRow(Text("Kâr / zarar"), ownGain, tone: Palette.tone(holding.ownGain))
+            // The share stands under it: on one line both are shrunk to half at the largest text.
+            AmountRow(Text("Kâr / zarar"), format.signedAmount(holding.ownGain, in: asset.currency),
+                      note: holding.ownGainRatio.map { Text(verbatim: format.percent($0, signed: true)) }, tone: Palette.tone(holding.ownGain))
         }
         if holding.missingRate == .purchase {
             MissingNote(Text("Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor."))

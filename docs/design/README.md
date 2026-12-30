@@ -60,7 +60,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 ## 4. The largest text (AX1 to AX5)
 
-- A row becomes a column: name, then amount, both leading. `AmountRow` does it. Do the same with any other `HStack` of text through `dynamicTypeSize.isAccessibilitySize`.
+- A row becomes a column: name, then amount, both leading. `AmountRow` and `GaugeRow` do it, and two steps earlier, from xxLarge on (`dynamicTypeSize.stacksRows`): a long amount leaves so little beside it that names would break inside a word. Do the same with any other `HStack` of text.
 - A bowl goes above its texts, not beside them.
 - A segmented control becomes a `Picker` in menu style: segments don't grow.
 - Two amounts side by side become two rows. A table becomes one row per line, with the column's name before each number.
@@ -96,4 +96,5 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - [Yatırım, the investments](screens/yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../implementations/2026-12-30-list-screens.md)
+- [Fixes after the design review and the attack with extreme data](../implementations/2026-12-30-review-fixes.md)
 <!-- backlinks:end -->

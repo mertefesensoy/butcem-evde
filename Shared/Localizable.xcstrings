@@ -1904,17 +1904,6 @@
         }
       }
     },
-    "Hedefe ilerleme": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hedefe ilerleme"
-          }
-        }
-      }
-    },
     "Hedefi düzenle": {
       "extractionState": "manual",
       "localizations": {
@@ -3275,6 +3264,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varlık ekle"
+          }
+        }
+      }
+    },
+    "Varlık hedeflerine ilerleme": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık hedeflerine ilerleme"
           }
         }
       }

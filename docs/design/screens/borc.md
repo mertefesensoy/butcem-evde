@@ -15,12 +15,12 @@ related: [DESIGN-RULES, SRS]
 
 Large title "Borç", "Ayarlar" leading, "Borç ekle" trailing. A native list, no lake.
 
-1. **`FigureHeader`:** Kalan borç, **70.100 TL**, "Kalan taksitlerin toplamı". Primary colour, not red.
+1. **`FigureHeader`:** Kalan borç, **70.100 TL**, "Kalan taksitlerin toplamı". Primary colour, not red. Footer: "Tarihi gelen taksitler ödenmiş sayılır."
 2. **"Kredi kartı taksitleri":** Kalan toplam **19.400,00 TL** · Ocak 2027 ödemesi **4.250,00 TL**, then a plan per row.
 3. **"Karta düşecek taksitler",** the screen's one chart: an `AmountRow` per month with a `CompareBar` in `gider` under it.
    Ocak 2027 4.250,00 TL · Şubat 4.250,00 TL · Mart 4.250,00 TL · Nisan 4.250,00 TL · Mayıs 2.400,00 TL. The year stands beside the first month and beside every January.
    Footer: "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir."
-4. **"Krediler ve diğer borçlar":** plans that aren't on a card.
+4. **"Krediler ve diğer borçlar":** plans that aren't on a card. It stands above 3, because a long card plan has a row for every month.
 5. **"Bitenler":** plans fully paid, full bowls, "Bitti".
 
 ## A plan
@@ -41,7 +41,7 @@ A `GaugeRow`: a bowl, the plan's name, a note, and what is left. Largest remaini
 `ContentUnavailableView`: symbol `creditcard`, "Borç yok", "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.", `FilledButton` "Borç ekle". Everything paid: the header says 0 TL and "Bitenler" stays.
 
 ## Largest text
-Bowl on top (it grows to at most 88 pt), then name, note, amount in one column. Bars keep the full width.
+From the second-largest ordinary size on: bowl on top (it grows to at most 88 pt), then name, note, amount in one column. Bars keep the full width.
 
 ## VoiceOver
 "Telefon taksiti, 9 taksitin 4 tanesi ödendi, ayda 2.400,00 lira, 12.000,00 lira" (`spokenNote`). The bowl is hidden, because the row says its number. A month: "Ocak 2027, 4.250,00 lira".
@@ -54,6 +54,7 @@ No interest or early payment sums (the app doesn't know the rate), no red total,
 | Türkçe |
 |---|
 | Kalan taksitlerin toplamı |
+| Tarihi gelen taksitler ödenmiş sayılır. |
 | Kredi kartı taksitleri |
 | Kalan toplam |
 | %@ ödemesi |
@@ -75,5 +76,6 @@ No interest or early payment sums (the app doesn't know the rate), no red total,
 - [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../../implementations/2026-12-30-list-screens.md)
+- [Fixes after the design review and the attack with extreme data](../../implementations/2026-12-30-review-fixes.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
