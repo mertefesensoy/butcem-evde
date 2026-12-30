@@ -160,3 +160,142 @@ struct ChipTests {
         #expect(longest.size == 28 && longest.fieldWidth < 358)
     }
 }
+
+/// The asset form and the purchase form without their screens.
+struct AssetDraftTests {
+    private let sample = Ledger.sample(today: today)
+    private var coin: Asset { sample.assets[4] }
+
+    private func bought(_ asset: Asset, _ quantity: Decimal, at price: Decimal, rate: Decimal? = nil) -> Asset {
+        asset.adding(Lot(day: today, quantity: quantity, unitPrice: price, rate: rate))
+    }
+
+    // covers: FR-AST-002, FR-NUM-004
+    @Test func openingAndSavingChangesNothing() throws {
+        for asset in sample.assets + [bought(coin, 50, at: 8, rate: 39), bought(sample.assets[0], 100, at: 128)] {
+            #expect(try AssetDraft(asset, input: comma).asset(today: today) == asset)
+        }
+    }
+
+    // covers: FR-AST-002
+    @Test func aNewDollarAssetKeepsItsPurchaseRate() throws {
+        var draft = AssetDraft(new: .stock, inGoalAccount: true, input: comma)
+        draft.name = " ABC "
+        draft.currency = .dollar
+        draft.quantity.text = "10"
+        draft.price.text = "7,5"
+        draft.cost.text = "9"
+        #expect(try draft.asset(today: today).purchaseRate == nil, "an unknown rate stays unknown")
+        draft.rate.text = "32"
+        let asset = try draft.asset(today: today)
+        #expect(asset.name == "ABC" && asset.purchaseRate == 32 && asset.inGoalAccount && asset.priceDay == today)
+        draft.currency = .lira
+        #expect(try draft.asset(today: today).purchaseRate == nil)
+    }
+
+    @Test func theFirstWrongFieldIsNamed() {
+        var draft = AssetDraft(new: .fund, inGoalAccount: false, input: comma)
+        #expect(throws: FieldProblem(.name, .emptyName)) { try draft.asset(today: today) }
+        draft.name = "Fon"
+        #expect(throws: FieldProblem(.quantity, .number(.empty))) { try draft.asset(today: today) }
+        draft.quantity.text = "3"
+        #expect(throws: FieldProblem(.price, .number(.empty))) { try draft.asset(today: today) }
+        draft.price.text = "4"
+        #expect(throws: Never.self) { try draft.asset(today: today) }
+    }
+
+    @Test func cashNeedsOnlyANameAndAnAmount() throws {
+        var draft = AssetDraft(new: .cash, inGoalAccount: false, input: comma)
+        draft.name = "Kasa"
+        draft.quantity.text = "15000"
+        let cash = try draft.asset(today: today)
+        #expect(sample.holding(cash).ownValue == 15_000 && cash.price == 1)
+    }
+
+    // covers: FR-AST-004
+    @Test func theFormSaysWhenPurchasesBecomeOne() {
+        var draft = AssetDraft(bought(coin, 50, at: 8, rate: 39), input: comma)
+        #expect(draft.purchases == 2 && !draft.joinsPurchases(today: today))
+        draft.quantity.text = "100"
+        #expect(!draft.joinsPurchases(today: today), "a smaller quantity keeps them")
+        draft.quantity.text = "500"
+        #expect(draft.joinsPurchases(today: today))
+    }
+
+    // covers: FR-AST-004
+    @Test func aPurchaseShowsTheNewAverage() throws {
+        var draft = PurchaseDraft(sample.assets[0], today: today, input: comma)
+        #expect(draft.newAverage == nil)
+        draft.quantity.text = "100"
+        #expect(draft.newAverage == nil)
+        draft.price.text = "128"
+        #expect(draft.newAverage == Decimal(exact: "101.6"))
+        #expect(try draft.bought().averageCost == Decimal(exact: "101.6"))
+        #expect(try draft.bought().quantity == 500)
+    }
+
+    // covers: FR-AST-003
+    @Test func aPurchaseWithoutARateIsNotGuessed() throws {
+        var draft = PurchaseDraft(coin, today: today, input: comma)
+        draft.quantity.text = "10"
+        draft.price.text = "8"
+        #expect(try draft.bought().purchaseRate == nil)
+        draft.rate.text = "40"
+        #expect(try draft.bought().purchaseRate != nil)
+    }
+}
+
+/// Prices, debts and goals without their screens.
+struct OtherDraftTests {
+    private let sample = Ledger.sample(today: today)
+
+    // covers: FR-AST-004
+    @Test func onlyAChangedPriceGetsTodaysDate() throws {
+        let later = Day("2027-01-05")!
+        var draft = PricesDraft(sample, input: comma), ledger = sample
+        #expect(draft.rows.count == 6 && !draft.rows.contains { $0.asset.kind == .cash })
+        let i = try #require(draft.rows.firstIndex { $0.id == "sample-asset-1" })
+        draft.rows[i].price.text = "130"
+        try draft.change(today: later)(&ledger)
+        #expect(ledger.assets[0].price == 130 && ledger.assets[0].priceDay == later)
+        #expect(ledger.assets[1] == sample.assets[1] && ledger.settings.dollarRate == 40)
+    }
+
+    @Test func anEmptiedPriceIsAMistakeButAnEmptiedRateIsNot() throws {
+        var draft = PricesDraft(sample, input: comma), ledger = sample
+        draft.dollarRate.text = ""
+        try draft.change(today: today)(&ledger)
+        #expect(ledger.settings.dollarRate == 0)
+        draft.rows[0].price.text = ""
+        #expect(throws: FieldProblem(.priceOf(draft.rows[0].id), .number(.empty))) { try draft.change(today: today) }
+    }
+
+    @Test func aDebtShowsHowFarItIs() throws {
+        var draft = DebtDraft(sample.debts[0], input: comma)
+        #expect(try draft.debt() == sample.debts[0])
+        let status = try #require(draft.status(today: today))
+        #expect(status.paid == 4 && status.remainingAmount == 12_000)
+        for count in ["0", "601", "2,5", "abc"] {
+            draft.count.text = count
+            #expect(throws: FieldProblem(.count, .notACount)) { try draft.debt() }
+            #expect(draft.status(today: today) == nil)
+        }
+        draft.count.text = "600"
+        #expect(try draft.debt().count == 600)
+    }
+
+    @Test func aGoalNeedsANameAndAPrice() throws {
+        var ledger = sample
+        #expect(!GoalDraft(sample.goal, input: comma).isNew && GoalDraft(Ledger().goal, input: comma).isNew)
+        var draft = GoalDraft(nil, input: comma)
+        #expect(!draft.isMain)
+        #expect(throws: FieldProblem(.name, .emptyName)) { try draft.change() }
+        draft.name = "Bisiklet"
+        #expect(throws: FieldProblem(.price, .number(.empty))) { try draft.change() }
+        draft.price.text = "20000"
+        try draft.change()(&ledger)
+        #expect(ledger.extraGoals.count == 2 && ledger.goal == sample.goal)
+        try GoalDraft(sample.goal, input: comma).change()(&ledger)
+        #expect(ledger.goal == sample.goal)
+    }
+}

@@ -14,7 +14,13 @@ struct FormSheet: View {
 private struct OpenedForm: View {
     private enum Page {
         case transaction(TransactionDraft)
-        /// The record is gone, or the form isn't built yet.
+        case asset(AssetDraft, id: String?)
+        case purchase(PurchaseDraft)
+        case prices(PricesDraft)
+        case debt(DebtDraft)
+        case goal(GoalDraft)
+        case assetTarget(NumberField)
+        /// The record is gone, or the page isn't built yet.
         case nothing
     }
     @State private var page: Page
@@ -22,15 +28,36 @@ private struct OpenedForm: View {
 
     init(_ route: FormRoute, in ledger: Ledger, today: Day) {
         let input = NumberInput.keypad
-        let page: Page = switch route {
+        let asset = { (id: String) in ledger.assets.first { $0.id == id } }
+        let page: Page? = switch route {
         case .newRecord(let kind, day: let day):
             .transaction(TransactionDraft(new: kind, day: day ?? today, input: input))
         case .editRecord(let id):
-            ledger.transactions.first { $0.id == id }.map { Page.transaction(TransactionDraft($0, input: input)) } ?? .nothing
-        case .newAsset, .editAsset, .purchase, .prices, .assetGoal, .newDebt, .editDebt, .goal, .settings, .restore:
-            .nothing
+            ledger.transactions.first { $0.id == id }.map { .transaction(TransactionDraft($0, input: input)) }
+        case .newAsset(let kind, inGoalAccount: let inGoalAccount):
+            .asset(AssetDraft(new: kind, inGoalAccount: inGoalAccount, input: input), id: nil)
+        case .editAsset(let id):
+            asset(id).map { .asset(AssetDraft($0, input: input), id: id) }
+        case .purchase(let id):
+            asset(id).map { .purchase(PurchaseDraft($0, today: today, input: input)) }
+        case .prices:
+            .prices(PricesDraft(ledger, input: input))
+        case .assetGoal:
+            .assetTarget(NumberField(ledger.settings.assetTarget, input: input))
+        case .newDebt:
+            .debt(DebtDraft(newOn: today, input: input))
+        case .editDebt(let id):
+            ledger.debts.first { $0.id == id }.map { .debt(DebtDraft($0, input: input)) }
+        case .goal(id: nil):
+            .goal(GoalDraft(nil, input: input))
+        case .goal(id: Goal.mainID):
+            .goal(GoalDraft(ledger.goal, input: input))
+        case .goal(let id):
+            ledger.extraGoals.first { $0.id == id }.map { .goal(GoalDraft($0, input: input)) }
+        case .settings, .restore:
+            nil
         }
-        _page = State(initialValue: page)
+        _page = State(initialValue: page ?? .nothing)
     }
 
     var body: some View {
@@ -39,6 +66,22 @@ private struct OpenedForm: View {
             TransactionForm(draft, showsAll: LaunchOptions.current.sheet == .categories).ready(.newRecord)
         case .transaction(let draft):
             TransactionForm(draft).ready(.editRecord)
+        case .asset(let draft, id: nil):
+            AssetForm(draft, startsAt: .name).ready(.newAsset)
+        case .asset(let draft, id: let id):
+            AssetForm(draft, id: id).ready(.editAsset)
+        case .purchase(let draft):
+            PurchaseForm(draft).ready(.purchase)
+        case .prices(let draft):
+            PricesForm(draft).ready(.prices)
+        case .debt(let draft) where draft.original == nil:
+            DebtForm(draft).ready(.newDebt)
+        case .debt(let draft):
+            DebtForm(draft).ready(.editDebt)
+        case .goal(let draft):
+            GoalForm(draft).ready(.goalForm)
+        case .assetTarget(let target):
+            AssetTargetForm(target).ready(.assetGoal)
         case .nothing:
             Color.clear.task { dismiss() }
         }
