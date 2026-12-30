@@ -30,7 +30,7 @@ public struct Holding: Identifiable, Hashable, Sendable {
 
     init(_ asset: Asset, settings: LedgerSettings) {
         let isDollar = asset.currency == .dollar
-        // A rate below zero, from a damaged file, is a missing one: the value stays out of every total.
+        // A rate below zero is a missing one, as in `isDollarRateMissing`: the value stays out of every total.
         let rate: Decimal = isDollar ? max(0, settings.dollarRate) : 1
         let ownValue = asset.quantity * asset.price, ownCost = asset.quantity * asset.averageCost
         let value = ownValue * rate, cost = asset.liraCost

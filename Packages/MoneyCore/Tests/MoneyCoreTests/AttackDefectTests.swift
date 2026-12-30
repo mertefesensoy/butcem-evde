@@ -43,11 +43,12 @@ struct AttackDefectTests {
         #expect(left.liraCost?.rounded(2) == 200_000)
     }
 
-    // `isDollarRateMissing` says that the totals leave dollar assets out. With a rate below zero in the file
-    // they were counted as a negative value instead, and net worth fell by it.
+    // `isDollarRateMissing` says that the totals leave dollar assets out. With a rate below zero they
+    // were counted as a negative value instead, and net worth fell by it.
     // covers: FR-AST-001, FR-SUM-001
     @Test func aRateBelowZeroIsAMissingRate() throws {
-        let ledger = try read(#"{"surum":1,"as":[{"id":"a","k":"A","s":"Hisse","cur":"USD","q":10,"o":1,"f":100,"t":5,"h":false,"pd":""},{"id":"b","k":"B","s":"Nakit","cur":"TL","q":500,"o":1,"f":1,"t":0,"h":false,"pd":""}],"ay":[{"id":"genel","usd":-40}]}"#).ledger
+        var ledger = try read(#"{"surum":1,"as":[{"id":"a","k":"A","s":"Hisse","cur":"USD","q":10,"o":1,"f":100,"t":5,"h":false,"pd":""},{"id":"b","k":"B","s":"Nakit","cur":"TL","q":500,"o":1,"f":1,"t":0,"h":false,"pd":""}],"ay":[{"id":"genel","usd":0}]}"#).ledger
+        ledger.settings.dollarRate = -40
         #expect(ledger.isDollarRateMissing)
         #expect(ledger.netWorth(today: goldenDay).amount == 500)
         #expect(ledger.portfolio.value == 0)

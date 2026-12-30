@@ -119,8 +119,7 @@ public struct Backup: Hashable, Sendable {
             if !hasSettings, entry["id"] == .string(Goal.mainID) {
                 hasSettings = true
                 ledger.goal = reader.goal(entry, id: Goal.mainID)
-                ledger.settings = LedgerSettings(dollarRate: reader.number(entry, "usd", isRequired: false),
-                                                 assetTarget: reader.number(entry, "vh", isRequired: false))
+                ledger.settings = LedgerSettings(dollarRate: reader.notNegative(entry, "usd"), assetTarget: reader.notNegative(entry, "vh"))
             } else {
                 // The demo writes `genel` for every entry, so a second one is a further goal that lost its id.
                 let isNameless = entry["id"] == .string(Goal.mainID)
@@ -164,6 +163,13 @@ private struct BackupReader {
         }
         if number == nil { repairs += 1 }
         return number ?? 0
+    }
+
+    /// A rate or a target. Zero when it isn't there; no app can enter one below zero, so that is damage.
+    mutating func notNegative(_ fields: Fields, _ key: String) -> Decimal {
+        let found = number(fields, key, isRequired: false)
+        if found < 0 { repairs += 1 }
+        return max(0, found)
     }
 
     /// Empty when missing. Too long is cut and counted.
@@ -279,9 +285,7 @@ private struct BackupReader {
         var lots: [Lot] = []
         if let list = x["lots"] {
             lots = records(list).map { lot in
-                let rate = number(lot, "usd", isRequired: false)
-                if rate < 0 { repairs += 1 }
-                return Lot(day: optionalDay(lot, "d"), quantity: number(lot, "q"), unitPrice: number(lot, "o"), rate: rate)
+                Lot(day: optionalDay(lot, "d"), quantity: number(lot, "q"), unitPrice: number(lot, "o"), rate: notNegative(lot, "usd"))
             }
         }
         let asset = Asset(id: id(x), name: name(x, "k", fallback: "Varlık"), kind: word(x, "s", fallback: .other),
