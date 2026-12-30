@@ -63,7 +63,7 @@ struct HoldingRow: View {
         }
         if holding.missingRate == .purchase {
             MissingNote(Text("Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor."))
-            Button("Alış kurunu yaz", action: edit)
+            Button("Alış kurunu yaz") { openForm(.editAsset(id: asset.id, atRate: true)) }
         }
         if asset.dividends > 0 {
             AmountRow(Text("Alınan temettü"), format.amount(asset.dividends, in: asset.currency))
