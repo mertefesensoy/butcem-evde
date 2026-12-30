@@ -5,18 +5,6 @@ import SwiftUI
 // Whoever builds the real one deletes its stand-in here, in the same commit. This is the one file that
 // everybody may edit, and only to delete.
 
-// MARK: Özet
-
-struct SummaryScreen: View {
-    var body: some View { NavigationStack { Text("Özet").ready(.summary) } }
-}
-
-// MARK: Aylar
-
-struct MonthsScreen: View {
-    var body: some View { NavigationStack { Text("Aylar").ready(.months) } }
-}
-
 // MARK: Yatırım
 
 struct InvestingScreen: View {
