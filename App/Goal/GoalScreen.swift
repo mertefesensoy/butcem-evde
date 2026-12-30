@@ -16,13 +16,9 @@ struct GoalScreen: View {
     /// The page or sheet that the launch arguments ask for, once.
     @State private var opensWith = LaunchOptions.current.sheet
     @State private var stopsAt = LaunchOptions.current.moment
-    @State private var room = Room()
 
     /// The goal that "Para ekle" is open for.
     private struct Adding: Identifiable { let id: Goal.ID }
-
-    /// The place for the lake between the bars, and how far it is from there to the screen's edge.
-    private struct Room: Equatable { var height: CGFloat = 0, toEdge: CGFloat = 0 }
 
     private var progress: GoalProgress { model.ledger.goalProgress }
 
@@ -95,6 +91,7 @@ struct GoalScreen: View {
                       text: "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", button: "Hedef belirle") {
                 openForm(.goal(id: Goal.mainID))
             }
+            .showsUndoBar()
             .navigationTitle("Hedef")
         } else {
             details.navigationTitle("Hedef")
@@ -102,7 +99,7 @@ struct GoalScreen: View {
     }
 
     private var details: some View {
-        GoalDetails(player: player, addMoney: askAmount)
+        GoalDetails(player: player, addMoney: askAmount).showsUndoBar()
     }
 
     // MARK: The lake
@@ -111,18 +108,16 @@ struct GoalScreen: View {
         let now = progress, old = player.old(for: now.id), isMoving = player.isMoving(for: now.id)
         // Inside the bars, so the lake's lower edge, 0, is the tab bar's upper edge.
         return GeometryReader { space in
-            let room = tallest(space)
             ScrollViewReader { scroll in
                 ScrollView {
                     TimelineView(.animation(paused: !isMoving)) { clock in
                         GoalLake(picture: GoalPicture(now: now, old: old, time: player.time(at: clock.date), fades: reduceMotion),
-                                 height: room.height) { askAmount(for: now.id) }
+                                 height: space.size.height) { askAmount(for: now.id) }
                     }
                     .background { surfaceMark }
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .tapFinishes(player)
-                .onChange(of: room, initial: true) { self.room = room }
                 // Large text makes the lake taller than the screen: bring the surface into view before the
                 // sheet uncovers it.
                 .onChange(of: old) {
@@ -130,8 +125,14 @@ struct GoalScreen: View {
                         scroll.scrollTo(Self.surface, anchor: UnitPoint(x: 0.5, y: 0.6))
                     }
                 }
+                // Here and not around the stack: the lake's height is its scale, so it is measured without the bar,
+                // and an inset around a NavigationStack doesn't reach the scroll views in it, so that the bar would
+                // cover "Para ekle" with no way to scroll clear of it.
+                .showsUndoBar()
             }
         }
+        // Nor may the keypad of "Para ekle" change the height.
+        .ignoresSafeArea(.keyboard, edges: .bottom)
         .background {
             // Seen behind the bars, and when a long lake bounces.
             VStack(spacing: 0) {
@@ -150,13 +151,6 @@ struct GoalScreen: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbarColorScheme(.light, for: .navigationBar)
         .modifier(OpaqueTabBar())
-    }
-
-    /// The undo bar takes its place from the bottom for ten seconds. The lake keeps its height and scrolls clear
-    /// of the bar, because its height is the scale: it must not move while the percentage stays the same.
-    private func tallest(_ space: GeometryProxy) -> Room {
-        let now = Room(height: space.size.height, toEdge: space.size.height + space.safeAreaInsets.bottom)
-        return abs(now.toEdge - room.toEdge) < 1 && room.height > now.height ? room : now
     }
 
     private static let surface = "surface"

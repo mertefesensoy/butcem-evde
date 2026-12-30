@@ -144,6 +144,23 @@ final class GoalTests: XCTestCase {
         XCTAssertLessThan(end, bar.frame.minY, "the bar still covers the button")
     }
 
+    /// Opened for the first time while the bar of another tab's deletion shows.
+    // covers: FR-LAK-001, FR-STO-004
+    @MainActor
+    func testHedefOpensAtItsHeightUnderTheUndoBar() throws {
+        let app = open(Screen(name: "kayit", option: "-sheet"))
+        let delete = app.buttons["Sil"], button = app.buttons["Para ekle"], bar = app.buttons["Geri al"]
+        for _ in 0..<4 where !(delete.exists && delete.isHittable) { app.swipeUp() }
+        delete.tap()
+        XCTAssertTrue(bar.waitForExistence(timeout: 8))
+        app.tabBars.buttons["Hedef"].tap()
+        XCTAssertTrue(button.waitForExistence(timeout: 5))
+        let under = button.frame.minY
+        try XCTSkipUnless(bar.exists, "too slow: the bar is gone")
+        XCTAssertTrue(bar.waitForNonExistence(timeout: 20))
+        XCTAssertEqual(button.frame.minY, under, accuracy: 1, "the lake changed its height")
+    }
+
     // covers: FR-STO-004
     @MainActor
     func testALongPressOffersEditAndDelete() {
