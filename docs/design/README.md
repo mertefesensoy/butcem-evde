@@ -95,4 +95,5 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - [Widgets](screens/widgets.md)
 - [Yatırım, the investments](screens/yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
+- [Özet, Aylar, Yatırım and Borç](../implementations/2026-12-30-list-screens.md)
 <!-- backlinks:end -->

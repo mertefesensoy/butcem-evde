@@ -1,0 +1,40 @@
+import XCTest
+
+/// Covers FR-TRX-002, FR-TRX-003 and FR-SUM-001 as a person meets them, on the sample ledger of 29 December 2026.
+final class MonthsTests: XCTestCase {
+    @MainActor
+    private func open(tab: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-tab", tab]
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func text(_ part: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    }
+
+    /// A month opens, a category opens, and its record is there with kuruş.
+    @MainActor
+    func testAMonthOpensToItsRecords() {
+        let app = open(tab: "aylar")
+        let december = text("+30.940 lira", in: app)
+        XCTAssertTrue(december.waitForExistence(timeout: 30))
+        december.tap()
+        XCTAssertTrue(app.navigationBars["Aralık 2026"].waitForExistence(timeout: 10))
+        XCTAssertTrue(text("%36,6", in: app).exists)
+        let rent = text("Kira, 23.400 lira", in: app)
+        XCTAssertTrue(rent.waitForExistence(timeout: 10))
+        rent.tap()
+        XCTAssertTrue(text("23.400,00 lira", in: app).waitForExistence(timeout: 10))
+    }
+
+    /// The lake card is one sentence with every number in it.
+    @MainActor
+    func testTheLakeCardSaysItsNumbers() {
+        let app = open(tab: "ozet")
+        let card = text("Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su %75,4.", in: app)
+        XCTAssertTrue(card.waitForExistence(timeout: 30))
+    }
+}

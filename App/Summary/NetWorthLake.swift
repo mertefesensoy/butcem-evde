@@ -1,0 +1,78 @@
+import MoneyCore
+import SwiftUI
+
+/// The lake card (FR-LAK-002). Its full height is everything owned: water is net worth, sky is debt.
+/// The level moves when a figure changes, never with a drop: only the goal plays that (ADR-0021).
+struct NetWorthLake: View {
+    let net: NetWorth
+    /// An asset in dollars isn't counted, because there is no rate for today.
+    let isPartial: Bool
+    let language: Language
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let format = NumberFormat(language: language)
+        Lake(level: level.fraction, minHeight: 220) {
+            VStack(alignment: .leading, spacing: 0) {
+                debt(format)
+                Spacer(minLength: Space.large)
+                Text(name).font(.subheadline)
+                Text(verbatim: format.lira(net.amount))
+                    .font(.figure)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                Text(lastLine(format, spoken: false)).font(.footnote).padding(.top, Space.tight)
+            }
+            .padding(Space.standard)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken(format))
+    }
+
+    @ViewBuilder private func debt(_ format: NumberFormat) -> some View {
+        if net.owed > 0 {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
+                : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
+            layout {
+                Text("Kalan borç").frame(maxWidth: .infinity, alignment: .leading)
+                Text(verbatim: format.lira(net.owed))
+                    .fontWeight(.semibold)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
+            .font(.subheadline)
+        } else {
+            Text("Borç yok").font(.subheadline)
+        }
+    }
+
+    private var level: WaterLevel {
+        if case .water(let level) = net.lake { return level }
+        return WaterLevel(ratio: 0)
+    }
+
+    private var name: String {
+        isPartial ? String(localized: "Net varlık, eksik") : String(localized: "Net varlık")
+    }
+
+    private func lastLine(_ format: NumberFormat, spoken: Bool) -> String {
+        let amount = format.lira(net.lake == .debtIsLarger ? -net.amount : net.owned)
+        let text = spoken ? amount.spoken : amount
+        return net.lake == .debtIsLarger
+            ? String(localized: "Borcun, varlıklarından \(text) fazla.")
+            : String(localized: "Varlıklarının toplamı \(text)")
+    }
+
+    /// "Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su %75,4."
+    private func spoken(_ format: NumberFormat) -> Text {
+        var parts = ["\(name), \(format.lira(net.amount).spoken)"]
+        if net.lake != .debtIsLarger {
+            parts.append(net.owed > 0 ? "\(String(localized: "Kalan borç")), \(format.lira(net.owed).spoken)" : String(localized: "Borç yok"))
+        }
+        parts.append(lastLine(format, spoken: true))
+        if case .water(let level) = net.lake { parts.append(String(localized: "Su \(format.progress(level))")) }
+        return Text(verbatim: parts.map { $0.hasSuffix(".") ? $0 : $0 + "." }.joined(separator: " "))
+    }
+}
