@@ -19,6 +19,7 @@ The image `macos-26` has Xcode 26.6 and the iOS 26.5 simulator. The app that `xc
 
 - `xcode-27` builds the app once, uploads it, and runs the tests on iOS 27.2.
 - `macos-26` opens that same app on iOS 26.5 and takes every picture, one job per device.
+- When every screen is audited, the audits at the largest text run on `macos-26` as well, with the test program that `xcode-27` built. Together with the other tests they would take about an hour on one machine.
 - A Linux job waits for the app. The picture jobs start when it exists, so no Mac stands idle, and they don't wait for the tests.
 
 ## Consequences
