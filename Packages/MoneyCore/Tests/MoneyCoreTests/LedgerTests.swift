@@ -5,7 +5,7 @@ import MoneyCore
 struct LedgerTests {
     let sample = Ledger.sample(today: goldenDay)
 
-    // covers: FR-SUM-001, FR-LAK-002
+    // covers: FR-SUM-001, FR-SUM-002, FR-LAK-002
     @Test func whatNetWorthIsMadeOf() {
         let net = sample.netWorth(today: goldenDay)
         #expect(net.owned == 284_500)
@@ -106,6 +106,19 @@ struct LedgerTests {
         #expect(next.first?.name == "Beyaz eşya")
         #expect(next.first?.number == 3)
         #expect(sample.payments(after: day("2027-01-10"), through: day("2027-01-31")).isEmpty, "due today counts as paid")
+    }
+
+    // covers: FR-SUM-002
+    @Test func theLastTwelveMonthsHaveNoGaps() throws {
+        var ledger = Ledger()
+        for (text, amount) in [("2025-03-31", 9), ("2025-04-01", 100), ("2026-03-02", 40)] as [(String, Decimal)] {
+            ledger.transactions.append(LedgerTransaction(day: day(text), kind: .spending, amount: amount))
+        }
+        let months = ledger.lastTwelveMonths(today: day("2026-03-15"))
+        #expect(months.map(\.month) == (0..<12).map { Month(day("2025-04-10")).adding($0) })
+        #expect(months.map(\.spending) == [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40], "months without records are there, with zeros")
+        #expect(ledger.thisMonth(today: day("2026-03-15")).spending == 40)
+        #expect(ledger.thisMonth(today: day("2026-02-15")).spending == 0)
     }
 
     // covers: FR-TRX-002, FR-TRX-004
