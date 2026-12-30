@@ -65,8 +65,9 @@ For the lake card let L be the level, a and b the heights of the two texts, 16 t
 - [x] CI, MoneyCore: `aHundredPercentMeansDone`, `aRecordFarAway`, `aRecordInAWrongYearIsOneRow`, `theWidgetsLevelReadsAsInTheApp`.
 - [x] CI, app tests: `LakeCardTests`, `IntentTests`.
 - [x] CI, interface tests: `FormsTests` and `SettingsTests` find the fields by their names. All three in [run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603).
-- [ ] Pictures of Borç at the largest text looked at.
-- [ ] Özet on iOS 27.2: every second month under the bars has a name, and at the largest text none has. The recording of [run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621) showed all twelve over each other, because Swift Charts ignores `AxisMarks(values:)` for names there. iOS 26.5 doesn't, so the pictures had been right. The label now asks for itself whether its month is one of the chosen.
+- [x] Borç at the largest text looked at from top to end, in the recording of [run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621) (iOS 27.2): every name and amount is whole.
+- [x] Özet on iOS 27.2 at normal text: every second month under the bars has a name ([run 52730900202](https://github.com/mertefesensoy/sip/actions/runs/52730900202), third page of `ozet`).
+- [ ] The same at the largest text: no month has a name. The recording of [run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621) showed all twelve over each other, because Swift Charts ignores `AxisMarks(values:)` for names there. iOS 26.5 doesn't, so the pictures had been right. The label now asks for itself whether its month is one of the chosen.
 - [ ] On a device: VoiceOver says "Tutar" in Yeni kayıt. Siri understands "Bütçem Evde ile Market ekle".
 
 ## 7. Related Docs
