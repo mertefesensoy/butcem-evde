@@ -1,5 +1,6 @@
 import Foundation
 import MoneyCore
+import SwiftUI
 import Testing
 @testable import Sip
 
@@ -201,5 +202,13 @@ struct DropPlayerTests {
         player.play(fading: false) {}
         #expect(player.isMoving(for: old.id) && !player.isMoving(for: "another goal"))
         player.settle()
+    }
+}
+
+struct TabTintTests {
+    // covers: NFR-A11Y-001
+    @Test func onlyTheTabOverTheWaterHasTheNeighboursColour() {
+        #expect(AppTab.goal.labelTint == Color.primary)
+        for tab in AppTab.allCases where tab != .goal { #expect(tab.labelTint == Palette.gol) }
     }
 }
