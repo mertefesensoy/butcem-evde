@@ -63,4 +63,20 @@ final class FormsTests: XCTestCase {
         normal.buttons["Kira"].tap()
         keepPicture("yeni-kayit-dark")
     }
+
+    /// Deleting asks nothing, and the bar brings the record back.
+    // covers: FR-STO-004
+    @MainActor
+    func testADeletedRecordCanBeBroughtBack() {
+        let app = open("kayit")
+        XCTAssertTrue(app.textFields["Tutar"].waitForExistence(timeout: 60))
+        let delete = app.buttons["Sil"]
+        for _ in 0..<4 where !delete.isHittable { app.swipeUp() }
+        delete.tap()
+        let bar = app.staticTexts["Ulaşım ve araç silindi"]
+        XCTAssertTrue(bar.waitForExistence(timeout: 8))
+        keepPicture("geri-al")
+        app.buttons["Geri al"].tap()
+        XCTAssertTrue(bar.waitForNonExistence(timeout: 5))
+    }
 }
