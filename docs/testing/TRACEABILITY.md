@@ -29,8 +29,8 @@ _None._
 | [CON-002](../srs/SRS.md#con-002) | Nothing leaves the phone. No network calls, analytics, ads or third-party packages. | — | — | constraint | — | [ROADMAP](../roadmap/ROADMAP.md) |
 | [CON-003](../srs/SRS.md#con-003) | The backup format is shared. Field names, their meaning and `surum` 1 stay readable by the web version, which … | — | — | constraint | — | — |
 | [CON-004](../srs/SRS.md#con-004) | iOS 17 is the minimum, built with the iOS 27 SDK, Swift 6 language mode and no warnings. | — | — | constraint | — | — |
-| [FR-NUM-001](../srs/SRS.md#fr-num-001) | Money, quantities, prices and rates are exact decimals from the keypad to the file and back; no value passes t… | Must | 1.0 | planned | — | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
-| [FR-NUM-002](../srs/SRS.md#fr-num-002) | Typed numbers are read with the keypad's own decimal separator, so 12.345 typed on a "." keypad is twelve and … | Must | 1.0 | planned | — | — |
+| [FR-NUM-001](../srs/SRS.md#fr-num-001) | Money, quantities, prices and rates are exact decimals from the keypad to the file and back; no value passes t… | Must | 1.0 | planned | [DemoDefectsTests.swift](../../Packages/DemoDefects/Tests/DemoDefectsTests/DemoDefectsTests.swift) | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
+| [FR-NUM-002](../srs/SRS.md#fr-num-002) | Typed numbers are read with the keypad's own decimal separator, so 12.345 typed on a "." keypad is twelve and … | Must | 1.0 | planned | [DemoDefectsTests.swift](../../Packages/DemoDefects/Tests/DemoDefectsTests/DemoDefectsTests.swift) | — |
 | [FR-NUM-003](../srs/SRS.md#fr-num-003) | While a number is typed, the form shows the value it understood, with grouping. | Must | 1.0 | planned | — | — |
 | [FR-NUM-004](../srs/SRS.md#fr-num-004) | Opening a record and saving it without a change leaves every number the same, on both kinds of keypad. | Must | 1.0 | planned | — | — |
 | [FR-NUM-005](../srs/SRS.md#fr-num-005) | Numbers are written the way the app's language writes them: 1.234,56 and %43,9 in Turkish, 1,234.56 and 43.9% … | Must | 1.0 | planned | — | — |
@@ -43,7 +43,7 @@ _None._
 | [FR-TRX-005](../srs/SRS.md#fr-trx-005) | The categories a person uses most are offered first, and "Diğer" is always in sight for spending. | Must | 1.0 | planned | — | — |
 | [FR-TRX-006](../srs/SRS.md#fr-trx-006) | A new record starts with the amount, large, with the keypad up; frequent categories are chips, and saving take… | Must | 1.0 | planned | — | — |
 | [FR-AST-001](../srs/SRS.md#fr-ast-001) | An asset's value is quantity times price, times today's rate for a dollar asset; the portfolio leaves out cryp… | Must | 1.0 | planned | — | — |
-| [FR-AST-002](../srs/SRS.md#fr-ast-002) | A dollar asset's cost in lira uses the rate stored with each purchase, so the exchange gain is part of the ret… | Must | 1.0 | planned | — | — |
+| [FR-AST-002](../srs/SRS.md#fr-ast-002) | A dollar asset's cost in lira uses the rate stored with each purchase, so the exchange gain is part of the ret… | Must | 1.0 | planned | [DemoDefectsTests.swift](../../Packages/DemoDefects/Tests/DemoDefectsTests/DemoDefectsTests.swift) | — |
 | [FR-AST-003](../srs/SRS.md#fr-ast-003) | When a purchase rate is missing the app says "kur bilgisi yok", shows the gain in dollars only, leaves the ass… | Must | 1.0 | planned | — | — |
 | [FR-AST-004](../srs/SRS.md#fr-ast-004) | Adding a purchase recalculates the average cost and keeps the purchase as a lot. | Must | 1.0 | planned | — | — |
 | [FR-AST-005](../srs/SRS.md#fr-ast-005) | The portfolio's return is profit or loss plus dividends received. | Must | 1.0 | planned | — | — |
@@ -57,12 +57,12 @@ _None._
 | [FR-SUM-002](../srs/SRS.md#fr-sum-002) | The summary shows what net worth is made of, this month, the last twelve months and the last two years with re… | Must | 1.0 | planned | — | — |
 | [FR-SUM-003](../srs/SRS.md#fr-sum-003) | For the sample ledger on 2026-12-29 the app gives net worth 214.400, portfolio 188.200, return 25.100, debt 70… | Must | 1.0 | planned | — | [IMPL-2026-12-30-night-plan](../implementations/2026-12-30-night-plan.md), [TEST-STRATEGY](TEST-STRATEGY.md) |
 | [FR-STO-001](../srs/SRS.md#fr-sto-001) | A change is written to the file atomically before it is shown, and a file that can't be read is never overwrit… | Must | 1.0 | planned | — | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
-| [FR-STO-002](../srs/SRS.md#fr-sto-002) | The ledger file has an explicit protection class, a locked phone is told apart from a damaged file, and widget… | Must | 1.0 | planned | [ProjectTests.swift](../../AppTests/ProjectTests.swift) | — |
+| [FR-STO-002](../srs/SRS.md#fr-sto-002) | The ledger file has an explicit protection class, a locked phone is told apart from a damaged file, and widget… | Must | 1.0 | planned | [ProjectTests.swift](../../AppTests/ProjectTests.swift)<br>[DemoDefectsTests.swift](../../Packages/DemoDefects/Tests/DemoDefectsTests/DemoDefectsTests.swift) | — |
 | [FR-STO-003](../srs/SRS.md#fr-sto-003) | A full disk, a damaged file and an empty ledger each have a clear screen that says what happened and what to d… | Must | 1.0 | planned | — | — |
 | [FR-STO-004](../srs/SRS.md#fr-sto-004) | Deleting a record can be undone. | Must | 1.0 | planned | — | — |
 | [FR-BAK-001](../srs/SRS.md#fr-bak-001) | Backups written by the web version and by the demo open without loss, and backups written here open there. | Must | 1.0 | planned | — | — |
-| [FR-BAK-002](../srs/SRS.md#fr-bak-002) | Before anything is restored, a preview shows what would be added, what would be replaced and which settings wo… | Must | 1.0 | planned | — | — |
-| [FR-BAK-003](../srs/SRS.md#fr-bak-003) | The Turkish words stored in a backup are separate from the labels on screen, so the app's language never chang… | Must | 1.0 | planned | — | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
+| [FR-BAK-002](../srs/SRS.md#fr-bak-002) | Before anything is restored, a preview shows what would be added, what would be replaced and which settings wo… | Must | 1.0 | planned | [DemoDefectsTests.swift](../../Packages/DemoDefects/Tests/DemoDefectsTests/DemoDefectsTests.swift) | — |
+| [FR-BAK-003](../srs/SRS.md#fr-bak-003) | The Turkish words stored in a backup are separate from the labels on screen, so the app's language never chang… | Must | 1.0 | planned | [DemoDefectsTests.swift](../../Packages/DemoDefects/Tests/DemoDefectsTests/DemoDefectsTests.swift) | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
 | [FR-BAK-004](../srs/SRS.md#fr-bak-004) | Damaged fields in a backup fall back to safe values, and the preview says how many were repaired. | Must | 1.0 | planned | — | — |
 | [FR-LAK-001](../srs/SRS.md#fr-lak-001) | The goal lake fills the screen: the bottom is zero, a dotted line near the top is the goal price, and the wate… | Must | 1.0 | planned | — | — |
 | [FR-LAK-002](../srs/SRS.md#fr-lak-002) | The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt i… | Must | 1.0 | planned | — | — |

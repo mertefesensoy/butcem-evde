@@ -33,4 +33,5 @@ From the owner's build brief:
 ## Backlinks
 <!-- backlinks:start -->
 - [Architecture decision records](README.md)
+- [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 <!-- backlinks:end -->
