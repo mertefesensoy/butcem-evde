@@ -1,0 +1,20 @@
+{
+  "sourceLanguage" : "tr",
+  "strings" : {
+    "${applicationName} ile ${category} ekle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringSet" : { "state" : "translated", "values" : [ "Add ${category} with ${applicationName}" ] } },
+        "tr" : { "stringSet" : { "state" : "translated", "values" : [ "${applicationName} ile ${category} ekle" ] } }
+      }
+    },
+    "${applicationName} ile kayıt ekle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringSet" : { "state" : "translated", "values" : [ "Add a record with ${applicationName}" ] } },
+        "tr" : { "stringSet" : { "state" : "translated", "values" : [ "${applicationName} ile kayıt ekle" ] } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

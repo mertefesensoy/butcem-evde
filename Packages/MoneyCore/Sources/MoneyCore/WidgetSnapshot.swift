@@ -58,9 +58,9 @@ public struct WidgetSnapshot: Hashable, Sendable {
     public func nextPayments(on today: Day) -> [Payment] { payments.filter { $0.day > today } }
 
     /// An instalment that has come due no longer counts as debt, just as in the app. Nil when amounts are hidden.
-    public func netWorth(on today: Day) -> Decimal? {
-        hidesAmounts ? nil : owned - owedLater - nextPayments(on: today).sum(\.amount)
-    }
+    public func netWorth(on today: Day) -> Decimal? { remainingDebt(on: today).map { owned - $0 } }
+    /// The instalments after this day. Nil when amounts are hidden.
+    public func remainingDebt(on today: Day) -> Decimal? { hidesAmounts ? nil : owedLater + nextPayments(on: today).total }
 }
 
 private extension Payment {
