@@ -5,14 +5,6 @@ import SwiftUI
 // Whoever builds the real one deletes its stand-in here, in the same commit. This is the one file that
 // everybody may edit, and only to delete.
 
-// MARK: Forms
-
-/// Draws the form for a route, inside a sheet.
-struct FormSheet: View {
-    let route: FormRoute
-    var body: some View { Color.clear }
-}
-
 // MARK: States
 
 /// Fills the window when the ledger can't be read: damaged, newer version, locked phone, other.
