@@ -45,7 +45,7 @@ struct CategoryChips: View {
     }
 
     /// All of them, then fewer and fewer, down to three. "Diğer" never goes.
-    static func choices(_ categories: [TransactionCategory]) -> [[TransactionCategory]] {
+    nonisolated static func choices(_ categories: [TransactionCategory]) -> [[TransactionCategory]] {
         guard categories.count > 3 else { return [categories] }
         return (3...categories.count).reversed().map { count in
             let first = Array(categories.prefix(count))
@@ -55,7 +55,7 @@ struct CategoryChips: View {
     }
 
     /// For full-width rows: "Diğer" goes up to the second place, so it is above the keypad too.
-    static func rowsInOrder(_ categories: [TransactionCategory]) -> [TransactionCategory] {
+    nonisolated static func rowsInOrder(_ categories: [TransactionCategory]) -> [TransactionCategory] {
         guard let place = categories.firstIndex(of: .other), place > 1 else { return categories }
         var list = categories
         list.insert(list.remove(at: place), at: 1)
