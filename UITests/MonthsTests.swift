@@ -4,7 +4,7 @@ import XCTest
 final class MonthsTests: XCTestCase {
     @MainActor
     private func open(tab: String) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-tab", tab]
         app.launch()
         return app

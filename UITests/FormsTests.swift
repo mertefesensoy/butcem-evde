@@ -3,7 +3,7 @@ import XCTest
 final class FormsTests: XCTestCase {
     @MainActor
     private func open(_ sheet: String, _ more: String...) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-sheet", sheet] + more
         app.launch()
         return app

@@ -10,7 +10,7 @@ final class GoalTests: XCTestCase {
     /// Like `XCUIApplication.open`, but things move: these tests see the drop fall and the sheet close.
     @MainActor
     private func open(_ screen: Screen, _ more: String...) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launchArguments = [
             "-sample", "1", "-today", "2026-12-29", screen.option, screen.name, "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR",
         ] + more

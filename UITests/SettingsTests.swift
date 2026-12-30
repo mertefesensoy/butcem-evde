@@ -5,7 +5,7 @@ final class SettingsTests: XCTestCase {
     // covers: FR-BAK-001
     @MainActor
     func testAFigureOpensItsFormAndComesBackChanged() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-sheet", "ayarlar"]
         app.launch()
         let target = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Varlık başına hedef'")).firstMatch
@@ -29,7 +29,7 @@ final class SettingsTests: XCTestCase {
     // covers: FR-SHP-001
     @MainActor
     func testThePrivacyPolicyIsInTheApp() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-sheet", "ayarlar"]
         app.launch()
         let policy = app.buttons["Gizlilik politikası"]

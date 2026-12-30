@@ -3,7 +3,7 @@ import XCTest
 final class LaunchTests: XCTestCase {
     @MainActor
     func testTheAppOpensWithATabBar() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launch()
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 180))
         XCTAssertEqual(app.tabBars.buttons.count, 5)

@@ -5,7 +5,7 @@ final class LockTests: XCTestCase {
     // covers: FR-SEC-002
     @MainActor
     func testNothingIsBehindTheLock() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withoutSystemLog()
         app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-lock", "1"]
         app.launch()
         // Either page needs a moment, and a phone without a passcode shows the first one only in passing.
