@@ -25,7 +25,9 @@ struct WidgetEntryTests {
         let snapshot = WidgetSnapshot(.sample(today: today), today: today)
         let before = try #require(snapshot.remainingDebt(on: today)), after = try #require(snapshot.remainingDebt(on: Day(year: 2027, month: 1, day: 10)!))
         #expect(before == 70_100)
-        #expect(after == 70_100 - 8_150)
+        // 70.100 less the 8.150 of 10 January. Written out: inside #expect a sum of two literals is an Int, and
+        // the comparison with a Decimal is then false even for the same number.
+        #expect(after == 61_950)
         #expect(snapshot.netWorth(on: today) == 214_400)
     }
 
