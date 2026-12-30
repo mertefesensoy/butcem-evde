@@ -32,7 +32,9 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 | `scripts/ci/home-screen.sh` | Puts the app on the first page of the Home Screen and takes its picture. |
 | `scripts/ci/home-icon.py` | Says whether our icon is the first one in that picture, with its own name under it. |
 | `scripts/ci/simulator.sh` | Finds a simulator by name, or makes it (the iPhone SE). |
-| `scripts/ci/audit.sh` | Audits a list of screens, names a screen on which the simulator hung, and goes on with the rest. |
+| `scripts/ci/audit.sh` | Audits a list of screens, names a screen on which the simulator hung, restarts the simulator and goes on with the rest. |
+| `scripts/ci/settle.sh` | Waits after a simulator's boot until the Mac is quiet. |
+| `scripts/ci/watch-stalls.sh` | Records what the app and the Mac are doing while a test waits for the app. |
 | `scripts/ci/pages.sh` | Page-by-page sheets from the audits' results. |
 | `scripts/ci/wait-for-app.sh` | Waits until this run's build has been uploaded. |
 | `scripts/ci/contact-sheets.py` | One sheet per screen, an overview, and page-by-page sheets from the audits. |
@@ -84,6 +86,9 @@ Nothing here needs a physical device.
 - [x] Tests that Xcode 27 built run under Xcode 26 on iOS 26.5 (run 52687650605).
 - [x] `audit.sh` against a fake `xcodebuild`: it goes on after a hang, fails for it, gives up after three tries, and names what nobody looked at.
 - [x] `audit.sh` on a Mac, when nothing hangs (run 52707617621).
+- [x] `audit.sh` against fakes, again with the time limit and the restart: it fails after a finding, after a hang and after a try that froze, and in the last two it restarts the simulator and looks at the rest.
+- [x] `watch-stalls.sh` against fakes: it records a silent test, and a failed test step stays failed, a passed one passed.
+- [ ] `settle.sh`, `watch-stalls.sh` and the second swipe on a Mac.
 - [ ] `audit.sh` on a Mac, going on after a real hang.
 - [ ] The audits with every screen in one run, without findings.
 - [ ] The dark and the tinted icon on the Home Screen. The dark picture has a dark wallpaper but light icons.
@@ -119,6 +124,18 @@ What nobody checks is whether a text below the first page is cut off. The pictur
 | 25 screens audited at the normal text, 40 pages, keyboard closed (52707617621) | `xcode-27` | 5 s | 24 min |
 
 Both kinds of machine have a load of 200 to 480 while a simulator runs. The gain of `macos-26` is that it takes work off `xcode-27`.
+
+### Plan, 22:05: getting the last run green
+
+The owner's end instruction is to leave `night` green, and it is red for two reasons that lie in the tests and in the simulator. The app's code stays as it is, so the pictures and the reviews stay valid. No test gets easier: an audit that breaks down is still a failure, and no test is repeated until it passes.
+
+| Problem | Change |
+|---------|--------|
+| A swipe that gets lost looks like the end of a screen (Özet, run 52771219805) | `eachPage` looks a second time, which shows a late swipe, and then swipes a second time. Only when nothing has moved by then has the screen ended. The log says when the repeat was needed. |
+| The exception for two texts on Özet never applies | It compares the rounded frame, as the log prints it. |
+| After a breakdown the next try meets the same dead simulator, and `xcodebuild` waits ten minutes for diagnostics | `audit.sh` gives each try a time limit, restarts the simulator before the next one, and asks for no diagnostics. This only gets more screens looked at; the job stays red. |
+| The app stalled five times, and nobody knows what it was doing | `watch-stalls.sh` records the app's stack and the busiest processes whenever the test log is silent for 25 seconds. If the main thread stands in our code, that is a bug to fix. |
+| Three stalls fell into minutes in which iOS started dozens of its own processes, about five minutes after the boot | `settle.sh` waits after the boot until the Mac has been quiet for a minute. It never fails. |
 
 ## 7. Related Docs
 

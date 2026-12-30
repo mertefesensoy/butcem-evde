@@ -5,6 +5,8 @@ set -euo pipefail
 OUT=$1; shift
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 for bundle in "$@"; do
+  # xcodebuild writes this file last. Without it, xcresulttool waits for ever.
+  [ -f "$bundle/Info.plist" ] || { echo "::warning::$bundle isn't finished, so its pages are missing"; continue; }
   xcrun xcresulttool export attachments --path "$bundle" --output-path "$work/attachments/$(basename "$bundle" .xcresult)"
 done
 if ! grep -rq -- '-page1' "$work/attachments" --include=manifest.json; then echo "::warning::The tests kept no pages"; exit 0; fi
