@@ -9,14 +9,20 @@ struct GoalScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openForm) private var openForm
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var phase
     @State private var player = DropPlayer()
     @State private var adding: Adding?
     @State private var showsDetails = false
     /// The page or sheet that the launch arguments ask for, once.
     @State private var opensWith = LaunchOptions.current.sheet
+    @State private var stopsAt = LaunchOptions.current.moment
+    @State private var room = Room()
 
     /// The goal that "Para ekle" is open for.
     private struct Adding: Identifiable { let id: Goal.ID }
+
+    /// The place for the lake between the bars, and how far it is from there to the screen's edge.
+    private struct Room: Equatable { var height: CGFloat = 0, toEdge: CGFloat = 0 }
 
     private var progress: GoalProgress { model.ledger.goalProgress }
 
@@ -26,12 +32,16 @@ struct GoalScreen: View {
                 .ready(.goal)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button("Ayarlar", systemImage: "gearshape") { openForm(.settings) }.tint(barTint)
+                        Button("Ayarlar", systemImage: "gearshape") {
+                            player.finishAtOnce()
+                            openForm(.settings)
+                        }
+                        .tint(barTint)
                     }
                     if progress.isSet {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button("Ayrıntılar") {
-                                player.finish()
+                                player.finishAtOnce()
                                 showsDetails = true
                             }
                             .tint(barTint)
@@ -47,15 +57,26 @@ struct GoalScreen: View {
         }
         .sheet(item: $adding, onDismiss: letTheDropFall) { target in
             if let goal = goalProgress(target.id)?.goal {
-                AddMoneySheet(goal: goal) { save($0, for: target.id) }.ready(.addMoney)
+                AddMoneySheet(goal: goal) { save($0, for: target.id) }
+                    .ready(.addMoney)
+                    .onAppear { player.getReady() }
             }
         }
         .sensoryFeedback(.impact(weight: .light), trigger: player.landings)
+        // Another tab, another app, or back to the lake while a drop falls in a bowl: nobody sees it land, so it
+        // makes no sound (ADR-0021).
         .onDisappear { player.settle() }
+        .onChange(of: phase) { before, _ in
+            if before == .active { player.settle() }
+        }
+        .onChange(of: showsDetails) {
+            if !showsDetails { player.settle() }
+        }
+        .onAppear(perform: stopTheMoment)
         .task {
             switch opensWith {
             case .goalDetails: showsDetails = true
-            case .addMoney: adding = Adding(id: Goal.mainID)
+            case .addMoney: askAmount(for: Goal.mainID)
             default: break
             }
             opensWith = nil
@@ -79,32 +100,31 @@ struct GoalScreen: View {
     }
 
     private var details: some View {
-        GoalDetails(player: player) { adding = Adding(id: $0) }
+        GoalDetails(player: player, addMoney: askAmount)
     }
 
     // MARK: The lake
 
     private var lake: some View {
-        let now = progress, old = player.old(for: now.id), start = player.start
+        let now = progress, old = player.old(for: now.id), isMoving = player.isMoving(for: now.id)
         // Inside the bars, so the lake's lower edge, 0, is the tab bar's upper edge.
         return GeometryReader { space in
+            let room = tallest(space)
             ScrollViewReader { scroll in
                 ScrollView {
-                    TimelineView(.animation(paused: start == nil)) { clock in
-                        let time = start.map { clock.date.timeIntervalSince($0) }
-                        GoalLake(picture: frozen ?? GoalPicture(now: now, old: old, time: time, fades: reduceMotion),
-                                 height: space.size.height) { adding = Adding(id: Goal.mainID) }
+                    TimelineView(.animation(paused: !isMoving)) { clock in
+                        GoalLake(picture: GoalPicture(now: now, old: old, time: player.time(at: clock.date), fades: reduceMotion),
+                                 height: room.height) { askAmount(for: now.id) }
                     }
                     .background { surfaceMark }
                 }
                 .scrollBounceBehavior(.basedOnSize)
-                .overlay {
-                    if start != nil { SecondTap(player: player) }
-                }
+                .tapFinishes(player)
+                .onChange(of: room, initial: true) { self.room = room }
                 // Large text makes the lake taller than the screen: bring the surface into view before the
                 // sheet uncovers it.
                 .onChange(of: old) {
-                    if old != nil, start == nil {
+                    if old != nil, !isMoving {
                         scroll.scrollTo(Self.surface, anchor: UnitPoint(x: 0.5, y: 0.6))
                     }
                 }
@@ -116,6 +136,8 @@ struct GoalScreen: View {
                 Palette.sig
                 hasWater ? Palette.derin : Palette.sig
             }
+            // The first money: the strip under the tab bar turns to water while the lake rises, not in one frame.
+            .animation(.easeOut(duration: 0.25), value: hasWater)
             .ignoresSafeArea()
         }
         .navigationTitle(progress.goal.name.isEmpty ? String(localized: "Hedef") : progress.goal.name)
@@ -126,6 +148,13 @@ struct GoalScreen: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbarColorScheme(.light, for: .navigationBar)
         .modifier(OpaqueTabBar())
+    }
+
+    /// The undo bar takes its place from the bottom for ten seconds. The lake keeps its height and scrolls clear
+    /// of the bar, because its height is the scale: it must not move while the percentage stays the same.
+    private func tallest(_ space: GeometryProxy) -> Room {
+        let now = Room(height: space.size.height, toEdge: space.size.height + space.safeAreaInsets.bottom)
+        return abs(now.toEdge - room.toEdge) < 1 && room.height > now.height ? room : now
     }
 
     private static let surface = "surface"
@@ -147,19 +176,16 @@ struct GoalScreen: View {
         return (player.hasLanded ? progress : held ?? progress).level.fraction > 0
     }
 
-    /// `-moment 380`: the scene as it is that long after the drop began to fall, for 50.000 lira, so that the
-    /// water visibly rises. Nothing is saved.
-    private var frozen: GoalPicture? {
-        guard let milliseconds = LaunchOptions.current.moment else { return nil }
-        var ledger = model.ledger
-        ledger.addToGoal(amount: 50_000, today: model.today)
-        return GoalPicture(now: ledger.goalProgress, old: progress, time: Double(milliseconds) / 1000, fades: reduceMotion)
-    }
-
     // MARK: Adding money
 
     private func goalProgress(_ id: Goal.ID) -> GoalProgress? {
         id == Goal.mainID ? progress : model.ledger.extraGoalProgress.first { $0.id == id }
+    }
+
+    /// VoiceOver can get here while a drop still falls; that one lands before the sheet covers it.
+    private func askAmount(for id: Goal.ID) {
+        player.finishAtOnce()
+        adding = Adding(id: id)
     }
 
     /// Saves first. The old level and numbers stay on screen until the drop lands.
@@ -183,6 +209,24 @@ struct GoalScreen: View {
             announcement.accessibilitySpeechAnnouncementPriority = .high
             AccessibilityNotification.Announcement(announcement).post()
         }
+    }
+
+    // MARK: Pictures and tests
+
+    /// `-moment 380`: the moment stands still that long after the drop began to fall, until a tap finishes it;
+    /// with `-sheet ayrintilar` it is the first further goal's. A twentieth of the price goes in, so that the
+    /// water visibly rises. `-filled 95` first fills the goal so far that it ends at 95%. Only in the sample,
+    /// where nothing is written.
+    private func stopTheMoment() {
+        #if DEBUG
+        guard let milliseconds = stopsAt, model.isSample,
+              let goal = opensWith == .goalDetails ? model.ledger.extraGoalProgress.first : progress else { return }
+        stopsAt = nil
+        let step = goal.goal.price / 20, today = model.today
+        let missing = goal.goal.price * Decimal(UserDefaults.standard.integer(forKey: "filled")) / 100 - step - goal.saved
+        if missing > 0 { model.change { $0.addToGoal(goal.id, amount: missing, today: today) } }
+        if save(step, for: goal.id) { player.stand(at: Double(milliseconds) / 1000) }
+        #endif
     }
 }
 

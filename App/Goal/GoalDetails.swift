@@ -29,9 +29,7 @@ struct GoalDetails: View {
             furtherGoals
         }
         .onChange(of: progress.goal) { trial = nil }
-        .overlay {
-            if player.isPlaying { SecondTap(player: player) }
-        }
+        .tapFinishes(player)
     }
 
     private func header(_ text: Text) -> some View { text.quiet().textCase(nil) }
@@ -103,10 +101,10 @@ struct GoalDetails: View {
         }
     }
 
-    /// "+3.300 TL (%7,9)".
+    /// "+3.300 TL (+%7,9)".
     private func gain(_ group: HoldingGroup) -> String {
         let amount = format.signedLira(group.gain)
-        return group.gainRatio.map { "\(amount) (\(format.percent($0)))" } ?? amount
+        return group.gainRatio.map { "\(amount) (\(format.percent($0, signed: true)))" } ?? amount
     }
 
     private func leftOut(_ group: HoldingGroup) -> Text? {
@@ -147,19 +145,19 @@ struct GoalDetails: View {
     }
 }
 
-/// Over the water while a drop falls: the second tap finishes it at once (FR-LAK-004). VoiceOver passes it by.
-struct SecondTap: View {
-    let player: DropPlayer
+extension DropPlayer {
+    /// The second tap, and whatever covers the water: at once, because without this the water would still take
+    /// its usual 400 ms to the new level.
+    func finishAtOnce() {
+        var atOnce = Transaction()
+        atOnce.disablesAnimations = true
+        withTransaction(atOnce) { finish() }
+    }
+}
 
-    var body: some View {
-        Color.clear
-            .contentShape(Rectangle())
-            .onTapGesture {
-                // At once: without this the water would still take its usual 400 ms to the new level.
-                var atOnce = Transaction()
-                atOnce.disablesAnimations = true
-                withTransaction(atOnce) { player.finish() }
-            }
-            .accessibilityHidden(true)
+extension View {
+    /// While a drop falls, a tap anywhere here finishes it and does nothing else (FR-LAK-004). Drags still scroll.
+    func tapFinishes(_ player: DropPlayer) -> some View {
+        highPriorityGesture(TapGesture().onEnded { player.finishAtOnce() }, including: player.isPlaying ? .all : .subviews)
     }
 }
