@@ -26,12 +26,13 @@ struct AuditException {
 }
 
 extension XCUIAccessibilityAuditType {
-    var name: String {
-        let names: [(XCUIAccessibilityAuditType, String)] = [
+    static var names: [(XCUIAccessibilityAuditType, String)] {
+        [
             (.contrast, "contrast"), (.elementDetection, "elementDetection"), (.hitRegion, "hitRegion"),
             (.sufficientElementDescription, "sufficientElementDescription"), (.dynamicType, "dynamicType"),
             (.textClipped, "textClipped"), (.trait, "trait"),
         ]
-        return names.first { $0.0 == self }?.1 ?? "type \(rawValue)"
     }
+
+    var name: String { Self.names.first { $0.0 == self }?.1 ?? "type \(rawValue)" }
 }
