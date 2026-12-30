@@ -36,6 +36,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
 | Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview is the protection | Keep |
 | One purchase without a rate makes that asset's whole lira cost unknown ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)) | Keep: a part of a cost would look like the whole |
+| A new debt starts today, and by his rule today counts as paid, so it begins with one instalment paid | Start new debts one month later. I left it as it is |
 | Two of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date. "250b" on the chart is short for "250 bin" | Ask him about "Son taksit" and "250 bin" |
 | Portrait only, as in the demo ([ADR-0024](docs/architecture/adr/0024-portrait-only.md)) | Keep for 1.0 |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
@@ -47,6 +48,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
 | Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
 | iPad layout (Stretch) | Not started |
+| Small repairs in the forms, such as cut titles at the largest text | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why); mostly written on `agent/forms`, never compiled |
 | Undo after "Para ekle" | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
 | Speed with thousands of records | Never measured |
 
