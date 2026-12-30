@@ -959,6 +959,23 @@
         }
       }
     },
+    "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Yedek yerine geçmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The records under Months, for Numbers or Excel. Not a replacement for a backup."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Yedek yerine geçmez."
+          }
+        }
+      }
+    },
     "Aylık birikim": {
       "extractionState": "manual",
       "localizations": {
@@ -4673,6 +4690,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "TL"
+          }
+        }
+      }
+    },
+    "Tablo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo"
+          }
+        }
+      }
+    },
+    "Tablo kaydedildi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table saved."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo kaydedildi."
+          }
+        }
+      }
+    },
+    "Tablo kaydedilemedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The table wasn't saved"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo kaydedilemedi"
+          }
+        }
+      }
+    },
+    "Tablo olarak kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as a table"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo olarak kaydet"
           }
         }
       }
