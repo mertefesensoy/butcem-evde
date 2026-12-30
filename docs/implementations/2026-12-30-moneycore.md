@@ -123,11 +123,14 @@ For `docs/BABAM-ICIN.md`.
 - [ ] Each guard has been seen to fail (below)
 - [x] The web version's own code opens `sample.json` and gets a net worth of 214.400 and a debt of 70.100. Run by hand with Node on 2026-12-30; the script isn't in the repository, its output is `sample-through-web.json`
 
-**Not verified, needs a phone:** that iOS really refuses the ledger while the phone is locked, that it loads after unlocking, and that a new day is noticed at midnight. In tests these are simulated errors and a changed clock.
+**Not verified:**
+
+- **The core's tests on Apple's Foundation.** They run on Linux only. The iOS job compiles the core and runs `AppTests`, where `ModelTests` uses the store and the backup in a real folder, but not the 117 tests of the package. `Decimal` and the file errors come from a different Foundation there.
+- **On a phone:** that iOS really refuses the ledger while the phone is locked, that it loads after unlocking, and that a new day is noticed at midnight. In tests these are simulated errors and a changed clock.
 
 ### Mutation checks
 
-Each guard was broken in a commit of its own on `agent/core`, seen to fail on Linux, and restored by the next commit. "Caught by" names the test closest to the rule; several broke others too.
+The guards were broken in three commits on `agent/core`, five, six and then one at a time, and each commit was reverted by the next one. "Caught by" comes from reading which expectation failed; it names the test closest to the rule, and several broke others too.
 
 | Guard | Broken how | Caught by |
 |-------|-----------|-----------|

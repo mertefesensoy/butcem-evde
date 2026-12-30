@@ -212,6 +212,7 @@ struct LedgerTests {
         #expect(ledger.transactions == [last])
     }
 
+    // covers: FR-GOL-004
     @Test func putReplacesOrAdds() {
         var ledger = Ledger()
         ledger.put(LedgerTransaction(id: "a", day: goldenDay, amount: 1))
