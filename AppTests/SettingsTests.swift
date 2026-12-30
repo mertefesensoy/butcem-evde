@@ -67,3 +67,36 @@ struct SaveProblemTests {
         }
     }
 }
+
+struct PrivacyPolicyTests {
+    // covers: FR-SHP-001
+    @Test func theAppShowsThePolicyOfTheStorePack() throws {
+        let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let file = repository.appendingPathComponent("store/legal/privacy-policy.tr.md")
+        let published = try String(contentsOf: file, encoding: .utf8).trimmingCharacters(in: .newlines)
+        #expect(PrivacyPolicy.document == published, "copy the file into App/Settings/PrivacyPolicy.swift")
+    }
+
+    /// Nothing is shown that still waits for the owner.
+    // covers: FR-SHP-001
+    @Test func nothingUnfinishedIsShown() {
+        for part in PrivacyPolicy.parts {
+            switch part {
+            case .title(let text), .heading(let text), .paragraph(let text), .point(let text):
+                #expect(!text.contains("[") && !text.contains("Taslak") && !text.hasPrefix("#"))
+            }
+        }
+        #expect(PrivacyPolicy.parts.first == .title("Bütçem Evde gizlilik politikası"))
+        #expect(PrivacyPolicy.parts.contains(.heading("Kiminle paylaşılır")) && PrivacyPolicy.parts.contains(.heading("Silme")))
+    }
+
+    // covers: FR-SHP-001
+    @Test func onlyASentenceWithAGapIsLeftOut() {
+        let draft = "# Ad\n**Taslak.** Not.\nTarih: [TARİH]\n\nBir. İki. Soru: [ADRES]\n- madde"
+        #expect(PrivacyPolicy.read(draft) == [.title("Ad"), .paragraph("Bir. İki."), .point("madde")])
+        let filled = draft.replacingOccurrences(of: "[TARİH]", with: "1 Ocak 2027").replacingOccurrences(of: "[ADRES]", with: "a@b.example")
+        #expect(PrivacyPolicy.read(filled) == [
+            .title("Ad"), .paragraph("Tarih: 1 Ocak 2027"), .paragraph("Bir. İki. Soru: a@b.example"), .point("madde"),
+        ])
+    }
+}
