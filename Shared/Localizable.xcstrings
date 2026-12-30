@@ -52,6 +52,23 @@
         }
       }
     },
+    "%@ ile aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock with %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ile aç"
+          }
+        }
+      }
+    },
     "%@ kaldı": {
       "extractionState": "manual",
       "localizations": {
@@ -256,6 +273,35 @@
         }
       }
     },
+    "%lld alan okunamadı ve güvenli bir değerle dolduruldu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld field couldn't be read and was given a safe value."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fields couldn't be read and were given safe values."
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld alan okunamadı ve güvenli bir değerle dolduruldu."
+          }
+        }
+      }
+    },
     "%lld alım": {
       "extractionState": "manual",
       "localizations": {
@@ -281,6 +327,81 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld alım"
+          }
+        }
+      }
+    },
+    "%lld gün önce": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day before"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days before"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün önce"
+          }
+        }
+      }
+    },
+    "%lld kayıt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld record"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld records"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kayıt"
+          }
+        }
+      }
+    },
+    "%lld kayıt eklendi, %lld kayıt değişti.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld added, %lld replaced."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kayıt eklendi, %lld kayıt değişti."
           }
         }
       }
@@ -928,6 +1049,40 @@
         }
       }
     },
+    "Aynı gün": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the day"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı gün"
+          }
+        }
+      }
+    },
+    "Aynı kalacak": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unchanged"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı kalacak"
+          }
+        }
+      }
+    },
     "Ayrıntılar": {
       "extractionState": "manual",
       "localizations": {
@@ -962,6 +1117,40 @@
         }
       }
     },
+    "Açılışta %@ sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks for %@ when the app opens, or your phone's passcode if that fails. While this is on, widgets show no amounts."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılışta %@ sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez."
+          }
+        }
+      }
+    },
+    "Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks for your phone's passcode when the app opens. While this is on, widgets show no amounts."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez."
+          }
+        }
+      }
+    },
     "Banka faizi ve masrafı": {
       "extractionState": "manual",
       "localizations": {
@@ -975,6 +1164,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Banka faizi ve masrafı"
+          }
+        }
+      }
+    },
+    "Bildirimde tutar yazmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications show no amounts."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimde tutar yazmaz."
+          }
+        }
+      }
+    },
+    "Bildirimlere iOS ayarlarından izin ver.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications in iOS Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimlere iOS ayarlarından izin ver."
           }
         }
       }
@@ -1302,6 +1525,40 @@
         }
       }
     },
+    "Bu dosya bu uygulamanın yedeği değil.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file isn't a backup of this app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya bu uygulamanın yedeği değil."
+          }
+        }
+      }
+    },
+    "Bu geri alınamaz. Yedeğin yoksa önce yedek al.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This can't be undone. If you have no backup, make one first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu geri alınamaz. Yedeğin yoksa önce yedek al."
+          }
+        }
+      }
+    },
     "Bu sayı çok büyük.": {
       "extractionState": "manual",
       "localizations": {
@@ -1336,6 +1593,40 @@
         }
       }
     },
+    "Bu yedek uygulamanın başka bir sürümüyle yazılmış.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup was written by another version of the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yedek uygulamanın başka bir sürümüyle yazılmış."
+          }
+        }
+      }
+    },
+    "Bu yedekteki her şey sende zaten var.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have everything in this backup."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yedekteki her şey sende zaten var."
+          }
+        }
+      }
+    },
     "Bunlar gelir, gider ve yatırım toplamlarına katılmaz.": {
       "extractionState": "manual",
       "localizations": {
@@ -1349,6 +1640,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
+          }
+        }
+      }
+    },
+    "Bunları da yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore these too"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunları da yükle"
           }
         }
       }
@@ -1370,6 +1678,57 @@
         }
       }
     },
+    "Bütün verilerimi sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all my data"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütün verilerimi sil"
+          }
+        }
+      }
+    },
+    "Bütün verilerin silinsin mi?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all your data?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütün verilerin silinsin mi?"
+          }
+        }
+      }
+    },
+    "Damla sesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop sound"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damla sesi"
+          }
+        }
+      }
+    },
     "Devir": {
       "extractionState": "manual",
       "localizations": {
@@ -1383,6 +1742,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devir"
+          }
+        }
+      }
+    },
+    "Değişecek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To be replaced"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişecek"
+          }
+        }
+      }
+    },
+    "Değişecek ayarlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings that change"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişecek ayarlar"
+          }
+        }
+      }
+    },
+    "Değişecek kayıtlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records to be replaced"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişecek kayıtlar"
           }
         }
       }
@@ -1489,6 +1899,23 @@
         }
       }
     },
+    "Dolar kuru": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dollar rate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolar kuru"
+          }
+        }
+      }
+    },
     "Dolar kuru (TL)": {
       "extractionState": "manual",
       "localizations": {
@@ -1565,6 +1992,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dolarla tuttuğun %lld varlık sayılmadı: dolar kuru yazılmamış."
+          }
+        }
+      }
+    },
+    "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file couldn't be read. Make sure it is downloaded in the Files app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol."
           }
         }
       }
@@ -1684,6 +2128,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Eklenecek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To be added"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklenecek"
           }
         }
       }
@@ -2028,6 +2489,23 @@
         }
       }
     },
+    "Gizlilik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik"
+          }
+        }
+      }
+    },
     "Göl doldu": {
       "extractionState": "manual",
       "localizations": {
@@ -2079,6 +2557,23 @@
         }
       }
     },
+    "Hakkında": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakkında"
+          }
+        }
+      }
+    },
     "Hangi kategori?": {
       "extractionState": "manual",
       "localizations": {
@@ -2126,6 +2621,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Harçlık"
+          }
+        }
+      }
+    },
+    "Hatırlatmalar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmalar"
           }
         }
       }
@@ -2351,6 +2863,23 @@
         }
       }
     },
+    "Hedefine para eklediğinde çalar. Sessiz modda çalmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays when you add money to a goal. Silent mode keeps it quiet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefine para eklediğinde çalar. Sessiz modda çalmaz."
+          }
+        }
+      }
+    },
     "Hedefinin ne kadarının tamam olduğunu gör.": {
       "extractionState": "manual",
       "localizations": {
@@ -2364,6 +2893,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hedefinin ne kadarının tamam olduğunu gör."
+          }
+        }
+      }
+    },
+    "Hedefler ve kur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goals and rate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefler ve kur"
           }
         }
       }
@@ -2415,6 +2961,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz varlık yok"
+          }
+        }
+      }
+    },
+    "Hepsini sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete everything"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hepsini sil"
           }
         }
       }
@@ -2827,6 +3390,23 @@
         }
       }
     },
+    "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your records stay on this phone and are sent to no server. If your phone's iCloud backup is on, they are part of it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir."
+          }
+        }
+      }
+    },
     "Kayıtların okunamadı. Uygulamayı aç.": {
       "extractionState": "manual",
       "localizations": {
@@ -2874,6 +3454,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilidi açınca görünür"
+          }
+        }
+      }
+    },
+    "Kilit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit"
+          }
+        }
+      }
+    },
+    "Kilit ayarını değiştirmek için.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To change the lock setting."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit ayarını değiştirmek için."
           }
         }
       }
@@ -3150,6 +3764,40 @@
         }
       }
     },
+    "Ne olacak?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What will happen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne olacak?"
+          }
+        }
+      }
+    },
+    "Ne zaman": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne zaman"
+          }
+        }
+      }
+    },
     "Nelerden oluşuyor?": {
       "extractionState": "manual",
       "localizations": {
@@ -3231,6 +3879,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Net varlığını gör."
+          }
+        }
+      }
+    },
+    "Onarılanlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repaired"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onarılanlar"
           }
         }
       }
@@ -3320,6 +3985,23 @@
         }
       }
     },
+    "Parola ile aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock with passcode"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parola ile aç"
+          }
+        }
+      }
+    },
     "Portföy": {
       "extractionState": "manual",
       "localizations": {
@@ -3367,6 +4049,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sağlık"
+          }
+        }
+      }
+    },
+    "Sende olup yedekte olmayan kayıtlar silinmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records you have that aren't in the backup are kept."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende olup yedekte olmayan kayıtlar silinmez."
+          }
+        }
+      }
+    },
+    "Ses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses"
           }
         }
       }
@@ -3507,6 +4223,23 @@
         }
       }
     },
+    "Sürüm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm"
+          }
+        }
+      }
+    },
     "Sıfırdan büyük bir sayı yaz.": {
       "extractionState": "manual",
       "localizations": {
@@ -3588,6 +4321,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "TL"
+          }
+        }
+      }
+    },
+    "Taksit hatırlatmaları": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalment reminders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taksit hatırlatmaları"
           }
         }
       }
@@ -4153,6 +4903,159 @@
         }
       }
     },
+    "Yedek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek"
+          }
+        }
+      }
+    },
+    "Yedek al": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek al"
+          }
+        }
+      }
+    },
+    "Yedek açılamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup couldn't be opened"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek açılamadı"
+          }
+        }
+      }
+    },
+    "Yedek kaydedildi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup saved."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek kaydedildi."
+          }
+        }
+      }
+    },
+    "Yedek kaydedilemedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup couldn't be saved"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek kaydedilemedi"
+          }
+        }
+      }
+    },
+    "Yedek yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore a backup"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek yükle"
+          }
+        }
+      }
+    },
+    "Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A backup is a readable file with all your records. Backups from the web app open too."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır."
+          }
+        }
+      }
+    },
+    "Yedekte %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the backup %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekte %@"
+          }
+        }
+      }
+    },
+    "Yedeği yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore backup"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedeği yükle"
+          }
+        }
+      }
+    },
     "Yeni borç": {
       "extractionState": "manual",
       "localizations": {
@@ -4255,6 +5158,23 @@
         }
       }
     },
+    "Yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükle"
+          }
+        }
+      }
+    },
     "Yıllık karşılaştırma": {
       "extractionState": "manual",
       "localizations": {
@@ -4268,6 +5188,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yıllık karşılaştırma"
+          }
+        }
+      }
+    },
+    "iOS ayarlarını aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOS Settings"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ayarlarını aç"
           }
         }
       }
@@ -4323,6 +5260,35 @@
         }
       }
     },
+    "ve %lld kayıt daha": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "and %lld more record"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "and %lld more records"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld kayıt daha"
+          }
+        }
+      }
+    },
     "ve %lld taksit daha": {
       "extractionState": "manual",
       "localizations": {
@@ -4352,6 +5318,23 @@
         }
       }
     },
+    "Önce telefonuna bir parola koy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a passcode on your phone first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce telefonuna bir parola koy."
+          }
+        }
+      }
+    },
     "Önceki aydan devir": {
       "extractionState": "manual",
       "localizations": {
@@ -4365,6 +5348,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Önceki aydan devir"
+          }
+        }
+      }
+    },
+    "Örnek açıkken yedek alınmaz ve yüklenmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backups are off while the sample is open."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek açıkken yedek alınmaz ve yüklenmez."
           }
         }
       }
@@ -4552,6 +5552,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "İsteğe bağlı"
+          }
+        }
+      }
+    },
+    "Şimdi %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi %@"
           }
         }
       }
