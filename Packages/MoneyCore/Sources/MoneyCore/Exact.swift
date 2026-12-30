@@ -69,6 +69,8 @@ extension Decimal {
         }
         while digits.last == 0 { digits.removeLast(); exponent += 1 }
         guard !digits.isEmpty else { self = 0; return }
+        // Rounding up may have reached the limit.
+        guard digits.count + exponent <= wholeDigits else { return nil }
 
         let low = digits.suffix(19), high = digits.dropLast(19)
         func whole(_ part: ArraySlice<UInt8>) -> Decimal {
