@@ -24,6 +24,12 @@ final class DeviceSettings {
     var areRemindersOn: Bool { didSet { defaults.set(areRemindersOn, forKey: Key.reminders) } }
     var reminderLead: ReminderLead { didSet { defaults.set(reminderLead.rawValue, forKey: Key.reminderLead) } }
 
+    /// Somebody turned this app's notifications off in iOS's settings. Not stored: it is asked again whenever the
+    /// app comes to the front.
+    var areNotificationsOff = false
+    /// The reminders are on and none will come.
+    var areRemindersBlocked: Bool { areRemindersOn && areNotificationsOff }
+
     /// The widgets hide amounts while the lock is on, so they have to hear of it.
     @ObservationIgnored var lockChanged: @MainActor () -> Void = {}
     @ObservationIgnored private let defaults: UserDefaults

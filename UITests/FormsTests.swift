@@ -79,6 +79,23 @@ final class FormsTests: XCTestCase {
         XCTAssertLessThanOrEqual(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
     }
 
+    /// The number pad has no key that goes on, so the bar above it does.
+    // covers: FR-AST-002
+    @MainActor
+    func testTheArrowsLeadThroughAForm() {
+        let app = open("yeni-varlik")
+        let name = app.textFields["Ad veya kod"]
+        XCTAssertTrue(name.waitForExistence(timeout: 60))
+        name.typeText("ABC")
+        XCTAssertFalse(app.buttons["Önceki"].isEnabled)
+        app.buttons["Sonraki"].tap()
+        // Typing fails here when the field didn't take the keyboard.
+        app.textFields["Adet"].typeText("3")
+        keepPicture("yeni-varlik-oklar")
+        app.buttons["Bitti"].tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+    }
+
     /// Deleting asks nothing, and the bar brings the record back.
     // covers: FR-STO-004
     @MainActor

@@ -37,9 +37,10 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | `App/Settings/PrivacyPolicy.swift` | The privacy policy as a page, and the one constant for a support address |
 | `App/Restore/RestoreSummary.swift`, `RestoreSheet.swift` | What a restore would do, as lines and as a sheet, and picking the file |
 | `App/Lock/AppLock.swift`, `LockGate.swift`, `DeviceOwner.swift` | The rules of the lock, its window, and the question to iOS |
+| `App/Reminders/Reminders.swift`, `App/Model/DeviceSettings.swift`, `App/SipApp.swift` | Whether iOS lets reminders through, read at each return; `ReminderDelegate` shows them while the app is open and opens Borç on a tap |
 | `App/States/LoadProblemScreen.swift`, `SaveProblemAlert.swift`, `Undo.swift` | A file that can't be read, a change that can't be saved, the undo bar |
 | `App/Model/AppModel.swift` | `SaveProblem` says what was tried: a change, a deletion, an undo, a restore, or starting over. `deletions`: everything that can still be undone |
-| `App/RootView.swift` | `.showsUndoBar()` on each tab's screen |
+| `App/RootView.swift` | `.showsUndoBar()` on each tab's screen; goes to `model.askedTab`, where a widget or a reminder leads, also after the lock |
 | `App/Placeholders.swift` | Gone: nothing is a stand-in any more |
 | `Strings/forms.json`, `settings.json`, `states.json` | The texts |
 | `AppTests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift`; `UITests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` | Rules without a screen; journeys and pictures |
@@ -48,7 +49,7 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 
 **Drafts are plain values.** Each form edits a draft, an `Equatable` struct that holds `NumberField`s. "Something would be lost" is `draft != start`. One throwing function turns the draft into a change of the ledger, or names the first field that is wrong and why. The views stay thin, and the rules are tested without a screen.
 
-**One frame.** `formPage(_:hasChanges:startsAt:onSaved:edit:)` belongs on the `Form` inside a form's `NavigationStack`. It runs `edit` when "Kaydet" is tapped. A problem goes to `FormFocus`, which every row reads: the page scrolls to the field first, because a row off the screen doesn't exist yet, then the row takes the keyboard by itself. A failed write shows its alert here, because the alert over the tabs can't appear above a sheet.
+**One frame.** `formPage(_:hasChanges:startsAt:fields:edit:)` belongs on the `Form` inside a form's `NavigationStack`. It runs `edit` when "Kaydet" is tapped. A problem goes to `FormFocus`, which every row reads: the page scrolls to the field first, because a row off the screen doesn't exist yet, then the row takes the keyboard by itself. A failed write shows its alert here, because the alert over the tabs can't appear above a sheet.
 
 **A form remembers what it was opened with.** `FormSheet` builds the draft once. If it looked its record up again, deleting the record would empty the sheet while it is still closing.
 
@@ -67,6 +68,10 @@ Planned before the code, one commit for each group.
 2. **Privacy.** A page "Gizlilik politikası" in Ayarlar with the text of `store/legal/privacy-policy.tr.md`, without the sentences that still have a gap for the owner. "Destek" appears in "Hakkında" as soon as one constant holds an address.
 3. **Reminders, sheets and the keypad.** The permission is read again whenever the app comes to the front. A tapped reminder opens Borç. Pulling down a changed form asks the question of "Vazgeç". Arrows and "Bitti" stand above the number pad. "Kaydet" and "Yükle" are filled on iOS 26.
 4. **Smaller things** in the forms, the restore preview, Ayarlar and the lock.
+
+**A tap that comes from outside waits in the model.** `askedTab` is set by a widget's link and by a tapped reminder. While the app is locked there is no `RootView` that could hear of it; `RootView` reads it as soon as it is there and sets it back to nil. The notification delegate is set in `SipApp.init`, because iOS hands over the tap that started the app right after the launch.
+
+**From field to field.** `FormFocus.current` is the field with the keyboard, `move(to:)` asks another one to take it. The page scrolls first, as with a wrong field.
 
 ## 4. Mathematical / Statistical Details
 
@@ -87,6 +92,8 @@ Planned before the code, one commit for each group.
 | Undo reaches back to the start of the app, [ADR-0023](../architecture/adr/0023-delete-without-asking.md) | One step, gone with the bar | Two wrong swipes, or one noticed late, lost a record for good |
 | After "Geri al" the bar offers the deletion before, while its time runs | The bar goes, the rest by shaking | Few people know that a phone can be shaken |
 | The policy's text is a copy in the code, and a test compares it with `store/legal` | A link to a published page; the String Catalog; the file as a resource | There is no address yet, and it can be read offline. In the catalog one document would be thirty loose texts. Whether Xcode copies a Markdown file from a synchronized folder can't be tried here |
+| "Kaydet" writes `Palette.golUstu` on göl by itself | Leaving the text to iOS | In dark mode göl is light, and white on it can't be read |
+| Arrows only in forms with more than one field to type in | In all | "Yeni kayıt" goes on with a chip, and the bar would cover chips on the small iPhone |
 | What was tried decides the alert's words: a change, a deletion, an undo, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
 | Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |
 
@@ -97,6 +104,7 @@ Planned before the code, one commit for each group.
 - [ ] Pictures looked at: every form, settings, restore, lock and states, normal and largest text, dark
 - [ ] **On an iPhone:** Face ID, the passcode after it, turning the lock on and off, and removing the passcode while it is on
 - [ ] **On an iPhone:** the app switcher shows only the cover, also over an open form and with the keyboard up
+- [ ] **On an iPhone:** a reminder that comes while the app is open, a tap on one while it is closed and while it is locked, and Ayarlar after the notifications were turned off in iOS
 - [ ] **On an iPhone:** the locked-phone page right after a restart; saving a backup to Files and opening it again; shaking to undo
 
 ## 7. Related Docs

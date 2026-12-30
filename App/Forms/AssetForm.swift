@@ -74,6 +74,12 @@ struct AssetDraft: Equatable {
         original.flatMap { $0.kind == .cash && quantity <= $0.quantity ? $0.purchaseRate : nil }
     }
 
+    /// What can be typed in, from top to bottom.
+    var fields: [FormField] {
+        if kind == .cash { return [.name, .quantity] }
+        return [.name, .quantity, .cost, .price, .dividends] + (currency == .dollar ? [.rate] : [])
+    }
+
     func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
         let asset = try asset(today: today)
         return { $0.put(asset) }
@@ -129,7 +135,7 @@ struct AssetForm: View {
                 if let id { DeleteRow { $0.deleteAsset(id) } }
             }
             .formPage(start.isNew ? "Yeni varlık" : "Varlığı düzenle", hasChanges: draft != start, startsAt: field,
-                      edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
+                      fields: draft.fields, edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }
 

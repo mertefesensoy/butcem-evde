@@ -50,7 +50,7 @@ struct RestoreSheet: View {
                 }
                 if !summary.isEmpty {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Yükle", action: restore).disabled(plan.changesNothing)
+                        ConfirmButton("Yükle", action: restore).disabled(plan.changesNothing)
                     }
                 }
             }

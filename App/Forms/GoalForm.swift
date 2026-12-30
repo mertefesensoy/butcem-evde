@@ -62,7 +62,8 @@ struct GoalForm: View {
                     DeleteRow(title: draft.isMain ? "Hedefi kaldır" : "Sil") { [id = draft.id] in $0.deleteGoal(id) }
                 }
             }
-            .formPage("Birikim hedefi", hasChanges: draft != start, startsAt: draft.isNew ? .name : nil, edit: draft.change)
+            .formPage("Birikim hedefi", hasChanges: draft != start, startsAt: draft.isNew ? .name : nil,
+                      fields: [.name, .price, .saved, .monthly], edit: draft.change)
         }
     }
 }

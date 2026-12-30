@@ -167,7 +167,7 @@ private struct ReminderSection: View {
                 }
                 .pickerStyle(.menu)
             }
-            if wasRefused {
+            if device.areRemindersBlocked || (wasRefused && device.areNotificationsOff) {
                 ProblemText(Text("Bildirimlere iOS ayarlarından izin ver."))
                 Button("iOS ayarlarını aç") {
                     if let settings = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(settings) }
@@ -186,7 +186,9 @@ private struct ReminderSection: View {
         model.device.areRemindersOn = isOn
         guard isOn else { return }
         Task {
-            if await !Reminders.requestPermission() {
+            let isAllowed = await Reminders.requestPermission()
+            model.device.areNotificationsOff = !isAllowed
+            if !isAllowed {
                 model.device.areRemindersOn = false
                 wasRefused = true
             }

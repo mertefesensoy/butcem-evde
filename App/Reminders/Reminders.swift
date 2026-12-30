@@ -43,6 +43,15 @@ enum Reminders {
         }
     }
 
+    /// Whether iOS's settings keep this app's notifications away. Never asks the person.
+    static func areOff() async -> Bool {
+        await withCheckedContinuation { answer in
+            UNUserNotificationCenter.current().getNotificationSettings { @Sendable settings in
+                answer.resume(returning: settings.authorizationStatus == .denied)
+            }
+        }
+    }
+
     /// Replaces everything that was waiting. An empty plan leaves nothing.
     static func schedule(_ plan: ReminderPlan?, language: Language) {
         let center = UNUserNotificationCenter.current()
@@ -60,6 +69,29 @@ enum Reminders {
     }
 }
 
+/// What a reminder does once it is there. The app sends no other notification. Whoever makes one keeps it, because
+/// iOS only holds it weakly.
+final class ReminderDelegate: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    /// Without this iOS shows nothing while the app is in front.
+    static var whileOpen: UNNotificationPresentationOptions { [.banner, .list, .sound] }
+    let onTap: @MainActor @Sendable () -> Void
+
+    init(onTap: @escaping @MainActor @Sendable () -> Void) { self.onTap = onTap }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
+        Task { @MainActor in
+            onTap()
+            completionHandler()
+        }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
+        completionHandler(ReminderDelegate.whileOpen)
+    }
+}
+
 extension View {
     /// Keeps the waiting reminders the same as the ledger and the settings. Once, on the root view.
     func schedulesReminders(_ model: AppModel) -> some View { modifier(SchedulesReminders(model: model)) }
@@ -67,10 +99,13 @@ extension View {
 
 private struct SchedulesReminders: ViewModifier {
     let model: AppModel
+    @Environment(\.scenePhase) private var phase
 
     private struct Wanted: Hashable {
         let isOn: Bool
         let plan: ReminderPlan?
+        /// Part of it, so that everything is planned again once iOS allows it again.
+        let areNotificationsOff: Bool
     }
 
     func body(content: Content) -> some View {
@@ -78,14 +113,17 @@ private struct SchedulesReminders: ViewModifier {
             guard let wanted else { return }
             Reminders.schedule(wanted.isOn ? wanted.plan : nil, language: model.language)
         }
+        // Nobody can change it without leaving the app.
+        .task(id: phase) { if phase == .active { model.device.areNotificationsOff = await Reminders.areOff() } }
     }
 
     /// Nil while the sample is open or the records can't be read: then what is waiting stays.
     private var wanted: Wanted? {
         guard !model.isSample, model.loadProblem == nil else { return nil }
-        guard model.device.areRemindersOn else { return Wanted(isOn: false, plan: nil) }
+        let isOff = model.device.areNotificationsOff
+        guard model.device.areRemindersOn else { return Wanted(isOn: false, plan: nil, areNotificationsOff: isOff) }
         let hour = Calendar.current.component(.hour, from: .now)
         return Wanted(isOn: true, plan: ReminderPlan(model.ledger, today: model.today, lead: model.device.reminderLead,
-                                                     isPastHour: hour >= ReminderPlan.hour))
+                                                     isPastHour: hour >= ReminderPlan.hour), areNotificationsOff: isOff)
     }
 }

@@ -1,5 +1,7 @@
+import Foundation
 import MoneyCore
 import Testing
+import UserNotifications
 @testable import Sip
 
 /// Which days get a reminder. That iOS shows them needs an iPhone.
@@ -38,5 +40,30 @@ struct ReminderTests {
     // covers: FR-NTF-001
     @Test func nothingLeftMeansNoReminder() {
         #expect(plan(Ledger(), today).reminders.isEmpty)
+    }
+}
+
+/// What happens around a reminder. That iOS calls the delegate needs an iPhone.
+@MainActor
+struct ReminderDelegateTests {
+    /// iOS holds the delegate weakly, so it is gone if the app doesn't keep it.
+    // covers: FR-NTF-001
+    @Test func theAppAnswersToItsReminders() {
+        #expect(UNUserNotificationCenter.current().delegate is ReminderDelegate)
+        #expect(ReminderDelegate.whileOpen.contains(.banner))
+    }
+
+    /// Somebody turned them off in iOS's settings while the switch here is on.
+    // covers: FR-NTF-001
+    @Test func theSettingsSayWhenNoReminderWillCome() throws {
+        let defaults = try #require(UserDefaults(suiteName: "reminder-tests"))
+        defaults.removePersistentDomain(forName: "reminder-tests")
+        let device = DeviceSettings(defaults)
+        device.areNotificationsOff = true
+        #expect(!device.areRemindersBlocked, "nobody asked for reminders")
+        device.areRemindersOn = true
+        #expect(device.areRemindersBlocked)
+        device.areNotificationsOff = false
+        #expect(!device.areRemindersBlocked)
     }
 }

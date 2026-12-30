@@ -30,6 +30,9 @@ final class AppModel {
     var offeredDeletion: Ledger.Deletion? { offered > 0 ? deletions.last : nil }
     /// Another number whenever there is something else to undo, and after an undo that couldn't be saved.
     private(set) var undoRound = 0
+    /// The tab that a widget or a reminder asks for. `RootView` goes there and sets it back to nil. It waits here,
+    /// because behind the lock there is no `RootView` yet.
+    var askedTab: AppTab?
     /// Lock, sound and reminders. They belong to this phone and are in no backup.
     let device: DeviceSettings
     /// The language of the texts, for `NumberFormat`, months and durations.

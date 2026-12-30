@@ -30,6 +30,9 @@ struct PurchaseDraft: Equatable {
         return asset.adding(Lot(day: day, quantity: quantity, unitPrice: price)).averageCost
     }
 
+    /// What can be typed in, from top to bottom.
+    var fields: [FormField] { asset.currency == .dollar ? [.quantity, .price, .rate] : [.quantity, .price] }
+
     func change() throws(FieldProblem) -> (inout Ledger) -> Void {
         let asset = try bought()
         return { $0.put(asset) }
@@ -70,7 +73,7 @@ struct PurchaseForm: View {
                     Text("Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.").quiet()
                 }
             }
-            .formPage("Alım ekle", hasChanges: draft != start, startsAt: .quantity, edit: draft.change)
+            .formPage("Alım ekle", hasChanges: draft != start, startsAt: .quantity, fields: draft.fields, edit: draft.change)
         }
     }
 }

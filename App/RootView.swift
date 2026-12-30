@@ -24,14 +24,18 @@ struct RootView: View {
                 .showsUndoAndSaveProblems()
                 .environment(\.openForm, OpenForm { form = $0 })
                 .sheet(item: $form) { FormSheet(route: $0) }
-                // A tap on a widget opens its tab.
-                .onOpenURL { url in
-                    if let asked = WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) { tab = asked }
-                }
+                .onChange(of: model.askedTab, initial: true) { goToAskedTab() }
                 .task {
                     if let sheet = LaunchOptions.current.sheet { form = FormRoute(sheet, in: model.ledger) }
                 }
         }
+    }
+
+    /// Where a widget or a reminder leads.
+    private func goToAskedTab() {
+        guard let asked = model.askedTab else { return }
+        model.askedTab = nil
+        tab = asked
     }
 
     private var tabs: some View {

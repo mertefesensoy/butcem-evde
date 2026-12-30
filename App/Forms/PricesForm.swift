@@ -25,6 +25,9 @@ struct PricesDraft: Equatable {
         rows = ledger.allHoldings.holdings.map(\.asset).filter { $0.kind != .cash }.map { Row($0, input: input) }
     }
 
+    /// What can be typed in, from top to bottom.
+    var fields: [FormField] { [.rate] + rows.map { .priceOf($0.id) } }
+
     /// Only what was touched is read, so an old price that was never entered keeps nobody from saving the
     /// rest. A price that was emptied is a mistake, not zero.
     func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
@@ -66,7 +69,7 @@ struct PricesForm: View {
                     }
                 }
             }
-            .formPage("Fiyatları güncelle", hasChanges: draft != start,
+            .formPage("Fiyatları güncelle", hasChanges: draft != start, fields: draft.fields,
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }

@@ -91,7 +91,7 @@ struct DebtForm: View {
                 if let id = draft.original { DeleteRow { $0.deleteDebt(id) } }
             }
             .formPage(draft.original == nil ? "Yeni borç" : "Borcu düzenle", hasChanges: draft != start,
-                      startsAt: draft.original == nil ? .name : nil, edit: draft.change)
+                      startsAt: draft.original == nil ? .name : nil, fields: [.name, .monthly, .count], edit: draft.change)
         }
     }
 }

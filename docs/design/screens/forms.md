@@ -14,7 +14,7 @@ related: [DESIGN-RULES, SRS]
 **What the person wants:** write it down in a few seconds and be sure the app read the number right.
 
 ## Every form
-- A sheet with its own `NavigationStack` and `Form`, inline title, "Vazgeç" leading and "Kaydet" trailing (`.confirmationAction`). Look at "Kaydet" in the dark picture: its text must not be white on light göl.
+- A sheet with its own `NavigationStack` and `Form`, inline title, "Vazgeç" leading and "Kaydet" trailing (`.confirmationAction`). On iOS 26 "Kaydet" is filled with göl (`ConfirmButton`), because "Vazgeç" is the same capsule beside it. Its text is `Palette.golUstu`: look at the dark picture, it must not be white on light göl.
 - **"Kaydet" is always enabled.** If something is wrong, nothing is saved, the first wrong field gets the focus, its message appears under it in `kotu` with `exclamationmark.circle`, and VoiceOver hears it. No alert for a typing mistake. The message goes when the field changes.
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
 - With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
@@ -25,6 +25,8 @@ related: [DESIGN-RULES, SRS]
 
 ### The number field
 Name leading, number trailing, `.decimalPad`; at accessibility sizes the field goes under its name. It reads the keypad's own separator.
+
+A form with more than one field has "Önceki", "Sonraki" (arrows) and "Bitti" above the keyboard, because the number pad has no key that goes on. "Yeni kayıt" has none: after the digits comes a chip.
 
 **The value it understood stands under the field from the first digit,** trailing, `.footnote`, `ikincil`, starting with "=", written with `quantity(_:)` so no digit is lost. Its line is always there, empty or not, so nothing jumps. Up to text size xLarge it stands in the lower part of the 44 pt that belong to the field, so that an empty row has no hole at its bottom.
 
@@ -99,6 +101,9 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Türkçe |
 |---|
 | Yazdıkların silinsin mi? |
+| Önceki |
+| Sonraki |
+| Bitti |
 | Yazmaya devam et |
 | Kaydedilmedi |
 | = %@ |

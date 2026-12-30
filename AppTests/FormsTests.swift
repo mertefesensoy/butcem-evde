@@ -204,6 +204,22 @@ struct AssetDraftTests {
         #expect(throws: Never.self) { try draft.asset(today: today) }
     }
 
+    /// The arrows above the keyboard skip a field that isn't there.
+    // covers: FR-AST-002
+    @Test func theArrowsGoFromFieldToField() {
+        var draft = AssetDraft(new: .stock, inGoalAccount: false, input: comma)
+        #expect(draft.fields == [.name, .quantity, .cost, .price, .dividends])
+        #expect(FormField.neighbour(of: .name, by: 1, in: draft.fields) == .quantity)
+        #expect(FormField.neighbour(of: .cost, by: -1, in: draft.fields) == .quantity)
+        #expect(FormField.neighbour(of: .name, by: -1, in: draft.fields) == nil)
+        #expect(FormField.neighbour(of: .dividends, by: 1, in: draft.fields) == nil)
+        #expect(FormField.neighbour(of: nil, by: 1, in: draft.fields) == nil)
+        draft.currency = .dollar
+        #expect(FormField.neighbour(of: .dividends, by: 1, in: draft.fields) == .rate)
+        draft.kind = .cash
+        #expect(draft.fields == [.name, .quantity])
+    }
+
     @Test func cashNeedsOnlyANameAndAnAmount() throws {
         var draft = AssetDraft(new: .cash, inGoalAccount: false, input: comma)
         draft.name = "Kasa"
