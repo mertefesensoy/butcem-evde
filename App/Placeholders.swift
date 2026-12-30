@@ -35,14 +35,6 @@ struct DebtsScreen: View {
     var body: some View { NavigationStack { Text("Borç").ready(.debts) } }
 }
 
-// MARK: Forms
-
-/// Draws the form for a route, inside a sheet.
-struct FormSheet: View {
-    let route: FormRoute
-    var body: some View { Color.clear }
-}
-
 // MARK: States
 
 /// Fills the window when the ledger can't be read: damaged, newer version, locked phone, other.
