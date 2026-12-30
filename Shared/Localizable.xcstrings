@@ -1,6 +1,23 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "${amount} lira, ${category} ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add ${amount} lira, ${category}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${amount} lira, ${category} ekle"
+          }
+        }
+      }
+    },
     "%@ hesabı": {
       "extractionState": "manual",
       "localizations": {
@@ -103,6 +120,23 @@
         }
       }
     },
+    "%@, %@ eklendi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added %@, %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@ eklendi."
+          }
+        }
+      }
+    },
     "%lld / %lld ödendi, ayda %@": {
       "extractionState": "manual",
       "localizations": {
@@ -145,6 +179,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld taksit"
+          }
+        }
+      }
+    },
+    "%lld taksitin günü.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld instalment is due."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld instalments are due."
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld taksitin günü."
           }
         }
       }
@@ -1188,6 +1251,23 @@
         }
       }
     },
+    "Hangi kategori?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which category?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangi kategori?"
+          }
+        }
+      }
+    },
     "Harçlık": {
       "extractionState": "manual",
       "localizations": {
@@ -1528,6 +1608,40 @@
         }
       }
     },
+    "Kategori": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori"
+          }
+        }
+      }
+    },
+    "Kaydedilemedi. Uygulamayı aç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It couldn't be saved. Open the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilemedi. Uygulamayı aç."
+          }
+        }
+      }
+    },
     "Kayıt ekle": {
       "extractionState": "manual",
       "localizations": {
@@ -1558,6 +1672,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıt yok"
+          }
+        }
+      }
+    },
+    "Kayıtların okunamadı. Uygulamayı aç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your records couldn't be read. Open the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların okunamadı. Uygulamayı aç."
+          }
+        }
+      }
+    },
+    "Kaç lira?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many lira?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaç lira?"
           }
         }
       }
@@ -2140,6 +2288,23 @@
         }
       }
     },
+    "Sıfırdan büyük bir tutar söyle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say an amount above zero."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırdan büyük bir tutar söyle."
+          }
+        }
+      }
+    },
     "Sıradaki taksit": {
       "extractionState": "manual",
       "localizations": {
@@ -2408,6 +2573,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ulaşım ve araç"
+          }
+        }
+      }
+    },
+    "Uygulamayı açmadan gelir, gider ya da yatırım ekler.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds an income, a spending or an investment without opening the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı açmadan gelir, gider ya da yatırım ekler."
           }
         }
       }
