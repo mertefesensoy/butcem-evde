@@ -18,7 +18,7 @@ struct LoadProblemScreen: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .restoresBackup(isPicking: $isPicking)
-        .saveProblemAlert($model.saveProblem)
+        .saveProblemAlert($model.saveProblem, after: .startOver)
     }
 
     @ViewBuilder private var page: some View {

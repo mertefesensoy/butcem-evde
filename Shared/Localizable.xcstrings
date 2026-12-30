@@ -56,6 +56,17 @@
         }
       }
     },
+    "%@ kaydı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kaydı"
+          }
+        }
+      }
+    },
     "%@ olur": {
       "extractionState": "manual",
       "localizations": {
@@ -1332,6 +1343,17 @@
         }
       }
     },
+    "Dosya yazılamadı. Başka bir yer seçip yeniden dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya yazılamadı. Başka bir yer seçip yeniden dene."
+          }
+        }
+      }
+    },
     "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.": {
       "extractionState": "manual",
       "localizations": {
@@ -2245,17 +2267,6 @@
         }
       }
     },
-    "Kayıt silinmedi, olduğu gibi duruyor.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıt silinmedi, olduğu gibi duruyor."
-          }
-        }
-      }
-    },
     "Kayıt yok": {
       "extractionState": "manual",
       "localizations": {
@@ -2296,6 +2307,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtların okunamadı. Uygulamayı aç."
+          }
+        }
+      }
+    },
+    "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç."
           }
         }
       }
@@ -2663,6 +2685,17 @@
         }
       }
     },
+    "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat."
+          }
+        }
+      }
+    },
     "Okunamayan dosya silinmez, telefonunda kalır.": {
       "extractionState": "manual",
       "localizations": {
@@ -2813,6 +2846,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sil"
+          }
+        }
+      }
+    },
+    "Silinemedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silinemedi"
           }
         }
       }
@@ -3434,6 +3478,17 @@
         }
       }
     },
+    "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene."
+          }
+        }
+      }
+    },
     "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır.": {
       "extractionState": "manual",
       "localizations": {
@@ -3496,6 +3551,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni borç"
+          }
+        }
+      }
+    },
+    "Yeni dosya açılamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni dosya açılamadı"
           }
         }
       }

@@ -115,6 +115,7 @@ The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 ## Backlinks
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
+- [Forms, new record to goal](forms.md)
 - [Özet, the summary](ozet.md)
 - [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)

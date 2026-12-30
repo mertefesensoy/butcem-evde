@@ -60,7 +60,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
 - Each kind remembers its own chosen category while the form is open.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
-- A saved record closes the sheet with a `.success` haptic and nothing else. No drop.
+- A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
 - **Largest text:** the kind is a menu `Picker`; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
 - "Kaydı düzenle" is the same form with the values filled in and the keypad down.
 

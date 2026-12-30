@@ -6,7 +6,7 @@ extension View {
     /// repaired, and how long a deletion can be undone. Once, around the tabs.
     func showsUndoAndSaveProblems() -> some View { modifier(UndoAndSaveProblems()) }
 
-    /// The bar "Market silindi, Geri al" at the bottom of this screen (FR-STO-004). On each tab's screen, inside
+    /// The bar "Market kaydı silindi, Geri al" at the bottom of this screen (FR-STO-004). On each tab's screen, inside
     /// the `TabView`: around it, the bar would cover the tab bar.
     func showsUndoBar() -> some View { modifier(ShowsUndoBar()) }
 }
@@ -15,7 +15,8 @@ extension Ledger.Deletion {
     /// What a person calls the deleted record.
     var name: String {
         switch self {
-        case .transaction(let record, at: _): record.category.label
+        // The category alone would sound as if the category were gone.
+        case .transaction(let record, at: _): String(localized: "\(record.category.label) kaydı")
         case .asset(let asset, at: _): asset.name
         case .debt(let debt, at: _): debt.name
         case .goal(let goal, at: _): goal.name
@@ -101,7 +102,8 @@ private struct UndoBar: View {
         layout {
             Text("\(name) silindi")
                 .fontWeight(.semibold)
-                .lineLimit(2)
+                // A name can be long, and at the largest text a few words fill the line.
+                .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: undo) {
                 Text("Geri al").fontWeight(.semibold).foregroundStyle(Palette.gol).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
