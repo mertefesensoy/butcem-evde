@@ -1,0 +1,19 @@
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.build/
+
+# Impeccable engine binary (downloaded and checksum-verified on first run)
+.claude/skills/impeccable/scripts/bin/
+.impeccable/mocks/
+.impeccable/questions/
+.claude/launch.json
+
+# dickwu/apple-design-skill bundles Apple HIG text (Apple copyright): installed locally, never committed
+.claude/skills/apple-design/
+
+# The private build brief
+PROMPT.md
+GOAL.txt

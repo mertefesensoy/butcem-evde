@@ -1,0 +1,320 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		B17C00000000000000000001 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B17C00000000000000000002;
+			proxyType = 1;
+			remoteGlobalIDString = B17C00000000000000000003;
+			remoteInfo = ButceYatirim;
+		};
+		B17C00000000000000000004 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = ButceYatirim.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		B17C00000000000000000005 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = ButceYatirimTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		B17C00000000000000000006 /* ButceYatirim */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ButceYatirim;
+			sourceTree = "<group>";
+		};
+		B17C00000000000000000007 /* ButceYatirimTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ButceYatirimTests;
+			sourceTree = "<group>";
+		};
+		B17C00000000000000000008 = {
+			isa = PBXGroup;
+			children = (
+				B17C00000000000000000006,
+				B17C00000000000000000007,
+				B17C00000000000000000009,
+			);
+			sourceTree = "<group>";
+		};
+		B17C00000000000000000009 = {
+			isa = PBXGroup;
+			children = (
+				B17C00000000000000000004,
+				B17C00000000000000000005,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B17C00000000000000000003 /* ButceYatirim */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B17C0000000000000000000D;
+			buildPhases = (
+				B17C0000000000000000000A,
+				B17C0000000000000000000B,
+				B17C0000000000000000000C,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B17C00000000000000000006,
+			);
+			name = ButceYatirim;
+			packageProductDependencies = (
+			);
+			productName = ButceYatirim;
+			productReference = B17C00000000000000000004;
+			productType = "com.apple.product-type.application";
+		};
+		B17C00000000000000000012 /* ButceYatirimTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B17C00000000000000000013;
+			buildPhases = (
+				B17C0000000000000000000F,
+				B17C00000000000000000010,
+				B17C00000000000000000011,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B17C0000000000000000000E,
+			);
+			fileSystemSynchronizedGroups = (
+				B17C00000000000000000007,
+			);
+			name = ButceYatirimTests;
+			packageProductDependencies = (
+			);
+			productName = ButceYatirimTests;
+			productReference = B17C00000000000000000005;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B17C00000000000000000002 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					B17C00000000000000000012 = {
+						TestTargetID = B17C00000000000000000003;
+					};
+				};
+			};
+			buildConfigurationList = B17C00000000000000000014;
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				tr,
+				Base,
+			);
+			mainGroup = B17C00000000000000000008;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B17C00000000000000000009;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B17C00000000000000000003,
+				B17C00000000000000000012,
+			);
+		};
+		B17C0000000000000000000A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B17C0000000000000000000B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B17C0000000000000000000C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B17C0000000000000000000F = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B17C00000000000000000010 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B17C00000000000000000011 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B17C0000000000000000000E = {
+			isa = PBXTargetDependency;
+			target = B17C00000000000000000003;
+			targetProxy = B17C00000000000000000001;
+		};
+		B17C00000000000000000015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B17C00000000000000000016 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B17C00000000000000000014 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B17C00000000000000000015,
+				B17C00000000000000000016,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B17C00000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bütçe";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.butceyatirim;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B17C00000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bütçe";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.butceyatirim;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B17C0000000000000000000D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B17C00000000000000000017,
+				B17C00000000000000000018,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B17C00000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.butceyatirim.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ButceYatirim.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ButceYatirim";
+			};
+			name = Debug;
+		};
+		B17C0000000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.butceyatirim.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ButceYatirim.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ButceYatirim";
+			};
+			name = Release;
+		};
+		B17C00000000000000000013 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B17C00000000000000000019,
+				B17C0000000000000000001A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = B17C00000000000000000002;
+}

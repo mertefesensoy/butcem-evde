@@ -1,0 +1,44 @@
+name: iOS derleme
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  derle:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simülatör seç
+        run: |
+          xcodebuild -version
+          ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; l=[(tuple(map(int,r.split("iOS-")[1].split("-"))),x["udid"]) for r,v in d.items() if "iOS-" in r for x in v if x["name"].startswith("iPhone")]; print(max(l)[1])')
+          echo "SIM=$ID" >> "$GITHUB_ENV"
+      - name: Derle ve test et
+        run: |
+          set -o pipefail
+          xcodebuild test -project ButceYatirim.xcodeproj -scheme ButceYatirim -destination "id=$SIM" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee derleme.log | grep -E "error:|warning:|Test Case|Executed|\*\* " 
+      - name: Ekran görüntüleri
+        run: |
+          xcrun simctl bootstatus "$SIM" -b
+          APP=build/Build/Products/Debug-iphonesimulator/ButceYatirim.app
+          BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          xcrun simctl install "$SIM" "$APP"
+          mkdir -p goruntuler
+          for t in 0 1 2 3 4; do
+            xcrun simctl launch --terminate-running-process "$SIM" "$BID" -ornek 1 -sekme $t
+            sleep 6
+            xcrun simctl io "$SIM" screenshot "goruntuler/sekme-$t.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonuc
+          path: |
+            derleme.log
+            goruntuler

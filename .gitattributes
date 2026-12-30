@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# The original demo stays byte for byte as it was received.
+demo/** -text
+*.png binary
+*.wav binary
+*.caf binary
