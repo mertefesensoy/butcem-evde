@@ -208,9 +208,9 @@ struct DropPlayerTests {
 
 struct TabTintTests {
     // covers: NFR-A11Y-001
-    @Test func onlyTheTabOverTheWaterHasTheNeighboursColour() {
-        #expect(AppTab.goal.labelTint == Color.primary)
-        for tab in AppTab.allCases where tab != .goal { #expect(tab.labelTint == Palette.gol) }
+    @Test func onlyTheTabsOverWaterHaveTheNeighboursColour() {
+        let overWater: [AppTab] = [.summary, .goal]
+        for tab in AppTab.allCases { #expect(tab.labelTint == (overWater.contains(tab) ? Color.primary : Palette.gol)) }
     }
 }
 
