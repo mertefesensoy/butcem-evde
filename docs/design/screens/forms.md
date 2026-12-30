@@ -20,7 +20,7 @@ related: [DESIGN-RULES, SRS]
 - With changes, "Vazgeç" and pulling the sheet down ask: "Yazdıkların silinsin mi?", "Yazdıklarımı sil" (destructive) and "Yazmaya devam et". Without changes both just close. SwiftUI only keeps the sheet open (`interactiveDismissDisabled(hasChanges)`); that someone tried comes from UIKit, through `onPullDown`.
 - An existing record has "Sil" as its last row, red. It deletes at once and the undo bar appears behind the closing sheet: no question, because it can be undone.
 - **Titles** are short, because at the largest text a bar cuts more than about 13 characters.
-- **Names and notes** take 80 and 120 characters, as many as a record keeps. More can't be typed.
+- **Names and notes** take 80 and 120 characters, as many as a record keeps. More can't be typed. A long one takes more lines; Return closes the keyboard and writes no line break.
 - **A tapped widget or reminder** closes a form that holds nothing new and shows its tab. A changed form stays, and the tab waits behind it.
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
 - A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
@@ -58,7 +58,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 2. **Amount:** centred, 56 pt bold through `@ScaledMetric(relativeTo: .largeTitle)`, tabular, "TL" after it at half the size, prompt "0". One line, shrinks to half. Under it the understood value, centred.
 3. **Chips:** the first six of MoneyCore's list for this kind (the most used first; for Gider "Diğer" is always the third), wrapping over up to three rows, then "Tüm kategoriler". Sample: Elektrik · Kira · Diğer · Kredi kartı ödemesi · Market · Ulaşım ve araç · Tüm kategoriler. 44 pt tall, capsule, `.body`. Not chosen: primary text on `tertiarySystemFill`. Chosen: `golUstu` on `gol` with a leading `checkmark`.
 4. **Tarih:** compact `DatePicker`, today; from a past month in Aylar, that month's first day.
-5. **Açıklama:** one line, prompt "İsteğe bağlı".
+5. **Açıklama:** prompt "İsteğe bağlı". It grows with its text.
 
 **Taps after the digits:** chip, Kaydet: 2. Another kind: 3. From the full list: "Tüm kategoriler", the category, Kaydet: 3. A kind with only one built-in category (Yatırım satışı, Devir) has it chosen already.
 **More than three:** another kind and the full list, 4. Diğer with another type than Transfer, 4. Another kind at the largest text, where the menu is a tap of its own, 4.

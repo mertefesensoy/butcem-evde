@@ -101,6 +101,7 @@ Planned before the code, one commit for each group.
 | "Yazdıklarımı sil" when typed text is thrown away | "Sil" | "Sil" at the end of the same form deletes the record |
 | A new debt starts on the same day next month | Today, as before | Today counts as paid, so whoever left the date alone had one instalment too few |
 | A sheet that holds nothing new closes when a widget or a reminder is tapped | Leaving it; closing every sheet | The tab changed behind it, unseen. What was typed must stay |
+| Names and notes grow over several lines, and Return only closes the keyboard | One line, as before | 120 characters can't be read in one line. A line break has no place in a row of a list |
 | Names and notes stop at the length a record keeps | Cutting when saving, as before | Nobody saw that something was missing |
 | "Yeni kategori" stands below the lists | On top | Two text fields under each other looked the same, and the search now offers the new word itself |
 | Arrows only in forms with more than one field to type in | In all | "Yeni kayıt" goes on with a chip, and the bar would cover chips on the small iPhone |
@@ -114,6 +115,8 @@ Planned before the code, one commit for each group.
 - [ ] Pictures looked at: every form, settings, restore, lock and states, normal and largest text, dark
 - [ ] **On an iPhone:** Face ID, the passcode after it, turning the lock on and off, and removing the passcode while it is on
 - [ ] **On an iPhone:** the app switcher shows only the cover, also over an open form and with the keyboard up
+- [ ] On CI, new after the reviews: `ReminderDelegateTests`, `PrivacyPolicyTests`, `FormTextTests`, `theArrowsGoFromFieldToField`, `aNewDebtStartsNextMonth`, `furtherDifferencesOfARecordAreCounted`, the undo tests in `ModelTests.swift`; `testTheArrowsLeadThroughAForm`, `testPullingDownAChangedFormAsks`, `testASearchedWordCanBecomeACategory`, `testThePrivacyPolicyIsInTheApp`
+- [ ] Pictures: the text on the filled "Kaydet" in dark mode; a form with a long name
 - [ ] **On an iPhone:** a reminder that comes while the app is open, a tap on one while it is closed and while it is locked, and Ayarlar after the notifications were turned off in iOS
 - [ ] **On an iPhone:** the locked-phone page right after a restart; saving a backup to Files and opening it again; shaking to undo
 

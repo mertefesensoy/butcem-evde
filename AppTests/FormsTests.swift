@@ -156,6 +156,12 @@ struct FormTextTests {
         }
     }
 
+    // covers: FR-TRX-001
+    @Test func returnIsNoPartOfANote() {
+        #expect("pazar\n".onOneLine == "pazar" && "pazar\nmanav".onOneLine == "pazar manav")
+        #expect("pazar ".onOneLine == "pazar " && "".onOneLine.isEmpty)
+    }
+
     /// A tapped widget or reminder closes a form, unless something is typed in it.
     // covers: FR-WID-001, FR-NTF-001
     @MainActor

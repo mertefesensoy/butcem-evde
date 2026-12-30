@@ -92,6 +92,9 @@ extension String {
     /// Without the spaces around it.
     var withoutEdges: String { trimmingCharacters(in: .whitespacesAndNewlines) }
 
+    /// With a space for every line break, and none at the end.
+    var onOneLine: String { split(whereSeparator: \.isNewline).joined(separator: " ") }
+
     /// The beginning, no longer than a record keeps (`TextLimit`, in UTF-16 units), and never half a character.
     func cut(to limit: Int) -> String {
         guard utf16.count > limit else { return self }
