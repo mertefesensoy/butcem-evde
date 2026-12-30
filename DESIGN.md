@@ -11,6 +11,8 @@ colors:
   gider: "#D96B00"
   yatirim: "#0062CC"
   kotu: "#C9241A"
+  ikincil: "#636369"
+  golUstu: "#FFFFFF"
 colors-dark:
   sig: "#7FD6D0"
   derin: "#0B4F5C"
@@ -21,6 +23,8 @@ colors-dark:
   gider: "#FF9F0A"
   yatirim: "#409CFF"
   kotu: "#FF6961"
+  ikincil: "#EBEBF5@0.6"
+  golUstu: "#071F26"
 ---
 
 # Design system: Şıp
@@ -42,6 +46,8 @@ Everything else is a quiet iPhone app: system navigation, lists, sheets and cont
 | The gauge's ring | `halka` | `#0B4F5C` | `#DDF4F1` |
 | Controls (*Göl*) | `gol` | `#0B6E75` | `#5CC8CF` |
 | Submerged details (*Su*) | `su` | `#1C8F92` | `#35B5B3` |
+| Secondary text (proposed) | `ikincil` | `#636369` | `#EBEBF5` at 60% |
+| Text on a filled *Göl* control (proposed) | `golUstu` | `#FFFFFF` | `#071F26` |
 | App icon | | `#7FD6D0` over `#0B4F5C` | `#35B5B3` on `#071F26` |
 
 Income, spending, investing and loss keep the demo's colour sets. Everything else is an iOS semantic colour.
@@ -49,6 +55,10 @@ Income, spending, investing and loss keep the demo's colour sets. Everything els
 - Derin on Sığ is 5.4:1 and white on Göl is 6.0:1.
 - Sığ on white is only 1.7:1, so it never carries text or meaning without a dark ring.
 - Spending orange is 3.5:1 on white: dots and bars only, never text.
+- Secondary text is `ikincil`, not iOS's own, which is 3.4:1 on white ([ADR-0020](docs/architecture/adr/0020-two-more-colour-tokens.md), proposed).
+- Text on a filled göl control is `golUstu`; white on dark göl is 2:1.
+- On a lake there are two inks: `derin` on the sky, white on the water.
+- Orange never lies on a grey track.
 - **Colour is never the only signal.**
 
 ## Water
@@ -65,6 +75,7 @@ The level is always a true number. There are two ways to show it.
 Taken from the p of the wordmark: a dark ring holding water. The level is the percentage of the inside height.
 
 - Used for each instalment plan's paid share (sample 4/9, 2/6, 11/24), the month's savings rate, extra goals, and widgets.
+- A bowl's number always stands beside it.
 - **Full always means done.** Never for spending against a limit, or for something bad growing.
 - On the Lock Screen: one colour, no amounts.
 
@@ -81,7 +92,7 @@ Only when money goes into savings or a goal:
 | to 900 ms | The column rises and sinks |
 | by 980 ms | The water rests at its new level |
 
-A second tap finishes it at once. Spending, losses and debt just move the level, with no drop and no sound. With Reduce Motion it is a crossfade. VoiceOver announces the new percentage. The sound is a synthesised drip under 0.2 s; it obeys the silent switch and has a setting.
+A second tap finishes it at once. Spending, losses and debt just move the level, with no drop and no sound. With Reduce Motion it is a crossfade. VoiceOver announces the new percentage. What counts as money going into savings or a goal is proposed in [ADR-0021](docs/architecture/adr/0021-what-plays-the-drop.md): "Para ekle", on the main goal or a further one. The sound is a synthesised drip under 0.2 s; it obeys the silent switch and has a setting.
 
 ## Icon and wordmark
 
