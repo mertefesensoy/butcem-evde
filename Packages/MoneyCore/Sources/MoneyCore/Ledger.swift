@@ -131,9 +131,14 @@ extension Ledger {
     public mutating func deleteAsset(_ id: String) -> Deletion? { assets.take(id).map { .asset($0, at: $1) } }
     @discardableResult
     public mutating func deleteDebt(_ id: String) -> Deletion? { debts.take(id).map { .debt($0, at: $1) } }
-    /// Only a further goal can be deleted. The main one is cleared by saving an empty `Goal`.
+    /// The main goal is always there; deleting it empties it. The assets in its account stay.
     @discardableResult
-    public mutating func deleteGoal(_ id: String) -> Deletion? { extraGoals.take(id).map { .goal($0, at: $1) } }
+    public mutating func deleteGoal(_ id: String) -> Deletion? {
+        guard id == Goal.mainID else { return extraGoals.take(id).map { .goal($0, at: $1) } }
+        let old = goal
+        goal = Goal(id: Goal.mainID)
+        return old == goal ? nil : .goal(old, at: 0)
+    }
 
     /// Puts a deleted record back in its place. If a record with its id has come back in the meantime,
     /// for example from a backup, that one is replaced instead of doubled.
@@ -142,6 +147,7 @@ extension Ledger {
         case .transaction(let record, let index): transactions.putBack(record, at: index)
         case .asset(let record, let index): assets.putBack(record, at: index)
         case .debt(let record, let index): debts.putBack(record, at: index)
+        case .goal(let record, _) where record.id == Goal.mainID: goal = record
         case .goal(let record, let index): extraGoals.putBack(record, at: index)
         }
     }

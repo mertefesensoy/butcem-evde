@@ -29,6 +29,7 @@ public final class LedgerStore {
     private var state = State.notLoaded
 
     public static let fileName = "ledger.json"
+    private static let damagedName = "ledger-damaged", beforeRepairName = "ledger-before-repair"
 
     public init(folder: URL, files: any FileAccess = DiskFiles()) {
         file = folder.appendingPathComponent(LedgerStore.fileName, isDirectory: false)
@@ -83,9 +84,32 @@ public final class LedgerStore {
     /// person who chose to; returns where the old file is. Does nothing but throw when the file isn't damaged.
     public func setDamagedFileAside(today: Day) throws(StorageProblem) -> URL {
         guard case .blocked(.damaged) = state else { throw .other("the file isn't damaged") }
-        let target = try unusedFile("ledger-damaged-\(today)") { target in try files.move(file, to: target) }
+        let target = try unusedFile("\(LedgerStore.damagedName)-\(today)") { target in try files.move(file, to: target) }
         state = .new
         return target
+    }
+
+    /// Deletes every record, and the copies this store made of damaged files. For a person who asked for
+    /// it; there is no way back.
+    public func eraseEverything() throws(StorageProblem) {
+        switch state {
+        case .notLoaded: throw .other("erase before load")
+        case .blocked(let problem): throw problem
+        case .new, .ready: break
+        }
+        // The copies go first. If one can't be deleted, the ledger is still what the screen shows.
+        let folder = file.deletingLastPathComponent()
+        do {
+            for name in try files.names(in: folder)
+            where name.hasPrefix(LedgerStore.damagedName) || name.hasPrefix(LedgerStore.beforeRepairName) {
+                try files.remove(folder.appendingPathComponent(name, isDirectory: false))
+            }
+        } catch {
+            // Without a folder there are no copies.
+            if case .missing = FileFailure(error) {} else { throw StorageProblem(error) }
+        }
+        if case .ready = state { state = .ready(original: nil) }
+        try save(Ledger())
     }
 
     // MARK: Guards
@@ -108,7 +132,7 @@ public final class LedgerStore {
 
     /// Keeps the file as it was before repairs are written over it.
     private func keep(_ original: Data) throws(StorageProblem) {
-        _ = try unusedFile("ledger-before-repair") { target in
+        _ = try unusedFile(LedgerStore.beforeRepairName) { target in
             guard try isMissing(target) else { throw CocoaError(.fileWriteFileExists) }
             try files.write(original, to: target, protection: .complete)
         }

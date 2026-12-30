@@ -15,6 +15,8 @@ public protocol FileAccess: Sendable {
     func write(_ data: Data, to file: URL, protection: FileProtection) throws
     /// Fails when there is already a file at `target`.
     func move(_ file: URL, to target: URL) throws
+    func names(in folder: URL) throws -> [String]
+    func remove(_ file: URL) throws
 }
 
 public struct DiskFiles: FileAccess {
@@ -28,6 +30,10 @@ public struct DiskFiles: FileAccess {
     }
 
     public func move(_ file: URL, to target: URL) throws { try FileManager.default.moveItem(at: file, to: target) }
+
+    public func names(in folder: URL) throws -> [String] { try FileManager.default.contentsOfDirectory(atPath: folder.path) }
+
+    public func remove(_ file: URL) throws { try FileManager.default.removeItem(at: file) }
 
     static func options(_ protection: FileProtection) -> Data.WritingOptions {
         // Protection classes exist only on Apple's systems.

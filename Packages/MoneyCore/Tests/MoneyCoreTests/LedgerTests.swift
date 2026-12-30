@@ -171,8 +171,21 @@ struct LedgerTests {
         #expect(ledger.extraGoals.isEmpty)
         for deletion in deletions { ledger.undo(deletion) }
         #expect(ledger == sample)
-        let nothing = [ledger.deleteAsset("nobody"), ledger.deleteGoal(Goal.mainID)].compactMap { $0 }
-        #expect(nothing.isEmpty)
+        let nothing = ledger.deleteAsset("nobody")
+        #expect(nothing == nil)
+        #expect(ledger == sample)
+    }
+
+    // The main goal can't disappear, so deleting it empties it.
+    // covers: FR-STO-004
+    @Test func theMainGoalComesBackToo() throws {
+        var ledger = sample
+        let deleted = ledger.deleteGoal(Goal.mainID)
+        #expect(!ledger.goalProgress.isSet && ledger.goal.id == Goal.mainID)
+        #expect(ledger.assets == sample.assets && ledger.extraGoals == sample.extraGoals)
+        let again = ledger.deleteGoal(Goal.mainID)
+        #expect(again == nil, "there was nothing left to delete")
+        ledger.undo(try #require(deleted))
         #expect(ledger == sample)
     }
 
