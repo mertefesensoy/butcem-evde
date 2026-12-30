@@ -17,7 +17,7 @@ struct AddMoneySheet: View {
     @State private var amount = NumberField(input: NumberInput(locale: .current))
     /// What was wrong when "Ekle" was tapped. Gone when the text changes.
     @State private var problem: NumberInput.Problem?
-    @State private var writeProblem: StorageProblem?
+    @State private var failure: AppModel.SaveProblem?
     /// Saved, and closing: a second tap on "Ekle" must not add the money again.
     @State private var isDone = false
     @FocusState private var isTyping: Bool
@@ -41,15 +41,7 @@ struct AddMoneySheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Vazgeç") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Ekle", action: add) }
             }
-            .alert("Kaydedilmedi", isPresented: isWriteProblemShown, presenting: writeProblem) { _ in
-                Button("Tamam") {}
-            } message: { problem in
-                if problem == .full {
-                    Text("Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.")
-                } else {
-                    Text("Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.")
-                }
-            }
+            .saveProblemAlert($failure)
         }
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(height)])
         // A sheet that isn't full height is glass on iOS 26, and the lake under it made the grey text unreadable.
@@ -109,10 +101,6 @@ struct AddMoneySheet: View {
         }
     }
 
-    private var isWriteProblemShown: Binding<Bool> {
-        Binding { writeProblem != nil } set: { if !$0 { writeProblem = nil } }
-    }
-
     private func add() {
         if isDone { return }
         do {
@@ -122,8 +110,7 @@ struct AddMoneySheet: View {
                 dismiss()
             } else {
                 // The alert over the tabs can't open while this sheet is up, so it is shown here.
-                writeProblem = model.saveProblem?.problem ?? .other("")
-                model.saveProblem = nil
+                failure = model.takeSaveProblem()
             }
         } catch {
             problem = error
