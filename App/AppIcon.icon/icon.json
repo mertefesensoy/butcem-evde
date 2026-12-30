@@ -1,0 +1,86 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.04314,0.30980,0.36078,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.01569,0.07451,0.09412,1.00000"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name-specializations": [
+            {
+              "value": "wallet-light.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "wallet-dark.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "wallet-tinted.png"
+            }
+          ],
+          "name": "wallet"
+        },
+        {
+          "glass": false,
+          "image-name-specializations": [
+            {
+              "value": "scene-light.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "scene-dark.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "scene-tinted.png"
+            }
+          ],
+          "name": "scene"
+        },
+        {
+          "glass": false,
+          "image-name-specializations": [
+            {
+              "value": "frame-light.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "frame-dark.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "frame-tinted.png"
+            }
+          ],
+          "name": "frame"
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}
