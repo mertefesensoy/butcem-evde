@@ -31,10 +31,10 @@ enum FormRoute: Hashable, Identifiable {
             self = .editRecord(id: record.id)
         case .newAsset: self = .newAsset(.stock)
         case .editAsset:
-            guard let asset = ledger.assets.first(where: { $0.currency == .usd }) ?? ledger.assets.first else { return nil }
+            guard let asset = ledger.assets.first(where: { $0.currency == .dollar }) ?? ledger.assets.first else { return nil }
             self = .editAsset(id: asset.id)
         case .purchase:
-            guard let asset = ledger.assets.first(where: { $0.currency == .usd }) ?? ledger.assets.first else { return nil }
+            guard let asset = ledger.assets.first(where: { $0.currency == .dollar }) ?? ledger.assets.first else { return nil }
             self = .purchase(assetID: asset.id)
         case .prices: self = .prices
         case .assetGoal: self = .assetGoal
