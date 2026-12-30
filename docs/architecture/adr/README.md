@@ -31,6 +31,7 @@ Numbers are handed out in tens, so parallel work never collides: 0001 ground, 00
 | [0022](0022-text-on-the-lake.md) | Text on a lake stays where it is and changes colour at the waterline | proposed |
 | [0023](0023-delete-without-asking.md) | Deleting a record doesn't ask, it can be undone | proposed |
 | [0030](0030-the-drip.md) | The drip starts softer than the sketch, and is on by default | proposed |
+| [0110](0110-a-notebook-not-a-financial-service.md) | The store page calls Şıp a notebook, not a financial service | proposed |
 
 ## Backlinks
 <!-- backlinks:start -->

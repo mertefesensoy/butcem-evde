@@ -1,0 +1,18 @@
+Drop by drop, a lake. Şıp is a notebook where you write down your own income, spending, investments and instalments. It adds up what you wrote and answers three questions: What is left once my instalments are paid? What did this month leave me? How far is my goal?
+
+GOAL
+Pick one big goal. The screen is a lake: the bottom is zero, the line near the top is the price, and the water is what you have saved. Say how much you put aside each month and it works out the month you get there.
+
+SUMMARY AND MONTHS
+Your net worth, this month's income and spending, and comparisons by month and by year. Investing doesn't count as spending. Sales, transfers and money carried over stay out of the totals.
+
+DEBTS
+Card instalments and loans, what you will pay each month and how many instalments are left. You never enter an instalment a second time as spending.
+
+INVESTING
+Write down shares, funds, gold and dollar assets with what you paid. You type today's prices too; Şıp fetches no prices from the internet.
+
+IT STAYS WITH YOU
+No account. The app doesn't connect to the internet, shows no ads and doesn't track you. Your records stay on your phone. Lock it with Face ID if you like, and make a backup whenever you want.
+
+Şıp isn't a bank or an investing app. It connects to no account, moves no money and never tells you what to buy or sell.
