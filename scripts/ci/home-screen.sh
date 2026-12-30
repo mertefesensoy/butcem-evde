@@ -51,7 +51,10 @@ PY
   xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 }
 
-xcrun simctl install "$SIM" "$APP"
+# iOS puts a blue dot beside the name of a new app until it has been opened, and the dot takes room from the
+# name. Installing again would bring it back.
+xcrun simctl get_app_container "$SIM" "$BID" >/dev/null 2>&1 || xcrun simctl install "$SIM" "$APP"
+xcrun simctl launch "$SIM" "$BID" >/dev/null; sleep 5
 xcrun simctl terminate "$SIM" "$BID" 2>/dev/null || true
 xcrun simctl ui "$SIM" appearance light
 for _ in $(seq 30); do [ -f "$STATE" ] && break; sleep 1; done
