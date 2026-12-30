@@ -23,8 +23,13 @@ final class AppModel {
     }
     /// The last change that couldn't be saved, for an alert. Set it to nil when the alert closes.
     var saveProblem: SaveProblem?
-    /// What the undo bar offers to put back. Gone after the next change.
-    private(set) var lastDeletion: Ledger.Deletion?
+    /// What was deleted since the app opened, the last one at the end (FR-STO-004). They are put back in the
+    /// opposite order, because each remembers its place among the records that were there then.
+    private(set) var deletions: [Ledger.Deletion] = []
+    /// What the undo bar offers to put back. Nil when its time is over; `undoDeletion()` still works then.
+    var offeredDeletion: Ledger.Deletion? { offered > 0 ? deletions.last : nil }
+    /// Another number whenever there is something else to undo, and after an undo that couldn't be saved.
+    private(set) var undoRound = 0
     /// Lock, sound and reminders. They belong to this phone and are in no backup.
     let device: DeviceSettings
     /// The language of the texts, for `NumberFormat`, months and durations.
@@ -33,14 +38,24 @@ final class AppModel {
     struct SaveProblem: Identifiable, Hashable {
         let id = UUID()
         let problem: StorageProblem
+        let attempt: Attempt
         /// It was a deletion: the record is still there.
-        let wasDeletion: Bool
+        var wasDeletion: Bool { attempt == .deletion }
+
+        /// What was being done. The words of the alert depend on it.
+        enum Attempt: Hashable {
+            case change, deletion, undo, restore
+            /// "Boş başla", beside a damaged file.
+            case startOver
+        }
     }
 
     private var own = Ledger()
     private var sample: Ledger?
     private var ownProblem: StorageProblem?
     private var ownRepairs = 0
+    /// How many of `deletions`, from the last one on, the bar still offers.
+    private var offered = 0
     @ObservationIgnored private let store: LedgerStore
     @ObservationIgnored private let clock: () -> Day
     @ObservationIgnored private let publish: @MainActor (WidgetSnapshot) -> Bool
@@ -69,7 +84,17 @@ final class AppModel {
     /// Saves the ledger with this change, then shows it. Returns whether it was saved; if not, nothing has
     /// changed and `saveProblem` says why.
     @discardableResult
-    func change(_ edit: (inout Ledger) -> Void) -> Bool { save(edit, isDeletion: false) }
+    func change(_ edit: (inout Ledger) -> Void) -> Bool {
+        guard save(edit, as: .change) else { return false }
+        stopOfferingUndo()
+        // The main goal has one place: once a new one is there, the old one would overwrite it.
+        let open = deletions.filter { !$0.isBack(in: ledger) }
+        if open.count < deletions.count {
+            deletions = open
+            undoRound += 1
+        }
+        return true
+    }
 
     @discardableResult
     func deleteTransaction(_ id: String) -> Bool { delete { $0.deleteTransaction(id) } }
@@ -81,16 +106,30 @@ final class AppModel {
     @discardableResult
     func deleteGoal(_ id: String) -> Bool { delete { $0.deleteGoal(id) } }
 
-    /// Puts the last deleted record back in its place (FR-STO-004).
+    /// Puts the last deleted record back in its place (FR-STO-004). The bar then offers the one before, if its
+    /// time isn't over: two wrong swipes take two taps.
     @discardableResult
     func undoDeletion() -> Bool {
-        guard let deletion = lastDeletion else { return false }
-        guard change({ $0.undo(deletion) }) else { return false }
-        lastDeletion = nil
-        return true
+        guard let deletion = deletions.last else { return false }
+        let isSaved = save({ $0.undo(deletion) }, as: .undo)
+        if isSaved {
+            deletions.removeLast()
+            offered = max(0, offered - 1)
+        } else {
+            // Shaking the phone used up what the undo manager knew, so there has to be a button to try again.
+            offered = max(1, offered)
+        }
+        undoRound += 1
+        return isSaved
     }
-    /// The undo bar has been there long enough.
-    func forgetDeletion() { lastDeletion = nil }
+    /// The undo bar has been there long enough. Shaking the phone still brings the records back.
+    func stopOfferingUndo() { offered = 0 }
+    /// Other records are shown now. The deleted ones have no place among them.
+    private func forgetDeletions() {
+        deletions = []
+        offered = 0
+        undoRound += 1
+    }
 
     /// Deletes every record of the person. The only deletion without undo.
     @discardableResult
@@ -99,33 +138,35 @@ final class AppModel {
         do {
             try store.eraseEverything()
         } catch {
-            saveProblem = SaveProblem(problem: error, wasDeletion: true)
+            saveProblem = SaveProblem(problem: error, attempt: .deletion)
             return false
         }
         show(Ledger())
+        forgetDeletions()
         return true
     }
 
     private func delete(_ remove: (inout Ledger) -> Ledger.Deletion?) -> Bool {
-        var deletion: Ledger.Deletion?
-        guard save({ deletion = remove(&$0) }, isDeletion: true) else { return false }
-        if deletion != nil { lastDeletion = deletion }
-        return deletion != nil
+        var removed: Ledger.Deletion?
+        guard save({ removed = remove(&$0) }, as: .deletion), let deletion = removed else { return false }
+        deletions.append(deletion)
+        offered += 1
+        undoRound += 1
+        return true
     }
 
-    private func save(_ edit: (inout Ledger) -> Void, isDeletion: Bool) -> Bool {
+    private func save(_ edit: (inout Ledger) -> Void, as attempt: SaveProblem.Attempt) -> Bool {
         var changed = ledger
         edit(&changed)
         if changed == ledger { return true }
         if sample != nil {
             sample = changed
-            lastDeletion = nil
             return true
         }
         do {
             try store.save(changed)
         } catch {
-            saveProblem = SaveProblem(problem: error, wasDeletion: isDeletion)
+            saveProblem = SaveProblem(problem: error, attempt: attempt)
             return false
         }
         show(changed)
@@ -134,7 +175,6 @@ final class AppModel {
 
     private func show(_ saved: Ledger) {
         own = saved
-        lastDeletion = nil
         updateWidgets()
     }
 
@@ -145,11 +185,11 @@ final class AppModel {
     /// Everything can be tried in it; nothing is written, neither to the file nor to the widgets.
     func openSample() {
         sample = Ledger.sample(today: today, language: language)
-        lastDeletion = nil
+        forgetDeletions()
     }
     func closeSample() {
         sample = nil
-        lastDeletion = nil
+        forgetDeletions()
     }
 
     // MARK: Loading and the clock
@@ -180,15 +220,18 @@ final class AppModel {
 
     /// Starts with an empty ledger. The damaged file is kept beside it, never deleted.
     @discardableResult
-    func startOverKeepingDamagedFile() -> Bool {
+    func startOverKeepingDamagedFile() -> Bool { setDamagedFileAside(for: .startOver) }
+
+    private func setDamagedFileAside(for attempt: SaveProblem.Attempt) -> Bool {
         do {
             _ = try store.setDamagedFileAside(today: today)
         } catch {
-            saveProblem = SaveProblem(problem: error, wasDeletion: false)
+            saveProblem = SaveProblem(problem: error, attempt: attempt)
             return false
         }
         ownProblem = nil
         show(Ledger())
+        forgetDeletions()
         return true
     }
 
@@ -230,8 +273,10 @@ final class AppModel {
     @discardableResult
     func restore(_ plan: RestorePlan) -> Bool {
         guard sample == nil else { return false }
-        if ownProblem == .damaged, !startOverKeepingDamagedFile() { return false }
-        return change { $0 = plan.applied(to: $0) }
+        if ownProblem == .damaged, !setDamagedFileAside(for: .restore) { return false }
+        guard save({ $0 = plan.applied(to: $0) }, as: .restore) else { return false }
+        forgetDeletions()
+        return true
     }
 
     // MARK: Widgets
@@ -254,5 +299,19 @@ final class AppModel {
         }
         WidgetCenter.shared.reloadAllTimelines()
         return true
+    }
+}
+
+private extension Ledger.Deletion {
+    /// A record with its id is there, so putting this one back would overwrite it. The main goal is always there;
+    /// for that one it means that it was set again.
+    func isBack(in ledger: Ledger) -> Bool {
+        switch self {
+        case .transaction(let record, at: _): ledger.transactions.contains { $0.id == record.id }
+        case .asset(let asset, at: _): ledger.assets.contains { $0.id == asset.id }
+        case .debt(let debt, at: _): ledger.debts.contains { $0.id == debt.id }
+        case .goal(let goal, at: _) where goal.id == Goal.mainID: ledger.goal != Goal(id: Goal.mainID)
+        case .goal(let goal, at: _): ledger.extraGoals.contains { $0.id == goal.id }
+        }
     }
 }

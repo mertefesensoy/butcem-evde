@@ -1,8 +1,8 @@
-# Şıp
+# Bütçem Evde
 
-A budget, savings and instalment tracker for iPhone, in Turkish and English. *Damlaya damlaya göl olur.*
+A budget, savings and instalment tracker for iPhone, in Turkish. *Damlaya damlaya göl olur.*
 
-Şıp records what you type: income, spending, investments, instalments and the thing you're saving for. It connects to no bank, sends nothing anywhere and gives no advice.
+Bütçem Evde records what you type: income, spending, investments, instalments and the thing you're saving for. It connects to no bank, sends nothing anywhere and gives no advice.
 
 **Status:** in development, not released.
 
@@ -10,7 +10,7 @@ A budget, savings and instalment tracker for iPhone, in Turkish and English. *Da
 |---|---|
 | `App/`, `Shared/`, `Widgets/` | The app and its widgets (SwiftUI, iOS 17 and later) |
 | `Packages/MoneyCore/` | The rules, without any interface |
-| `Strings/` | Every text, in both languages |
+| `Strings/` | Every text the app shows |
 | `brand/` | The mark, wordmark and icon, and the script that draws them |
 | `docs/` | Requirements, decisions and records: start at the [map](docs/README.md) |
 | `demo/` | The original app this one grew from, unchanged |

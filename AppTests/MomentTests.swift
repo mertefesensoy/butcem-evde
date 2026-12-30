@@ -9,7 +9,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func itStartsWithTheBeadAtTheTopAndTheOldLevel() {
-        #expect(moment.frame(at: 0) == .init(level: 0.4, bead: .falling(1), column: 0, hasLanded: false))
+        #expect(moment.frame(at: 0) == .init(rest: 0.5, level: 0.4, bead: .falling(1), column: 0, hasLanded: false))
         // A clock can ask a little too early.
         #expect(moment.frame(at: -0.01) == moment.frame(at: 0))
     }
@@ -24,7 +24,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func itLandsAt380Milliseconds() {
-        #expect(moment.frame(at: 0.38) == .init(level: 0.4, bead: .thrown(0), column: 0, hasLanded: true))
+        #expect(moment.frame(at: 0.38) == .init(rest: 0.5, level: 0.4, bead: .thrown(0), column: 0, hasLanded: true))
     }
 
     // covers: FR-LAK-004
@@ -44,7 +44,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func theWaterRestsAt980Milliseconds() {
-        let rest = Moment.Frame(level: 0.5, bead: nil, column: 0, hasLanded: true)
+        let rest = Moment.Frame(rest: 0.5, level: 0.5, bead: nil, column: 0, hasLanded: true)
         #expect(moment.frame(at: 0.98) == rest)
         #expect(moment.frame(at: 60) == rest)
     }
@@ -92,5 +92,37 @@ struct MomentTests {
         #expect(surface(1.042) == 60)
         #expect(surface(-0.2) == 560)
         #expect(surface(.nan) == 560)
+    }
+}
+
+/// How large the mark is when there is little air above the water.
+struct MarkSizeTests {
+    private let steps = Brand.beadRise + Brand.beadRadius
+
+    // covers: FR-LAK-004
+    @Test func withEnoughAirItHasItsUsualSize() {
+        #expect(Brand.unit(2.4, air: 2.4 * steps) == 2.4)
+        #expect(Brand.unit(2.4, air: 600) == 2.4)
+    }
+
+    // covers: FR-LAK-004
+    @Test func withLittleAirTheBeadStillFitsUnderTheEdge() {
+        for air: CGFloat in [130, 60, 5, 0.5] {
+            let highest = Brand.unit(2.4, air: air) * steps
+            #expect(abs(highest - air) < 0.001, "\(air)")
+        }
+        #expect(Brand.unit(2.4, air: 0) == 0)
+        #expect(Brand.unit(2.4, air: -3) == 0)
+    }
+
+    // covers: FR-LAK-004
+    @Test func theSizeStaysWhileTheWaterRises() {
+        let moment = Moment(from: 0.8, to: 0.95)
+        let sizes = [0, 0.2, 0.38, 0.5, 0.56, 0.7, 0.9, 1].map {
+            WaterSurface.unit(rest: moment.frame(at: $0).rest, line: 36, height: 620)
+        }
+        // 36 points above the line and 5% of the 584 below it.
+        #expect(abs(sizes[0] * steps - 65.2) < 0.01)
+        #expect(Set(sizes).count == 1)
     }
 }

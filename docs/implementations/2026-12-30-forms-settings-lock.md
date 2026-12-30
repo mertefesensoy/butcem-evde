@@ -18,6 +18,8 @@ related: [SCREEN-FORMS, SCREEN-SETTINGS, SCREEN-STATES, SRS]
 
 The demo's forms read a number without showing what they understood, report every mistake in an alert, ask before each deletion and can't undo it. Its settings restore a backup without a preview. It has no lock, no cover in the app switcher and one alert for every storage problem.
 
+In the morning three reviewers who built none of it read the code and looked at the pictures: against Apple's guidelines, against general design rules, and with extreme data. What they found here is in [section 3](#after-the-reviews).
+
 Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs/SRS.md#fr-trx-001), 005 and 006, [FR-AST-002](../srs/SRS.md#fr-ast-002) to 004, [FR-STO-003](../srs/SRS.md#fr-sto-003) and 004, [FR-BAK-001](../srs/SRS.md#fr-bak-001) to 004, [FR-SEC-001](../srs/SRS.md#fr-sec-001) and 002, [FR-LAK-005](../srs/SRS.md#fr-lak-005).
 
 ## 2. What Changed
@@ -35,6 +37,7 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | `App/Restore/RestoreSummary.swift`, `RestoreSheet.swift` | What a restore would do, as lines and as a sheet, and picking the file |
 | `App/Lock/AppLock.swift`, `LockGate.swift`, `DeviceOwner.swift` | The rules of the lock, its window, and the question to iOS |
 | `App/States/LoadProblemScreen.swift`, `SaveProblemAlert.swift`, `Undo.swift` | A file that can't be read, a change that can't be saved, the undo bar |
+| `App/Model/AppModel.swift` | `SaveProblem` says what was tried: a change, a deletion, an undo, a restore, or starting over. `deletions`: everything that can still be undone |
 | `App/RootView.swift` | `.showsUndoBar()` on each tab's screen |
 | `App/Placeholders.swift` | Gone: nothing is a stand-in any more |
 | `Strings/forms.json`, `settings.json`, `states.json` | The texts |
@@ -52,7 +55,17 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 
 **The lock is a state machine** that knows nothing of windows or Face ID (`AppLock`). `LockGate` tells it what the scene does and draws the result in a `UIWindow` above alerts, because a view in the app's own window lies under its sheets. The app locks in the background only. A yes that belongs to a question from before the background opens nothing. Until the first unlock the app's content isn't built at all; later it stays, so an open form keeps its text.
 
-**Undo lives in two places.** `showsUndoAndSaveProblems()` around the tabs owns the ten seconds, the announcement and the `UndoManager`; `showsUndoBar()` draws the bar inside each tab, where the safe area ends above the tab bar.
+**Undo lives in three places.** `AppModel` keeps every deletion since the app opened. `showsUndoAndSaveProblems()` around the tabs owns the ten seconds of the bar, the announcement and the `UndoManager`; `showsUndoBar()` draws the bar inside each tab, where the safe area ends above the tab bar.
+
+<a id="after-the-reviews"></a>
+### After the reviews
+
+Planned before the code, one commit for each group.
+
+1. **Undo.** `AppModel.deletions` is a list; `offeredDeletion` is what the bar shows, and only that has a time. `undoDeletion()` takes the last one, because a deletion remembers its place among the records that were there then. An ordinary change hides the bar and keeps the list, except for a main goal that was typed again: putting the old one back would overwrite it. `registerUndo(with:)` tells the undo manager of the last deletion only and is called again after each round; several registered together would be one group, and one shake would bring back all of them.
+2. **Privacy.** A page "Gizlilik politikası" in Ayarlar with the text of `store/legal/privacy-policy.tr.md`, without the sentences that still have a gap for the owner. "Destek" appears in "Hakkında" as soon as one constant holds an address.
+3. **Reminders, sheets and the keypad.** The permission is read again whenever the app comes to the front. A tapped reminder opens Borç. Pulling down a changed form asks the question of "Vazgeç". Arrows and "Bitti" stand above the number pad. "Kaydet" and "Yükle" are filled on iOS 26.
+4. **Smaller things** in the forms, the restore preview, Ayarlar and the lock.
 
 ## 4. Mathematical / Statistical Details
 
@@ -69,6 +82,11 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | Dollar cash keeps its purchase rate while the amount is the same or less | Dropping it | The form doesn't show it for cash, so it must not change silently |
 | "Yükle" is off when only settings differ and they are left out | A button that does nothing | It says at once that nothing would happen |
 | A file that can't be read for another reason gets a calm page of its own, without "Boş başla" | The damaged-file page | The file may be fine, so nothing should invite to replace it |
+| The reading of a number stands inside the field's 44 pt | A line that comes and goes; a line of its own | Nothing jumps while typing, and an empty row has no hole. Found in the first pictures |
+| Undo reaches back to the start of the app, [ADR-0023](../architecture/adr/0023-delete-without-asking.md) | One step, gone with the bar | Two wrong swipes, or one noticed late, lost a record for good |
+| After "Geri al" the bar offers the deletion before, while its time runs | The bar goes, the rest by shaking | Few people know that a phone can be shaken |
+| What was tried decides the alert's words: a change, a deletion, an undo, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
+| Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |
 
 ## 6. Verification
 

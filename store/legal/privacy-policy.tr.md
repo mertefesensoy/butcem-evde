@@ -1,9 +1,9 @@
-# Şıp gizlilik politikası
+# Bütçem Evde gizlilik politikası
 
 **Taslak.** Yayımlamadan önce köşeli parantezli yerler doldurulmalı.
 Yürürlük tarihi: [TARİH] · Yayımlayan: [AD]
 
-**Kısaca:** Şıp senden hiçbir bilgi toplamaz. Yazdıkların telefonunda kalır.
+**Kısaca:** Bütçem Evde senden hiçbir bilgi toplamaz. Yazdıkların telefonunda kalır.
 
 ## Hangi bilgileri yazarsın
 
@@ -12,7 +12,7 @@ Gelir, gider, yatırım, borç ve hedef kayıtları, bunların notları ve ayarl
 ## Nerede durur
 
 - Kayıtların, telefonunun içinde, uygulamanın kendi klasöründe durur. Telefonunda parola varsa, telefon kilitliyken bu dosya okunamaz.
-- Araç takımları (widget) için küçük, ayrı bir dosya vardır. İçinde hedefin, net varlığın ve gelecek 62 günün taksitleri bulunur. Şıp'ın kilidini açarsan bu dosyada tutar ve ad olmaz.
+- Araç takımları (widget) için küçük, ayrı bir dosya vardır. İçinde hedefin, net varlığın ve gelecek 62 günün taksitleri bulunur. Uygulama kilidi ayarı açıkken bu dosyada tutar ve ad olmaz.
 - iPhone'un kendi yedeği (iCloud ya da bilgisayar) açıksa, bu dosyalar başka uygulamalarınki gibi o yedeğe girebilir. O yedeği Apple ve sen yönetirsiniz.
 
 ## Kiminle paylaşılır
@@ -22,11 +22,11 @@ Kimseyle. Uygulama internete bağlanmaz. Hesap, reklam, analiz ya da izleme yokt
 Yalnızca sen istersen bir şey dışarı çıkar:
 
 - **Yedek al** dediğinde bir dosya oluşur ve seçtiğin yere gider. Bu dosya şifreli değildir.
-- **Siri ya da Kestirmeler** ile kayıt eklersen, söylediğini Apple kendi gizlilik kurallarıyla işler.
+- **Siri ya da Kestirmeler** ile kayıt eklersen, söylediğini Apple kendi gizlilik kurallarıyla işler. Siri kategorileri tanısın diye uygulama kategori adlarını iPhone'una bildirir; tutarları bildirmez.
 
 ## İzinler
 
-- **Face ID:** yalnızca uygulama kilidini açarsan. Yüzünü iOS tanır; Şıp yalnızca "açıldı" ya da "açılmadı" cevabını alır.
+- **Face ID:** yalnızca uygulama kilidini kullanırsan. Yüzünü iOS tanır; uygulama yalnızca "açıldı" ya da "açılmadı" cevabını alır.
 - **Bildirimler:** yalnızca taksit hatırlatmalarını açarsan. Bildirimler telefonunda hazırlanır, içlerinde tutar ya da ad yazmaz.
 
 ## Silme

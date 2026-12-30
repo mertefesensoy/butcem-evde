@@ -22,7 +22,7 @@ related: [SRS, ARCHITECTURE, PARALLEL-WORK]
 | [Settings, restore, lock](screens/settings-restore-lock.md) | Settings, backup, the restore preview, Face ID, the cover |
 | [States](screens/states.md) | Empty, sample, damaged file, locked phone, full disk, undo |
 | [Widgets](screens/widgets.md) | Home Screen and Lock Screen |
-| [Texts](texts.md) | The words that appear on more than one screen, in both languages |
+| [Texts](texts.md) | The words that appear on more than one screen |
 
 Sample numbers are the sample ledger on 2026-12-29 (`-sample 1 -today 2026-12-29`).
 
@@ -40,7 +40,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 ## 2. Numbers
 
-- `MoneyCore`'s `NumberFormat` writes every figure. Lira is `214.400 TL` in Turkish and `214,400 TL` in English; a percentage is `%43,9` and `43.9%`. Never put a literal `%` in a text: pass the finished percentage as `%@`.
+- `MoneyCore`'s `NumberFormat` writes every figure. Lira is `214.400 TL`, a percentage is `%43,9`. Never put a literal `%` in a text: pass the finished percentage as `%@`.
 - **Rows and headings show whole lira,** `lira(_:)`, with `signedLira(_:)` for a result or a gain. **A single record, a price and an instalment show kuruş,** `price(_:in:)`: `2.400,00 TL`, `7,50 USD`. A lake's or a bowl's percentage is `progress(_:)`, which never says 100 before it is done.
 - Every amount says `TL` or `USD`, except on a chart's axis, `compact(_:)`: `80b`, `80K`.
 - **Dates and durations are the core's too,** in the app's language and never the phone's region: `Day.shortText` "15 Aralık" / "15 December", `Day.longText` "29 Aralık 2026" / "29 December 2026", `Month.name` "Aralık 2026", `Month.shortName` "Ara" / "Dec", `Month.whenText` "2030 Temmuz'da" / "in July 2030", `MonthSpan.text` "3 yıl 7 ay" / "3 years 7 months".
@@ -60,7 +60,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 ## 4. The largest text (AX1 to AX5)
 
-- A row becomes a column: name, then amount, both leading. `AmountRow` does it. Do the same with any other `HStack` of text through `dynamicTypeSize.isAccessibilitySize`.
+- A row becomes a column: name, then amount, both leading. `AmountRow` and `GaugeRow` do it, and two steps earlier, from xxLarge on (`dynamicTypeSize.stacksRows`): a long amount leaves so little beside it that names would break inside a word. Do the same with any other `HStack` of text.
 - A bowl goes above its texts, not beside them.
 - A segmented control becomes a `Picker` in menu style: segments don't grow.
 - Two amounts side by side become two rows. A table becomes one row per line, with the column's name before each number.
@@ -69,7 +69,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 ## 5. VoiceOver
 
-- A row is one element, read as a sentence: "Kalan borç, 70.100 lira". `String.spoken` turns "TL" into "lira", which is the word in both languages. A note with an amount in it needs `spokenNote`, the same text with spoken amounts. A percentage, a minus and USD are spoken as they are written; how that sounds needs an iPhone. The readings in the briefs leave out what iOS adds by itself, such as "button" or "collapsed".
+- A row is one element, read as a sentence: "Kalan borç, 70.100 lira". `String.spoken` turns "TL" into "lira", the word people say. A note with an amount in it needs `spokenNote`, the same text with spoken amounts. A percentage, a minus and USD are spoken as they are written; how that sounds needs an iPhone. The readings in the briefs leave out what iOS adds by itself, such as "button" or "collapsed".
 - Dots, bars, bowls and charts next to a written number are hidden. A chart has a summary label and keeps the system's audio graph.
 - Headings are headings: section headers already are.
 - A change the person made and can't hear is announced: `AccessibilityNotification.Announcement`.
@@ -80,7 +80,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - State the number and stop. No "harika", "dikkat", "maalesef", exclamation marks, or advice.
 - A year goes into a text as a `String`; as an `Int` it would be written "2.030".
 - Turkish endings change with the word before them. Don't build "Ocak" + "'ta" in a view; `Month.whenText` does it.
-- Copy texts from the tables. The same Turkish key with a different English fails CI, so shared words are in [texts.md](texts.md). `node scripts/design/texts.mjs hedef texts` prints the tables of those pages as JSON for your `Strings/` file.
+- Copy texts from the tables. The app is in Turkish only ([ADR-0122](../architecture/adr/0122-turkish-only.md)). Shared words are in [texts.md](texts.md). `node scripts/design/texts.mjs hedef texts` prints the tables of those pages as JSON for your `Strings/` file.
 
 ## Backlinks
 <!-- backlinks:start -->
@@ -96,4 +96,5 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - [Yatırım, the investments](screens/yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../implementations/2026-12-30-list-screens.md)
+- [Fixes after the design review and the attack with extreme data](../implementations/2026-12-30-review-fixes.md)
 <!-- backlinks:end -->

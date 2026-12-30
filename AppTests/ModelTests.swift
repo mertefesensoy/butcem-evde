@@ -55,6 +55,12 @@ struct ModelTests {
         LedgerTransaction(id: id, day: phone.today, category: TransactionCategory(.groceries), amount: amount)
     }
 
+    private func openWithRecords() -> (model: AppModel, before: Ledger) {
+        let model = phone.open()
+        model.change { $0 = Ledger.sample(today: phone.today) }
+        return (model, model.ledger)
+    }
+
     // covers: FR-STO-001
     @Test func aChangeIsOnTheDiskAndOnTheScreen() {
         let model = phone.open()
@@ -76,7 +82,7 @@ struct ModelTests {
         #expect(model.saveProblem?.problem == .full && model.saveProblem?.wasDeletion == false)
         model.saveProblem = nil
         #expect(!model.deleteTransaction("a"))
-        #expect(model.ledger == before && model.lastDeletion == nil)
+        #expect(model.ledger == before && model.deletions.isEmpty)
         #expect(model.saveProblem?.wasDeletion == true)
         phone.files.writeError = nil
         #expect(model.deleteTransaction("a"))
@@ -143,25 +149,105 @@ struct ModelTests {
     }
 
     // covers: FR-STO-004
-    @Test func undoLastsUntilTheNextChange() {
-        let model = phone.open()
-        model.change { $0 = Ledger.sample(today: phone.today) }
-        let before = model.ledger
+    @Test func whatWasDeletedComesBackOneAfterTheOther() {
+        let (model, before) = openWithRecords()
         #expect(model.deleteAsset(before.assets[2].id))
-        #expect(model.lastDeletion == .asset(before.assets[2], at: 2))
-        #expect(phone.savedLedger?.assets.count == 6)
-        #expect(model.undoDeletion())
-        #expect(model.ledger == before && phone.savedLedger == before && model.lastDeletion == nil)
-        #expect(!model.undoDeletion())
+        #expect(model.deleteAsset(before.assets[0].id))
+        #expect(model.deleteGoal(Goal.mainID))
+        #expect(model.deletions == [.asset(before.assets[2], at: 2), .asset(before.assets[0], at: 0), .goal(before.goal, at: 0)])
+        #expect(phone.savedLedger?.assets.count == 5 && !model.ledger.goalProgress.isSet)
+        // The bar offers each of them, the last one first.
+        #expect(model.offeredDeletion == .goal(before.goal, at: 0) && model.undoDeletion())
+        #expect(model.offeredDeletion == .asset(before.assets[0], at: 0) && model.undoDeletion())
+        #expect(model.offeredDeletion == .asset(before.assets[2], at: 2) && model.undoDeletion())
+        #expect(model.ledger == before && phone.savedLedger == before && model.offeredDeletion == nil)
+        #expect(!model.undoDeletion() && !model.deleteTransaction("nobody") && model.deletions.isEmpty)
+    }
 
-        model.deleteGoal(Goal.mainID)
-        #expect(!model.ledger.goalProgress.isSet)
-        #expect(model.undoDeletion() && model.ledger == before)
-
+    /// After ten seconds, or after another change, only the bar is gone.
+    // covers: FR-STO-004
+    @Test func aDeletionCanBeUndoneAfterTheBarIsGone() {
+        let (model, before) = openWithRecords()
         model.deleteDebt(before.debts[0].id)
+        model.stopOfferingUndo()
+        #expect(model.offeredDeletion == nil && model.deletions.count == 1)
+        model.deleteTransaction(before.transactions[3].id)
         model.change { $0.put(record(5)) }
-        #expect(model.lastDeletion == nil)
-        #expect(!model.deleteTransaction("nobody"))
+        #expect(model.offeredDeletion == nil && model.deletions.count == 2)
+        #expect(model.undoDeletion() && model.ledger.transactions[3] == before.transactions[3])
+        // The bar doesn't come back for something that was deleted long ago.
+        #expect(model.offeredDeletion == nil && model.undoDeletion() && model.ledger.debts == before.debts)
+        #expect(model.ledger.transactions.last?.amount == 5)
+    }
+
+    // covers: FR-STO-004
+    @Test func anUndoOverwritesNoNewGoal() {
+        let (model, before) = openWithRecords()
+        model.deleteTransaction(before.transactions[0].id)
+        model.deleteGoal(Goal.mainID)
+        model.change { $0.goal = Goal(id: Goal.mainID, name: "Tekne", price: 5) }
+        #expect(model.deletions == [.transaction(before.transactions[0], at: 0)])
+        #expect(model.undoDeletion() && model.ledger.goal.name == "Tekne" && model.ledger.transactions == before.transactions)
+    }
+
+    // covers: FR-STO-004, FR-BAK-002
+    @Test func otherRecordsHaveNothingToUndo() throws {
+        let (model, before) = openWithRecords()
+        func delete() { #expect(model.deleteAsset(model.ledger.assets[0].id) && !model.deletions.isEmpty) }
+        delete()
+        let plan = try model.restorePlan(from: Backup.write(before))
+        phone.files.writeError = .fileWriteOutOfSpace
+        #expect(!model.restore(plan) && model.deletions.count == 1)
+        phone.files.writeError = nil
+        #expect(model.restore(plan) && model.deletions.isEmpty && model.offeredDeletion == nil)
+        delete()
+        model.openSample()
+        #expect(model.deletions.isEmpty)
+        delete()
+        model.closeSample()
+        #expect(model.deletions.isEmpty && model.ledger.assets.count == before.assets.count - 1)
+        delete()
+        #expect(model.eraseEverything() && model.deletions.isEmpty && !model.undoDeletion())
+    }
+
+    // covers: FR-STO-003, FR-STO-004
+    @Test func anUndoThatCannotBeSavedIsOfferedAgain() {
+        let (model, before) = openWithRecords()
+        model.deleteAsset(before.assets[1].id)
+        model.stopOfferingUndo()
+        phone.files.writeError = .fileWriteOutOfSpace
+        let round = model.undoRound
+        #expect(!model.undoDeletion() && model.saveProblem?.attempt == .undo)
+        #expect(model.offeredDeletion == .asset(before.assets[1], at: 1) && model.undoRound > round)
+        phone.files.writeError = nil
+        #expect(model.undoDeletion() && model.ledger == before)
+    }
+
+    /// Shaking the phone goes through the undo manager.
+    // covers: FR-STO-004
+    @Test func oneShakeBringsBackOneRecord() {
+        let (model, before) = openWithRecords()
+        let manager = UndoManager()
+        model.deleteAsset(before.assets[4].id)
+        model.registerUndo(with: manager)
+        model.deleteAsset(before.assets[1].id)
+        model.registerUndo(with: manager)
+        manager.undo()
+        #expect(model.deletions == [.asset(before.assets[4], at: 4)])
+        model.registerUndo(with: manager)
+        manager.undo()
+        #expect(model.ledger == before)
+        model.registerUndo(with: manager)
+        #expect(!manager.canUndo)
+    }
+
+    // covers: FR-STO-004
+    @Test func theUndoBarNamesWhatWasDeleted() {
+        #expect(Ledger.Deletion.transaction(record(5), at: 0).name == "Market kaydı")
+        #expect(Ledger.Deletion.goal(Goal(name: "Tatil"), at: 0).name == "Tatil")
+        // A goal of an old backup.
+        #expect(Ledger.Deletion.goal(Goal(), at: 0).name == "Hedef")
+        #expect(Ledger.Deletion.debt(Debt(name: "", kind: .loan, count: 1, monthly: 1, firstPayment: phone.today), at: 0).name == "Kredi")
     }
 
     // covers: FR-SUM-003
@@ -177,7 +263,7 @@ struct ModelTests {
         #expect(phone.savedLedger == own && phone.snapshots.count == count)
         #expect(model.backup?.data == Backup.write(own), "a backup never holds the sample")
         model.closeSample()
-        #expect(model.ledger == own && !model.isSample && model.lastDeletion == nil)
+        #expect(model.ledger == own && !model.isSample && model.deletions.isEmpty)
         #expect(phone.open(sample: true).isSample)
     }
 
@@ -212,6 +298,24 @@ struct ModelTests {
         #expect(phone.open().device.isLockOn)
     }
 
+    /// The damaged file is aside by then, so only the problem itself can say that it was a restore.
+    // covers: FR-STO-003, FR-BAK-002
+    @Test func aRestoreOverADamagedFileThatFailsSaysSo() throws {
+        let file = phone.files.folder.appendingPathComponent(LedgerStore.fileName), damaged = Data("bozuk".utf8)
+        try FileManager.default.createDirectory(at: phone.files.folder, withIntermediateDirectories: true)
+        try damaged.write(to: file)
+        let model = phone.open()
+        let plan = try model.restorePlan(from: Backup.write(Ledger.sample(today: phone.today)))
+        phone.files.writeError = .fileWriteOutOfSpace
+        #expect(!model.restore(plan))
+        #expect(model.saveProblem?.attempt == .restore && model.loadProblem == nil && model.ledger.isEmpty)
+        let aside = phone.files.folder.appendingPathComponent("ledger-damaged-2026-12-29.json")
+        #expect(try Data(contentsOf: aside) == damaged)
+        phone.files.writeError = nil
+        #expect(model.restore(plan))
+        #expect(phone.savedLedger == Ledger.sample(today: phone.today))
+    }
+
     // covers: FR-BAK-002
     @Test func aPlanIsCarriedOutInOneWrite() throws {
         let model = phone.open()
@@ -220,11 +324,12 @@ struct ModelTests {
         #expect(plan.settings.contains(.dollarRate(old: 45, new: 40)))
         phone.files.writeError = .fileWriteOutOfSpace
         #expect(!model.restore(plan))
+        #expect(model.saveProblem?.attempt == .restore)
         #expect(model.ledger.recordCount == 1)
         phone.files.writeError = nil
         #expect(model.restore(plan))
         #expect(model.ledger.recordCount == 139 && phone.savedLedger == model.ledger)
-        #expect(model.backupFileName == "Şıp yedek 2026-12-29.json")
+        #expect(model.backupFileName == "Bütçem Evde yedek 2026-12-29.json")
         #expect(throws: AppModel.RestoreProblem.notABackup) { try model.restorePlan(from: Data("{}".utf8)) }
         #expect(throws: AppModel.RestoreProblem.unknownVersion) { try model.restorePlan(from: Data(#"{"surum":2}"#.utf8)) }
         #expect(throws: AppModel.RestoreProblem.self) { try model.restorePlan(from: phone.files.folder.appendingPathComponent("yok.json")) }

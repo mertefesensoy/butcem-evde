@@ -28,6 +28,11 @@ struct TwelveMonthsChart: View {
         VStack(alignment: .leading, spacing: Space.medium) {
             legend
             chart.frame(height: typeSize.isAccessibilitySize ? 280 : 210)
+            if typeSize.isAccessibilitySize, let first = months.first, let last = months.last {
+                // Names under the bars would print over each other at this size.
+                Text(verbatim: "\(first.month.name(in: language)) – \(last.month.name(in: language))")
+                    .quiet().font(.caption).accessibilityHidden(true)
+            }
             selection
         }
         .padding(.vertical, Space.small)
@@ -74,7 +79,7 @@ struct TwelveMonthsChart: View {
             }
         }
         .chartYAxis {
-            AxisMarks { mark in
+            AxisMarks(values: .automatic(desiredCount: typeSize.isAccessibilitySize ? 2 : 4)) { mark in
                 AxisGridLine()
                 AxisValueLabel {
                     if let value = mark.as(Double.self) { Text(verbatim: format.compact(Decimal(value))).quiet().font(.caption) }
@@ -84,18 +89,18 @@ struct TwelveMonthsChart: View {
         .accessibilityLabel(Text("Son 12 ayın geliri, gideri ve yatırımı"))
     }
 
-    /// Counted from this month backwards, so that this month always has its name.
+    /// Every second one, counted from this month backwards, so that this month always has its name.
     private var labelledMonths: [String] {
-        let step = typeSize.isAccessibilitySize ? 3 : 2
-        return months.enumerated().filter { ($0.offset - months.count + 1) % step == 0 }.map { $0.element.month.shortName(in: language) }
+        if typeSize.isAccessibilitySize { return [] }
+        return months.enumerated().filter { ($0.offset - months.count + 1) % 2 == 0 }.map { $0.element.month.shortName(in: language) }
     }
 
-    @ViewBuilder private var selection: some View {
-        let format = NumberFormat(language: language)
-        VStack(alignment: .leading, spacing: 2) {
+    /// The line under the bars. It keeps the room of its longest month, so that nothing below it moves at a tap.
+    private var selection: some View {
+        ZStack(alignment: .topLeading) {
+            if let longest = months.max(by: { text(of: $0).count < text(of: $1).count }) { amounts(of: longest).hidden() }
             if let month = months.first(where: { $0.month.shortName(in: language) == selected }) {
-                Text(verbatim: month.month.name(in: language)).fontWeight(.semibold)
-                Text("Gelir \(format.lira(month.income)), Gider \(format.lira(month.spending)), Yatırım \(format.lira(month.investment))")
+                amounts(of: month)
             } else {
                 Text("Bir aya dokun, tutarlarını gör.").quiet()
             }
@@ -103,5 +108,17 @@ struct TwelveMonthsChart: View {
         .font(.subheadline)
         // The audio graph and the bars already say it.
         .accessibilityHidden(true)
+    }
+
+    private func amounts(of month: MonthSummary) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: month.month.name(in: language)).fontWeight(.semibold)
+            Text(verbatim: text(of: month))
+        }
+    }
+
+    private func text(of month: MonthSummary) -> String {
+        let format = NumberFormat(language: language)
+        return String(localized: "Gelir \(format.lira(month.income).unbroken), gider \(format.lira(month.spending).unbroken), yatırım \(format.lira(month.investment).unbroken)")
     }
 }

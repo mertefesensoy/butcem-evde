@@ -36,7 +36,6 @@ struct TransactionForm: View {
             .listSectionSpacing(.compact)
             .formPage(draft.isNew ? "Yeni kayıt" : "Kaydı düzenle", hasChanges: draft.differs(from: start),
                       startsAt: draft.isNew && !showsAll ? .amount : nil,
-                      onSaved: { if start.isNew { UINotificationFeedbackGenerator().notificationOccurred(.success) } },
                       edit: draft.change)
             .navigationDestination(isPresented: $showsAll) {
                 CategoryPage(kind: draft.kind, own: draft.ownCategories(in: model.ledger), chosen: draft.category) {
@@ -52,8 +51,8 @@ struct TransactionForm: View {
             ForEach(TransactionDraft.Group.allCases) { Text(verbatim: $0.label).tag($0) }
         }
         if typeSize.isAccessibilitySize {
-            // Segments don't grow with the text.
-            Section { picker.pickerStyle(.menu) }
+            // Segments don't grow with the text. Without its name, there is room for categories above the keypad.
+            Section { picker.pickerStyle(.menu).labelsHidden() }
         } else {
             Section { picker.pickerStyle(.segmented).labelsHidden() }
                 .listRowBackground(Color.clear)

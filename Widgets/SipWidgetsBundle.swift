@@ -55,7 +55,7 @@ struct PaymentsWidget: Widget {
             InFamily { PaymentsWidgetView(entry: entry, family: $0) }.widgetURL(WidgetLink.url("borc"))
         }
         .configurationDisplayName("Taksitler")
-        .description("Sıradaki taksitlerini ve gününü gör.")
+        .description("Sıradaki taksitlerini ve ödeme gününü gör.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }

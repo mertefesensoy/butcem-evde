@@ -139,10 +139,10 @@ private struct LakeWater: View {
 
     var body: some View {
         ZStack {
-            WaterSurface(level: level, line: line, column: drop?.column ?? 0)
+            WaterSurface(level: level, line: line, column: drop?.column ?? 0, rest: drop?.rest ?? level)
             // A shape of its own: where two parts of one path run opposite ways, there would be a hole.
             if let bead = drop?.bead {
-                LakeBead(bead: bead, level: level, line: line)
+                LakeBead(bead: bead, level: level, line: line, rest: drop?.rest ?? level)
             }
         }
         .animation(drop == nil && !reduceMotion ? .easeInOut(duration: 0.4) : nil, value: level)
@@ -156,6 +156,8 @@ struct WaterSurface: Shape {
     let line: CGFloat
     /// The column's height, where 1 is the mark's own.
     var column = 0.0
+    /// The level after the moment.
+    var rest = 0.0
 
     /// The drop falls at 72% of the width, beside the percentage. A grid step of the mark is 2.4 points here.
     static let dropPlace: CGFloat = 0.72
@@ -172,12 +174,17 @@ struct WaterSurface: Shape {
         return height - CGFloat(level) * (height - line)
     }
 
+    /// The length of a grid step in this lake.
+    static func unit(rest: Double, line: CGFloat, height: CGFloat) -> CGFloat {
+        Brand.unit(dropUnit, air: surface(at: rest, line: line, height: height))
+    }
+
     func path(in rect: CGRect) -> Path {
         let y = rect.minY + Self.surface(at: level, line: line, height: rect.height)
         var water = Path(CGRect(x: rect.minX, y: y, width: rect.width, height: rect.maxY - y))
         if column > 0 {
             let foot = CGPoint(x: rect.minX + rect.width * Self.dropPlace, y: y)
-            water.addPath(Brand.column(height: CGFloat(column), at: foot, unit: Self.dropUnit))
+            water.addPath(Brand.column(height: CGFloat(column), at: foot, unit: Self.unit(rest: rest, line: line, height: rect.height)))
         }
         return water
     }
@@ -187,9 +194,12 @@ private struct LakeBead: Shape {
     let bead: Moment.Bead
     let level: Double
     let line: CGFloat
+    let rest: Double
 
     func path(in rect: CGRect) -> Path {
-        let depth = WaterSurface.surface(at: level, line: line, height: rect.height), unit = WaterSurface.dropUnit
+        let depth = WaterSurface.surface(at: level, line: line, height: rect.height)
+        let unit = WaterSurface.unit(rest: rest, line: line, height: rect.height)
+        guard unit > 0 else { return Path() }
         let water = CGPoint(x: rect.minX + rect.width * WaterSurface.dropPlace, y: rect.minY + depth)
         switch bead {
         case .falling(let left):

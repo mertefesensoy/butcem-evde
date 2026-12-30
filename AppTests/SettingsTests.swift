@@ -9,8 +9,8 @@ private let today = Day("2026-12-29")!
 struct RestoreSummaryTests {
     private let sample = Ledger.sample(today: today)
 
-    private func summary(_ backup: Ledger, into ledger: Ledger, _ language: Language = .turkish) throws -> RestoreSummary {
-        RestoreSummary(RestorePlan(try Backup.read(Backup.write(backup), today: today), into: ledger), language: language)
+    private func summary(_ backup: Ledger, into ledger: Ledger) throws -> RestoreSummary {
+        RestoreSummary(RestorePlan(try Backup.read(Backup.write(backup), today: today), into: ledger), language: .turkish)
     }
 
     // covers: FR-BAK-002
@@ -20,6 +20,7 @@ struct RestoreSummaryTests {
         #expect(example.total == sample.recordCount + sample.extraGoals.count)
         let last = try #require(example.records.last)
         #expect(last.name == BuiltInCategory.transport.label && last.now == "3.250,00 TL" && last.backup == "3.650,00 TL")
+        #expect(last.day == "20 Aralık 2026")
         #expect(example.settings.map(\.now) == ["40,00 TL"] && example.settings.map(\.backup) == ["41,20 TL"])
     }
 
@@ -39,10 +40,10 @@ struct RestoreSummaryTests {
         other.assets[0].name = "Yeni ad"
         other.debts[0].name = "Tablet"
         other.extraGoals[0].saved = 0
-        let lines = try summary(other, into: sample, .english).records
+        let lines = try summary(other, into: sample).records
         #expect(lines.count == 6)
         #expect(lines.allSatisfy { $0.now != $0.backup })
-        #expect(lines[1].backup == "2 January 2026")
+        #expect(lines[1].backup == "2 Ocak 2026")
         #expect(lines[3].name == sample.assets[0].name && lines[3].backup == "Yeni ad")
     }
 
@@ -52,5 +53,17 @@ struct RestoreSummaryTests {
         for i in other.transactions.indices.prefix(34) { other.transactions[i].amount += 1 }
         let summary = try summary(other, into: sample)
         #expect(summary.replaced == 34 && summary.records.count == 20 && summary.more == 14)
+    }
+}
+
+struct SaveProblemTests {
+    /// Somebody who deletes or restores has typed nothing, and has to hear that the records are safe instead.
+    // covers: FR-STO-003
+    @Test(arguments: [StorageProblem.full, .other("")]) func onlySomebodyWhoTypedIsToldThatItIsStillHere(problem: StorageProblem) {
+        let typed = "azdıkların burada duruyor"
+        #expect(AppModel.SaveProblem(problem: problem, attempt: .change).text.contains(typed))
+        for attempt in [AppModel.SaveProblem.Attempt.deletion, .undo, .restore, .startOver] {
+            #expect(!AppModel.SaveProblem(problem: problem, attempt: attempt).text.contains(typed))
+        }
     }
 }

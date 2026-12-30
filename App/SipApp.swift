@@ -24,6 +24,7 @@ struct SipApp: App {
                 .environment(model)
                 .followsSystem(model)
                 .schedulesReminders(model)
+                .tellsSiriTheCategories(model)
                 .stillWhenAsked()
         }
     }

@@ -7,22 +7,22 @@
  *   with --measure, also print how far each picture is from the geometry
  *
  * Contract
- *   in : the geometry below, and the colours in the front matter of DESIGN.md.
+ *   in : the geometry below, the letters in gabarito.json, and the colours in the front matter of DESIGN.md.
  *   out: brand/source/*.svg            compared byte for byte
  *        Shared/Brand/BrandShapes.swift    compared byte for byte
- *        App/AppIcon.icon                  compared byte for byte
  *        brand/png/*.png and the app icon's pictures, compared pixel by pixel with a drawing made here.
- *        The kit's own pictures pass, so they stay as they came; a picture that no longer matches the
- *        geometry is drawn again by raster.mjs. The app icon's pictures are copies of the kit's.
- *        Also checks App/Sounds/drip.wav, which scripts/sound/drip.mjs writes.
+ *        The pictures of the mark and the bowl came with the kit and pass, so they stay as they came; a
+ *        picture that no longer matches the geometry is drawn again by raster.mjs. The app icon's pictures are copies of the kit's.
+ *        Also checks App/Sounds/drip.wav, which scripts/sound/drip.mjs writes, and the app's name (name.mjs).
  *   No dependencies; Node >= 22.
  *   covers: NFR-BRD-001
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { draw, outline, readPNG, writePNG } from './raster.mjs';
+import { draw, readPNG, stroke, writePNG } from './raster.mjs';
 import { check as checkSound } from '../sound/drip.mjs';
+import { check as checkName } from './name.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WRITE = process.argv.includes('--write');
@@ -39,16 +39,26 @@ const MARK = {
     // The logo on its own stands on a bar instead of a lake.
     bar: { x: 4, width: 92, bottom: 74 }, height: 90,
 };
+// The app's name in Gabarito SemiBold, 100 steps to the em, y = 0 on the baseline. Three round drops of one
+// size stand for the dots of the ü and the cedilla of the ç, which lies deeper where there is water.
 const WORDMARK = {
-    pen: 30,
-    s: [['M', 96, 28], ['C', 89, 16, 78, 10, 62, 10], ['C', 42, 10, 28, 21, 28, 38], ['C', 28, 54, 40, 62, 62, 68],
-        ['C', 86, 74, 98, 82, 98, 98], ['C', 98, 115, 83, 126, 62, 126], ['C', 44, 126, 32, 120, 24, 107]],
-    column: { x: 171, top: -5, neck: 15, bend: 96, spread: 25, flare: 61, foot: 141.5 },
-    p: { x: 312, y: 68, r: 58, stem: 254, top: -5, water: 141, bottom: 214 },
-    cedilla: { x: 62, r: 17 },
-    single: { frame: { x: 0, y: -16, width: 392, height: 240 }, cedilla: 172 },
-    // Under water the stem shifts, as it does through a real surface, and the dot lies deeper.
-    lake: { frame: { x: -30, y: -50, width: 450, height: 300 }, waterline: 140.5, cedilla: 188, stem: 243 },
+    text: 'butcem evde', em: 100, drop: 6.6,
+    dots: [{ x: 74, y: -62.9 }, { x: 95, y: -62.9 }], cedilla: { x: 177.2, y: 15 },
+    frame: { x: -2, y: -88, width: 586, height: 114 },
+    lake: { frame: { x: -30, y: -125, width: 642, height: 175 }, waterline: -0.8, cedilla: 20 },
+};
+// The app icon: the lake in an inner frame, and a wallet that breaks out of its lower right corner. The wallet
+// has its own grid, placed by `at`, `turn` and `scale`; the banknote behind it is turned once more.
+const ICON = {
+    scene: { x: 9, y: 9, width: 82, height: 82, r: 15 }, waterline: 65,
+    column: { x: 38, top: 38, neck: 5.6, bend: 54.9, spread: 9.5, flare: 31, foot: 65.3 },
+    bead: { x: 38, y: 25, r: 7.8 },
+    wallet: {
+        at: [47, 59.5], turn: -8, scale: 0.98, line: 2.4, body: { width: 48, height: 36, r: 7 },
+        note: { x: 9, y: -10, width: 31, height: 24, r: 2.5, turn: [-9, 24, 0] }, noteDot: { x: 22.5, y: -3.2, r: 3.6 },
+        clasp: { x: 38, y: 12, r: 7 }, claspDot: { x: 38.6, y: 19, r: 2.3 },
+        lira: { x: 14.5, top: 8, stem: 20.5, hook: [7, 0, 11, -4, 11, -10.5], bars: [18.2, 24], bar: { x: 8.5, width: 13, rise: 5.4 }, line: 3.6 },
+    },
 };
 // Ring and inside, on a grid of 100. The water runs one step under the ring, so no gap shows between them.
 const BOWL = { centre: 50, ring: 10, inside: 40, overlap: 1, sample: 0.439 };
@@ -61,17 +71,18 @@ function colour(name, mode = 'colors') {
     if (!hex) throw new Error(`DESIGN.md has no "${name}" under ${mode}`);
     return hex;
 }
-const sig = colour('sig'), derin = colour('derin'), su = colour('su');
-const NIGHT = '#071F26';    // the dark icon's sky, only in DESIGN.md's table
-if (!design.includes(NIGHT)) throw new Error(`DESIGN.md no longer names ${NIGHT}, the dark icon's sky`);
+const sig = colour('sig'), derin = colour('derin'), gol = colour('gol'), su = colour('su');
+/** A colour of the icon alone, which DESIGN.md names in its table. */
+const only = (hex) => { if (!design.includes(hex)) throw new Error(`DESIGN.md no longer names ${hex}, a colour of the icon`); return hex; };
+// `line` is every outline and the clasp's dot; the banknote's dot has the wallet's colour.
 const ICONS = {
-    light: { sky: sig, water: derin, ripples: true },
-    dark: { sky: NIGHT, water: colour('su', 'colors-dark') },
+    light: { frame: derin, line: derin, sky: sig, water: gol, wallet: '#FFFFFF', clasp: sig, note: su, lira: derin },
+    dark: { frame: only('#041318'), line: '#041318', sky: only('#0C3A43'), water: colour('su', 'colors-dark'), wallet: only('#EAF7F5'), clasp: sig, note: su, lira: derin },
     // iOS lays its own tint over this one, by brightness.
-    tinted: { sky: '#1B1B1D', water: '#FFFFFF' },
+    tinted: { frame: only('#1B1B1D'), line: '#1B1B1D', sky: only('#4A4A4D'), water: only('#9A9A9E'), wallet: '#FFFFFF', clasp: only('#B8B8BC'), note: only('#7C7C80'), lira: '#1B1B1D' },
 };
 
-// ── Paths: M, L, C, Z, and A for the half circle over the top of a column ────
+// ── Paths: M, L, C, Q, Z, and A for the half circle over the top of a column ──
 const column = ({ x, top, neck, bend, spread, flare, foot }) => [
     ['M', x - neck, top + neck], ['A', neck, x + neck, top + neck],
     ['C', x + neck, bend, x + spread, foot, x + flare, foot], ['L', x - flare, foot],
@@ -85,13 +96,27 @@ function circle(x, y, r, turn = 1) {
     return [['M', ...at(-1, 0)], ['C', ...at(-1, -K), ...at(-K, -1), ...at(0, -1)], ['C', ...at(K, -1), ...at(1, -K), ...at(1, 0)],
         ['C', ...at(1, K), ...at(K, 1), ...at(0, 1)], ['C', ...at(-K, 1), ...at(-1, K), ...at(-1, 0)], ['Z']];
 }
-/** The same path with its half circles as curves, for SwiftUI and for the rasteriser. */
+/** A box with round corners, clockwise. */
+function rounded({ x, y, width, height, r }) {
+    const [right, bottom, k] = [x + width, y + height, r * (1 - K)];
+    return [['M', x + r, y], ['L', right - r, y], ['C', right - k, y, right, y + k, right, y + r], ['L', right, bottom - r],
+        ['C', right, bottom - k, right - k, bottom, right - r, bottom], ['L', x + r, bottom], ['C', x + k, bottom, x, bottom - k, x, bottom - r],
+        ['L', x, y + r], ['C', x, y + k, x + k, y, x + r, y], ['Z']];
+}
+const mapped = (commands, point) => commands.map(([c, ...v]) => [c, ...v.flatMap((_, i) => (i % 2 ? [] : point(v[i], v[i + 1])))]);
+const turned = (commands, degrees, [cx, cy] = [0, 0]) => {
+    const a = (degrees * Math.PI) / 180, cos = Math.cos(a), sin = Math.sin(a);
+    return mapped(commands, (x, y) => [cx + (x - cx) * cos - (y - cy) * sin, cy + (x - cx) * sin + (y - cy) * cos]);
+};
+/** The same path with only M, L, C and Z, for the rasteriser. */
 function curves(commands) {
     let from;
     return commands.flatMap((c) => {
         const [command, r, x, y] = c;
         const start = from;
         if (command !== 'Z') from = c.slice(-2);
+        // The curve with one control point, written exactly with two.
+        if (command === 'Q') return [['C', ...[start, from].flatMap((p) => [p[0] + (2 / 3) * (r - p[0]), p[1] + (2 / 3) * (x - p[1])]), ...from]];
         if (command !== 'A') return [c];
         const top = y - r, middle = x - r;
         return [['C', start[0], y - K * r, middle - K * r, top, middle, top], ['C', middle + K * r, top, x, y - K * r, x, y]];
@@ -122,93 +147,72 @@ const beadSVG = (fill) => `<circle cx="${MARK.bead.x}" cy="${MARK.bead.y}" r="${
 
 const G = MARK.grid, lakeBox = box(0, MARK.waterline, G, G - MARK.waterline);
 const barBox = box(MARK.bar.x, MARK.waterline, MARK.bar.width, MARK.bar.bottom - MARK.waterline);
-const rippleLine = ({ y, half }) => [['M', MARK.axis - half, y], ['L', MARK.axis + half, y]];
-const iconSVG = (name) => {
-    const { sky, water, ripples } = ICONS[name];
-    return svg(1024, 1024, [0, 0, G, G], `<title>Şıp app icon, ${name}</title><rect width="${G}" height="${G}" rx="0" fill="${sky}"/>`
-        + `<path fill="${water}" d="${d(lakeBox)}${markColumn}"/>${beadSVG(water)}`
-        + (ripples ? `<g fill="none" stroke="${sky}" stroke-width="${MARK.rippleWidth}" stroke-linecap="round">${MARK.ripples.map((r) => `<path d="${d(rippleLine(r))}"/>`).join('')}</g>` : ''));
-};
-const { p: P, lake: LAKE, single: SINGLE, cedilla: DOT, pen: PEN } = WORDMARK;
+const { wallet: W } = ICON;
+/** The icon, word for word as the owner wrote it down. */
+const sceneSVG = (c) => `<rect width="${G}" height="${G}" fill="${c.sky}"/><path fill="${c.water}" d="${d(box(0, ICON.waterline, G, G - ICON.waterline))}${d(column(ICON.column))}"/>`
+    + `<circle cx="${ICON.bead.x}" cy="${ICON.bead.y}" r="${ICON.bead.r}" fill="${c.water}"/>`;
+const { note: N, lira: T, clasp: Q } = W;
+const walletSVG = (c) => `<g transform="translate(${W.at.join(' ')}) rotate(${W.turn}) scale(${W.scale})" stroke="${c.line}" stroke-width="${W.line}" stroke-linejoin="round">`
+    + `<rect x="${N.x}" y="${N.y}" width="${N.width}" height="${N.height}" rx="${N.r}" fill="${c.note}" transform="rotate(${N.turn.join(' ')})"/>`
+    + `<circle cx="${W.noteDot.x}" cy="${W.noteDot.y}" r="${W.noteDot.r}" fill="${c.wallet}" stroke="none"/>`
+    + `<rect width="${W.body.width}" height="${W.body.height}" rx="${W.body.r}" fill="${c.wallet}"/>`
+    + `<path d="M${W.body.width} ${Q.y}H${Q.x}a${Q.r} ${Q.r} 0 0 0 0 ${2 * Q.r}h${W.body.width - Q.x}z" fill="${c.clasp}"/>`
+    + `<circle cx="${W.claspDot.x}" cy="${W.claspDot.y}" r="${W.claspDot.r}" fill="${c.line}" stroke="none"/>`
+    + `<path d="M${T.x} ${T.top}v${T.stem}c${T.hook.join(' ').replace(/ -/g, '-')}${T.bars.map((y) => `M${T.bar.x} ${y}l${T.bar.width}-${T.bar.rise}`).join('')}"`
+    + ` fill="none" stroke="${c.lira}" stroke-width="${T.line}" stroke-linecap="round"/></g>`;
+const iconSVG = (c) => svg(1024, 1024, [0, 0, G, G], `<rect width="${G}" height="${G}" fill="${c.frame}"/>`
+    + `<clipPath id="scene"><rect x="${ICON.scene.x}" y="${ICON.scene.y}" width="${ICON.scene.width}" height="${ICON.scene.height}" rx="${ICON.scene.r}"/></clipPath>`
+    + `<g clip-path="url(#scene)">${sceneSVG(c)}</g>${walletSVG(c)}`);
+
+// The letters, each once, and where they stand.
+const font = JSON.parse(read('scripts/brand/gabarito.json').toString('utf8'));
+const numbers = (path) => path.match(/[MLQZ][^MLQZ]*/g).map((c) => [c[0], ...(c.slice(1).match(/-?[\d.]+/g) ?? []).map((v) => (v * WORDMARK.em) / 1000)]);
+const glyphs = Object.fromEntries(Object.entries(font.letters).map(([letter, { path: outline }]) => [letter, numbers(outline)]));
+let pen = 0;
+const places = [...WORDMARK.text].flatMap((letter) => {
+    const x = pen;
+    pen += ((letter === ' ' ? font.space : font.letters[letter].width) * WORDMARK.em) / 1000;
+    return letter === ' ' ? [] : [{ letter, x: +x.toFixed(4) }];
+});
+const word = places.flatMap(({ letter, x: left }) => mapped(glyphs[letter], (x, y) => [x + left, y]));
+const { lake: LAKE, dots: DOTS, cedilla: CEDILLA, drop: DROP } = WORDMARK;
 const frameOf = ({ x, y, width, height }) => [x, y, width, height];
-const letters = `<g fill="none" stroke="${derin}" stroke-width="${PEN}"><path d="${d(WORDMARK.s)}"></path><circle cx="${P.x}" cy="${P.y}" r="${P.r}"></circle>`
-    + `<path d="M${P.stem} ${P.top}V${P.water}"></path></g><path fill="${derin}" d="${d(column(WORDMARK.column))}"></path>`;
+const dropSVG = ({ x, y }, fill) => `<circle cx="${x}" cy="${y}" r="${DROP}" fill="${fill}"/>`;
+const wordSVG = `<path fill="${derin}" d="${d(word)}"/>${DOTS.map((dot) => dropSVG(dot, derin)).join('')}`;
+const sunken = { x: CEDILLA.x, y: LAKE.cedilla };
 const surface = BOWL.centre + BOWL.inside - 2 * BOWL.inside * BOWL.sample;
 const clip = one(BOWL.inside + BOWL.overlap);
 const percent = `${BOWL.sample * 100}`;
 
 const texts = {
-    'brand/source/sip-icon-light.svg': iconSVG('light'),
-    'brand/source/sip-icon-dark.svg': iconSVG('dark'),
-    'brand/source/sip-icon-tinted.svg': iconSVG('tinted'),
-    'brand/source/sip-mark.svg': svg(1024, Math.round(10.24 * MARK.height), [0, 0, G, MARK.height],
-        `<title>Şıp mark</title><path fill="${derin}" d="${d(barBox)}${markColumn}"/>${beadSVG(derin)}`),
-    'brand/source/sip-wordmark-lake.svg': svg(1500, 1000, frameOf(LAKE.frame),
-        `<title>şıp, in the lake</title><rect x="${LAKE.frame.x}" y="${LAKE.frame.y}" width="${LAKE.frame.width}" height="${LAKE.frame.height}" fill="${sig}"/>`
-        + `<rect x="${LAKE.frame.x}" y="${LAKE.waterline}" width="${LAKE.frame.width}" height="110" fill="${derin}"/>${letters}`
-        + `<path d="M${LAKE.stem} ${P.water}V${P.bottom}" stroke="${su}" stroke-width="${PEN}"></path><circle cx="${DOT.x}" cy="${LAKE.cedilla}" r="${DOT.r}" fill="${sig}"></circle>`),
-    'brand/source/sip-wordmark-single.svg': svg(1568, 960, frameOf(SINGLE.frame),
-        `<title>şıp, one colour</title>${letters}<path d="M${P.stem} ${P.water - 1}V${P.bottom}" stroke="${derin}" stroke-width="${PEN}"/>`
-        + `<circle cx="${DOT.x}" cy="${SINGLE.cedilla}" r="${DOT.r}" fill="${derin}"/>`),
-    'brand/source/sip-bowl-gauge-44.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100" role="img" aria-label="Bowl gauge at ${percent} percent">`
+    ...Object.fromEntries(Object.entries(ICONS).map(([look, c]) => [`brand/source/icon-${look}.svg`, iconSVG(c)])),
+    'brand/source/mark.svg': svg(1024, Math.round(10.24 * MARK.height), [0, 0, G, MARK.height],
+        `<title>One drop has landed</title><path fill="${derin}" d="${d(barBox)}${markColumn}"/>${beadSVG(derin)}`),
+    'brand/source/wordmark-lake.svg': svg(2568, 700, frameOf(LAKE.frame), `<title>bütçem evde, on the lake</title>`
+        + `<rect x="${LAKE.frame.x}" y="${LAKE.frame.y}" width="${LAKE.frame.width}" height="${LAKE.frame.height}" fill="${sig}"/>`
+        + `<rect x="${LAKE.frame.x}" y="${LAKE.waterline}" width="${LAKE.frame.width}" height="${n(LAKE.frame.y + LAKE.frame.height - LAKE.waterline)}" fill="${derin}"/>`
+        + `${wordSVG}${dropSVG(sunken, sig)}`),
+    'brand/source/wordmark-single.svg': svg(2344, 456, frameOf(WORDMARK.frame), `<title>bütçem evde, one colour</title>${wordSVG}${dropSVG(CEDILLA, derin)}`),
+    'brand/source/bowl-gauge-44.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100" role="img" aria-label="Bowl gauge at ${percent} percent">`
         + `<defs><clipPath id="g54461"><circle cx="50" cy="50" r="${clip}"></circle></clipPath></defs><circle cx="50" cy="50" r="${clip}" fill="#FFFFFF"></circle>`
         + `<rect x="0" y="${one(surface)}" width="100" height="100" fill="${sig}" clip-path="url(#g54461)"></rect>`
         + `<circle cx="50" cy="50" r="${one(BOWL.inside + BOWL.ring / 2)}" fill="none" stroke="${derin}" stroke-width="${BOWL.ring}"></circle></svg>`,
 };
 
-// ── The layered app icon ─────────────────────────────────────────────────────
-// Apple describes the format only through Icon Composer. The keys below are ones that icons in public iOS
-// projects use, and the build is what proves that they are accepted. Everything is flat, as in the kit: the
-// glass, the shadow and the shine that Icon Composer adds by itself are off.
-const ICON = 'App/AppIcon.icon';
-const CANVAS = 1024;
-const rounded = ({ y, half }) => {    // a line with round ends: a box with a circle on each
-    const r = MARK.rippleWidth / 2;
-    return [...box(MARK.axis - half, y - r, 2 * half, 2 * r), ...circle(MARK.axis - half, y, r), ...circle(MARK.axis + half, y, r)];
-};
-const onCanvas = (commands) => curves(commands).map(([c, ...v]) => [c, ...v.map((value) => (value * CANVAS) / G)]);
-const solid = (hex) => ({ solid: `srgb:${[1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(5)).join(',')},1.00000` });
-/** One value for each look of the icon; the first is for all looks that aren't named. */
-const looks = (light, dark, tinted) => [{ value: light }, { appearance: 'dark', value: dark }, { appearance: 'tinted', value: tinted }];
-// From the back to the front.
-const iconLayers = [
-    { name: '1-lake', path: [...lakeBox, ...column(MARK.column)], colour: 'water' },
-    { name: '2-bead', path: circle(MARK.bead.x, MARK.bead.y, MARK.bead.r), colour: 'water' },
-    { name: '3-ripples', path: MARK.ripples.flatMap(rounded), colour: 'sky', ripples: true },
-];
-for (const { name, path: shape, colour: part } of iconLayers) {
-    texts[`${ICON}/Assets/${name}.svg`] = svg(CANVAS, CANVAS, [0, 0, CANVAS, CANVAS], `<path fill="${ICONS.light[part]}" d="${d(onCanvas(shape))}"/>`);
-}
-texts[`${ICON}/icon.json`] = `${JSON.stringify({
-    'fill-specializations': [{ value: solid(ICONS.light.sky) }, { appearance: 'dark', value: solid(ICONS.dark.sky) }],
-    groups: [{
-        layers: iconLayers.map(({ name, colour: part, ripples }) => ({
-            'fill-specializations': looks(...['light', 'dark', 'tinted'].map((look) => solid(ICONS[look][part]))),
-            glass: false,
-            ...(ripples && { 'hidden-specializations': looks(...['light', 'dark', 'tinted'].map((look) => !ICONS[look].ripples)) }),
-            'image-name': `${name}.svg`,
-            name,
-        })).reverse(),    // the file lists the front first
-        shadow: { kind: 'none', opacity: 0.5 },
-        specular: false,
-        translucency: { enabled: false, value: 0.5 },
-    }],
-    'supported-platforms': { squares: ['iOS'] },
-}, null, 2)}\n`;
-
 // ── SwiftUI ──────────────────────────────────────────────────────────────────
 const s = (v) => String(+v.toFixed(4));
 const point = (x, y) => `CGPoint(x: ${s(x)}, y: ${s(y)})`;
-const swiftPath = (commands) => curves(commands).map(([c, ...v]) => ({
+const swiftPath = (commands) => (commands.some(([c]) => c === 'A') ? curves(commands) : commands).map(([c, ...v]) => ({
     M: () => `p.move(to: ${point(v[0], v[1])})`,
     L: () => `p.addLine(to: ${point(v[0], v[1])})`,
+    Q: () => `p.addQuadCurve(to: ${point(v[2], v[3])}, control: ${point(v[0], v[1])})`,
     C: () => `p.addCurve(to: ${point(v[4], v[5])}, control1: ${point(v[0], v[1])}, control2: ${point(v[2], v[3])})`,
     Z: () => 'p.closeSubpath()',
 })[c]()).map((line) => `        ${line}\n`).join('');
 const swiftColour = (hex) => `Color(.sRGB, red: ${[1, 3, 5].map((i) => `0x${hex.slice(i, i + 2)} / 255`).join(', green: ').replace(/, green: (?=[^,]*$)/, ', blue: ')})`;
 const swiftBox = (x, y, width, height) => `x: ${s(x)}, y: ${s(y)}, width: ${s(width)}, height: ${s(height)}`;
+const swiftDrop = ({ x, y }) => swiftFrame({ x: x - DROP, y: y - DROP, width: 2 * DROP, height: 2 * DROP });
 const swiftFrame = (f) => `CGRect(${swiftBox(...frameOf(f))})`;
-const ring = (stem) => [...box(P.stem - PEN / 2, P.top, PEN, stem - P.top), ...circle(P.x, P.y, P.r + PEN / 2), ...circle(P.x, P.y, P.r - PEN / 2, -1)];
 
 texts['Shared/Brand/BrandShapes.swift'] = `// Generated by scripts/brand/build.mjs. Do not edit: change the geometry there, or the colours in DESIGN.md.
 
@@ -268,21 +272,23 @@ enum Brand {
 
     // MARK: The wordmark
 
-    static let wordmarkFrame = ${swiftFrame(SINGLE.frame)}
+    static let wordmarkFrame = ${swiftFrame(WORDMARK.frame)}
     static let wordmarkInLakeFrame = ${swiftFrame(LAKE.frame)}
     static let wordmarkWaterline: CGFloat = ${s(LAKE.waterline)}
 
-    /// The whole word in one colour, on its own grid.
+    /// The whole name in one colour, on its own grid.
     static let wordmark: Path = {
-        var word = letters(stemTo: ${s(P.bottom)})
-        word.addEllipse(in: ${swiftFrame({ x: DOT.x - DOT.r, y: SINGLE.cedilla - DOT.r, width: 2 * DOT.r, height: 2 * DOT.r })})
+        var word = wordmarkAboveWater
+        word.addEllipse(in: ${swiftDrop(CEDILLA)})
         return word
     }()
 
-    /// The parts of the word that stand on the lake, and the two that lie in it.
-    static let wordmarkAboveWater = letters(stemTo: ${s(P.water)})
-    static let wordmarkCedilla = Path(ellipseIn: ${swiftFrame({ x: DOT.x - DOT.r, y: LAKE.cedilla - DOT.r, width: 2 * DOT.r, height: 2 * DOT.r })})
-    static let wordmarkSunkenStem = box(${swiftBox(LAKE.stem - PEN / 2, P.water, PEN, P.bottom - P.water)})
+    /// What stands on the lake, and the drop of the ç, which lies in it.
+    static let wordmarkAboveWater: Path = {
+        var word = Path()
+${places.map(({ letter, x }) => `        word.addPath(letter${letter.toUpperCase()}, transform: CGAffineTransform(translationX: ${s(x)}, y: 0))\n`).join('')}${DOTS.map((dot) => `        word.addEllipse(in: ${swiftDrop(dot)})\n`).join('')}        return word
+    }()
+    static let wordmarkSunkenDrop = Path(ellipseIn: ${swiftDrop(sunken)})
 
     // MARK: The bowl
 
@@ -309,15 +315,6 @@ ${swiftPath(column({ ...MARK.column, x: 0, top: MARK.column.top - MARK.waterline
     private static let ripplesAtRest = Path { p in
 ${swiftPath(MARK.ripples.flatMap(({ y, half }) => [['M', -half, y - MARK.waterline], ['L', half, y - MARK.waterline]]))}    }
 
-    private static func letters(stemTo bottom: CGFloat) -> Path {
-        var word = letterS.strokedPath(StrokeStyle(lineWidth: ${PEN}))
-        word.addPath(letterI)
-        word.addPath(bowlOfP)
-        word.addPath(box(x: ${s(P.stem - PEN / 2)}, y: ${s(P.top)}, width: ${PEN}, height: bottom + ${s(-P.top)}))
-        return word
-    }
-
-    /// Every part runs clockwise and only holes run the other way, so parts that overlap fill as one.
     private static func box(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) -> Path {
         Path { p in
             p.move(to: CGPoint(x: x, y: y))
@@ -328,16 +325,9 @@ ${swiftPath(MARK.ripples.flatMap(({ y, half }) => [['M', -half, y - MARK.waterli
         }
     }
 
-    private static let letterS = Path { p in
-${swiftPath(WORDMARK.s)}    }
+    // The letters of ${font.font}, ${font.licence.split(',')[0]}. See scripts/brand/gabarito.json.
 
-    private static let letterI = Path { p in
-${swiftPath(column(WORDMARK.column))}    }
-
-    /// Two circles in opposite directions, so the inner one is a hole.
-    private static let bowlOfP = Path { p in
-${swiftPath([...circle(P.x, P.y, P.r + PEN / 2), ...circle(P.x, P.y, P.r - PEN / 2, -1)])}    }
-}
+${Object.entries(glyphs).map(([letter, outline]) => `    private static let letter${letter.toUpperCase()} = Path { p in\n${swiftPath(outline)}    }\n`).join('\n')}}
 
 /// The logo in one colour. Give it the proportions of \`Brand.markFrame\`.
 struct BrandMark: Shape {
@@ -362,11 +352,30 @@ struct BrandWordmark: Shape {
 // ── Pictures ─────────────────────────────────────────────────────────────────
 const dot = (x, y, r, fill) => ({ path: circle(x, y, r), fill });
 const markBody = curves(column(MARK.column));
-const iconShapes = ({ sky, water, ripples }) => [
-    { path: box(0, 0, G, G), fill: sky }, { path: [...lakeBox, ...markBody], fill: water },
-    dot(MARK.bead.x, MARK.bead.y, MARK.bead.r, water), ...(ripples ? MARK.ripples.map((r) => ({ path: rounded(r), fill: sky })) : []),
-];
-const word = (stem) => [outline(WORDMARK.s, PEN), curves(column(WORDMARK.column)), ring(stem)].map((path) => ({ path, fill: derin }));
+const placed = (commands) => mapped(turned(commands, W.turn), (x, y) => [W.at[0] + x, W.at[1] + y]);
+const inWallet = (commands) => placed(mapped(curves(commands), (x, y) => [x * W.scale, y * W.scale]));
+/** A part of the wallet: its area, and its outline on top. */
+const part = (commands, fill, line) => [{ path: inWallet(commands), fill }, { path: inWallet(stroke(curves(commands), W.line)), fill: line }];
+const iconLayers = (c) => ({
+    frame: [{ path: box(0, 0, G, G), fill: c.frame }],
+    scene: [{ clip: rounded(ICON.scene), shapes: [
+        { path: box(0, 0, G, G), fill: c.sky }, { path: [...box(0, ICON.waterline, G, G - ICON.waterline), ...curves(column(ICON.column))], fill: c.water },
+        dot(ICON.bead.x, ICON.bead.y, ICON.bead.r, c.water)] }],
+    wallet: [
+        ...part(turned(rounded(N), N.turn[0], N.turn.slice(1)), c.note, c.line),
+        { path: inWallet(circle(W.noteDot.x, W.noteDot.y, W.noteDot.r)), fill: c.wallet },
+        ...part(rounded({ x: 0, y: 0, ...W.body }), c.wallet, c.line),
+        // The clasp's left end is a half circle, which here is two quarters.
+        ...part([['M', W.body.width, Q.y], ['L', Q.x, Q.y], ['C', Q.x - K * Q.r, Q.y, Q.x - Q.r, Q.y + Q.r * (1 - K), Q.x - Q.r, Q.y + Q.r],
+            ['C', Q.x - Q.r, Q.y + Q.r * (1 + K), Q.x - K * Q.r, Q.y + 2 * Q.r, Q.x, Q.y + 2 * Q.r], ['L', W.body.width, Q.y + 2 * Q.r], ['Z']], c.clasp, c.line),
+        { path: inWallet(circle(W.claspDot.x, W.claspDot.y, W.claspDot.r)), fill: c.line },
+        { path: inWallet(stroke(liraPath, T.line)), fill: c.lira },
+    ],
+});
+const [stemFoot, hook] = [T.top + T.stem, T.hook];
+const liraPath = [['M', T.x, T.top], ['L', T.x, stemFoot], ['C', ...hook.map((v, i) => v + (i % 2 ? stemFoot : T.x))],
+    ...T.bars.flatMap((y) => [['M', T.bar.x, y], ['L', T.bar.x + T.bar.width, y - T.bar.rise]])];
+const letters = [{ path: curves(word), fill: derin }, ...DOTS.map(({ x, y }) => dot(x, y, DROP, derin))];
 const inside = BOWL.inside + BOWL.overlap;
 /** The part of a circle below a level line. */
 const segment = (y) => {
@@ -376,22 +385,20 @@ const segment = (y) => {
 };
 const square = { x: 0, y: 0, width: G, height: G };
 const pictures = {
-    'sip-icon-light': [1024, 1024, square, iconShapes(ICONS.light)],
-    'sip-icon-dark': [1024, 1024, square, iconShapes(ICONS.dark)],
-    'sip-icon-tinted': [1024, 1024, square, iconShapes(ICONS.tinted)],
-    'sip-mark': [1024, 922, { ...square, height: MARK.height }, [{ path: [...barBox, ...markBody], fill: derin }, dot(MARK.bead.x, MARK.bead.y, MARK.bead.r, derin)]],
-    'sip-wordmark-lake': [1500, 1000, LAKE.frame, [
-        { path: box(...frameOf(LAKE.frame)), fill: sig }, { path: box(LAKE.frame.x, LAKE.waterline, LAKE.frame.width, 110), fill: derin }, ...word(P.water),
-        { path: box(LAKE.stem - PEN / 2, P.water, PEN, P.bottom - P.water), fill: su }, dot(DOT.x, LAKE.cedilla, DOT.r, sig)]],
-    'sip-wordmark-single': [1568, 960, SINGLE.frame, [...word(P.bottom), dot(DOT.x, SINGLE.cedilla, DOT.r, derin)]],
-    'sip-bowl-gauge-44': [1024, 1024, square, [dot(BOWL.centre, BOWL.centre, inside, '#FFFFFF'), { path: segment(surface), fill: sig },
+    ...Object.fromEntries(Object.entries(ICONS).map(([look, c]) => [`icon-${look}`, [1024, 1024, square, Object.values(iconLayers(c)).flat()]])),
+    mark: [1024, 922, { ...square, height: MARK.height }, [{ path: [...barBox, ...markBody], fill: derin }, dot(MARK.bead.x, MARK.bead.y, MARK.bead.r, derin)]],
+    'wordmark-lake': [2568, 700, LAKE.frame, [
+        { path: box(...frameOf(LAKE.frame)), fill: sig }, { path: box(LAKE.frame.x, LAKE.waterline, LAKE.frame.width, LAKE.frame.height), fill: derin }, ...letters,
+        dot(sunken.x, sunken.y, DROP, sig)]],
+    'wordmark-single': [2344, 456, WORDMARK.frame, [...letters, dot(CEDILLA.x, CEDILLA.y, DROP, derin)]],
+    'bowl-gauge-44': [1024, 1024, square, [dot(BOWL.centre, BOWL.centre, inside, '#FFFFFF'), { path: segment(surface), fill: sig },
         { path: [...circle(50, 50, BOWL.inside + BOWL.ring), ...circle(50, 50, BOWL.inside, -1)], fill: derin }]],
 };
 /**
  * Compares a picture with the one drawn here, on white, by two rules.
  *   far     pixels more than 48 of 255 apart: a shape has moved. The kit's pictures were drawn by another
- *           program that softens edges differently: 0, 0 and 32 pixels in the icons, up to 503 in the
- *           others. Moving a part of the icon by half a pixel (0.05 steps) already gives 38 to 241.
+ *           program that softens edges differently: up to 503 pixels in the mark and the bowl. The icon
+ *           and the name are drawn here, so nothing is far off until something moves.
  *   colour  the largest difference where the drawing is one flat colour, away from every edge. A brand
  *           colour that changes by a few levels moves no edge, so only this rule sees it.
  */
@@ -441,13 +448,15 @@ for (const [name, [width, height, view, shapes]] of Object.entries(pictures)) {
     else if (colour > LIMIT.colour) stale(file, `has a colour ${colour.toFixed(0)} of 255 off`, () => writePNG(drawn));
 }
 for (const name of Object.keys(ICONS)) {
-    const from = `brand/png/sip-icon-${name}.png`, to = `App/Assets.xcassets/AppIcon.appiconset/${name}.png`;
+    const from = `brand/png/icon-${name}.png`, to = `App/Assets.xcassets/AppIcon.appiconset/${name}.png`;
     if (!exists(to) || !read(to).equals(read(from))) stale(to, `is not ${from}`, () => read(from));
 }
 // The drop's sound is part of the brand and has its own script, which writes it.
 problems.push(...checkSound().problems);
+// So is the app's name: name.mjs looks for the old one, and for the new one without its own letters.
+problems.push(...checkName().problems);
 if (problems.length) {
     console.log(problems.map((p) => `✖ ${p}`).join('\n'));
     process.exit(1);
 }
-console.log(`✔ brand: ${Object.keys(texts).length} files and ${Object.keys(pictures).length + 3} pictures match one geometry, and the sound is up to date`);
+console.log(`✔ brand: ${Object.keys(texts).length} files and ${Object.keys(pictures).length + 3} pictures match one geometry, the sound is up to date, and the name is right`);

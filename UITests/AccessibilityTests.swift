@@ -18,39 +18,109 @@ final class AccessibilityTests: XCTestCase {
     @MainActor
     private func auditEveryScreen(largestText: Bool) throws {
         continueAfterFailure = true
+        // At the largest size no text can grow any more, so there is nothing to ask about growing.
+        let types = largestText ? XCUIAccessibilityAuditType.all.subtracting(.dynamicType) : .all
         for screen in try Screen.built() {
-            try XCTContext.runActivity(named: screen.name) { _ in
+            XCTContext.runActivity(named: screen.name) { _ in
                 let started = Date.now
-                let app = XCUIApplication.open(screen, largestText: largestText)
-                var picture = app.screenshot()
-                // The audit sees only what is on the display, so it runs again after each swipe until nothing new comes.
-                for page in 1...8 {
-                    keep(picture, as: "\(screen.name)\(largestText ? "-xxl" : "")-page\(page)")
-                    try audit(app, "\(screen.name) \(largestText ? "largest text" : "normal text") page \(page)", screen)
-                    app.swipeUp()
-                    let next = app.screenshot()
-                    if next.pngRepresentation == picture.pngRepresentation { break }
-                    picture = next
+                let findings = Findings()
+                let pages = eachPage(of: screen, largestText: largestText) { app, page in
+                    keep(page.picture, as: "\(screen.name)\(largestText ? "-xxl" : "")-page\(page.number)")
+                    audit(app, page, for: types, findings)
+                    return true
                 }
-                print("AUDITED \(screen.name) largest=\(largestText) in \(Int(Date.now.timeIntervalSince(started))) s")
+                checkGrowth(findings.saidNotToGrow, on: screen)
+                print("AUDITED \(screen.name) largest=\(largestText), \(pages) pages in \(Int(Date.now.timeIntervalSince(started))) s")
+            }
+        }
+    }
+
+    /// The audit sees only what is on the display, so this swipes on until the texts stay where they are.
+    /// Pictures can't tell that: a cursor blinks and a scroll bar fades. Returns the number of pages.
+    @MainActor @discardableResult
+    private func eachPage(of screen: Screen, largestText: Bool, look: @MainActor (XCUIApplication, AuditedPage) -> Bool) -> Int {
+        let app = XCUIApplication.open(screen, largestText: largestText)
+        let size = largestText ? "largest text" : "normal text"
+        var page = AuditedPage.atRest(app, screen, number: 1, size: size)
+        while look(app, page) {
+            guard page.number < 20 else {
+                XCTFail("\(page.place): still something new, so nobody looked at the end of this screen")
+                break
+            }
+            app.swipeUp()
+            let next = AuditedPage.atRest(app, screen, number: page.number + 1, size: size)
+            if next.texts == page.texts { break }
+            page = next
+        }
+        return page.number
+    }
+
+    /// The audit gives up after about 15 seconds, and a busy machine needs longer for a full page (run
+    /// 52682546320). Then each type gets one more try alone, which is quicker. One that doesn't finish even so
+    /// is a failure: nobody has looked.
+    @MainActor
+    private func audit(_ app: XCUIApplication, _ page: AuditedPage, for types: XCUIAccessibilityAuditType, _ findings: Findings) {
+        func run(_ types: XCUIAccessibilityAuditType) throws {
+            try app.performAccessibilityAudit(for: types) { issue in
+                self.report(Finding(issue), page, findings)
+                return true // reported here, with the screen's name
+            }
+        }
+        do {
+            try run(types)
+        } catch {
+            print("AUDIT again, one type at a time: \(page.place): \(error.localizedDescription)")
+            for (type, name) in XCUIAccessibilityAuditType.names where types.contains(type) {
+                do { try run(type) } catch { XCTFail("\(page.place): the audit for \(name) didn't finish: \(error.localizedDescription)") }
             }
         }
     }
 
     @MainActor
-    private func audit(_ app: XCUIApplication, _ place: String, _ screen: Screen) throws {
-        try app.performAccessibilityAudit { issue in
-            let element = issue.element
-            let what = "\(place): \(issue.compactDescription) [\(issue.auditType.name)] "
-                + "\(element.map { "\"\($0.label)\" id=\($0.identifier) type=\($0.elementType.rawValue) \($0.frame)" } ?? "no element")"
-            if let exception = AuditException.all.first(where: { $0.covers(issue, on: screen) }) {
-                print("AUDIT accepted: \(what): \(exception.why)")
-            } else {
-                print("AUDIT failed: \(what)")
-                XCTFail("\(what). \(issue.detailedDescription)")
-            }
-            return true // reported above, with the screen's name
+    private func report(_ finding: Finding, _ page: AuditedPage, _ findings: Findings) {
+        var what = "\(page.place): \(finding.what)"
+        if finding.type == .contrast, let measured = finding.element.flatMap({ page.contrast(in: $0.frame) }) {
+            what += String(format: " Measured in the picture: %.1f to 1.", measured)
         }
+        if let exception = AuditException.all.first(where: { $0.covers(finding, page) }) {
+            if findings.accepted.insert(finding.key).inserted { print("AUDIT accepted: \(what): \(exception.why)") }
+        } else if finding.type == .dynamicType, let element = finding.element, !element.label.isEmpty {
+            // Whether it grows can be measured, so the audit doesn't have the last word: checkGrowth.
+            if findings.saidNotToGrow[element.name] == nil { findings.saidNotToGrow[element.name] = (element.frame.height, what) }
+        } else if findings.failed.insert(finding.key).inserted {
+            fail(what)
+            if finding.element == nil { print("AUDIT on the page: \(page.texts.joined(separator: ", "))") }
+        }
+    }
+
+    /// The audit calls many texts "partially unsupported" that do grow. So the screen is opened once more at
+    /// the largest text, and a text that isn't clearly taller there than at the normal size is a failure.
+    @MainActor
+    private func checkGrowth(_ texts: [String: (height: CGFloat, what: String)], on screen: Screen) {
+        guard !texts.isEmpty else { return }
+        var largest: [String: CGFloat] = [:]
+        eachPage(of: screen, largestText: true) { _, page in
+            for (name, height) in page.heights { largest[name] = max(largest[name] ?? 0, height) }
+            return !texts.keys.allSatisfy { largest[$0] != nil }
+        }
+        for (name, text) in texts.sorted(by: { $0.key < $1.key }) {
+            guard let height = largest[name] else {
+                fail("\(text.what) It isn't on the screen at the largest text, so nobody knows whether it grows.")
+                continue
+            }
+            let sizes = "\(Int(text.height)) points high, \(Int(height)) at the largest text"
+            if height >= text.height * 1.3 {
+                print("AUDIT accepted: \(text.what): it does grow: \(sizes)")
+            } else {
+                fail("\(text.what) It hardly grows: \(sizes).")
+            }
+        }
+    }
+
+    @MainActor
+    private func fail(_ what: String) {
+        print("AUDIT failed: \(what)")
+        XCTFail(what)
     }
 
     @MainActor
@@ -60,4 +130,13 @@ final class AccessibilityTests: XCTestCase {
         attachment.lifetime = .keepAlways
         add(attachment)
     }
+}
+
+/// What the audit said about one screen so far. The same finding on the next page is said once; one that was
+/// accepted on a page can still fail on another.
+@MainActor
+private final class Findings {
+    var accepted: Set<String> = []
+    var failed: Set<String> = []
+    var saidNotToGrow: [String: (height: CGFloat, what: String)] = [:]
 }

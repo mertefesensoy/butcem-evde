@@ -40,8 +40,11 @@ struct IntentTests {
 
     /// The person said 0.1, not 0.1000000000000000055.
     // covers: FR-INT-001
-    @Test func aSpokenNumberStaysExact() throws {
-        #expect(try NumberInput(separator: ".").read(String(0.1)).get() == Decimal(string: "0.1"))
-        #expect(try NumberInput(separator: ".").read(String(250.0)).get() == 250)
+    @Test func aSpokenNumberStaysExact() {
+        #expect(AddRecordIntent.exact(0.1) == Decimal(string: "0.1"))
+        #expect(AddRecordIntent.exact(250) == Decimal(250))
+        #expect(AddRecordIntent.exact(1_250_000.5) == Decimal(string: "1250000.5"))
+        let wrong: [Double] = [0, -5, 1e16, .infinity, .nan]
+        #expect(wrong.allSatisfy { AddRecordIntent.exact($0) == nil })
     }
 }

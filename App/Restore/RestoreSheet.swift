@@ -36,7 +36,7 @@ struct RestoreSheet: View {
                 }
                 if summary.repairs > 0 {
                     Section {
-                        Text("\(summary.repairs) alan okunamadı ve güvenli bir değerle dolduruldu.")
+                        Text("Yedekteki \(summary.repairs) alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et.")
                     } header: {
                         Text("Onarılanlar").quiet()
                     }
@@ -129,6 +129,7 @@ private struct ChangeRow: View {
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
         VStack(alignment: .leading, spacing: Space.tight) {
             Text(verbatim: line.name)
+            if let day = line.day { Text(verbatim: day).quiet().font(.footnote) }
             layout {
                 Text("Şimdi \(line.now)").quiet().accessibilityLabel(Text("Şimdi \(line.now.spoken)"))
                 if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }

@@ -35,6 +35,8 @@ The demo converts a dollar asset's cost at today's rate, so the gain from the ex
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Changelog](../../../CHANGELOG.md)
+- [Günaydın Mert](../../../MORNING.md)
 - [Architecture decision records](README.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)

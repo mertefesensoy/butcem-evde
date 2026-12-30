@@ -43,9 +43,9 @@ extension NumberInput.Problem {
     func text(_ format: NumberFormat) -> String {
         switch self {
         case .empty: String(localized: "Bu alan boş.")
-        case .notANumber: String(localized: "Bu bir sayı olarak okunamadı.")
+        case .notANumber: String(localized: "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi.")
         case .ambiguous(let a, let b):
-            String(localized: "İki türlü okunabiliyor: \(format.quantity(a)) ya da \(format.quantity(b)). Binlik ayırmadan yaz.")
+            String(localized: "İki türlü okunabiliyor: \(format.quantity(a)) ya da \(format.quantity(b)). Binleri ayırmadan yaz, 12345 gibi.")
         case .tooLarge: String(localized: "Bu sayı çok büyük.")
         case .zero: String(localized: "Sıfırdan büyük bir sayı yaz.")
         }

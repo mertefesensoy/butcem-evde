@@ -111,10 +111,12 @@ struct AssetForm: View {
                     Picker("Tür", selection: $draft.kind) {
                         ForEach(AssetKind.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
+                    .pickerStyle(.menu)
                     TextRow(name: draft.kind == .cash ? "Ad" : "Ad veya kod", text: $draft.name, field: .name)
                     Picker("Para birimi", selection: $draft.currency) {
                         ForEach(Currency.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
+                    .pickerStyle(.menu)
                     if draft.kind == .cash {
                         NumberRow(name: Text("Tutar"), number: $draft.quantity, field: .quantity, unit: draft.currency)
                     }

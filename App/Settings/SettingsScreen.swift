@@ -124,9 +124,9 @@ private struct LockSection: View {
             Text("Kilit").quiet()
         } footer: {
             if let biometry {
-                Text("Açılışta \(biometry) sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
+                Text("Açılışta \(biometry) istenir; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
             } else {
-                Text("Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
+                Text("Açılışta telefonunun parolası istenir. Bu ayar açıkken araç takımlarında tutar görünmez.").quiet()
             }
         }
         .task { biometry = DeviceOwner.biometryName }
@@ -157,13 +157,14 @@ private struct ReminderSection: View {
     var body: some View {
         @Bindable var device = model.device
         Section {
-            Toggle("Taksit hatırlatmaları", isOn: Binding { model.device.areRemindersOn } set: { change(to: $0) })
+            Toggle("Taksitleri hatırlat", isOn: Binding { model.device.areRemindersOn } set: { change(to: $0) })
             if device.areRemindersOn {
                 Picker("Ne zaman", selection: $device.reminderLead) {
                     ForEach(DeviceSettings.ReminderLead.allCases) { lead in
                         if lead == .sameDay { Text("Aynı gün").tag(lead) } else { Text("\(lead.days) gün önce").tag(lead) }
                     }
                 }
+                .pickerStyle(.menu)
             }
             if wasRefused {
                 ProblemText(Text("Bildirimlere iOS ayarlarından izin ver."))
@@ -203,21 +204,21 @@ private struct BackupSection: View {
     @State private var isSaving = false
     @State private var isPicking = false
     @State private var done: Done?
-    @State private var failure: String?
+    @State private var hasFailed = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
         Section {
-            Button { save() } label: { Label("Yedek al", systemImage: "square.and.arrow.up") }
+            Button { save() } label: { ButtonLabel("Yedek al", systemImage: "square.and.arrow.up") }
                 .disabled(model.isSample)
                 .fileExporter(isPresented: $isSaving, document: backup, contentType: .json, defaultFilename: model.backupFileName) { saved($0) }
-                .alert("Yedek kaydedilemedi", isPresented: Binding { failure != nil } set: { if !$0 { failure = nil } }, presenting: failure) { _ in
+                .alert("Yedek kaydedilemedi", isPresented: $hasFailed) {
                     Button("Tamam", role: .cancel) {}
                 } message: {
-                    Text(verbatim: $0)
+                    Text("Dosya yazılamadı. Başka bir yer seçip yeniden dene.")
                 }
             if done == .saved { Text("Yedek kaydedildi.").quiet() }
-            Button { isPicking = true } label: { Label("Yedek yükle", systemImage: "square.and.arrow.down") }
+            Button { isPicking = true } label: { ButtonLabel("Yedek yükle", systemImage: "square.and.arrow.down") }
                 .disabled(model.isSample)
                 .restoresBackup(isPicking: $isPicking) { say(.restored(added: $0.added, replaced: $0.replaced)) }
             if case .restored(let added, let replaced) = done { Text("\(added) kayıt eklendi, \(replaced) kayıt değişti.").quiet() }
@@ -227,7 +228,7 @@ private struct BackupSection: View {
             if model.isSample {
                 Text("Örnek açıkken yedek alınmaz ve yüklenmez.").quiet()
             } else {
-                Text("Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır.").quiet()
+                Text("Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır.").quiet()
             }
         }
     }
@@ -242,7 +243,7 @@ private struct BackupSection: View {
         switch result {
         case .success: say(.saved)
         case .failure(let error as CocoaError) where error.code == .userCancelled: break
-        case .failure(let error): failure = error.localizedDescription
+        case .failure: hasFailed = true
         }
     }
 
@@ -253,6 +254,26 @@ private struct BackupSection: View {
         case .restored(let added, let replaced): String(localized: "\(added) kayıt eklendi, \(replaced) kayıt değişti.")
         }
         AccessibilityNotification.Announcement(message).post()
+    }
+}
+
+/// A symbol and a word. A list draws its own `Label` the same whether the button works or not.
+private struct ButtonLabel: View {
+    private let title: LocalizedStringKey
+    private let systemImage: String
+    @Environment(\.isEnabled) private var isEnabled
+
+    init(_ title: LocalizedStringKey, systemImage: String) {
+        self.title = title
+        self.systemImage = systemImage
+    }
+
+    var body: some View {
+        Label {
+            Text(title).foregroundStyle(isEnabled ? Color.primary : Palette.ikincil)
+        } icon: {
+            Image(systemName: systemImage).foregroundStyle(isEnabled ? Palette.gol : Palette.ikincil)
+        }
     }
 }
 

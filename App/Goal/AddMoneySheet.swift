@@ -11,11 +11,15 @@ struct AddMoneySheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 48
+    /// Room for the bar, the amount and three lines of explanation. What doesn't fit scrolls.
+    @ScaledMetric(relativeTo: .body) private var height: CGFloat = 300
     /// The keypad follows the phone's region, not the app's language.
     @State private var amount = NumberField(input: NumberInput(locale: .current))
     /// What was wrong when "Ekle" was tapped. Gone when the text changes.
     @State private var problem: NumberInput.Problem?
-    @State private var writeProblem: StorageProblem?
+    @State private var failure: AppModel.SaveProblem?
+    /// Saved, and closing: a second tap on "Ekle" must not add the money again.
+    @State private var isDone = false
     @FocusState private var isTyping: Bool
 
     var body: some View {
@@ -37,18 +41,11 @@ struct AddMoneySheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Vazgeç") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Ekle", action: add) }
             }
-            .alert("Kaydedilmedi", isPresented: isWriteProblemShown, presenting: writeProblem) { _ in
-                Button("Tamam") {}
-            } message: { problem in
-                if problem == .full {
-                    Text("Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.")
-                } else {
-                    Text("Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.")
-                }
-            }
+            .saveProblemAlert($failure)
         }
-        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium])
-        .onAppear { isTyping = true }
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(height)])
+        // A sheet that isn't full height is glass on iOS 26, and the lake under it made the grey text unreadable.
+        .presentationBackground(Color(.systemGroupedBackground))
     }
 
     private var field: some View {
@@ -60,6 +57,10 @@ struct AddMoneySheet: View {
                     .minimumScaleFactor(0.5)
                     .keyboardType(.decimalPad)
                     .focused($isTyping)
+                    // Here and not on the sheet: that appears before this row exists, and the wish is lost.
+                    .task { isTyping = true }
+                    // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
+                    .accessibilityLabel(Text("Tutar"))
                     .accessibilityValue([amount.text, understood ?? ""].filter { !$0.isEmpty }.joined(separator: ", ").spoken)
                 Text(verbatim: Currency.lira.rawValue)
                     .quiet()
@@ -94,27 +95,24 @@ struct AddMoneySheet: View {
     private func message(_ problem: NumberInput.Problem) -> String {
         switch problem {
         case .empty: String(localized: "Bu alan boş.")
-        case .notANumber: String(localized: "Bu bir sayı olarak okunamadı.")
+        case .notANumber: String(localized: "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi.")
         case .zero: String(localized: "Sıfırdan büyük bir sayı yaz.")
         case .tooLarge: String(localized: "Bu sayı çok büyük.")
         case .ambiguous(let small, let large):
-            String(localized: "İki türlü okunabiliyor: \(format.quantity(small)) ya da \(format.quantity(large)). Binlik ayırmadan yaz.")
+            String(localized: "İki türlü okunabiliyor: \(format.quantity(small)) ya da \(format.quantity(large)). Binleri ayırmadan yaz, 12345 gibi.")
         }
     }
 
-    private var isWriteProblemShown: Binding<Bool> {
-        Binding { writeProblem != nil } set: { if !$0 { writeProblem = nil } }
-    }
-
     private func add() {
+        if isDone { return }
         do {
             let value = try amount.required()
             if save(value) {
+                isDone = true
                 dismiss()
             } else {
                 // The alert over the tabs can't open while this sheet is up, so it is shown here.
-                writeProblem = model.saveProblem?.problem ?? .other("")
-                model.saveProblem = nil
+                failure = model.takeSaveProblem()
             }
         } catch {
             problem = error

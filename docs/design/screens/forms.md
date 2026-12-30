@@ -19,26 +19,28 @@ related: [DESIGN-RULES, SRS]
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
 - With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
 - An existing record has "Sil" as its last row, red. It deletes at once and the undo bar appears behind the closing sheet: no question, because it can be undone.
-- `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`.
+- `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
+- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
+- A date stands on one line with its name, and under it only at accessibility sizes.
 
 ### The number field
 Name leading, number trailing, `.decimalPad`; at accessibility sizes the field goes under its name. It reads the keypad's own separator.
 
-**The value it understood stands under the field from the first digit,** trailing, `.footnote`, `ikincil`, starting with "=", written with `quantity(_:)` so no digit is lost. Its line is always there, empty or not, so nothing jumps.
+**The value it understood stands under the field from the first digit,** trailing, `.footnote`, `ikincil`, starting with "=", written with `quantity(_:)` so no digit is lost. Its line is always there, empty or not, so nothing jumps. Up to text size xLarge it stands in the lower part of the 44 pt that belong to the field, so that an empty row has no hole at its bottom.
 
-| Typed | Keypad | App in Turkish | App in English |
-|---|---|---|---|
-| 12345 | any | = 12.345 TL | = 12,345 TL |
-| 1250,5 | "," | = 1.250,5 TL | = 1,250.5 TL |
-| 12.345 | "." | = 12,345 | = 12.345 |
-| 1.234 (pasted) | "," | İki türlü okunabiliyor: 1,234 ya da 1.234. Binlik ayırmadan yaz. | This can be read as 1.234 or 1,234. Leave out the thousands separators. |
+| Typed | Keypad | What stands under the field |
+|---|---|---|
+| 12345 | any | = 12.345 TL |
+| 1250,5 | "," | = 1.250,5 TL |
+| 12.345 | "." | = 12,345 |
+| 1.234 (pasted) | "," | İki türlü okunabiliyor: 1,234 ya da 1.234. Binlik ayırmadan yaz. |
 
 A field of money ends in TL or USD, a quantity in nothing. A message takes the place of the understood value and is red only after "Kaydet"; while typing it is `ikincil`. VoiceOver reads the field as "Tutar, 1250,5, okunan 1.250,5 lira".
 
 | What is wrong | Message |
 |---|---|
 | Empty | Bu alan boş. |
-| Not a number | Bu bir sayı olarak okunamadı. |
+| Not a number | Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Zero where an amount is needed | Sıfırdan büyük bir sayı yaz. |
 | 18 digits or more | Bu sayı çok büyük. |
 
@@ -60,8 +62,8 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
 - Each kind remembers its own chosen category while the form is open.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
-- A saved record closes the sheet with a `.success` haptic and nothing else. No drop.
-- **Largest text:** the kind is a menu `Picker`; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
+- A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
+- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
 - "Kaydı düzenle" is the same form with the values filled in and the keypad down.
 
 ## Varlık
@@ -72,7 +74,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - An asset with several purchases shows "3 alım" and its averages. Making only the quantity smaller keeps the purchases. Any other change to quantity, cost, currency or rate makes them one, and the footer then says "Alımlar tek alım olarak birleşir."
 
 ## Alım ekle
-Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım tutarına eklemek için ayrıca kayıt gir."
+Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
 
 <a id="prices"></a>
 ## Fiyatları güncelle
@@ -84,7 +86,7 @@ Title "Alım ekle", the asset's name as the section's header. Alınan adet · Al
 ## Hedef
 "Birikim hedefi": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal has the same fields, with "Biriken (TL)" instead of "Elindeki katkı (TL)" and the footer "Aylık birikim isteğe bağlıdır."
 
-The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back. MoneyCore's `Deletion` covers further goals only, so keep the old `Goal` and undo with `ledger.put(oldGoal)`.
+The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back.
 
 ## Varlık başına hedef
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
@@ -94,69 +96,69 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Yazdıkların silinsin mi? | Discard what you typed? |
-| Yazmaya devam et | Keep editing |
-| Kaydedilmedi | Not saved |
-| = %@ | = %@ |
-| okunan %@ | read as %@ |
-| İki türlü okunabiliyor: %@ ya da %@. Binlik ayırmadan yaz. | This can be read as %@ or %@. Leave out the thousands separators. |
-| Bu alan boş. | This field is empty. |
-| Bu bir sayı olarak okunamadı. | This can't be read as a number. |
-| Sıfırdan büyük bir sayı yaz. | Enter a number above zero. |
-| Bu sayı çok büyük. | This number is too large. |
-| Yeni kayıt | New record |
-| Kaydı düzenle | Edit record |
-| Tür | Kind |
-| Tutar | Amount |
-| Kategori | Category |
-| Tüm kategoriler | All categories |
-| Yeni kategori | New category |
-| Bir kategori seç. | Choose a category. |
-| Açıklama | Note |
-| İsteğe bağlı | Optional |
-| Hareket türü | Type of entry |
-| Bunlar gelir, gider ve yatırım toplamlarına katılmaz. | These stay out of the income, spending and investing totals. |
-| Yeni varlık | New asset |
-| Varlığı düzenle | Edit asset |
-| Ad veya kod | Name or code |
-| Para birimi | Currency |
-| Ort. birim maliyet | Avg. unit cost |
-| Güncel birim fiyat | Current unit price |
-| Alış kuru (TL) | Exchange rate at purchase (TL) |
-| Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir. | The dollar rate on the day you bought it. Leave it empty if you don't know it: the gain is then shown in dollars only. |
-| Hedef hesabına ait | In the goal account |
-| %lld alım | one: %lld purchase / other: %lld purchases |
-| Alımlar tek alım olarak birleşir. | The purchases become a single one. |
-| Alınan adet | Quantity bought |
-| Alış fiyatı (TL) | Purchase price (TL) |
-| Alış fiyatı (USD) | Purchase price (USD) |
-| Yeni ort. maliyet | New avg. cost |
-| Aylık yatırım tutarına eklemek için ayrıca kayıt gir. | To count it in the month's investing, add a record too. |
-| Dolar kuru (TL) | Dollar rate (TL) |
-| Birim fiyatlar | Unit prices |
-| Fiyatları sen yazarsın; uygulama internete bağlanmaz. | You enter the prices; the app never goes online. |
-| Yeni borç | New debt |
-| Borcu düzenle | Edit debt |
-| Ad | Name |
-| Aylık taksit (TL) | Monthly instalment (TL) |
-| Toplam taksit sayısı | Number of instalments |
-| İlk ödeme tarihi | First payment date |
-| Kalan %@ | %@ left |
-| Tarihi gelen taksitler ödenmiş sayılır. | Instalments count as paid once their date comes. |
-| 1 ile 600 arasında bir tam sayı yaz. | Enter a whole number from 1 to 600. |
-| Birikim hedefi | Savings goal |
-| Hedefin adı | Name of the goal |
-| Fiyatı (TL) | Price (TL) |
-| Elindeki katkı (TL) | What you already have (TL) |
-| Aylık birikim (TL) | Monthly saving (TL) |
-| Biriken (TL) | Saved (TL) |
-| Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır. | What you already have is, for example, the value of a car you will sell. It isn't part of your net worth. It and the monthly saving are optional. |
-| Aylık birikim isteğe bağlıdır. | The monthly saving is optional. |
-| Hedefi kaldır | Remove goal |
-| Hedef (TL) | Target (TL) |
-| Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak. | Every stock, gold, fund and currency holding is measured against this amount. Leave it empty to turn it off. |
+| Türkçe |
+|---|
+| Yazdıkların silinsin mi? |
+| Yazmaya devam et |
+| Kaydedilmedi |
+| = %@ |
+| okunan %@ |
+| İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi. |
+| Bu alan boş. |
+| Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
+| Sıfırdan büyük bir sayı yaz. |
+| Bu sayı çok büyük. |
+| Yeni kayıt |
+| Kaydı düzenle |
+| Tür |
+| Tutar |
+| Kategori |
+| Tüm kategoriler |
+| Yeni kategori |
+| Bir kategori seç. |
+| Açıklama |
+| İsteğe bağlı |
+| Hareket türü |
+| Bunlar gelir, gider ve yatırım toplamlarına katılmaz. |
+| Yeni varlık |
+| Varlığı düzenle |
+| Ad veya kod |
+| Para birimi |
+| Ort. birim maliyet |
+| Güncel birim fiyat |
+| Alış kuru (TL) |
+| Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir. |
+| Hedef hesabına ait |
+| %lld alım |
+| Alımlar tek alım olarak birleşir. |
+| Alınan adet |
+| Alış fiyatı (TL) |
+| Alış fiyatı (USD) |
+| Yeni ort. maliyet |
+| Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle. |
+| Dolar kuru (TL) |
+| Birim fiyatlar |
+| Fiyatları sen yazarsın; uygulama internete bağlanmaz. |
+| Yeni borç |
+| Borcu düzenle |
+| Ad |
+| Aylık taksit (TL) |
+| Toplam taksit sayısı |
+| İlk ödeme tarihi |
+| Kalan %@ |
+| Tarihi gelen taksitler ödenmiş sayılır. |
+| 1 ile 600 arasında bir tam sayı yaz. |
+| Birikim hedefi |
+| Hedefin adı |
+| Fiyatı (TL) |
+| Elindeki katkı (TL) |
+| Aylık birikim (TL) |
+| Biriken (TL) |
+| Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır. |
+| Aylık birikim isteğe bağlıdır. |
+| Hedefi kaldır |
+| Hedef (TL) |
+| Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak. |
 
 ## Backlinks
 <!-- backlinks:start -->

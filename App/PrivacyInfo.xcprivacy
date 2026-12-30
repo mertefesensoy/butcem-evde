@@ -4,5 +4,9 @@
 <key>NSPrivacyTracking</key><false/>
 <key>NSPrivacyTrackingDomains</key><array/>
 <key>NSPrivacyCollectedDataTypes</key><array/>
-<key>NSPrivacyAccessedAPITypes</key><array/>
+<key>NSPrivacyAccessedAPITypes</key><array>
+<!-- App/Model/DeviceSettings.swift and App/Sounds/DropSound.swift. CA92.1: only this app reads what it stored. -->
+<dict><key>NSPrivacyAccessedAPIType</key><string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+<key>NSPrivacyAccessedAPITypeReasons</key><array><string>CA92.1</string></array></dict>
+</array>
 </dict></plist>

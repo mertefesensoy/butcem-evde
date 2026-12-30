@@ -31,6 +31,8 @@ struct DebtsScreen: View {
             SampleNotice()
             Section {
                 FigureHeader(Text("Kalan borç"), format.lira(overview.total), note: Text("Kalan taksitlerin toplamı"))
+            } footer: {
+                Text("Tarihi gelen taksitler ödenmiş sayılır.").quiet()
             }
             if !overview.cards.isEmpty {
                 Section {
@@ -42,6 +44,10 @@ struct DebtsScreen: View {
                 } header: {
                     Text("Kredi kartı taksitleri").quiet()
                 }
+            }
+            // Before the months: a long card plan has a row for each of them.
+            plans("Krediler ve diğer borçlar", overview.others)
+            if !overview.cardPlan.isEmpty {
                 Section {
                     ForEach(overview.cardPlan) { payment in
                         VStack(alignment: .leading, spacing: Space.small) {
@@ -55,7 +61,6 @@ struct DebtsScreen: View {
                     Text("Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir.").quiet()
                 }
             }
-            plans("Krediler ve diğer borçlar", overview.others)
             plans("Bitenler", overview.finished)
         }
     }
@@ -84,10 +89,13 @@ private struct PlanRow: View {
     let status: DebtStatus
     @Environment(AppModel.self) private var model
     @Environment(\.openForm) private var openForm
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let format = NumberFormat(language: model.language)
         let monthly = format.price(status.debt.monthly, in: .lira)
+        // At the largest sizes an amount can be wider than the line. Then "TL" may go to the next one.
+        let shown = typeSize.isAccessibilitySize ? monthly : monthly.unbroken
         DisclosureGroup {
             if let next = status.nextPayment {
                 AmountRow(Text("Kalan taksit"), format.whole(Decimal(status.remaining)))
@@ -98,8 +106,8 @@ private struct PlanRow: View {
         } label: {
             GaugeRow(Text(verbatim: status.debt.name),
                      status.isFinished ? String(localized: "Bitti") : format.price(status.remainingAmount, in: .lira),
-                     note: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(monthly)"),
-                     spokenNote: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(monthly.spoken)")) {
+                     note: Text("\(status.paid) / \(status.debt.count) ödendi, ayda \(shown)"),
+                     spokenNote: Text("\(status.debt.count) taksitin \(status.paid) tanesi ödendi, ayda \(monthly.spoken)")) {
                 Bowl(level: status.level.fraction)
             }
             .modifier(DeleteAndEdit(edit: edit) { model.deleteDebt(status.id) })

@@ -1,7 +1,24 @@
 # Changelog
 
-All notable changes to Şıp, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/).
+All notable changes to Bütçem Evde, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## Unreleased
 
-The first version: the original budget demo rebuilt as Şıp.
+The first version: the original budget demo rebuilt as Bütçem Evde.
+
+- The name is Bütçem Evde, the app icon is the lake with a ₺ wallet in front, and the app is in Turkish only ([ADR-0120](docs/architecture/adr/0120-name-butcem-evde.md), [ADR-0121](docs/architecture/adr/0121-lake-and-wallet-icon.md), [ADR-0122](docs/architecture/adr/0122-turkish-only.md)).
+
+### Added
+- Özet, Aylar, Yatırım, Hedef and Borç in a new design for light and dark, up to the largest text size.
+- Hedef is a lake whose water stands at the real percentage. Money put into the goal falls as one drop, with a sound and a tap in the hand. Özet shows net worth as water; plans, savings rate and further goals are small bowls.
+- New records take an amount, a category chip and "Kaydet"; the form shows how it read the number while you type.
+- A Face ID lock, off by default, and a cover in the app switcher.
+- Undo after every deletion, a preview before a backup is restored, and clear texts when a file can't be read or the phone is full.
+- Widgets for the goal, net worth and the next instalments; "Kayıt ekle" for Siri and Shortcuts; instalment reminders without amounts.
+
+### Fixed, compared with the demo
+- A dollar asset's cost uses the rate of its purchase day. Without that rate the app says "kur bilgisi yok" and never guesses ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)).
+- "12.345" is read by the keypad's own separator, or the app asks which number is meant ([ADR-0013](docs/architecture/adr/0013-reading-typed-numbers.md)).
+- Amounts are exact decimals ([ADR-0011](docs/architecture/adr/0011-exact-numbers-and-our-own-json.md)).
+- The Turkish words in a backup are separate from the labels on the screen; backups of the demo and the web version still open ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)).
+- The data file can't be read while the phone is locked, and is never overwritten unless it was read ([ADR-0016](docs/architecture/adr/0016-the-ledger-file.md)).

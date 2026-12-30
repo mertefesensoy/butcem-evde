@@ -2,10 +2,20 @@ import MoneyCore
 import SwiftUI
 
 extension View {
-    /// Says why a change wasn't saved, and that nothing is lost (FR-STO-003).
+    /// Says what wasn't done, why, and that nothing is lost (FR-STO-003).
     func saveProblemAlert(_ problem: Binding<AppModel.SaveProblem?>) -> some View {
-        alert("Kaydedilmedi", isPresented: Binding { problem.wrappedValue != nil } set: { if !$0 { problem.wrappedValue = nil } },
-              presenting: problem.wrappedValue) { _ in
+        // One alert for each title, because a single one would change its title while it closes. And each on a
+        // view of its own, because two can't hang on one.
+        saveProblemAlert("Kaydedilmedi", problem, after: [.change, .restore])
+            .background { Color.clear.saveProblemAlert("Silinemedi", problem, after: [.deletion]) }
+            .background { Color.clear.saveProblemAlert("Geri alınamadı", problem, after: [.undo]) }
+            .background { Color.clear.saveProblemAlert("Yeni dosya açılamadı", problem, after: [.startOver]) }
+    }
+
+    private func saveProblemAlert(_ title: LocalizedStringKey, _ problem: Binding<AppModel.SaveProblem?>,
+                                  after attempts: Set<AppModel.SaveProblem.Attempt>) -> some View {
+        alert(title, isPresented: Binding { problem.wrappedValue.map { attempts.contains($0.attempt) } ?? false }
+              set: { if !$0 { problem.wrappedValue = nil } }, presenting: problem.wrappedValue) { _ in
             Button("Tamam", role: .cancel) {}
         } message: {
             Text($0.text)
@@ -22,12 +32,18 @@ extension AppModel {
 }
 
 extension AppModel.SaveProblem {
-    /// What happened, and that it is safe.
+    /// What is safe, and what to do. Only somebody who typed something can keep what they typed.
     var text: String {
-        if wasDeletion { return String(localized: "Kayıt silinmedi, olduğu gibi duruyor.") }
-        return switch problem {
-        case .full: String(localized: "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.")
-        case .damaged, .newerVersion, .locked, .other:
+        switch attempt {
+        case .deletion, .undo:
+            String(localized: "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç.")
+        case .restore:
+            String(localized: "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.")
+        case .startOver:
+            String(localized: "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat.")
+        case .change where problem == .full:
+            String(localized: "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.")
+        case .change:
             String(localized: "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.")
         }
     }

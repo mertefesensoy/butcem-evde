@@ -23,6 +23,8 @@ struct AmountField: View {
                     .multilineTextAlignment(.center)
                     .takesFocus(.amount, $isFocused)
                     .frame(width: fit.fieldWidth)
+                    // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
+                    .accessibilityLabel(Text("Tutar"))
                     .accessibilityValue(reading.spoken(after: amount.text))
                 Text(verbatim: Self.unit)
                     .font(.system(size: fit.size / 2, weight: .bold))

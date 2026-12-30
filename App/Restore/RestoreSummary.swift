@@ -7,6 +7,8 @@ struct RestoreSummary: Equatable {
     struct Line: Equatable, Identifiable {
         let id: String
         let name: String
+        /// The day of a transaction, which tells one "Market" from another. Nil when the day itself is what changes.
+        var day: String?
         let now: String
         let backup: String
     }
@@ -59,10 +61,12 @@ struct RestoreSummary: Equatable {
         }
 
         func line(_ old: LedgerTransaction, _ new: LedgerTransaction) -> Line {
-            line(old.id, old.category.label, [
+            var change = line(old.id, old.category.label, [
                 pair(old.amount, new.amount) { money($0) }, pair(old.category, new.category, \.label), pair(old.day, new.day) { $0.longText(in: language) },
                 pair(old.kind, new.kind, \.label), pair(old.note, new.note, orNone),
             ])
+            if old.day == new.day { change.day = old.day.longText(in: language) }
+            return change
         }
         func line(_ old: Asset, _ new: Asset) -> Line {
             line(old.id, old.name, [
@@ -102,8 +106,8 @@ struct RestoreSummary: Equatable {
 extension AppModel.RestoreProblem {
     var text: String {
         switch self {
-        case .notABackup: String(localized: "Bu dosya bu uygulamanın yedeği değil.")
-        case .unknownVersion: String(localized: "Bu yedek uygulamanın başka bir sürümüyle yazılmış.")
+        case .notABackup: String(localized: "Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç.")
+        case .unknownVersion: String(localized: "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene.")
         case .unreadable: String(localized: "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.")
         }
     }

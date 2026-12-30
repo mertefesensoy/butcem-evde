@@ -37,7 +37,7 @@ Replaces the whole app, tabs included.
 The same screen without "Boş başla" and "Yedek yükle" (`StorageProblem.newerVersion`): symbol `arrow.down.app`, **"Uygulamayı güncelle"**, "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar." Buttons "Yeniden dene" and "Dosyayı paylaş".
 
 ## Repaired fields
-The file opened, but some fields couldn't be read (`Loaded.repairs`). An alert, once: **"Bazı alanlar okunamadı"**, "2 alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor.", "Tamam".
+The file opened, but some fields couldn't be read (`Loaded.repairs`). An alert, once: **"Bazı alanlar okunamadı"**, "2 alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor.", "Tamam".
 
 ## Phone locked
 iOS keeps the file closed while the phone is locked. It can only be seen for a moment.
@@ -45,17 +45,24 @@ iOS keeps the file closed while the phone is locked. It can only be seen for a m
 - Never the damaged-file screen, and no change can be made meanwhile.
 
 ## Disk full
-An alert over the form: **"Kaydedilmedi"**, "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.", "Tamam". The form keeps everything, the list still shows the last saved state. After a swipe to delete the row comes back, with the same alert and "Kayıt silinmedi, olduğu gibi duruyor." as its message.
-Any other write problem: "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene."
+An alert over the form: **"Kaydedilmedi"**, "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.", "Tamam". The form keeps everything, the list still shows the last saved state.
+
+What was tried decides the words, because only somebody who typed something can keep it:
+- Any other write problem: "Kaydedilmedi", "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene."
+- A deletion, also of everything: **"Silinemedi"**, "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç." After a swipe the row comes back.
+- A restore: [its own text](settings-restore-lock.md#restore).
+- An undo: **"Geri alınamadı"**, with the text of a deletion. The bar is there again.
+- "Boş başla" beside a damaged file: **"Yeni dosya açılamadı"**, "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat."
 
 ## Undo
 After any deletion, on every tab: a bar above the tab bar.
-- "**Market silindi**" and "Geri al". The name is the record's category, or the asset's, debt's or goal's name.
+- "**Market kaydı** **silindi**" and "Geri al". A record is its category and "kaydı"; an asset, a debt or a goal is its name alone, and without a name its kind or "Hedef". Two texts on one line: a long name is cut with "…", "silindi" never.
 - `safeAreaInset(edge: .bottom)`, so the list can still scroll clear of it. Background `secondarySystemGroupedBackground`, corner radius 14, a hairline in `separator`, 16 pt from the sides, at least 50 pt tall. "Geri al" in `gol`, semibold, 44 pt. No glass, no countdown.
-- It stays 10 seconds, or until the next change. With VoiceOver or Switch Control on it stays until the next change.
-- One step. The deletion is also registered with the `UndoManager`, so shaking the phone and the three-finger swipe work.
-- "Geri al" puts the record back in its place and shows it. VoiceOver hears "Market silindi. Geri alabilirsin." and then "Geri alındı."
-- **Largest text:** two lines, the button under the text.
+- **Only the bar has a time:** 10 seconds, or until the next change. With VoiceOver or Switch Control on it stays until the next change.
+- **Every deletion since the app opened can be undone,** the last one first, by shaking the phone or with the three-finger swipe (`UndoManager`), also when the bar is gone and after other changes. After "Geri al" the bar offers the deletion before, if its bar would still be there: two wrong swipes take two taps.
+- The list is emptied after a restore, after "Hepsini sil", and when the sample opens or closes. A main goal that was removed can't come back once a new one is typed, because it would overwrite it.
+- "Geri al" puts the record back in its place and shows it. VoiceOver hears "Market kaydı silindi. Geri alabilirsin." and then "Geri alındı."
+- **Largest text:** the name on one line, which shrinks a little before it is cut, "silindi" under it, then the button.
 - It fades in 200 ms; with Reduce Motion the same.
 
 ## Not here
@@ -63,29 +70,36 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Henüz kayıt yok | No records yet |
-| Bir gelir ya da gider yazınca ayların burada görünür. | Your months appear here once you enter an income or a spending. |
-| Değişiklikler kaydedilmez. | Changes aren't saved. |
-| Kayıtların okunamadı | Your records couldn't be read |
-| Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı. | The file seems damaged. It is still there as it was; nothing was written over it. |
-| Dosyayı paylaş | Share the file |
-| Boş başla | Start empty |
-| Yeni bir dosyayla başlansın mı? | Start with a new file? |
-| Okunamayan dosya silinmez, telefonunda kalır. | The unreadable file isn't deleted; it stays on your phone. |
-| Uygulamayı güncelle | Update the app |
-| Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar. | Your records were written by a newer version of the app. They are still there as they were. |
-| Bazı alanlar okunamadı | Some fields couldn't be read |
-| %lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor. | one: %lld field couldn't be read and was given a safe value. The file as it was is kept on your phone. / other: %lld fields couldn't be read and were given safe values. The file as it was is kept on your phone. |
-| Telefon kilitli | The phone is locked |
-| Kilidi açınca kayıtların görünür. | Your records appear when you unlock it. |
-| Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor. | Your phone is out of space. Free some up and save again; what you typed is still here. |
-| Kayıt silinmedi, olduğu gibi duruyor. | The record wasn't deleted; it is still there. |
-| Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene. | The file couldn't be written. What you typed is still here; try again. |
-| %@ silindi | %@ deleted |
-| %@ silindi. Geri alabilirsin. | %@ deleted. You can undo this. |
-| Geri alındı. | Undone. |
+| Türkçe |
+|---|
+| Henüz kayıt yok |
+| Bir gelir ya da gider yazınca ayların burada görünür. |
+| Değişiklikler kaydedilmez. |
+| Kayıtların okunamadı |
+| Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı. |
+| Dosyayı paylaş |
+| Boş başla |
+| Yeni bir dosyayla başlansın mı? |
+| Okunamayan dosya silinmez, telefonunda kalır. |
+| Uygulamayı güncelle |
+| Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar. |
+| Bazı alanlar okunamadı |
+| %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor. |
+| Telefon kilitli |
+| Kilidi açınca kayıtların görünür. |
+| Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor. |
+| Silinemedi |
+| Geri alınamadı |
+| Yeni dosya açılamadı |
+| Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat. |
+| Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç. |
+| Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene. |
+| %@ kaydı |
+| %@ silindi |
+| silindi |
+| Hedef |
+| %@ silindi. Geri alabilirsin. |
+| Geri alındı. |
 
 ## Backlinks
 <!-- backlinks:start -->
@@ -94,7 +108,6 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 - [Borç, instalments and loans](borc.md)
 - [Forms, new record to goal](forms.md)
 - [Hedef, the goal lake](hedef.md)
-- [Settings, backup, restore and the lock](settings-restore-lock.md)
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)

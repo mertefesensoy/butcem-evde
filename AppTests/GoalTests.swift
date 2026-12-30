@@ -1,5 +1,6 @@
 import Foundation
 import MoneyCore
+import SwiftUI
 import Testing
 @testable import Sip
 
@@ -158,5 +159,56 @@ struct DropPlayerTests {
         player.hold(next)
         #expect(landed.count == 1 && !player.isPlaying && !player.hasLanded)
         #expect(player.old == next)
+    }
+
+    // covers: FR-LAK-004
+    @Test func itIsSilentWhenThePersonLooksAwayDuringTheFall() async throws {
+        player.hold(old)
+        player.play(fading: false) { Issue.record("it landed on water that nobody sees") }
+        player.settle()
+        #expect(!player.isPlaying && player.old == nil)
+        try await Task.sleep(for: .milliseconds(600))
+        #expect(player.landings == 0)
+    }
+
+    // covers: FR-LAK-004
+    @Test func lookingAwayInOneMomentDoesNotDisturbTheNext() async throws {
+        let landed = Counter()
+        player.hold(old)
+        player.play(fading: false) { Issue.record("the first one was left") }
+        player.settle()
+        player.hold(old)
+        player.play(fading: false) { landed.count += 1 }
+        try await waitUntil { !player.isPlaying }
+        #expect(landed.count == 1 && player.landings == 1)
+    }
+
+    // covers: FR-LAK-004
+    @Test func aStoppedMomentStandsUntilATapAndMakesNoSound() {
+        player.stand(at: 0.56)
+        #expect(!player.isPlaying, "nothing is held")
+        player.hold(old)
+        player.stand(at: 0.56)
+        #expect(player.isPlaying && player.hasLanded && !player.isMoving(for: old.id))
+        #expect(player.time(at: .distantFuture) == 0.56)
+        player.finish()
+        #expect(!player.isPlaying && player.landings == 0 && player.time(at: .now) == nil)
+    }
+
+    // covers: FR-LAK-004
+    @Test func onlyTheGoalThatGotTheMoneyMoves() {
+        player.hold(old)
+        #expect(!player.isMoving(for: old.id), "the sheet is still closing")
+        player.play(fading: false) {}
+        #expect(player.isMoving(for: old.id) && !player.isMoving(for: "another goal"))
+        player.settle()
+    }
+}
+
+struct TabTintTests {
+    // covers: NFR-A11Y-001
+    @Test func onlyTheTabOverTheWaterHasTheNeighboursColour() {
+        #expect(AppTab.goal.labelTint == Color.primary)
+        for tab in AppTab.allCases where tab != .goal { #expect(tab.labelTint == Palette.gol) }
     }
 }

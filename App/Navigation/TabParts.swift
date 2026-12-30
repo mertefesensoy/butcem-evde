@@ -10,7 +10,7 @@ struct SampleNotice: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        if model.isSample {
+        if model.isSample && !LaunchOptions.current.plain {
             let layout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.small))
                 : AnyLayout(HStackLayout(spacing: Space.medium))

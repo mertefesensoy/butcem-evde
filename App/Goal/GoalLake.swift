@@ -21,8 +21,8 @@ struct GoalLake: View {
     }
 
     /// One type for every state, so that VoiceOver's place on the lake survives the moment.
-    private func scene(_ progress: GoalProgress, drop: Moment.Frame?) -> Lake<GoalFigures> {
-        let figures = GoalFigures(progress: progress, addMoney: addMoney)
+    private func scene(_ progress: GoalProgress, drop: Moment.Frame?) -> Lake<EquatableView<GoalFigures>> {
+        let figures = GoalFigures(progress: progress, addMoney: addMoney).equatable()
         guard let drop else { return Lake(level: progress.level.fraction, minHeight: height) { figures } }
         return Lake(drop, minHeight: height) { figures }
     }
@@ -43,7 +43,7 @@ struct GoalFigures: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if model.isSample {
+            if model.isSample && !LaunchOptions.current.plain {
                 sampleLine.accessibilitySortPriority(4)
             }
             price.accessibilitySortPriority(2)
@@ -162,7 +162,14 @@ struct GoalFigures: View {
         .buttonBorderShape(.capsule)
         .controlSize(.large)
         .tint(Color.white)
-        .overlay { Capsule().strokeBorder(Palette.derin, lineWidth: 2).allowsHitTesting(false) }
+        // Half a point further out than the button, or its white edge shows around the ring in the water.
+        .overlay { Capsule().inset(by: -0.5).strokeBorder(Palette.derin, lineWidth: 2.5).allowsHitTesting(false) }
         .drawnOnce()
     }
+}
+
+/// The water moves with every frame, the texts change once. Without this they would be formatted and laid out
+/// again for each picture, twice, because SwiftUI can't compare the closure.
+extension GoalFigures: Equatable {
+    nonisolated static func == (one: Self, other: Self) -> Bool { one.progress == other.progress }
 }
