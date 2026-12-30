@@ -33,7 +33,7 @@ jobs:
           node-version: 24
       - name: Project file
         run: node scripts/xcode/project.mjs
-      - name: Texts in both languages
+      - name: Text catalog
         if: ${{ !cancelled() }}
         run: node scripts/strings/build.mjs
       - name: Documents
@@ -100,7 +100,7 @@ jobs:
         run: |
           # Xcode's own notes about metadata extraction aren't about our code.
           if grep -E "warning:" build.log | grep -v "Metadata extraction skipped" | sort -u; then exit 1; fi
-      - name: Every text on screen is in both languages
+      - name: Every text on screen is in the catalog
         if: ${{ !cancelled() }}
         run: node scripts/strings/build.mjs --used build/Build/Intermediates.noindex/Sip.build
       # About two more minutes, so only on night or when the commit's message contains [release].
