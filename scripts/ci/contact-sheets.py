@@ -4,7 +4,7 @@ contact-sheets.py --pages <attachments dir> <out dir>
 
 One sheet per screen, so a person sees a screen in every look at a glance, and _overview.png with every
 screen once in light and dark. Reads <screen>-<small|large>-<light|dark>-<tr|en>[-xxl].png below the first
-folder (screens.sh makes them). One from the folder failed is marked: it shows what went wrong.
+folder (screens.sh makes them). moment-<milliseconds> are frames of one strip, moment.png. One from the folder failed is marked: it shows what went wrong.
 
 With --pages: one sheet per screen from top to bottom, first at the normal text size, then at the largest.
 Reads what `xcresulttool export attachments` wrote for UITests/AccessibilityTests.swift.
@@ -52,16 +52,21 @@ def mark(path):
 
 
 def main(source, out):
-    pictures = {}
+    pictures, strip = {}, []
     for path in sorted(Path(source).rglob("*.png")):
         found = NAME.match(path.name)
         if not found:
             sys.exit(f"{path}: not a name this script knows")
         screen, device, look, language, size = found.groups()
+        if screen.startswith("moment-"):
+            strip.append((f"{int(screen[7:])} ms{mark(path)}", path))
+            continue
         pictures.setdefault(screen, {})[device, look, size or "", language] = path
-    if not pictures:
+    if not pictures and not strip:
         sys.exit(f"no pictures under {source}")
     Path(out).mkdir(parents=True, exist_ok=True)
+    if strip:
+        sheet([strip], Path(out) / "moment.png")
     for screen, of in pictures.items():
         rows = [
             [(f"{device} {look}{size} {language}{mark(of[device, look, size, language])}", of[device, look, size, language])
