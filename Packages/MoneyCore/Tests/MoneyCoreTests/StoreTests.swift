@@ -330,6 +330,20 @@ struct WidgetSnapshotTests {
         #expect(throws: StorageProblem.full) { try snapshot.write(to: folder, files: files) }
     }
 
+    // covers: FR-STO-002, FR-AST-003
+    @Test func aMissingDollarRateIsSaid() {
+        var ledger = sample
+        #expect(!WidgetSnapshot(ledger, today: goldenDay).isDollarRateMissing)
+        ledger.settings.dollarRate = 0
+        for hidden in [false, true] {
+            let snapshot = WidgetSnapshot(ledger, today: goldenDay, hidesAmounts: hidden)
+            #expect(snapshot.isDollarRateMissing)
+            #expect(WidgetSnapshot(data: snapshot.data) == snapshot)
+        }
+        ledger.deleteAsset(sample.assets[4].id)
+        #expect(!WidgetSnapshot(ledger, today: goldenDay).isDollarRateMissing, "nobody needs the rate then")
+    }
+
     // With the app's lock on, the file itself holds no amount and no name.
     // covers: FR-STO-002
     @Test func hiddenAmountsAreNotInTheFile() throws {
