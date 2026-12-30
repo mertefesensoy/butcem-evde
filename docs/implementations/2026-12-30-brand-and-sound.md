@@ -9,7 +9,7 @@ related: [SRS, ARCHITECTURE, ADR-0030, IMPL-2026-12-30-night-plan]
 
 # 2026-12-30: Brand drawings, the bowl and the drip
 
-**Status:** In progress. Done on Linux; the Swift hasn't been compiled, and nobody has heard the sound.
+**Status:** Complete. Built with Xcode 27.2 and tested on simulators with iOS 27.2 and 26.5; nothing ran on a real iPhone, and nobody has heard the sound.
 **Branch:** `agent/brand`
 
 ---
@@ -109,5 +109,6 @@ Measured from the finished 16-bit samples. "Highest pitch" comes from the time b
 ## Backlinks
 <!-- backlinks:start -->
 - [Documentation map](../README.md)
+- [Roadmap](../roadmap/ROADMAP.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

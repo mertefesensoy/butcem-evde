@@ -9,7 +9,7 @@ related: [SRS, ARCHITECTURE, ADR-0002, ADR-0010, ADR-0011, ADR-0012, ADR-0013, A
 
 # 2026-12-30: MoneyCore, the rules without an interface
 
-**Status:** Complete on Linux. The last change to `AppModel`, the repair count, had not been seen compiled on iOS when this was written.
+**Status:** Complete. `MoneyCore` is green on Linux and on the Mac.
 **Branch:** `agent/core`
 
 ---

@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** the whole app is on `night`, and its full run is going: build, tests, audits and pictures. No new work starts.
+**Now:** the work of this night has ended. The whole app is on `night`, but its last run isn't green: one interface test and a part of the audits at the largest text ([MORNING.md](../../MORNING.md)).
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -73,6 +73,9 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 17:35 | Part 1 got no Mac in six tries since 13:56. The run can't turn green any more because of part 2, so the repair goes to `night` now and a new run asks for all Macs again. **It is the last one:** whatever it finds is written down, not repaired | [Run](https://github.com/mertefesensoy/sip/actions/runs/52730900202) | The last run |
 | 18:20 | The last run so far. Green: the build, 174 core tests, 132 app tests, all audits at the normal size, part 2 of the largest text, the small iPhone's pictures. **One of 29 interface tests failed:** the app didn't answer for two minutes while it started. In exactly those minutes iOS started about 40 processes of its own, and two earlier stalls show the same ([CI](../process/CI.md)). The app's code is the same as in the last green run, so the job is restarted on the same commit, with nothing changed | [Run](https://github.com/mertefesensoy/sip/actions/runs/52771219805) | The same job again, part 1, the iPhone SE's pictures |
 | 20:04 | The laptop was in standby from 18:24 to 20:03. Meanwhile the large iPhone's pictures came out right. The 167 pictures of the two sizes are the same as those I looked at earlier, except the text cursor, one notification from iOS and one number pad that is now open. The three jobs that are left started again on the same commit | [Run](https://github.com/mertefesensoy/sip/actions/runs/52771219805), attempt 2 | Their result, then the end |
+| 21:45 | Largest text, part 1: nine of 13 screens, then the simulator stopped answering. It failed for two texts on Özet that are whole in the pictures: my exception for them never applied, because I had copied its limits from rounded numbers. And Özet was seen only on its first page, because a lost swipe looks like the end of a screen. Both are mistakes in the test ([record](../implementations/2026-12-30-ci-and-pictures.md)) | [Run](https://github.com/mertefesensoy/sip/actions/runs/52771219805), attempt 3 | |
+| 21:55 | **A correction of 18:20:** there were five long stalls today, not three, and the burst of iOS's own processes is seen in three of them. Three of 33 test runs that open Ayrıntılar stalled at the start, and no other screen did. So a fault there isn't ruled out ([CI](../process/CI.md)) | | |
+| 22:00 | **The end. `night` isn't green.** On the tested commit 7eb5fa8 the build, 174 core tests, 132 app tests, the audits at the normal size, all 244 pictures and part 2 of the largest text are green. Red are one of 29 interface tests, because the app stalled at its start, and part 1 of the largest text. The app job got no Mac for its restarts. The same app passed all 29 in run 52730900202. I said beforehand that this run is the last, so nothing is repaired after it | [Run](https://github.com/mertefesensoy/sip/actions/runs/52771219805) | [MORNING.md](../../MORNING.md) |
 
 ## Deviations
 

@@ -9,7 +9,7 @@ related: [SCREEN-FORMS, SCREEN-SETTINGS, SCREEN-STATES, SRS]
 
 # 2026-12-30: Forms, settings, restore, the lock and the states
 
-**Status:** In progress
+**Status:** Complete. Built with Xcode 27.2 and tested on simulators with iOS 27.2 and 26.5; nothing ran on a real iPhone.
 **Branch:** `agent/forms`
 
 ---

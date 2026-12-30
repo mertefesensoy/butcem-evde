@@ -9,7 +9,7 @@ related: [SRS, ARCHITECTURE, ROADMAP, TEST-STRATEGY]
 
 # 2026-12-30: The night build, plan
 
-**Status:** In progress
+**Status:** Complete, except what [MORNING.md](../../MORNING.md#not-done) lists as not done.
 **Branch:** `night`, one pull request into `main` by morning
 
 ---
@@ -59,8 +59,8 @@ The rules are in the [SRS](../srs/SRS.md#3-specific-requirements). The golden nu
 
 ## 6. Verification
 
-- [ ] `gh run list --branch night --limit 3` shows green runs
-- [ ] `node scripts/docs/check-docs.mjs` exits 0
+- [ ] `gh run list --branch night --limit 3` shows green runs. The last one is red ([MORNING.md](../../MORNING.md#not-green))
+- [x] `node scripts/docs/check-docs.mjs` exits 0
 - [ ] Every Must in the SRS is `implemented` and has a test or a recorded check
 
 ## 7. Related Docs
@@ -69,7 +69,6 @@ The rules are in the [SRS](../srs/SRS.md#3-specific-requirements). The golden nu
 
 ## Backlinks
 <!-- backlinks:start -->
-- [Bütçem Evde: read this first](../../CLAUDE.md)
 - [Documentation map](../README.md)
 - [Brand drawings, the bowl and the drip](2026-12-30-brand-and-sound.md)
 - [The unchanged demo on the iOS SDK](2026-12-30-demo-baseline.md)

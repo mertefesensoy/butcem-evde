@@ -9,7 +9,7 @@ related: [CI, ADR-0040, ADR-0041, ARCHITECTURE, TEST-STRATEGY]
 
 # 2026-12-30 — Launch options, pictures, audits and the no-network check
 
-**Status:** In progress
+**Status:** Works, not finished. The last run is red: one interface test, and the audits at the largest text for five of 25 screens. Section 6 says what is missing.
 **Branch:** `agent/ci`
 
 ---
@@ -72,8 +72,11 @@ Nothing here needs a physical device.
 - [ ] `home-screen.sh` with the second boot, and `home-icon.py`, on a Mac.
 - [x] The audits that ask about text sizes only at the top, with the keyboard closed, on a Mac ([run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621), normal text): 25 screens on 40 pages. In the pages every list moves forwards only and comes to its end. Three findings were left (below).
 - [x] The same at the largest text for 12 screens, each to its end, with the check that the list stays in place ([run 52730900202](https://github.com/mertefesensoy/sip/actions/runs/52730900202), attempt 4). Three findings, all named in `AuditExceptions.swift` or measured by the test since.
-- [ ] The other 13 screens at the largest text.
-- [ ] `measureContrast`, which judges a page in the picture when the audit for contrast doesn't finish. The rule was tried by hand on the page that needs it (21 to 1); the function runs only when the audit times out again.
+- [x] Eight more screens at the largest text, each to its end ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805), attempt 3).
+- [ ] Özet at the largest text: only its first page was seen. **A hole in the test:** `eachPage` takes "nothing moved after a swipe" for the end of the screen, and on a slow Mac a swipe can get lost. It should swipe once more before it believes that. Until then a green run can claim too much, so compare the page counts in the log (Özet has 3 at the normal size).
+- [ ] Ayrıntılar, Yedek yükle, the locked phone and the app switcher's cover at the largest text: the simulator stopped answering before them.
+- [ ] The exception for "Kalan borç" and "70.100 TL" on Özet never applies: its limits, 219 and 235 by 60 points, were copied from the log, which prints `frame.integral` and so rounds up, but it compares the unrounded frame. It should compare `text.frame.integral`. Both texts are whole in the pictures of all three iPhones.
+- [x] `measureContrast`, which judges a page in the picture when the audit for contrast doesn't finish. It ran twice, on Borç and on one debt's page; the lowest contrast was 5.3 to 1 ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805)).
 - [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
 - [x] Real pictures on iOS 27.2 ([run 52682546320](https://github.com/mertefesensoy/sip/actions/runs/52682546320), six screens) and on iOS 26.5 ([run 52682658358](https://github.com/mertefesensoy/sip/actions/runs/52682658358), five stand-ins). I looked at the overviews and, for iOS 27.2, at the sheet of every real screen: right screen, right look.
 - [x] The picture jobs of `ci.yml` on `macos-26`: large ([run 52685113299](https://github.com/mertefesensoy/sip/actions/runs/52685113299), 74 of 75 pictures; the last one failed on a blinking cursor, which `screens.sh` has since learned to ignore) small (the same run, and [run 52687650605](https://github.com/mertefesensoy/sip/actions/runs/52687650605)), and SE ([run 52695975182](https://github.com/mertefesensoy/sip/actions/runs/52695975182)).
