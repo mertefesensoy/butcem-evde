@@ -31,6 +31,7 @@ The demo rounds whole lira half away from zero, but its kuruş and percentages g
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Architecture decision records](README.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

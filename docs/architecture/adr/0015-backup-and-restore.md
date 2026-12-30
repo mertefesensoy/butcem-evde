@@ -39,6 +39,7 @@ The web version, the demo and this app read the same JSON file ([FR-BAK-001](../
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Architecture decision records](README.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

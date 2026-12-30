@@ -29,5 +29,6 @@ The natural names for the ledger's types are `Transaction`, `Settings` and `Cate
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Architecture decision records](README.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 <!-- backlinks:end -->
