@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# screens.sh <simulator id> <Sip.app> <out dir> <small|large> <tr|en> <look>...
+# screens.sh <simulator id> <Sip.app> <out dir> <small|large|se> <tr|en> <look>...
 #
 # Takes a picture of every built screen (screens.mjs) in each look: light, dark, light-xxl (the largest
 # accessibility text size), dark-xxl. Saves <out dir>/<screen>-<device>-<light|dark>-<language>[-xxl].png.
