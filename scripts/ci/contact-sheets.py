@@ -4,7 +4,7 @@ contact-sheets.py --pages <attachments dir> <out dir>
 
 One sheet per screen, so a person sees a screen in every look at a glance, and _overview.png with every
 screen once in light and dark. Reads <screen>-<small|large>-<light|dark>-<tr|en>[-xxl].png below the first
-folder (screens.sh makes them).
+folder (screens.sh makes them). One from the folder failed is marked: it shows what went wrong.
 
 With --pages: one sheet per screen from top to bottom, first at the normal text size, then at the largest.
 Reads what `xcresulttool export attachments` wrote for UITests/AccessibilityTests.swift.
@@ -47,6 +47,10 @@ def shrink(path):
     return picture.resize((WIDTH, round(picture.height * WIDTH / picture.width)), Image.LANCZOS)
 
 
+def mark(path):
+    return " FAILED" if path.parent.name == "failed" else ""
+
+
 def main(source, out):
     pictures = {}
     for path in sorted(Path(source).rglob("*.png")):
@@ -60,7 +64,7 @@ def main(source, out):
     Path(out).mkdir(parents=True, exist_ok=True)
     for screen, of in pictures.items():
         rows = [
-            [(f"{device} {look}{size} {language}", of[device, look, size, language])
+            [(f"{device} {look}{size} {language}{mark(of[device, look, size, language])}", of[device, look, size, language])
              for look, size in LOOKS for language in ("tr", "en") if (device, look, size, language) in of]
             for device in ("small", "large")
         ]
@@ -72,7 +76,7 @@ def main(source, out):
         for screen, of in pictures.items():
             path = next((p for (_, l, size, _), p in of.items() if l == look and not size), None)
             if path:
-                row.append((screen, path))
+                row.append((screen + mark(path), path))
         overview += [row[i:i + 8] for i in range(0, len(row), 8)]
     if any(overview):
         sheet(overview, Path(out) / "_overview.png")
