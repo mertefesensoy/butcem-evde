@@ -30,7 +30,7 @@ The first full run of the interface tests found one more: on iOS 27.2 a text fie
 | `App/Months/MonthsScreen.swift`, `MoneyCore/Months.swift` | `monthsToList` leaves out empty months after today and in years without records. |
 | `App/Months/MonthScreen.swift`, `App/Investing/HoldingRow.swift` | Rows that open a form have the colour of a button; the share of a gain stands under it. |
 | `App/Investing/InvestingScreen.swift` | The holdings come before the progress towards the asset targets, which has a clearer title. |
-| `App/Summary/YearComparison.swift`, `TwelveMonthsChart.swift` | The year table becomes a list from xLarge on; the line under the chart keeps its height. |
+| `App/Summary/YearComparison.swift`, `TwelveMonthsChart.swift` | The year table becomes a list from xLarge on; the line under the chart keeps its height. Under the bars only every second month is named, also on iOS 27.2. |
 | `App/Summary/NetWorthLake.swift` | At the accessibility sizes the card's surface runs through neither text. |
 | `App/Intents/AddRecordIntent.swift`, `App/SipApp.swift` | iOS is told the categories at launch and when they change; an amount from 10^16 on gets the message for large numbers. |
 | `MoneyCore/NumberFormat.swift`, `WidgetSnapshot.swift` | A share above zero is never written as zero; the widget keeps ten places so that it reads the same as the app. |
@@ -66,6 +66,7 @@ For the lake card let L be the level, a and b the heights of the two texts, 16 t
 - [x] CI, app tests: `LakeCardTests`, `IntentTests`.
 - [x] CI, interface tests: `FormsTests` and `SettingsTests` find the fields by their names. All three in [run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603).
 - [ ] Pictures of Borç at the largest text looked at.
+- [ ] Özet on iOS 27.2: every second month under the bars has a name, and at the largest text none has. The recording of [run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621) showed all twelve over each other, because Swift Charts ignores `AxisMarks(values:)` for names there. iOS 26.5 doesn't, so the pictures had been right. The label now asks for itself whether its month is one of the chosen.
 - [ ] On a device: VoiceOver says "Tutar" in Yeni kayıt. Siri understands "Bütçem Evde ile Market ekle".
 
 ## 7. Related Docs

@@ -74,7 +74,8 @@ struct TwelveMonthsChart: View {
         .chartXAxis {
             AxisMarks(values: labelledMonths) { mark in
                 AxisValueLabel {
-                    if let name = mark.as(String.self) { Text(verbatim: name).quiet().font(.caption) }
+                    // iOS 27.2 marks all twelve whatever `values` says, so the name asks once more. iOS 26.5 doesn't.
+                    if let name = mark.as(String.self), labelledMonths.contains(name) { Text(verbatim: name).quiet().font(.caption) }
                 }
             }
         }
