@@ -53,7 +53,11 @@ struct Finding {
     @MainActor
     init(_ issue: XCUIAccessibilityAuditIssue) {
         type = issue.auditType
-        element = issue.element.map { Element(label: $0.label, type: $0.elementType, frame: $0.frame) }
+        // One question for all three values; each costs seconds on a busy machine.
+        element = issue.element.map { found in
+            if let shot = try? found.snapshot() { return Element(label: shot.label, type: shot.elementType, frame: shot.frame) }
+            return Element(label: found.label, type: found.elementType, frame: found.frame)
+        }
         let named = element.map { "\"\($0.label)\" type=\($0.type.rawValue) \($0.frame.integral)" } ?? "no element"
         what = "\(issue.compactDescription) [\(issue.auditType.name)] \(named). \(issue.detailedDescription)"
         // Elements without a name differ only by their place.
@@ -135,6 +139,7 @@ struct AuditedPage {
 
     /// The contrast by WCAG between the most common colour in this part of the picture and the one that
     /// differs most from it. A colour counts from a thousandth of the pixels, so a stray one doesn't.
+    @MainActor
     func contrast(in frame: CGRect) -> Double? {
         guard let image = picture.image.cgImage, display.width > 0 else { return nil }
         let scale = CGFloat(image.width) / display.width

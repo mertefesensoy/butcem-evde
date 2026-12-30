@@ -15,7 +15,7 @@ There is no Mac on this project ([CON-001](../srs/SRS.md#con-001)), so GitHub Ac
 |----------|---------|--------------|
 | `ci.yml`, Checks | Linux | Project file, texts, documents, contrast, brand, no network |
 | `ci.yml`, MoneyCore | Linux, `swift:6.4-noble` | The core's tests, warnings as errors |
-| `ci.yml`, App | `xcode-27` | Builds without warnings with the iOS 27 SDK, checks text coverage, runs the core's tests on the Mac, then the unit and interface tests with the audits on iOS 27.2 |
+| `ci.yml`, App | `xcode-27` | Builds without warnings with the iOS 27 SDK, checks text coverage, runs the core's tests on the Mac, then on iOS 27.2 the unit and interface tests, and after them the audits |
 | `ci.yml`, Pictures | `macos-26` | Opens the app of that same build on iOS 26.5 and takes the pictures |
 | `baseline.yml` | Linux and `xcode-27` | The unchanged demo, only when it or the workflow changes |
 
@@ -59,9 +59,10 @@ Look at `_overview.png` first, then at `<screen>.png`. Originals are called `<sc
 | `agent/**` | The five tabs, and every screen that the commit message names: `fix(forms): yeni-kayit [ios]` | Both text sizes in the App job, iOS 27.2 |
 | `night`, `agent/join`, or `[audits]` in the message | All | Normal text in the App job; largest text in its own job on `macos-26`, iOS 26.5 |
 
+- The test swipes on until the texts stay where they are, and looks at a page only when nothing moves any more. Before that, a blinking cursor made it look at the same page eight times, and it measured the contrast of texts that were still springing back.
 - A page takes about eight seconds. The audit gives up after 15; then each of its checks gets one more try alone, and a check that still doesn't finish is a failure with the page's name.
-- At the largest size the check "can this text grow" is left out, because nothing larger exists. It runs at the normal size.
-- What we accept is in `UITests/AuditExceptions.swift`, each with its reason. A contrast finding without an element is accepted only on a page where a text really lies under the tab bar or navigation bar; the test looks that up first.
+- "Can this text grow" is asked at the normal size. The audit often says no to a text that does grow, so the test opens the screen once more at the largest text and measures: at least 1.3 times as high, or it's a failure.
+- What we accept is in `UITests/AuditExceptions.swift`, each with its reason. A contrast finding is accepted when the text really lies under a bar or the keyboard, and for three named buttons in the navigation bar when the page's own picture measures at least 4.5 to 1. The log says the measured contrast for every other one.
 - When a finding names no element, the log lists every text on that page with its place (`AUDIT on the page`).
 - The artifacts `pages` and `pages-largest` show each page the audit looked at.
 
@@ -69,7 +70,7 @@ A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApp
 
 ## No network
 
-`scripts/ci/check-no-network.mjs` reads the source: only listed modules may be imported, nothing may name a networking type or a web address, and every package must be in this repository ([FR-SEC-003](../srs/SRS.md#fr-sec-003)). A link that only opens Safari says so on its line: `// network: opens in Safari`. `scripts/ci/check-release.sh` looks at the finished release build on `night`, or when the commit message contains `[release]`: no networking symbols, no library that isn't Apple's, and no test code.
+`scripts/ci/check-no-network.mjs` reads the source: only listed modules may be imported, nothing may name a networking type or a web address, and every package must be in this repository ([FR-SEC-003](../srs/SRS.md#fr-sec-003)). A link that only opens Safari says so on its line: `// network: opens in Safari`. `scripts/ci/check-release.sh` looks at the finished release build on `night` and `agent/join`, or when the commit message contains `[release]`: no networking symbols, no library that isn't Apple's, and no test code.
 
 ## Backlinks
 <!-- backlinks:start -->

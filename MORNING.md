@@ -10,7 +10,7 @@
 | His rules in `MoneyCore`, with every golden number unchanged | Swift 6.4 on Linux, [run](https://github.com/mertefesensoy/sip/actions/runs/52678660187) |
 | The six defects, each proven against his untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
 | Brand drawings, icon, wordmark, bowl and sound from one script, 110 colour pairs above the contrast limits | Checks in CI |
-| The screens | *open* |
+| The screens | *open: tests*. Reviewers who built none of it gave every screen at least 16 of 20 in critique and in audit ([reviews](docs/reviews/2026-12-30-reviews.md)). They were AI agents, and nobody has scored the latest changes |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
@@ -37,6 +37,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview is the protection | Keep |
 | One purchase without a rate makes that asset's whole lira cost unknown ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)) | Keep: a part of a cost would look like the whole |
 | Two of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date. "250b" on the chart is short for "250 bin" | Ask him about "Son taksit" and "250 bin" |
+| Portrait only, as in the demo ([ADR-0024](docs/architecture/adr/0024-portrait-only.md)) | Keep for 1.0 |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
 
 ## Not verified

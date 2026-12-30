@@ -20,6 +20,7 @@ owner: Mert Efe Şensoy
 | [Test strategy](testing/TEST-STRATEGY.md) · [Traceability](testing/TRACEABILITY.md) | How we know it works |
 | [CI](process/CI.md) | What runs where, and how to read it |
 | [Working in parallel](process/PARALLEL-WORK.md) | How several sessions share the repository |
+| [Reviews](reviews/2026-12-30-reviews.md) | What reviewers who built none of it found, and the scores |
 | [Night log](status/NIGHT-LOG.md) | What happened on the night of 2026-12-30 |
 | [Babam için](BABAM-ICIN.md) | Turkish: what changed in the original app, why, and the old names against the new |
 | [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md) | How to change it, and what changed |
