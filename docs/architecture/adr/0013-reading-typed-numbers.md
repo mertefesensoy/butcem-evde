@@ -43,6 +43,7 @@ A field that wasn't touched gives back the exact stored value ([FR-NUM-004](../.
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Changelog](../../../CHANGELOG.md)
 - [Architecture decision records](README.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
