@@ -139,7 +139,7 @@ struct BackupTests {
     }
 
     // Our own sample, opened and written again by the web version: the purchases are gone, nothing else is.
-    // covers: FR-BAK-001, FR-AST-003
+    // covers: FR-BAK-001, FR-AST-003, FR-GOL-004
     @Test func aTripThroughTheWebVersionLosesOnlyThePurchases() throws {
         let backup = try Backup.read(fixture("sample-through-web"), today: goldenDay)
         #expect(backup.repairs == 0)

@@ -22,7 +22,7 @@ The demo rounds whole lira half away from zero, but its kuruş and percentages g
 ## Consequences
 
 - An exact half can read one step higher than in the demo. No golden number changes.
-- The output can't change with an iOS version, and Linux tests prove it.
+- The output doesn't depend on the system's language data, so an iOS update has no reason to change it. The tests run on Linux.
 
 ## Alternatives considered
 
