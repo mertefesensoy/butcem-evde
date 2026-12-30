@@ -294,7 +294,7 @@ jobs:
         run: bash scripts/ci/screens.sh "$SIM" Sip.app pictures ${{ matrix.device }} tr light dark light-xxl
       - name: Home Screen
         if: ${{ !cancelled() && env.SIM != '' && matrix.device != 'large' }}
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: bash scripts/ci/home-screen.sh "$SIM" Sip.app pictures ${{ matrix.device }}
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

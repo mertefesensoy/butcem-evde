@@ -20,16 +20,23 @@ final class AccessibilityTests: XCTestCase {
         continueAfterFailure = true
         // At the largest size no text can grow any more, so there is nothing to ask about growing.
         let types = largestText ? XCUIAccessibilityAuditType.all.subtracting(.dynamicType) : .all
+        // The audit answers these two by going through all text sizes, and a list that has been scrolled loses
+        // its place at the first step. The recording of run 52687650605 shows Özet's year table and the last lines
+        // of Özet and Yatırım leave the display before they have grown. The audit then calls them unsupported or
+        // clipped, often without an element, and the next swipe starts far above. So it is asked at the top only,
+        // and on every other page the texts themselves are measured.
+        let growing: XCUIAccessibilityAuditType = [.dynamicType, .textClipped]
         for screen in try Screen.built() {
             XCTContext.runActivity(named: screen.name) { _ in
                 let started = Date.now
                 let findings = Findings()
                 let pages = eachPage(of: screen, largestText: largestText) { app, page in
                     keep(page.picture, as: "\(screen.name)\(largestText ? "-xxl" : "")-page\(page.number)")
-                    audit(app, page, for: types, findings)
+                    audit(app, page, for: page.number == 1 ? types : types.subtracting(growing), findings)
+                    if page.number > 1 && !largestText { findings.measure(page) }
                     return true
                 }
-                checkGrowth(findings.saidNotToGrow, on: screen)
+                checkGrowth(findings.toMeasure, on: screen)
                 print("AUDITED \(screen.name) largest=\(largestText), \(pages) pages in \(Int(Date.now.timeIntervalSince(started))) s")
             }
         }
@@ -86,7 +93,7 @@ final class AccessibilityTests: XCTestCase {
             if findings.accepted.insert(finding.key).inserted { print("AUDIT accepted: \(what): \(exception.why)") }
         } else if finding.type == .dynamicType, let element = finding.element, !element.label.isEmpty {
             // Whether it grows can be measured, so the audit doesn't have the last word: checkGrowth.
-            if findings.saidNotToGrow[element.name] == nil { findings.saidNotToGrow[element.name] = (element.frame.height, what) }
+            findings.toMeasure[element.name] = GrowingText(height: element.frame.height, what: what, isDoubted: true)
         } else if findings.failed.insert(finding.key).inserted {
             fail(what)
             if finding.element == nil { print("AUDIT on the page: \(page.texts.joined(separator: ", "))") }
@@ -96,25 +103,31 @@ final class AccessibilityTests: XCTestCase {
     /// The audit calls many texts "partially unsupported" that do grow. So the screen is opened once more at
     /// the largest text, and a text that isn't clearly taller there than at the normal size is a failure.
     @MainActor
-    private func checkGrowth(_ texts: [String: (height: CGFloat, what: String)], on screen: Screen) {
+    private func checkGrowth(_ texts: [String: GrowingText], on screen: Screen) {
         guard !texts.isEmpty else { return }
         var largest: [String: CGFloat] = [:]
         eachPage(of: screen, largestText: true) { _, page in
             for (name, height) in page.heights { largest[name] = max(largest[name] ?? 0, height) }
             return !texts.keys.allSatisfy { largest[$0] != nil }
         }
+        var grown = 0
         for (name, text) in texts.sorted(by: { $0.key < $1.key }) {
             guard let height = largest[name] else {
-                fail("\(text.what) It isn't on the screen at the largest text, so nobody knows whether it grows.")
+                // The app shows some things differently there, such as Özet's year table as a list.
+                let missing = "\(text.what) It isn't on the screen at the largest text, so nobody knows whether it grows."
+                if text.isDoubted { fail(missing) } else { print("AUDIT not measured: \(missing)") }
                 continue
             }
             let sizes = "\(Int(text.height)) points high, \(Int(height)) at the largest text"
-            if height >= text.height * 1.3 {
+            if height < text.height * 1.3 {
+                fail("\(text.what) It hardly grows: \(sizes).")
+            } else if text.isDoubted {
                 print("AUDIT accepted: \(text.what): it does grow: \(sizes)")
             } else {
-                fail("\(text.what) It hardly grows: \(sizes).")
+                grown += 1
             }
         }
+        print("AUDIT measured: \(screen.name): \(grown) texts below the first page grow")
     }
 
     @MainActor
@@ -132,11 +145,27 @@ final class AccessibilityTests: XCTestCase {
     }
 }
 
+/// A text whose height is compared at the normal and at the largest text size.
+private struct GrowingText {
+    let height: CGFloat
+    let what: String
+    /// The audit says that it doesn't grow, so it has to be found and measured.
+    let isDoubted: Bool
+}
+
 /// What the audit said about one screen so far. The same finding on the next page is said once; one that was
 /// accepted on a page can still fail on another.
 @MainActor
 private final class Findings {
     var accepted: Set<String> = []
     var failed: Set<String> = []
-    var saidNotToGrow: [String: (height: CGFloat, what: String)] = [:]
+    /// By `Finding.Element.name`.
+    var toMeasure: [String: GrowingText] = [:]
+
+    func measure(_ page: AuditedPage) {
+        let text = "\(XCUIElement.ElementType.staticText.rawValue) "
+        for (name, height) in page.heights where name.hasPrefix(text) && toMeasure[name] == nil {
+            toMeasure[name] = GrowingText(height: height, what: "\(page.place): \"\(name.dropFirst(text.count))\".", isDoubted: false)
+        }
+    }
 }
