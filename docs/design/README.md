@@ -83,6 +83,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Documentation map](../README.md)
 - [Aylar, the months](screens/aylar.md)
 - [Borç, instalments and loans](screens/borc.md)
 - [Forms, new record to goal](screens/forms.md)

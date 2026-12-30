@@ -32,6 +32,7 @@ The brief sketches the drop's sound as a sine from 420 to 1500 Hz in 70 ms, sile
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Architecture decision records](README.md)
 - [Brand drawings, the bowl and the drip](../../implementations/2026-12-30-brand-and-sound.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

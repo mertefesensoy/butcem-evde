@@ -12,6 +12,7 @@ owner: Mert Efe Şensoy
 |----------|---------|
 | [PRODUCT.md](../PRODUCT.md) | Who it is for, and what it must never do |
 | [DESIGN.md](../DESIGN.md) | What it looks, moves and sounds like |
+| [Design foundations](design/README.md) | The briefs for each screen, and shared words |
 | [SRS](srs/SRS.md) | What it must do, testably |
 | [Architecture](architecture/ARCHITECTURE.md) | How it is built |
 | [Decision records](architecture/adr/README.md) | Why it is built that way |
@@ -24,8 +25,11 @@ owner: Mert Efe Şensoy
 
 ## Records
 
-- [The night build, plan](implementations/2026-12-30-night-plan.md)
+- [Brand drawings, the bowl and the drip](implementations/2026-12-30-brand-and-sound.md)
 - [The unchanged demo on the iOS SDK](implementations/2026-12-30-demo-baseline.md)
+- [Colours, the contrast check, shared parts and the screen briefs](implementations/2026-12-30-design-foundations.md)
+- [MoneyCore, the rules without an interface](implementations/2026-12-30-moneycore.md)
+- [The night build, plan](implementations/2026-12-30-night-plan.md)
 
 ## Backlinks
 <!-- backlinks:start -->
