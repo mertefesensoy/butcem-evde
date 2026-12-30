@@ -73,8 +73,10 @@ struct AttackDefectTests {
                       ("ULAŞIM VE ARAÇ", .transport), ("ulaşım ve araç", .transport), ("TATİL VE EĞLENCE", .leisure), ("SAĞLIK", .health)])
     func turkishCapitalsLeadToTheSameCategory(typed: String, expected: BuiltInCategory) {
         #expect(TransactionCategory(typed: typed, for: .spending, label: \.rawValue) == TransactionCategory(expected))
+    }
+    @Test func onlyTheWholeLabelLeadsToACategory() {
         #expect(TransactionCategory(typed: "ALTIN ALIMI", for: .investment, label: \.rawValue).builtIn == .goldPurchase)
-        #expect(TransactionCategory(typed: "Kır", for: .spending, label: \.rawValue).builtIn == nil)
+        #expect(TransactionCategory(typed: "Kır", for: .spending, label: \.rawValue).stored == "Kır")
     }
 
     // ADR-0015: "Two different records with one id are both kept", and the same one twice counts once.
@@ -107,15 +109,15 @@ struct AttackDefectTests {
         #expect(RestorePlan(try read(text), into: RestorePlan(backup, into: Ledger()).applied(to: Ledger())).changesNothing)
     }
 
-    // Finding a free id began at 2 every time, so a few thousand records with one id took minutes and the
-    // app stood still.
+    // Finding a free id began at 2 every time, so the time grew with the square of the records: four seconds
+    // for 4,000 with one id, on a computer, and the app stands still while it opens a file.
     // covers: FR-BAK-004
     @Test func thousandsOfRecordsWithOneIdOpenQuickly() throws {
-        let list = (1...4_000).map { #"{"id":"a","d":"2026-12-01","tur":"Gider","kat":"K","not":"","a":\#($0)}"# }
+        let list = (1...10_000).map { #"{"id":"a","d":"2026-12-01","tur":"Gider","kat":"K","not":"","a":\#($0)}"# }
         let joined = list.joined(separator: ",")
         let clock = ContinuousClock(), start = clock.now
         let ledger = try read(#"{"surum":1,"tx":[\#(joined)]}"#).ledger
-        #expect(ledger.transactions.count == 4_000)
+        #expect(ledger.transactions.count == 10_000)
         #expect(clock.now - start < .seconds(6))
     }
 
@@ -135,16 +137,5 @@ struct AttackDefectTests {
         files.writeError = nil
         try store.save(loaded.ledger)
         #expect(files.contents[folder.appendingPathComponent("ledger-before-repair.json", isDirectory: false)] == original)
-    }
-
-    // PROBE, not to stay: a sum that reaches 10^18 is written and read back as zero.
-    @Test func probeASumOfTenToTheEighteenth() throws {
-        var ledger = Ledger()
-        for _ in 0..<10 { ledger.addToGoal(amount: n("100000000000000000"), today: goldenDay) }
-        let again = try Backup.read(Backup.write(ledger), today: goldenDay)
-        #expect(again.ledger.assets[0].quantity == ledger.assets[0].quantity)
-        #expect(again.repairs == 0)
-        let typed = n("999999999999999999.999999999999999999999999")
-        #expect(Decimal(exact: typed.exactText) == typed)
     }
 }
