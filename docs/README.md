@@ -1,0 +1,32 @@
+---
+id: DOCS-MAP
+title: Documentation map
+status: approved
+date: 2026-12-30
+owner: Mert Efe Şensoy
+---
+
+# Documentation map
+
+| Document | Answers |
+|----------|---------|
+| [PRODUCT.md](../PRODUCT.md) | Who it is for, and what it must never do |
+| [DESIGN.md](../DESIGN.md) | What it looks, moves and sounds like |
+| [SRS](srs/SRS.md) | What it must do, testably |
+| [Architecture](architecture/ARCHITECTURE.md) | How it is built |
+| [Decision records](architecture/adr/README.md) | Why it is built that way |
+| [Roadmap](roadmap/ROADMAP.md) | What comes when |
+| [Test strategy](testing/TEST-STRATEGY.md) · [Traceability](testing/TRACEABILITY.md) | How we know it works |
+| [CI](process/CI.md) | What runs where, and how to read it |
+| [Night log](status/NIGHT-LOG.md) | What happened on the night of 2026-12-30 |
+| [Contributing](../CONTRIBUTING.md) · [Changelog](../CHANGELOG.md) | How to change it, and what changed |
+
+## Records
+
+- [The night build, plan](implementations/2026-12-30-night-plan.md)
+
+## Backlinks
+<!-- backlinks:start -->
+- [Contributing](../CONTRIBUTING.md)
+- [Şıp](../README.md)
+<!-- backlinks:end -->

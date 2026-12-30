@@ -17,3 +17,11 @@ xcuserdata/
 # The private build brief
 PROMPT.md
 GOAL.txt
+
+# Parallel sessions
+.claude/worktrees/
+
+# Build output
+*.xcresult
+build.log
+test.log

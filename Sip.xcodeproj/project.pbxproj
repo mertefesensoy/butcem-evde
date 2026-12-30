@@ -1,0 +1,669 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		2B167EF88D5925E47FE54AFF /* embed FACF874876BB1D9D1078E81A */ = {
+			isa = PBXBuildFile;
+			fileRef = FACF874876BB1D9D1078E81A;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		430A7679461C1D08766837D2 /* link MoneyCore Sip */ = {
+			isa = PBXBuildFile;
+			productRef = 172577550B7F494CD0A846A4;
+		};
+		67C55EA07625168DEDD2C883 /* link MoneyCore SipTests */ = {
+			isa = PBXBuildFile;
+			productRef = 3EE3F68AC69379FB92B28EED;
+		};
+		4E94C56F36090A29E2B0BC92 /* link MoneyCore SipWidgets */ = {
+			isa = PBXBuildFile;
+			productRef = 06F8FDAD04706473299ADD79;
+		};
+		81601383B712812213396F18 /* Sip proxy SipWidgets */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 9B019BBF56E9E22BE3F22651;
+			remoteInfo = SipWidgets;
+		};
+		3C343AEAC0CC089574E39F79 /* SipTests proxy Sip */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 517D512766C9E85FCD9B1FFB;
+			remoteInfo = Sip;
+		};
+		217794DB8FF38EBBC8D61C0C /* SipUITests proxy Sip */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 517D512766C9E85FCD9B1FFB;
+			remoteInfo = Sip;
+		};
+		AA89A01BD4C111EC6DD214AA /* PBXCopyFilesBuildPhase Sip Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed Foundation Extensions";
+			files = (
+				2B167EF88D5925E47FE54AFF,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3BDE2CD49478BA77CD9A0B64 /* file Config/Sip.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Sip.entitlements;
+			sourceTree = "<group>";
+		};
+		7F32089E8DD9006DC3A33244 /* file Config/SipWidgets-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "SipWidgets-Info.plist";
+			sourceTree = "<group>";
+		};
+		393E39F219490BFE57F91C58 /* file Config/SipWidgets.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = SipWidgets.entitlements;
+			sourceTree = "<group>";
+		};
+		D15B619AD6ED91DAFA077C09 /* product Sip.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Sip.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		03ACE4CC9673E9582575AC0D /* product SipTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = SipTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		B6E364E2BAB1D0A7FB1BB7A0 /* product SipUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = SipUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FACF874876BB1D9D1078E81A /* product SipWidgets.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = SipWidgets.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		603B0D187B857FDAB54F5A60 /* folder App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		FB5B53B499B1A5CFFCBB422E /* folder AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+		41FD18A31C142D9E3083A18D /* folder Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		1EDFFDF5D0C1A7922AE221E0 /* folder UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		183E92D3C61A632987CB7BA3 /* folder Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		25438B2AC17284C03A5F8551 /* PBXFrameworksBuildPhase Sip  */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				430A7679461C1D08766837D2,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		689993792DFFAE3AAB47D61E /* PBXFrameworksBuildPhase SipTests  */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67C55EA07625168DEDD2C883,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6745F92615CD43C8A0E52CC /* PBXFrameworksBuildPhase SipUITests  */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CBEE1E1B754F448EB345DB15 /* PBXFrameworksBuildPhase SipWidgets  */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E94C56F36090A29E2B0BC92,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67589D405EDCDE0CEBDA1188 /* group Config */ = {
+			isa = PBXGroup;
+			children = (
+				3BDE2CD49478BA77CD9A0B64,
+				393E39F219490BFE57F91C58,
+				7F32089E8DD9006DC3A33244,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		ECF2B0E9511D497A619958E6 /* group Products */ = {
+			isa = PBXGroup;
+			children = (
+				D15B619AD6ED91DAFA077C09,
+				FACF874876BB1D9D1078E81A,
+				03ACE4CC9673E9582575AC0D,
+				B6E364E2BAB1D0A7FB1BB7A0,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9F20F5961530BF563FE0E26A /* group main */ = {
+			isa = PBXGroup;
+			children = (
+				603B0D187B857FDAB54F5A60,
+				41FD18A31C142D9E3083A18D,
+				183E92D3C61A632987CB7BA3,
+				FB5B53B499B1A5CFFCBB422E,
+				1EDFFDF5D0C1A7922AE221E0,
+				67589D405EDCDE0CEBDA1188,
+				ECF2B0E9511D497A619958E6,
+			);
+			sourceTree = "<group>";
+		};
+		517D512766C9E85FCD9B1FFB /* target Sip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A8C608C9F6346E5F58E7F98;
+			buildPhases = (
+				4F3722EDF891098762CC544E,
+				25438B2AC17284C03A5F8551,
+				562F6431BDDEF6B77E59324A,
+				AA89A01BD4C111EC6DD214AA,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0C6269170B8FC71B0CDA93B8,
+			);
+			fileSystemSynchronizedGroups = (
+				603B0D187B857FDAB54F5A60,
+				41FD18A31C142D9E3083A18D,
+			);
+			name = Sip;
+			packageProductDependencies = (
+				172577550B7F494CD0A846A4,
+			);
+			productName = Sip;
+			productReference = D15B619AD6ED91DAFA077C09;
+			productType = "com.apple.product-type.application";
+		};
+		F7971920BFDEB24719BA2A46 /* target SipTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 572A8E3662179589A0976434;
+			buildPhases = (
+				D8F35EF26941E39ED870CEC9,
+				689993792DFFAE3AAB47D61E,
+				B0725F0D95F88FF755D9ED81,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				36505FAE4F1AAF5347795F2D,
+			);
+			fileSystemSynchronizedGroups = (
+				FB5B53B499B1A5CFFCBB422E,
+			);
+			name = SipTests;
+			packageProductDependencies = (
+				3EE3F68AC69379FB92B28EED,
+			);
+			productName = SipTests;
+			productReference = 03ACE4CC9673E9582575AC0D;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5BF06DFF423BF8550C7BAA94 /* target SipUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5750ACD1820C799C3E20DB1;
+			buildPhases = (
+				B45C3A979991E93BF8F99315,
+				F6745F92615CD43C8A0E52CC,
+				95C275494514553FFA4EFEFB,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1FECA013815BA54BE05BE5DB,
+			);
+			fileSystemSynchronizedGroups = (
+				1EDFFDF5D0C1A7922AE221E0,
+			);
+			name = SipUITests;
+			packageProductDependencies = (
+			);
+			productName = SipUITests;
+			productReference = B6E364E2BAB1D0A7FB1BB7A0;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		9B019BBF56E9E22BE3F22651 /* target SipWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF3EA74FB840BF2510DE451F;
+			buildPhases = (
+				B40E25F89DBB13A6E6E60E70,
+				CBEE1E1B754F448EB345DB15,
+				3238369111243FE185AC4C40,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				183E92D3C61A632987CB7BA3,
+				41FD18A31C142D9E3083A18D,
+			);
+			name = SipWidgets;
+			packageProductDependencies = (
+				06F8FDAD04706473299ADD79,
+			);
+			productName = SipWidgets;
+			productReference = FACF874876BB1D9D1078E81A;
+			productType = "com.apple.product-type.app-extension";
+		};
+		98F54143AB4E86B28C3AFEE0 /* project */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					F7971920BFDEB24719BA2A46 = {
+						TestTargetID = 517D512766C9E85FCD9B1FFB;
+					};
+					5BF06DFF423BF8550C7BAA94 = {
+						TestTargetID = 517D512766C9E85FCD9B1FFB;
+					};
+				};
+			};
+			buildConfigurationList = 95AD8955507CB06179631D1A;
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				tr,
+				en,
+				Base,
+			);
+			mainGroup = 9F20F5961530BF563FE0E26A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CB97E502693B6D0803BE730E,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ECF2B0E9511D497A619958E6;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				517D512766C9E85FCD9B1FFB,
+				9B019BBF56E9E22BE3F22651,
+				F7971920BFDEB24719BA2A46,
+				5BF06DFF423BF8550C7BAA94,
+			);
+		};
+		562F6431BDDEF6B77E59324A /* PBXResourcesBuildPhase Sip  */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0725F0D95F88FF755D9ED81 /* PBXResourcesBuildPhase SipTests  */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95C275494514553FFA4EFEFB /* PBXResourcesBuildPhase SipUITests  */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3238369111243FE185AC4C40 /* PBXResourcesBuildPhase SipWidgets  */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F3722EDF891098762CC544E /* PBXSourcesBuildPhase Sip  */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D8F35EF26941E39ED870CEC9 /* PBXSourcesBuildPhase SipTests  */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B45C3A979991E93BF8F99315 /* PBXSourcesBuildPhase SipUITests  */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B40E25F89DBB13A6E6E60E70 /* PBXSourcesBuildPhase SipWidgets  */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0C6269170B8FC71B0CDA93B8 /* Sip needs SipWidgets */ = {
+			isa = PBXTargetDependency;
+			target = 9B019BBF56E9E22BE3F22651;
+			targetProxy = 81601383B712812213396F18;
+		};
+		36505FAE4F1AAF5347795F2D /* SipTests needs Sip */ = {
+			isa = PBXTargetDependency;
+			target = 517D512766C9E85FCD9B1FFB;
+			targetProxy = 3C343AEAC0CC089574E39F79;
+		};
+		1FECA013815BA54BE05BE5DB /* SipUITests needs Sip */ = {
+			isa = PBXTargetDependency;
+			target = 517D512766C9E85FCD9B1FFB;
+			targetProxy = 217794DB8FF38EBBC8D61C0C;
+		};
+		C14D2DCBF55F60662C80881F /* debug Sip */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Sip.entitlements;
+				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Şıp'ı yalnızca sen açabilesin diye.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip;
+			};
+			name = Debug;
+		};
+		DF95497D23F17BA9C06310A8 /* debug SipTests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sip.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sip";
+			};
+			name = Debug;
+		};
+		3FBE9378821389AC5DFB57C5 /* debug SipUITests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.uitests;
+				TEST_TARGET_NAME = Sip;
+			};
+			name = Debug;
+		};
+		FC6FC2C806088A084D141097 /* debug SipWidgets */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/SipWidgets.entitlements;
+				INFOPLIST_FILE = "Config/SipWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.widgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		B7827B4EB029246095C58755 /* debug project */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A3D147611A5657F6C0743426 /* release Sip */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Sip.entitlements;
+				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Şıp'ı yalnızca sen açabilesin diye.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip;
+			};
+			name = Release;
+		};
+		0CEE6D2F514421724F5DE5D8 /* release SipTests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sip.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sip";
+			};
+			name = Release;
+		};
+		7588DD962F99AB6A6BD21D8F /* release SipUITests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.uitests;
+				TEST_TARGET_NAME = Sip;
+			};
+			name = Release;
+		};
+		3819193D9C4CC38C02634617 /* release SipWidgets */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/SipWidgets.entitlements;
+				INFOPLIST_FILE = "Config/SipWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.widgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		8C9795601D5E382556642806 /* release project */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5A8C608C9F6346E5F58E7F98 /* configs Sip */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C14D2DCBF55F60662C80881F,
+				A3D147611A5657F6C0743426,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		572A8E3662179589A0976434 /* configs SipTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF95497D23F17BA9C06310A8,
+				0CEE6D2F514421724F5DE5D8,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5750ACD1820C799C3E20DB1 /* configs SipUITests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FBE9378821389AC5DFB57C5,
+				7588DD962F99AB6A6BD21D8F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AF3EA74FB840BF2510DE451F /* configs SipWidgets */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC6FC2C806088A084D141097,
+				3819193D9C4CC38C02634617,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		95AD8955507CB06179631D1A /* configs project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7827B4EB029246095C58755,
+				8C9795601D5E382556642806,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB97E502693B6D0803BE730E /* package MoneyCore */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MoneyCore;
+		};
+		172577550B7F494CD0A846A4 /* MoneyCore for Sip */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CB97E502693B6D0803BE730E;
+			productName = MoneyCore;
+		};
+		3EE3F68AC69379FB92B28EED /* MoneyCore for SipTests */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CB97E502693B6D0803BE730E;
+			productName = MoneyCore;
+		};
+		06F8FDAD04706473299ADD79 /* MoneyCore for SipWidgets */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CB97E502693B6D0803BE730E;
+			productName = MoneyCore;
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}

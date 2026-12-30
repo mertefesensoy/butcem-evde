@@ -1,0 +1,53 @@
+---
+id: ARCHITECTURE
+title: Architecture
+status: draft
+date: 2026-12-30
+owner: Mert Efe Şensoy
+related: [SRS, ADR-0002, ADR-0003]
+---
+
+# Architecture
+
+## 1. The parts
+
+| Part | Folder | Knows about | Never does |
+|------|--------|-------------|------------|
+| `MoneyCore` | `Packages/MoneyCore` | Numbers, calendar, ledger, backup format, storage, the water's levels | Import SwiftUI, hold a text shown on screen as a label, read the clock by itself |
+| App | `App` | Screens, forms, settings, lock, App Intents, reminders | Calculate a figure; it asks `MoneyCore` |
+| Shared | `Shared` | What the app and the widgets both draw: colours, brand shapes, the bowl, texts | Write the ledger |
+| Widgets | `Widgets` | The snapshot file | Read the ledger |
+
+```
+typed text ─▶ NumberInput ─▶ form ─▶ AppModel.change ─▶ LedgerStore (atomic write) ─▶ screen
+                                             └─▶ snapshot in the app group ─▶ widgets
+```
+
+## 2. Rules
+
+1. **One writer.** Only the app process writes the ledger. App Intents run in the app, not in an extension. Widgets read a snapshot.
+2. **Write first, then show** ([FR-STO-001](../srs/SRS.md#fr-sto-001)). A failed write leaves the screen as it was and says why.
+3. **Today is a parameter.** Every calculation that depends on the date takes it as an argument, so tests and pictures can fix it.
+4. **Stored words are not labels** ([FR-BAK-003](../srs/SRS.md#fr-bak-003)). Enum raw values are the Turkish words in the backup; labels come from the String Catalog.
+5. **Exact numbers** ([FR-NUM-001](../srs/SRS.md#fr-num-001)). `Decimal` everywhere; `Double` only for a level or an angle on screen.
+
+## 3. Launch arguments for tests and pictures
+
+DEBUG builds read these; a release build ignores them.
+
+| Argument | Meaning |
+|----------|---------|
+| `-sample 1` | Open with the sample ledger, never written to disk |
+| `-today 2026-12-29` | Use this day instead of the clock |
+| `-tab ozet` | Open on this tab: `ozet`, `aylar`, `yatirim`, `hedef`, `borc` |
+| `-sheet <name>` | Open this form or sheet; the names are listed in `App/Debug/LaunchOptions.swift` |
+| `-still 1` | No animation, for steady pictures |
+
+When a screen has finished laying out, it exposes the accessibility identifier `ready`.
+
+## Backlinks
+<!-- backlinks:start -->
+- [Documentation map](../README.md)
+- [The night build, plan](../implementations/2026-12-30-night-plan.md)
+- [Requirements traceability (generated)](../testing/TRACEABILITY.md)
+<!-- backlinks:end -->
