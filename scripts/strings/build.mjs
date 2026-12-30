@@ -94,6 +94,7 @@ if (usedAt > 0) {
         }
     };
     walk(process.argv[usedAt + 1]);
+    if (!used.size) errors.push(`no text found under ${process.argv[usedAt + 1]}: the build wrote no .stringsdata there, so nothing was checked`);
     for (const [key, source] of used) if (!entries.has(key)) errors.push(`${source}: "${key}" is on screen but in no Strings/ file`);
     const idle = [...entries.keys()].filter((k) => !used.has(k));
     console.log(`${used.size} texts found by the compiler; ${idle.length} in Strings/ that it did not see (built at run time, or unused)`);

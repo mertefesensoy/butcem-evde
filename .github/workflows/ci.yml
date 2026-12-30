@@ -1,7 +1,8 @@
 # Every push to night or to an agent's branch.
 #   checks  documents, texts, contrast, brand, project file (seconds)
 #   core    MoneyCore's tests on Linux (about two minutes)
-#   ios     the app, its widgets and their tests on the iOS SDK
+#   ios     the app, its widgets and their tests on the iOS SDK: on night, and on an agent's branch when
+#           the last commit's message contains [ios], because machines are scarce
 # No pull_request trigger: it would run everything twice.
 
 name: CI
@@ -53,9 +54,14 @@ jobs:
         run: |
           swift --version
           swift test --package-path Packages/MoneyCore -Xswiftc -warnings-as-errors
+      # Tests that pass only while the original demo has the defects we fixed (its code is Swift 5).
+      - name: The demo's defects are real
+        if: ${{ !cancelled() && hashFiles('Packages/DemoDefects/Package.swift') != '' }}
+        run: swift test --package-path Packages/DemoDefects
 
   ios:
     name: App (iOS)
+    if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]')
     runs-on: xcode-27
     timeout-minutes: 60
     env:
@@ -98,7 +104,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          SIM=$(scripts/ci/simulator.sh "iPhone 17e")
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e")
           xcrun simctl bootstatus "$SIM" -b | tail -2; uptime
           xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
             -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \

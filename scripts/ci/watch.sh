@@ -4,6 +4,7 @@
 # Waits for CI on the commit that is checked out here, then prints each job's result and, for a
 # failure, the lines that matter. With a job name part ("Linux", "iOS", "Checks") it waits only for
 # that job. Default: 9 minutes, so it fits in one foreground command.
+# A job that was skipped is named as not run: green then says nothing about it.
 # Exit: 0 green, 1 failed, 2 still running (run it again), 3 no run for this commit (was it pushed?).
 set -uo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd)
@@ -26,6 +27,7 @@ while :; do
     fi
     if [ -n "$jobs" ] && ! echo "$jobs" | grep -qvE '\|completed\|'; then
       if echo "$jobs" | grep -q '|cancelled$'; then echo "cancelled: a newer push replaced it"; exit 1; fi
+      echo "$jobs" | grep '|skipped$' | cut -d'|' -f2 | sed 's/$/: NOT RUN (put [ios] in the last commit message to ask for it)/' || true
       echo "green: https://github.com/$repo/actions/runs/$run"; exit 0
     fi
   fi

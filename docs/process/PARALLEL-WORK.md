@@ -36,20 +36,20 @@ There is no Swift on this machine, so CI is the compiler.
 ```bash
 git add <new files> && git commit -m "feat(area): why (FR-XXX-000)" -- <paths>
 git push -u origin HEAD
-scripts/ci/watch.sh 9 Linux     # MoneyCore, about two minutes
-scripts/ci/watch.sh 9 iOS       # the app; exit code 2 means still running, run it again
+bash scripts/ci/watch.sh 9 Linux     # MoneyCore, about two minutes
+bash scripts/ci/watch.sh 9 iOS       # the app; exit code 2 means still running, run it again
 ```
 
 - Read your code twice before pushing: a wrong guess costs a queue place, not a second. Look an API up instead of guessing.
-- Batch your pushes. A newer push cancels your older run. About five macOS jobs run at once for everybody.
+- **macOS machines are scarce tonight.** The iOS job runs on your branch only when the last commit's message contains `[ios]`. Ask for it when you have something worth compiling, and don't push again while it waits or runs: a newer push cancels it. About five macOS jobs run at once for everybody.
 - Never use `git add -A`, `git commit -a`, `--force`, `--amend` on a pushed commit, or a rebase.
 - Commit messages carry no attribution lines of any kind.
 - If something is refused or blocked, don't look for another way to the same result. Report it and do other work.
 
 ## 4. Finish
 
-1. `git fetch origin night && git merge --no-edit origin/night`, then `node scripts/strings/build.mjs --write` and `node scripts/docs/check-docs.mjs --write`. The catalog, backlinks and traceability are generated: on a conflict in one of them take either side and run the scripts again.
-2. Push and get CI green **on that commit**.
+1. `git fetch origin night && git merge -m "Merge night into agent/<area> [ios]" origin/night`, then `node scripts/strings/build.mjs --write` and `node scripts/docs/check-docs.mjs --write`. The catalog, backlinks and traceability are generated: on a conflict in one of them take either side and run the scripts again.
+2. Push, with `[ios]` in the last commit's message, and get CI green **on that commit**, the iOS job included.
 3. Write your record in `docs/implementations/` from the [template](../implementations/_TEMPLATE.md).
 4. Report: the green commit and its CI link, what works, what you couldn't verify, decisions you took, requests for files you don't own. Say plainly what is not done.
 

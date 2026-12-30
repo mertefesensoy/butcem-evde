@@ -79,14 +79,14 @@ jobs:
         timeout-minutes: 12
         shell: bash
         run: |
-          SMALL=$(scripts/ci/simulator.sh "iPhone 17e"); echo "SMALL=$SMALL" >> "$GITHUB_ENV"
+          SMALL=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SMALL=$SMALL" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$SMALL" -b | tail -2; uptime
       - name: Pictures, small iPhone
         timeout-minutes: 12
         shell: bash
         run: |
           APP=build/Build/Products/Debug-iphonesimulator/ButceYatirim.app
-          scripts/ci/pictures.sh "$SMALL" "$APP" before iphone-17e \
+          bash scripts/ci/pictures.sh "$SMALL" "$APP" before iphone-17e \
             "ozet=-ornek 1 -sekme 0" "aylar=-ornek 1 -sekme 1" "yatirim=-ornek 1 -sekme 2" "hedef=-ornek 1 -sekme 3" "borc=-ornek 1 -sekme 4"
       - name: Test
         if: ${{ !cancelled() }}
