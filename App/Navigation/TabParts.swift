@@ -1,0 +1,94 @@
+import MoneyCore
+import SwiftUI
+
+// What the tabs that are lists share (docs/design/README.md, docs/design/screens/states.md). Hedef is a
+// lake and draws its own.
+
+/// The first section of a list while the sample is open. Draws nothing otherwise.
+struct SampleNotice: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.isSample {
+            Section {
+                Text("Örnek verilere bakıyorsun. Değişiklikler kaydedilmez.").font(.subheadline)
+                Button("Örneği kapat") { model.closeSample() }
+            }
+        }
+    }
+}
+
+/// A tab without records: what will be here, and the one thing to do. Centred, and it scrolls when large
+/// text makes it taller than the screen.
+struct EmptyPage: View {
+    private let title: LocalizedStringKey
+    private let symbol: String
+    private let text: LocalizedStringKey
+    private let button: LocalizedStringKey
+    private let action: @MainActor () -> Void
+    @Environment(AppModel.self) private var model
+
+    init(_ title: LocalizedStringKey, systemImage symbol: String, text: LocalizedStringKey,
+         button: LocalizedStringKey, action: @escaping @MainActor () -> Void) {
+        self.title = title
+        self.symbol = symbol
+        self.text = text
+        self.button = button
+        self.action = action
+    }
+
+    var body: some View {
+        GeometryReader { space in
+            ScrollView {
+                VStack(spacing: Space.standard) {
+                    ContentUnavailableView {
+                        Label(title, systemImage: symbol)
+                    } description: {
+                        Text(text).quiet()
+                    } actions: {
+                        FilledButton(Text(button), action: action)
+                    }
+                    // Someone deleted everything in the sample: the way out must stay.
+                    if model.isSample {
+                        Button("Örneği kapat") { model.closeSample() }.frame(minHeight: 44)
+                    }
+                }
+                .padding(.vertical, Space.standard)
+                .frame(maxWidth: .infinity, minHeight: space.size.height)
+            }
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+}
+
+extension View {
+    /// "Ayarlar" leading, and a plus trailing that says what it adds.
+    func tabToolbar(add title: LocalizedStringKey, action: @escaping @MainActor () -> Void) -> some View {
+        modifier(TabToolbar(title: title, action: action))
+    }
+}
+
+private struct TabToolbar: ViewModifier {
+    let title: LocalizedStringKey
+    let action: @MainActor () -> Void
+    @Environment(\.openForm) private var openForm
+
+    func body(content: Content) -> some View {
+        content.toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button("Ayarlar", systemImage: "gearshape") { openForm(.settings) }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(title, systemImage: "plus", action: action)
+            }
+        }
+    }
+}
+
+extension Palette {
+    /// For an amount written with its sign: a gain, a loss, or neither. The limit is what rounds to 0.
+    static func tone(_ amount: Decimal) -> Color {
+        if amount.magnitude < Decimal(5) / 10 { return .primary }
+        return amount > 0 ? gelir : kotu
+    }
+}
