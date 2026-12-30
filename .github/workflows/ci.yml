@@ -212,13 +212,18 @@ jobs:
           retention-days: 14
           overwrite: true
 
-  # Every screen at the largest text, beside the other tests: together they don't fit in one job.
+  # Every screen at the largest text, beside the other tests: together they don't fit in one job. On two Macs,
+  # because one ran out of its 50 minutes (run 52713515208). Each takes every second screen.
   audits:
-    name: Audits at the largest text
+    name: Audits at the largest text (${{ matrix.part }} of 2)
     needs: built
     if: github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[audits]')
     runs-on: macos-26
     timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
@@ -235,18 +240,25 @@ jobs:
         timeout-minutes: 50
         shell: bash
         run: |
-          bash scripts/ci/audit.sh largest "$(node scripts/ci/screens.mjs --audits | paste -sd, -)" \
+          bash scripts/ci/audit.sh largest "$(node scripts/ci/screens.mjs --audits | awk 'NR % 2 == ${{ matrix.part }} % 2' | paste -sd, -)" \
             -xctestrun Products/*.xctestrun -destination "id=$SIM"
+      # Before the pages: when those hang, the findings are safe.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: audits-largest-${{ matrix.part }}
+          path: audits-*.log
+          retention-days: 14
+          overwrite: true
       - name: Pages
         if: ${{ !cancelled() && hashFiles('audits-*.xcresult/Info.plist') != '' }}
+        timeout-minutes: 8 # a bundle that xcodebuild couldn't finish makes xcresulttool wait for ever
         run: bash scripts/ci/pages.sh pages audits-*.xcresult
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: pages-largest
-          path: |
-            pages
-            audits-*.log
+          name: pages-largest-${{ matrix.part }}
+          path: pages
           retention-days: 14
           overwrite: true
 
@@ -274,7 +286,7 @@ jobs:
     strategy:
       fail-fast: false
       # With the tests and the audits that makes four Macs at once.
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         device: ${{ fromJSON((github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[pictures]')) && '["se","small","large"]' || '["small"]') }}
     steps:

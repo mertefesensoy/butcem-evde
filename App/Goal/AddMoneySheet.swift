@@ -115,9 +115,8 @@ private struct AddedAmount: View {
                     .accessibilityValue([amount.text, understood ?? ""].filter { !$0.isEmpty }.joined(separator: ", ").spoken)
                 Text(verbatim: Currency.lira.rawValue)
                     .quiet()
+                    // VoiceOver reads it: until there is a digit, nothing else says that the amount is in lira.
                     .font(.title2.weight(.semibold))
-                    // Not hidden: until there is a digit, nothing else says that the amount is in lira.
-                    .accessibilityLabel(Text(verbatim: " \(Currency.lira.rawValue)".spoken))
             }
             // The line is always there, so nothing jumps with the first digit.
             Group {

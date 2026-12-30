@@ -20,8 +20,9 @@ struct AuditException {
                 finding.type == .contrast && finding.element.map { !page.isOnDisplay($0.frame) } == true
             },
             // ReadingLine and AddMoneySheet keep a line under a number, so that nothing jumps when it fills.
-            AuditException(why: "an empty line that only keeps its place, so it has no colour to measure") { finding, _ in
-                finding.type == .contrast && finding.element.map { $0.type == .staticText && $0.label.isBlank && !$0.label.isEmpty } == true
+            AuditException(why: "an empty line that only keeps its place: no colour to measure, no letters that could grow") { finding, _ in
+                (finding.type == .contrast || finding.type == .dynamicType)
+                    && finding.element.map { $0.type == .staticText && $0.label.isBlank && !$0.label.isEmpty } == true
             },
             // The log has the number each time. In dark, the pictures of run 52687650605 gave 13.9 to 1 for "Vazgeç"
             // and "Kaydet" and 6.5 to 1 for "Ayrıntılar".
@@ -41,6 +42,32 @@ struct AuditException {
                 finding.type == .textClipped && page.screen.name == "para-ekle"
                     && finding.element?.label.hasPrefix("Hedef hesabına nakit olarak eklenir.") == true
             },
+            // The sheet is low, so the texts of Hedef can be read above it, and iOS keeps them from VoiceOver while the
+            // sheet is open. The audit doesn't say which text it means, so this looks whether the sheet's own are there.
+            // It wasn't the hidden "TL": Yeni kayıt hid one too, and run 52713515208 had no such finding there.
+            AuditException(why: "every text of the sheet is there for VoiceOver; the others belong to the screen behind it, which iOS closes off while a sheet is open") { finding, page in
+                guard finding.type == .elementDetection, finding.element == nil, page.screen.name == "para-ekle" else { return false }
+                return ["Tutar", "TL"].allSatisfy({ page.labels.contains($0) }) && page.labels.contains { $0.hasPrefix("Hedef hesabına nakit olarak eklenir.") }
+                    && ["Vazgeç", "Para ekle", "Ekle"].allSatisfy { name in page.inBars.contains { $0.label == name } }
+            },
+            // The audit goes through all text sizes at the top of a screen and doubts one text there without saying which.
+            // The recording has every size on iOS 27.2; at the largest one, the pictures of iOS 26.5 were looked at too.
+            // The four are named by what stands on them, so look at them again when that changes.
+            AuditException(why: "the recording of run 52707617621 shows every text at the top of this screen whole at every text size") { finding, page in
+                let looked = [
+                    "yedek-yukle": ["Bütçem Evde yedek 2026-12-29.json", "139 kayıt", "Ne olacak?", "Eklenecek", "Değişecek"],
+                    "yeni-kayit": ["Tutar", "TL", "Elektrik", "Diğer", "Kira", "Kredi kartı ödemesi"],
+                    "kayit": ["Tutar", "TL", "Ulaşım ve araç", "Diğer", "Elektrik", "Kira"],
+                    "ayrintilar": ["Örnek araç", "Fiyatı", "Elindeki katkı", "Hedef hesabı", "Kalan"],
+                ]
+                guard finding.type == .textClipped, finding.element == nil, page.number == 1 else { return false }
+                return looked[page.screen.name]?.allSatisfy { page.labels.contains($0) } == true
+            },
+            // Run 52697890007: "Haziran" right above the tab bar with 20.9 to 1, "= 128 TL" right under the title with 6.0.
+            AuditException(why: "it stands right beside a bar, where iOS fades what scrolls by, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
+                guard finding.type == .contrast, let text = finding.element, let contrast = finding.contrast else { return false }
+                return page.isBesideBar(text.frame) && contrast.ratio >= 4.5
+            },
             AuditException(why: "iOS draws the buttons of a navigation bar and limits how far they grow") { finding, page in
                 finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isPartOfBar($0) } == true
             },
@@ -53,10 +80,12 @@ struct AuditException {
                 let isTableSaid = rows.allSatisfy { row in ["2025", "2026"].allSatisfy { year in amounts.contains { $0.hasPrefix("\(row), \(year), ") } } }
                 return amounts.isEmpty ? page.labels.contains("Son 12 ayın geliri, gideri ve yatırımı") : isTableSaid
             },
+            // Without an element, it can only be a month when the chart is there and every real control is large enough.
             AuditException(why: "a month's value in the chart, for VoiceOver; nobody has to hit it") { finding, page in
                 let months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
-                return finding.type == .hitRegion && page.screen.name == "ozet"
-                    && finding.element.map { $0.type == .other && months.contains($0.label) } == true
+                guard finding.type == .hitRegion, page.screen.name == "ozet" else { return false }
+                guard let element = finding.element else { return months.allSatisfy { page.labels.contains($0) } && page.smallControls.isEmpty }
+                return element.type == .other && months.contains(element.label)
             },
         ]
     }
@@ -211,6 +240,15 @@ struct AuditedPage {
     func isOnDisplay(_ frame: CGRect) -> Bool { frame.intersects(display) }
 
     func isUnderBar(_ frame: CGRect) -> Bool { bars.contains { $0.intersects(frame) } }
+
+    /// Within 16 points of a bar: iOS's fade reaches a little beyond it.
+    func isBesideBar(_ frame: CGRect) -> Bool { bars.contains { $0.insetBy(dx: 0, dy: -16).intersects(frame) } }
+
+    /// What can be tapped and is smaller than the 44 points that Apple asks for, whether or not the audit says so.
+    var smallControls: [Finding.Element] {
+        let isRead: [XCUIElement.ElementType] = [.staticText, .image, .other]
+        return found.filter { !isRead.contains($0.type) && ($0.frame.width < 44 || $0.frame.height < 44) }
+    }
 
     /// The contrast by WCAG between the most common colour in this element's part of the picture and the one that
     /// differs most from it. A colour counts from a thousandth of the pixels, so a stray one doesn't. Nil when
