@@ -25,7 +25,6 @@ The owner decided three things on the day of the build: the name ([ADR-0120](../
 | `scripts/brand/build.mjs`, `raster.mjs` | The new icon in three looks and the new wordmark, from one geometry. The rasteriser learned strokes and clipping |
 | `scripts/brand/gabarito.json`, `outlines.py` | The eight letters as outlines, with the font's version, licence and SHA-256, and the script that took them out of the font |
 | `scripts/brand/name.mjs` | The search for the old name and for wrong spellings of the new one. CI runs it through `build.mjs` |
-| `App/AppIcon.icon` | The icon in three layers for iOS 26 and later: frame, lake scene, wallet on top. Written by `build.mjs` |
 | `scripts/brand/small-sizes.mjs`, `docs/pictures/icon-small-sizes.png` | The icon at 60, 40 and 29 px, to look at |
 | `brand/`, `App/Assets.xcassets/AppIcon.appiconset` | The drawings; the şıp wordmark is gone, and the files lost the prefix `sip-` |
 | `Shared/Brand/BrandShapes.swift`, `WordmarkInLake.swift` | The new wordmark. The mark, bowl and colours are the same |
@@ -63,6 +62,7 @@ A quadratic curve with ends P, R and control point Q is the cubic with control p
 | The search runs inside the brand check | A step of its own in `ci.yml` | That file was being rewritten on another branch |
 | English texts are deleted from the fragments | Keep them, unused | Half of them would be out of date by the time somebody needs them; the history has them |
 | "bütçe" stays in the store keywords | Drop it, because "Bütçem" is in the title | It is another word form, and Apple doesn't say that it matches Turkish forms |
+| Three PNGs | A layered `.icon` | Xcode draws a shine into the layered one ([ADR-0121](../architecture/adr/0121-lake-and-wallet-icon.md)) |
 | No name on the launch screen | A splash with the wordmark | The app never had one: iOS shows a plain page for a moment. The owner allowed one, but didn't ask for it |
 
 ## 6. Verification
@@ -71,9 +71,9 @@ A quadratic curve with ends P, R and control point Q is the cubic with control p
 - [x] The wordmark in `BrandShapes.swift` was read back out of the Swift file and drawn: no pixel differs from the kit's picture
 - [x] Every script check in `ci.yml` passes here
 - [x] MoneyCore's tests on Linux, with the golden numbers: green in [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). This work changes only the app group and the backup's file name there
-- [ ] The app builds, and the tests pass
-- [x] `App/AppIcon.icon`: stacked, its three layers equal the flat pictures within 1 of 255 in every look
-- [ ] Xcode's `actool` accepts `App/AppIcon.icon`, and iOS shows it without shine or shadow. If not, it goes and the PNGs stay
+- [x] The app builds without a warning, Xcode 27.2, iOS 27.2 SDK, [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). In the built app the display name is "Bütçem Evde", the identifier `com.mertefesensoy.butcemevde`, and Turkish the only language
+- [ ] The tests pass on the simulator
+- [x] A layered `.icon` was tried and dropped. Three layers, one picture per look; stacked, they equal the flat pictures within 1 of 255. `actool` 27.2 compiled them without a warning, and all nine pictures were in the app ([run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975)). But Xcode's own flat icon, which iOS 17 to 25 show, got a bright rim: up to (180, 205, 210) where the frame is (11, 79, 92). A build with only PNGs has no rim there. How iOS 26 draws the layers wasn't needed for the decision
 - [ ] Needs an iPhone: does Siri understand "Bütçem Evde ile kayıt ekle"?
 
 ### The owner's CHECK list
