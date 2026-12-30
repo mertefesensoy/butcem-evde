@@ -100,7 +100,7 @@ public struct RestorePlan: Hashable, Sendable {
         guard backup.hasSettings else { return [] }
         var changes: [SettingChange] = []
         let old = ledger.settings, new = backup.ledger.settings
-        if new.dollarRate != 0, new.dollarRate != old.dollarRate {
+        if new.dollarRate != old.dollarRate {
             changes.append(.dollarRate(old: old.dollarRate, new: new.dollarRate))
             ledger.settings.dollarRate = new.dollarRate
         }

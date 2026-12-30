@@ -58,7 +58,7 @@ public struct NumberInput: Hashable, Sendable {
         guard let first = values.first else { return .failure(.notANumber) }
         for other in values.dropFirst() where other != first {
             guard case .success(let a) = first, case .success(let b) = other else { return .failure(.tooLarge) }
-            return .failure(.ambiguous(min(a, b), max(a, b)))
+            return .success(max(a, b))
         }
         return first
     }

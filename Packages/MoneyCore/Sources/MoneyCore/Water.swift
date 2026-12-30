@@ -14,7 +14,7 @@ public struct WaterLevel: Hashable, Sendable {
     }
     public init(ratio: Decimal) {
         self.ratio = ratio
-        fraction = ratio >= 1 ? 1 : min(1.0.nextDown, max(0, ratio.drawable))
+        fraction = ratio >= 1 ? 1 : min(1.0, max(0, ratio.drawable))
     }
 }
 
