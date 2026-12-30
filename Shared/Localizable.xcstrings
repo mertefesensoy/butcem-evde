@@ -103,6 +103,40 @@
         }
       }
     },
+    "%@ silindi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ deleted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ silindi"
+          }
+        }
+      }
+    },
+    "%@ silindi. Geri alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ deleted. You can undo this."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ silindi. Geri alabilirsin."
+          }
+        }
+      }
+    },
     "%@ yılı": {
       "extractionState": "manual",
       "localizations": {
@@ -298,6 +332,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld alan okunamadı ve güvenli bir değerle dolduruldu."
+          }
+        }
+      }
+    },
+    "%lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld field couldn't be read and was given a safe value. The file as it was is kept on your phone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fields couldn't be read and were given safe values. The file as it was is kept on your phone."
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor."
           }
         }
       }
@@ -1168,6 +1231,23 @@
         }
       }
     },
+    "Bazı alanlar okunamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some fields couldn't be read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı alanlar okunamadı"
+          }
+        }
+      }
+    },
     "Bildirimde tutar yazmaz.": {
       "extractionState": "manual",
       "localizations": {
@@ -1474,6 +1554,23 @@
         }
       }
     },
+    "Boş başla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start empty"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boş başla"
+          }
+        }
+      }
+    },
     "Bu alan boş.": {
       "extractionState": "manual",
       "localizations": {
@@ -1674,6 +1771,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buradan başla"
+          }
+        }
+      }
+    },
+    "Bütçem Evde kilitli": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütçem Evde is locked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütçem Evde kilitli"
           }
         }
       }
@@ -1996,6 +2110,23 @@
         }
       }
     },
+    "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file seems damaged. It is still there as it was; nothing was written over it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı."
+          }
+        }
+      }
+    },
     "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.": {
       "extractionState": "manual",
       "localizations": {
@@ -2013,6 +2144,23 @@
         }
       }
     },
+    "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is still there as it was; nothing was written over it. Try again, and restart your phone if that doesn't help."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat."
+          }
+        }
+      }
+    },
     "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.": {
       "extractionState": "manual",
       "localizations": {
@@ -2026,6 +2174,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene."
+          }
+        }
+      }
+    },
+    "Dosyayı paylaş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share the file"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı paylaş"
           }
         }
       }
@@ -2451,6 +2616,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelirler"
+          }
+        }
+      }
+    },
+    "Geri al": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri al"
+          }
+        }
+      }
+    },
+    "Geri alındı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri alındı."
           }
         }
       }
@@ -3407,6 +3606,23 @@
         }
       }
     },
+    "Kayıtların okunamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your records couldn't be read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların okunamadı"
+          }
+        }
+      }
+    },
     "Kayıtların okunamadı. Uygulamayı aç.": {
       "extractionState": "manual",
       "localizations": {
@@ -3420,6 +3636,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtların okunamadı. Uygulamayı aç."
+          }
+        }
+      }
+    },
+    "Kayıtların şu anda açılamıyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your records can't be opened right now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların şu anda açılamıyor"
+          }
+        }
+      }
+    },
+    "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your records were written by a newer version of the app. They are still there as they were."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar."
           }
         }
       }
@@ -3488,6 +3738,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilidi açınca görünür"
+          }
+        }
+      }
+    },
+    "Kilidi açınca kayıtların görünür.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your records appear when you unlock it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilidi açınca kayıtların görünür."
           }
         }
       }
@@ -3930,6 +4197,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Net varlığını gör."
+          }
+        }
+      }
+    },
+    "Okunamayan dosya silinmez, telefonunda kalır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The unreadable file isn't deleted; it stays on your phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunamayan dosya silinmez, telefonunda kalır."
           }
         }
       }
@@ -4529,6 +4813,23 @@
         }
       }
     },
+    "Telefon kilitli": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone is locked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon kilitli"
+          }
+        }
+      }
+    },
     "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.": {
       "extractionState": "manual",
       "localizations": {
@@ -4729,6 +5030,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uygulamayı açmadan gelir, gider ya da yatırım ekler."
+          }
+        }
+      }
+    },
+    "Uygulamayı güncelle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update the app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı güncelle"
           }
         }
       }
@@ -5107,6 +5425,23 @@
         }
       }
     },
+    "Yeni bir dosyayla başlansın mı?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with a new file?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bir dosyayla başlansın mı?"
+          }
+        }
+      }
+    },
     "Yeni borç": {
       "extractionState": "manual",
       "localizations": {
@@ -5188,6 +5523,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni varlık"
+          }
+        }
+      }
+    },
+    "Yeniden dene": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
           }
         }
       }
@@ -5620,23 +5972,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi %@"
-          }
-        }
-      }
-    },
-    "Şıp kilitli": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şıp is locked"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şıp kilitli"
           }
         }
       }

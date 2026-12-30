@@ -83,7 +83,6 @@
   "Kilidi aç": "Unlock",
   "Kilit açılmadı.": "Not unlocked.",
   "Önce telefonuna bir parola koy.": "Set a passcode on your phone first.",
-  "Şıp kilitli": "Şıp is locked",
   "Yok": "None",
   "Vazgeç": "Cancel",
   "Bitti": "Done",
@@ -96,5 +95,6 @@
   "Örnek verilerle gez": "Look around with sample data",
   "Örnek veriler uydurmadır ve kaydedilmez.": "The sample data is made up and isn't saved.",
   "Kilit ayarını değiştirmek için.": "To change the lock setting.",
-  "Kayıtlarını göstermek için.": "To show your records."
+  "Kayıtlarını göstermek için.": "To show your records.",
+  "Bütçem Evde kilitli": "Bütçem Evde is locked"
 }

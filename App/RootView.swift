@@ -36,11 +36,11 @@ struct RootView: View {
 
     private var tabs: some View {
         TabView(selection: $tab) {
-            SummaryScreen().tabItem { Label("Özet", systemImage: "house") }.tag(AppTab.summary)
-            MonthsScreen().tabItem { Label("Aylar", systemImage: "calendar") }.tag(AppTab.months)
-            InvestingScreen().tabItem { Label("Yatırım", systemImage: "chart.line.uptrend.xyaxis") }.tag(AppTab.investing)
-            GoalScreen().tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
-            DebtsScreen().tabItem { Label("Borç", systemImage: "creditcard") }.tag(AppTab.debts)
+            SummaryScreen().showsUndoBar().tabItem { Label("Özet", systemImage: "house") }.tag(AppTab.summary)
+            MonthsScreen().showsUndoBar().tabItem { Label("Aylar", systemImage: "calendar") }.tag(AppTab.months)
+            InvestingScreen().showsUndoBar().tabItem { Label("Yatırım", systemImage: "chart.line.uptrend.xyaxis") }.tag(AppTab.investing)
+            GoalScreen().showsUndoBar().tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
+            DebtsScreen().showsUndoBar().tabItem { Label("Borç", systemImage: "creditcard") }.tag(AppTab.debts)
         }
     }
 }

@@ -107,7 +107,7 @@ private struct LiveCover: View {
     }
 }
 
-/// The word "şıp" on an empty page, with "Kilidi aç" when the app is locked.
+/// The wordmark on an empty page, with "Kilidi aç" when the app is locked.
 struct CoverPage: View {
     let isLocked: Bool
     var hasFailed = false
@@ -118,10 +118,11 @@ struct CoverPage: View {
             Color(.systemBackground).ignoresSafeArea()
             BrandWordmark()
                 .fill(Palette.halka)
+                .aspectRatio(Brand.wordmarkFrame.width / Brand.wordmarkFrame.height, contentMode: .fit)
                 // It doesn't grow with the text: it is a sign, not something to read.
-                .frame(width: 120, height: 120 * Brand.wordmarkFrame.height / Brand.wordmarkFrame.width)
+                .frame(maxWidth: 200)
                 .accessibilityElement()
-                .accessibilityLabel(Text("Şıp kilitli"))
+                .accessibilityLabel(Text("Bütçem Evde kilitli"))
         }
         // Over the page, so that the word stays where it is when the button goes.
         .overlay(alignment: .bottom) {
