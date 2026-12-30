@@ -66,7 +66,7 @@ At 72% of the width, beside the percentage, not over it. The mark's 100 grid is 
 
 **What plays it: "Para ekle" on the main goal, and on a further goal (in its bowl, 100 grid = the bowl's diameter, or less by the same rule, but at least half of it).** A new record, a purchase or an edit doesn't, even of the kind Yatırım: none of them raises water the person is looking at. The level then moves in 400 ms without a bounce, drop or sound.
 
-**A nearly full bowl still gets its drop.** A bead of less than half the usual size can't be seen, so above about 66% the ring cuts off the top of the mark instead. From about 90% the air is lower than the bead: there it falls across the ring, from the outer edge into the water. Nothing is drawn outside the ring.
+**A nearly full bowl still gets its drop.** A bead of less than half the usual size can't be seen, so above about 66% the ring cuts off the top of the mark instead. From about 90% the air is lower than the bead: there it falls across the ring, from the outer edge into the water, in `sig` in light (5.4:1 on the ring) and `su` in dark (3.4:1; `sig` would be 1.5:1). Nothing is drawn outside the ring.
 
 ## Ayrıntılar, a pushed list
 

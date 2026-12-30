@@ -201,7 +201,12 @@ final class GoalTests: XCTestCase {
     func testPicturesOfTheMarkInLittleAir() {
         keep(open(lake, "-moment", "560", "-filled", "95"), "moment-lake-95")
         // In a full bowl only the fall is seen: across the ring, into the water.
-        for (time, filled, name) in [("560", "0", "moment-bowl-40"), ("300", "85", "moment-bowl-85"), ("250", "100", "moment-bowl-100")] {
+        defer { XCUIDevice.shared.appearance = .light }
+        for (time, filled, name) in [
+            ("560", "0", "moment-bowl-40"), ("300", "85", "moment-bowl-85"), ("250", "100", "moment-bowl-100"),
+            ("250", "100", "moment-bowl-100-dark"),
+        ] {
+            XCUIDevice.shared.appearance = name.hasSuffix("dark") ? .dark : .light
             let app = open(details, "-moment", time, "-filled", filled)
             let add = app.buttons["Örnek tatil: para ekle"]
             for _ in 0..<6 where !(add.exists && add.isHittable) { app.swipeUp() }

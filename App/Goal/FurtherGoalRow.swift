@@ -81,12 +81,18 @@ struct DropBowl: View {
         Bowl(level: drop?.level ?? level)
             .overlay {
                 if let drop {
-                    BowlSplash(drop: drop)
-                        // The same water as the bowl's own.
-                        .fill(contrast == .increased && colorScheme == .light ? Brand.su : Brand.sig)
+                    let splash = BowlSplash(drop: drop)
+                    splash.fill(colour(of: splash))
                 }
             }
             .animation(drop == nil && !reduceMotion ? .easeInOut(duration: 0.4) : nil, value: level)
+    }
+
+    /// The same water as the bowl's own. On the ring it is the one that can be told from it, 5.4:1 in light and
+    /// 3.4:1 in dark, where the bowl's own water would be 1.5:1.
+    private func colour(of splash: BowlSplash) -> Color {
+        if splash.crossesTheRing { return colorScheme == .dark ? Brand.su : Brand.sig }
+        return contrast == .increased && colorScheme == .light ? Brand.su : Brand.sig
     }
 }
 
@@ -94,31 +100,44 @@ struct DropBowl: View {
 struct BowlSplash: Shape {
     let drop: Moment.Frame
 
+    /// Nearly full: the air is lower than the bead, and in water of its own colour it can't be seen. So it falls
+    /// across the ring, from the outer edge until it is wholly in the water.
+    var crossesTheRing: Bool {
+        guard case .falling? = drop.bead else { return false }
+        return depth(in: 1) < 2 * Brand.beadRadius * unit(in: 1)
+    }
+
+    /// From the top of the inside down to the water, in a bowl of this width.
+    private func depth(in width: CGFloat) -> CGFloat { width * (1 - 2 * Brand.bowlRing) * CGFloat(1 - drop.level) }
+
+    /// A bead of less than half its usual size, 3.8 points in a bowl of 44, can't be seen. So above about 66% the
+    /// ring cuts off the top of the mark instead.
+    private func unit(in width: CGFloat) -> CGFloat {
+        let air = width * (1 - 2 * Brand.bowlRing) * CGFloat(1 - drop.rest)
+        return max(width / 200, Brand.unit(width / 100, air: air))
+    }
+
     func path(in rect: CGRect) -> Path {
         guard rect.width > 0 else { return Path() }
-        let ring = rect.width * Brand.bowlRing, inside = rect.height - 2 * ring
-        let depth = inside * CGFloat(1 - drop.level)
-        // A bead smaller than this, 3.8 points in a bowl of 44, can't be seen. So above about 66% the ring cuts off
-        // the top of the mark instead.
-        let unit = max(rect.width / 200, Brand.unit(rect.width / 100, air: inside * CGFloat(1 - drop.rest)))
+        let ring = rect.width * Brand.bowlRing, depth = self.depth(in: rect.width), unit = self.unit(in: rect.width)
         let water = CGPoint(x: rect.midX, y: rect.minY + ring + depth)
-        let room = Path(ellipseIn: rect.insetBy(dx: ring, dy: ring))
+        let inside = Path(ellipseIn: BowlWater.inside(of: rect))
 
-        if case .falling(let share) = drop.bead {
+        if case .falling(let share)? = drop.bead {
             let left = CGFloat(share), radius = Brand.beadRadius
-            // Nearly full: the air is lower than the bead, and in water of its own colour it can't be seen. So it
-            // falls across the ring, from the outer edge until it is wholly in the water.
-            if depth < 2 * radius * unit {
-                let rise = (depth + ring) / unit * left + radius * (2 * left - 1)
-                return Brand.bead(rise: rise, at: water, unit: unit).intersection(Path(ellipseIn: rect))
+            guard crossesTheRing else {
+                return Brand.bead(rise: (depth / unit + radius) * left, at: water, unit: unit).intersection(inside)
             }
-            return Brand.bead(rise: (depth / unit + radius) * left, at: water, unit: unit).intersection(room)
+            // Without the part that is under water, because on the ring its colour may be another.
+            return Brand.bead(rise: (depth + ring) / unit * left + radius * (2 * left - 1), at: water, unit: unit)
+                .intersection(Path(ellipseIn: rect))
+                .subtracting(BowlWater(level: drop.level).path(in: rect))
         }
         var path = drop.column > 0 ? Brand.column(height: CGFloat(drop.column), at: water, unit: unit) : Path()
-        if case .thrown(let rise) = drop.bead {
+        if case .thrown(let rise)? = drop.bead {
             // Joined, not added: overlapping parts that run opposite ways would leave a hole.
             path = path.union(Brand.bead(rise: CGFloat(rise), at: water, unit: unit))
         }
-        return path.intersection(room)
+        return path.intersection(inside)
     }
 }
