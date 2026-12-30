@@ -45,6 +45,8 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 09:21 | The name fits under the icon on a 390 pt iPhone, light and dark. The SE is still open | Picture from the CI agent's run | |
 | 09:22 | The one pull request is open, as a draft: `night` doesn't hold the app yet | [Pull request](https://github.com/mertefesensoy/sip/pull/1) | Merge `agent/join` when its tests are green |
 | 09:25 | Fields named; the findings on Özet, Aylar, Yatırım, Borç and the shared rows repaired | [Run](https://github.com/mertefesensoy/sip/actions/runs/52694518166) waiting | Forms: undo and privacy page. Goal: tab label contrast and widgets |
+| 09:31 | Merged on `agent/join`: every deletion since the app opened can be undone; the selected tab's label is readable over the water; audits that look at each page once; the lake card's surface crosses out no text; Siri is told the categories | [Run](https://github.com/mertefesensoy/sip/actions/runs/52695386752): `MoneyCore` green, "Checks" red because a new line used a type name with the old app name in it. The type has another name now | |
+| 09:36 | Merged: the privacy policy can be read inside the app (the review's second Critical), and widgets that show large amounts at every text size | Eight checks green locally | A run with everything, and pictures on all three iPhones |
 
 ## Deviations
 
