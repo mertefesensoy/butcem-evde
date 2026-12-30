@@ -23,8 +23,8 @@ related: [SRS, ADR-0016]
 ## Consequences
 
 - There is one writer, so no record can be lost between two.
-- A phrase has to contain the app's name, and iOS allows no number inside a phrase. "Şıp ile Market ekle" works and Siri then asks "Kaç lira?". "250 lira market ekle" in one sentence works only as a shortcut that the person builds.
-- Whether Siri understands "Şıp" needs an iPhone.
+- A phrase has to contain the app's name, and iOS allows no number inside a phrase. "Bütçem Evde ile Market ekle" works and Siri then asks "Kaç lira?". "250 lira market ekle" in one sentence works only as a shortcut that the person builds.
+- Whether Siri understands "Bütçem Evde" needs an iPhone.
 
 ## Alternatives considered
 

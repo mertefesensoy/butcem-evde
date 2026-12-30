@@ -311,7 +311,6 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				tr,
-				en,
 				Base,
 			);
 			mainGroup = 9F20F5961530BF563FE0E26A;
@@ -414,15 +413,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/Sip.entitlements;
-				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bütçem Evde";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Şıp'ı yalnızca sen açabilesin diye.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Bütçem Evde'yi yalnızca sen açabilesin diye.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde;
 			};
 			name = Debug;
 		};
@@ -437,7 +436,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = 1;
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde.tests;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sip.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sip";
 			};
 			name = Debug;
@@ -452,7 +451,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = 1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde.uitests;
 				TEST_TARGET_NAME = Sip;
 			};
 			name = Debug;
@@ -471,9 +470,9 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Config/SipWidgets.entitlements;
 				INFOPLIST_FILE = "Config/SipWidgets-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bütçem Evde";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde.widgets;
 				SKIP_INSTALL = YES;
 			};
 			name = Debug;
@@ -516,15 +515,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/Sip.entitlements;
-				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bütçem Evde";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Şıp'ı yalnızca sen açabilesin diye.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Bütçem Evde'yi yalnızca sen açabilesin diye.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde;
 			};
 			name = Release;
 		};
@@ -539,7 +538,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = 1;
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde.tests;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Sip.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Sip";
 			};
 			name = Release;
@@ -554,7 +553,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = 1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde.uitests;
 				TEST_TARGET_NAME = Sip;
 			};
 			name = Release;
@@ -573,9 +572,9 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = Config/SipWidgets.entitlements;
 				INFOPLIST_FILE = "Config/SipWidgets-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Şıp";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bütçem Evde";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.sip.widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mertefesensoy.butcemevde.widgets;
 				SKIP_INSTALL = YES;
 			};
 			name = Release;

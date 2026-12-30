@@ -31,7 +31,7 @@ public struct Backup: Hashable, Sendable {
     public static let version = 1
 
     /// The name a person sees in Files.
-    public static func fileName(today: Day) -> String { "Şıp yedek \(today).json" }
+    public static func fileName(today: Day) -> String { "Bütçem Evde yedek \(today).json" }
 
     // MARK: Writing
 

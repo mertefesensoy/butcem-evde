@@ -52,8 +52,7 @@ struct BrandTests {
     // covers: FR-NUM-005, FR-LAK-003
     @Test func theSpokenPercentageIsTheWrittenOne() {
         #expect(Bowl.percentage(0.4392, language: .turkish) == "%43,9")
-        #expect(Bowl.percentage(0.4392, language: .english) == "43.9%")
-        #expect(Bowl.percentage(0.99999, language: .english) == "99.9%")
+        #expect(Bowl.percentage(0.99999, language: .turkish) == "%99,9")
         #expect(Bowl.percentage(1, language: .turkish) == "%100,0")
     }
 
@@ -75,11 +74,12 @@ struct BrandTests {
         let word = BrandWordmark().path(in: Brand.wordmarkFrame)
         for middle in [CGPoint(x: 74, y: -62.9), CGPoint(x: 95, y: -62.9), CGPoint(x: 177.2, y: 15)] {
             #expect(word.contains(middle))
-            for (x, y) in [(6.3, 0.0), (-6.3, 0.0), (0.0, 6.3), (0.0, -6.3), (4.4, 4.4)] {
-                #expect(word.contains(CGPoint(x: middle.x + x, y: middle.y + y)))
-            }
-            for (x, y) in [(6.9, 0.0), (-6.9, 0.0), (0.0, 6.9), (0.0, -6.9), (4.9, 4.9)] {
-                #expect(!word.contains(CGPoint(x: middle.x + x, y: middle.y + y)))
+            // Round, with a radius of 6.6: every way out crosses the edge between 6.3 and 6.9.
+            for step in 0..<8 {
+                let way = CGFloat(step) * .pi / 4
+                let near = CGPoint(x: middle.x + 6.3 * cos(way), y: middle.y + 6.3 * sin(way))
+                let far = CGPoint(x: middle.x + 6.9 * cos(way), y: middle.y + 6.9 * sin(way))
+                #expect(word.contains(near) && !word.contains(far))
             }
         }
         #expect(!word.contains(CGPoint(x: 29.6, y: -24.5)), "the b's inside is open")

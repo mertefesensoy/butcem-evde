@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WRITE = process.argv.includes('--write');
 
-const BUNDLE = 'com.mertefesensoy.sip';
+const BUNDLE = 'com.mertefesensoy.butcemevde';
 const VERSION = '1.0';
 const BUILD = '1';
 
@@ -159,10 +159,10 @@ const targets = [
             ASSETCATALOG_COMPILER_APPICON_NAME: 'AppIcon',
             ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: 'AccentColor',
             CODE_SIGN_ENTITLEMENTS: 'Config/Sip.entitlements',
-            INFOPLIST_KEY_CFBundleDisplayName: 'Şıp',
+            INFOPLIST_KEY_CFBundleDisplayName: 'Bütçem Evde',
             INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: 'NO',
             INFOPLIST_KEY_LSApplicationCategoryType: 'public.app-category.finance',
-            INFOPLIST_KEY_NSFaceIDUsageDescription: "Şıp'ı yalnızca sen açabilesin diye.",
+            INFOPLIST_KEY_NSFaceIDUsageDescription: "Bütçem Evde'yi yalnızca sen açabilesin diye.",
             INFOPLIST_KEY_UIApplicationSceneManifest_Generation: 'YES',
             INFOPLIST_KEY_UILaunchScreen_Generation: 'YES',
             INFOPLIST_KEY_UISupportedInterfaceOrientations: 'UIInterfaceOrientationPortrait',
@@ -177,7 +177,7 @@ const targets = [
             APPLICATION_EXTENSION_API_ONLY: 'YES',
             CODE_SIGN_ENTITLEMENTS: 'Config/SipWidgets.entitlements',
             INFOPLIST_FILE: 'Config/SipWidgets-Info.plist',
-            INFOPLIST_KEY_CFBundleDisplayName: 'Şıp',
+            INFOPLIST_KEY_CFBundleDisplayName: 'Bütçem Evde',
             LD_RUNPATH_SEARCH_PATHS: '$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks',
             PRODUCT_BUNDLE_IDENTIFIER: `${BUNDLE}.widgets`,
             SKIP_INSTALL: 'YES',
@@ -207,7 +207,7 @@ add('project', 'PBXProject', {
     buildConfigurationList: projectConfigs,
     developmentRegion: 'tr',
     hasScannedForEncodings: '0',
-    knownRegions: ['tr', 'en', 'Base'],
+    knownRegions: ['tr', 'Base'],
     mainGroup,
     minimizedProjectReferenceProxies: '1',
     packageReferences: [core],
