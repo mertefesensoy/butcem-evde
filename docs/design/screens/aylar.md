@@ -18,6 +18,8 @@ Large title "Aylar", "Ayarlar" leading, "Kayıt ekle" trailing (today's date). O
 
 `NavigationLink` rows, each an `AmountRow`: "Aralık" with **+30.940 TL**, note "Gelir 84.500 TL, gider 53.560 TL". Then Kasım **+28.928 TL**, Ekim **+26.964 TL**, … Ocak **+15.984 TL**; under "2025" Aralık **+27.772 TL**, … Eylül **+16.600 TL**. The amount is `gelir` with "+", `kotu` with "-", primary at 0. A month without records: note "Kayıt yok", no amount.
 
+Empty months are left out after today and in years without a record: one record with a wrong year would otherwise put hundreds of empty rows around this month (`monthsToList`).
+
 The tab opens on this list and remembers the open month while the app runs. No chart: the twelve months are drawn on Özet.
 
 ## A month (pushed, inline title "Aralık 2026")
@@ -62,5 +64,6 @@ No lake, no pie, no budget limit per category, no comparison with the month befo
 - [Design, the rules every screen shares](../README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../../implementations/2026-12-30-list-screens.md)
+- [Fixes after the design review and the attack with extreme data](../../implementations/2026-12-30-review-fixes.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

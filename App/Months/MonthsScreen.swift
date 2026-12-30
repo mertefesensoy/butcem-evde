@@ -31,7 +31,7 @@ struct MonthsScreen: View {
     }
 
     private var list: some View {
-        let years = Dictionary(grouping: model.ledger.months(today: model.today), by: \.month.year)
+        let years = Dictionary(grouping: model.ledger.monthsToList(today: model.today), by: \.month.year)
             .sorted { $0.key > $1.key }
         return List {
             SampleNotice()
@@ -51,6 +51,7 @@ struct MonthsScreen: View {
 private struct MonthRow: View {
     let summary: MonthSummary
     let language: Language
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let format = NumberFormat(language: language)
@@ -58,7 +59,8 @@ private struct MonthRow: View {
         if summary.hasRecords {
             let income = format.lira(summary.income), spending = format.lira(summary.spending)
             AmountRow(name, format.signedLira(summary.left),
-                      note: Text("Gelir \(income.unbroken), gider \(spending.unbroken)"),
+                      // At the largest sizes an amount can be wider than the line. Then "TL" may go to the next one.
+                      note: typeSize.isAccessibilitySize ? Text("Gelir \(income), gider \(spending)") : Text("Gelir \(income.unbroken), gider \(spending.unbroken)"),
                       spokenNote: Text("Gelir \(income.spoken), gider \(spending.spoken)"),
                       tone: Palette.tone(summary.left))
         } else {

@@ -41,7 +41,7 @@ Texts start 20 pt from the left. The sky block hangs 24 pt under the line; the w
 Same content, no second layout. The lake is a `ScrollView` whose content is at least as tall as the screen (`scrollBounceBehavior(.basedOnSize)`); when the text needs more, the lake grows and scrolls with it, and the water stays the same share of it. The two columns become two rows. Behind the scroll view: `sig` above, the bottom's colour below, so a bounce shows no gap.
 
 ### Bars, in light and dark
-The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarBackground(Palette.sig, for: .navigationBar)`, `toolbarBackground(.visible, for: .navigationBar)` and `toolbarColorScheme(.light, for: .navigationBar)`: iOS ignores the scheme unless the background is visible. `.tint(Palette.derin)` on the bar's buttons. The tab bar: `toolbarBackground(.visible, for: .tabBar)` before iOS 26, untouched after. **Look at the status bar in the dark picture.**
+The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarBackground(Palette.sig, for: .navigationBar)`, `toolbarBackground(.visible, for: .navigationBar)` and `toolbarColorScheme(.light, for: .navigationBar)`: iOS ignores the scheme unless the background is visible. `.tint(Palette.derin)` on the bar's buttons. The tab bar: `toolbarBackground(.visible, for: .tabBar)` before iOS 26, untouched after. While Hedef is selected its label is `.primary` and not `gol` (`AppTab.labelTint`): on iOS 26 it stands on glass over the water, where `gol` was 4.29:1, and 3.82:1 at the largest text. The pill marks the tab. A UI test measures the label in a screenshot; it must reach 4.5:1 in light and dark, at the normal and the largest text. **Look at the status bar in the dark picture.**
 
 ## States
 

@@ -39,7 +39,7 @@ public struct WidgetSnapshot: Hashable, Sendable {
         self.hidesAmounts = hidesAmounts
         isGoalSet = goal.isSet
         isDollarRateMissing = ledger.isDollarRateMissing
-        goalRatio = goal.ratio.rounded(6, .down)
+        goalRatio = goal.ratio.rounded(10, .down)
         goalName = hidesAmounts ? "" : goal.goal.name
         goalPrice = hidesAmounts ? 0 : goal.goal.price
         goalSaved = hidesAmounts ? 0 : goal.saved
