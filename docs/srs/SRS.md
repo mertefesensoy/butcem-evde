@@ -211,7 +211,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 ### 3.12 Stretch
 
 #### FR-EXP-001
-**Statement:** Transactions can be exported as CSV that opens correctly in a Turkish or an English spreadsheet and can't carry a formula. · **Pri:** Could · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Transactions can be exported as CSV that opens correctly in a spreadsheet set to Turkish and can't carry a formula. · **Pri:** Could · **Target:** 1.0 · **Status:** planned · **Verify:** T
 
 #### FR-INF-001
 **Statement:** The return can be shown after inflation, from a yearly figure the person types; the app never supplies one. · **Pri:** Could · **Target:** 1.0 · **Status:** planned · **Verify:** T
@@ -284,6 +284,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Yatırım, the investments](../design/screens/yatirim.md)
 - [Brand drawings, the bowl and the drip](../implementations/2026-12-30-brand-and-sound.md)
 - [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
+- [The transactions as a table for a spreadsheet](../implementations/2026-12-30-csv-table.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../implementations/2026-12-30-forms-settings-lock.md)
 - [Hedef, the lake and the signature moment](../implementations/2026-12-30-goal-lake.md)

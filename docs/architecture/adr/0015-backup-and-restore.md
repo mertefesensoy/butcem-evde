@@ -42,6 +42,7 @@ The web version, the demo and this app read the same JSON file ([FR-BAK-001](../
 - [Changelog](../../../CHANGELOG.md)
 - [Günaydın Mert](../../../MORNING.md)
 - [Architecture decision records](README.md)
+- [The transactions as a table for a spreadsheet](../../implementations/2026-12-30-csv-table.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

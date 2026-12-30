@@ -1156,6 +1156,17 @@
         }
       }
     },
+    "Destek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destek"
+          }
+        }
+      }
+    },
     "Devir": {
       "extractionState": "manual",
       "localizations": {
@@ -1735,6 +1746,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gizlilik"
+          }
+        }
+      }
+    },
+    "Gizlilik politikası": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik politikası"
           }
         }
       }
@@ -2993,6 +3015,17 @@
         }
       }
     },
+    "Sıradaki taksit, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki taksit, %@"
+          }
+        }
+      }
+    },
     "Sıradaki taksitlerini ve ödeme gününü gör.": {
       "extractionState": "manual",
       "localizations": {
@@ -3297,6 +3330,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ulaşım ve araç"
+          }
+        }
+      }
+    },
+    "Uygulama kilidi gizliyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama kilidi gizliyor"
           }
         }
       }

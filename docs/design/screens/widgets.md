@@ -19,7 +19,7 @@ Three widgets, read from the snapshot only. `containerBackground` is the system 
 
 | Size | Shows |
 |---|---|
-| Small | Bowl 64 pt top leading at 43,9% · **%43,9** (`.title2`, bold) · "Örnek araç" (`.subheadline`) · "504.700 TL kaldı" (`.footnote`, `ikincil`) |
+| Small | Bowl top leading at 43,9%, 64 pt, or 48 or 36 so that the last line has room · **%43,9** (`.title2`, bold) · "Örnek araç" (`.subheadline`) · "504.700 TL kaldı" (`.footnote`, `ikincil`), whole or not at all |
 | Circular | The bowl alone, one colour, filling the circle |
 | Rectangular | The bowl leading, then "Hedef" and "%43,9" |
 | Inline | "Hedef %43,9" |
@@ -27,7 +27,7 @@ Three widgets, read from the snapshot only. `containerBackground` is the system 
 At 100%: "Göl doldu" instead of the last line.
 
 ## Net varlık (small)
-"Net varlık" (`.subheadline`, `ikincil`) · **214.400 TL** (`.title2`, bold, shrinks to half) · at the bottom "Kalan borç 70.100 TL" (`.footnote`). No bowl. A partial total must say "Net varlık, eksik"; the snapshot can't tell yet, so it needs a flag for a missing dollar rate.
+"Net varlık" (`.subheadline`, `ikincil`) · **214.400 TL** (`.title2`, bold, on one line up to 999 billion) · at the bottom "Kalan borç 70.100 TL" (`.footnote`). No bowl. A partial total says "Net varlık, eksik".
 
 ## Taksitler (small, medium, rectangular)
 The next payment day and what falls on it. Sample: **10 Ocak 2027**.
@@ -35,7 +35,7 @@ The next payment day and what falls on it. Sample: **10 Ocak 2027**.
 | Size | Shows |
 |---|---|
 | Small | "Sıradaki taksit" · **10 Ocak** · "3 taksit" · 8.150,00 TL |
-| Medium | The date as heading, then up to three rows: Beyaz eşya 1.850,00 TL · Telefon taksiti 2.400,00 TL · İhtiyaç kredisi 3.900,00 TL. More: "ve 2 taksit daha" |
+| Medium | "Sıradaki taksit, 10 Ocak" as heading, then up to three rows: Beyaz eşya 1.850,00 TL · Telefon taksiti 2.400,00 TL · İhtiyaç kredisi 3.900,00 TL. More: "ve 2 taksit daha". At accessibility text sizes the amount stands under the name; without room for a row it shows what the small one does |
 | Rectangular | "10 Ocak" and "3 taksit". No amount |
 
 The timeline has an entry for every midnight up to the day after the next payment, because an instalment counts as paid on its day. Nothing left: "Taksit yok".
@@ -49,7 +49,7 @@ The timeline has an entry for every midnight up to the day after the next paymen
 | Widget | Locked layout |
 |---|---|
 | Hedef small | Bowl and percentage |
-| Net varlık | "Net varlık" and "Kilidi açınca görünür" |
+| Net varlık | "Net varlık" and "Kilidi açınca görünür". With the app's own lock on: "Uygulama kilidi gizliyor", because unlocking the phone shows nothing then |
 | Taksitler small and medium | The date and "3 taksit" |
 
 - **Lock Screen sizes never have an amount or a name,** locked or not.
@@ -60,13 +60,13 @@ The timeline has an entry for every midnight up to the day after the next paymen
 - Full colour: tokens as in the app. Tinted, clear and Lock Screen: `Bowl` draws itself in one solid colour with the empty part clear; the number is `widgetAccentable()`.
 - Lock Screen: `.secondary` is allowed there with `// contrast: vibrant on the Lock Screen`.
 - StandBy removes the background; nothing depends on it.
-- **Largest text:** `ViewThatFits` drops the last line first, then the name. The percentage, the net worth or the date always stays.
+- **Largest text:** iOS gives widgets every size up to AX5 ([HIG, Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets)). `ViewThatFits` makes the bowl smaller first, then drops the last line, then the name; in Taksitler the number of instalments goes and the amount stays. The percentage, the net worth or the date always stays, on one line. Figures grow up to AX1 and sentences up to xLarge: beyond that a figure would only be shrunk again, and a long word would break. `WidgetText` holds these limits.
 
 ## No data yet
 "Henüz hedef yok", "Henüz kayıt yok" or "Taksit yok", with nothing else. No snapshot, or a day after its `lastDay` (62 days without opening the app): "Güncellemek için uygulamayı aç". The gallery's preview uses the sample's numbers.
 
 ## VoiceOver
-Circular: "Hedef, %43,9". Small: "Örnek araç, %43,9, 504.700 lira kaldı"; locked: "Hedef, %43,9". Net varlık locked: "Net varlık, kilidi açınca görünür".
+Circular: "Hedef, %43,9". Small: "Örnek araç, %43,9, 504.700 lira kaldı"; locked: "Hedef, %43,9". Net varlık locked: "Net varlık, kilidi açınca görünür" or "Net varlık, uygulama kilidi gizliyor".
 
 ## Not here
 No chart, button, wordmark, icon, date of the last update, or sentence that tries to motivate.
@@ -83,6 +83,8 @@ No chart, button, wordmark, icon, date of the last update, or sentence that trie
 | ve %lld taksit daha |
 | Taksit yok |
 | Kilidi açınca görünür |
+| Uygulama kilidi gizliyor |
+| Sıradaki taksit, %@ |
 | Güncellemek için uygulamayı aç |
 | Hedefinin ne kadarının tamam olduğunu gör. |
 | Net varlığını gör. |

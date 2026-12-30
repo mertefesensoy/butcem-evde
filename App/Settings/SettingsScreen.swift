@@ -20,12 +20,14 @@ struct SettingsScreen: View {
                 sample
                 Section {
                     Text("Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir.")
+                    NavigationLink("Gizlilik politikası") { PrivacyPolicyPage() }
                 } header: {
                     Text("Gizlilik").quiet()
                 }
                 if !model.isSample { EraseSection(close: { dismiss() }) }
                 Section {
                     AmountRow(Text("Sürüm"), Bundle.main.versionText)
+                    if let address = Support.address { Link("Destek", destination: address) }
                 } header: {
                     Text("Hakkında").quiet()
                 }

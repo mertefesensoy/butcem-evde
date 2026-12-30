@@ -24,4 +24,24 @@ final class SettingsTests: XCTestCase {
         XCTAssertTrue(backup.exists)
         XCTAssertFalse(backup.isEnabled)
     }
+
+    /// The policy can be read inside the app. Its page has no other picture.
+    // covers: FR-SHP-001
+    @MainActor
+    func testThePrivacyPolicyIsInTheApp() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-sheet", "ayarlar"]
+        app.launch()
+        let policy = app.buttons["Gizlilik politikası"]
+        XCTAssertTrue(app.buttons["Bitti"].waitForExistence(timeout: 60))
+        for _ in 0..<8 where !(policy.exists && policy.isHittable) { app.swipeUp() }
+        policy.tap()
+        XCTAssertTrue(app.staticTexts["Nerede durur"].waitForExistence(timeout: 10))
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = "gizlilik-politikasi"
+        picture.lifetime = .keepAlways
+        add(picture)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(policy.waitForExistence(timeout: 10))
+    }
 }
