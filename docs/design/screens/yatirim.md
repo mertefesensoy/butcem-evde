@@ -80,7 +80,7 @@ No live prices, no price chart, no ranking of best and worst, no "al" or "sat", 
 | Toplam maliyet |
 | Hedef hesabındaki varlıklar Hedef sekmesinde. |
 | Dolar olarak %@ |
-| kur bilgisi yok · %@ dolar olarak |
+| kur bilgisi yok · dolar olarak %@ |
 | Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor. |
 | Alış kurunu yaz |
 | %lld varlık sayılmadı: kur bilgisi yok. |

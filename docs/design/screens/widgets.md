@@ -86,7 +86,7 @@ No chart, button, wordmark, icon, date of the last update, or sentence that trie
 | Güncellemek için uygulamayı aç |
 | Hedefinin ne kadarının tamam olduğunu gör. |
 | Net varlığını gör. |
-| Sıradaki taksitlerini ve gününü gör. |
+| Sıradaki taksitlerini ve ödeme gününü gör. |
 
 ## Backlinks
 <!-- backlinks:start -->

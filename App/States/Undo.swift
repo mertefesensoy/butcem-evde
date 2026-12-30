@@ -39,7 +39,7 @@ private struct UndoAndSaveProblems: ViewModifier {
                                   presenting: model.repairs > 0 ? model.repairs : nil) { _ in
                     Button("Tamam", role: .cancel) {}
                 } message: { count in
-                    Text("\(count) alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor.")
+                    Text("\(count) alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor.")
                 }
             }
             .task(id: model.lastDeletion) { await offerUndo() }

@@ -50,7 +50,7 @@ enum Reminders {
         for reminder in plan?.reminders ?? [] {
             let content = UNMutableNotificationContent()
             content.title = reminder.day.longText(in: language)
-            content.body = String(localized: "\(reminder.count) taksitin günü.")
+            content.body = String(localized: "\(reminder.count) taksitin ödeme günü.")
             content.sound = .default
             let when = DateComponents(year: reminder.shown.year, month: reminder.shown.month, day: reminder.shown.day, hour: ReminderPlan.hour)
             center.add(UNNotificationRequest(identifier: reminder.day.text, content: content,

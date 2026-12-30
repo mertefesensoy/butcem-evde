@@ -17,8 +17,8 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 1. **"Hedefler ve kur":** Birikim hedefi **900.000 TL** · Varlık başına hedef **100.000 TL** · Dolar kuru **40,00 TL**. Each opens its [form](forms.md); the value is "Yok" when empty.
 2. **"Ses":** toggle "Damla sesi", on. Footer "Hedefine para eklediğinde çalar. Sessiz modda çalmaz."
 3. **"Kilit":** toggle "Face ID ile aç", off. Footer "Açılışta Face ID sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez." On a phone with Touch ID the word is Touch ID, without either it is "Parola ile aç".
-4. **"Hatırlatmalar"** (wave 4): toggle "Taksit hatırlatmaları", off; when on, a `Picker` "Ne zaman": "Aynı gün", "1 gün önce", "3 gün önce". Footer "Bildirimde tutar yazmaz." Permission is asked when the toggle is turned on. Refused in iOS: the toggle goes back off, with "Bildirimlere iOS ayarlarından izin ver." and the button "iOS ayarlarını aç".
-5. **"Yedek":** "Yedek al" (`square.and.arrow.up`) and "Yedek yükle" (`square.and.arrow.down`). Footer "Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır."
+4. **"Hatırlatmalar"** (wave 4): toggle "Taksitleri hatırlat", off; when on, a `Picker` "Ne zaman": "Aynı gün", "1 gün önce", "3 gün önce". Footer "Bildirimde tutar yazmaz." Permission is asked when the toggle is turned on. Refused in iOS: the toggle goes back off, with "Bildirimlere iOS ayarlarından izin ver." and the button "iOS ayarlarını aç".
+5. **"Yedek":** "Yedek al" (`square.and.arrow.up`) and "Yedek yükle" (`square.and.arrow.down`). Footer "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır."
 6. **"Örnek veriler":** "Örnek verilerle gez" or "Örneği kapat". Footer as in [texts](../texts.md#sample-ledger).
 7. **"Gizlilik",** text only: "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir."
 8. **"Bütün verilerimi sil",** red. Not shown with the sample.
@@ -41,8 +41,8 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 
 | Problem | Text, in an alert "Yedek açılamadı" |
 |---|---|
-| Not a backup | Bu dosya bu uygulamanın yedeği değil. |
-| Another `surum` | Bu yedek uygulamanın başka bir sürümüyle yazılmış. |
+| Not a backup | Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç. |
+| Another `surum` | Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene. |
 | Can't be read | Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol. |
 | No space | [Disk full](states.md#disk-full) |
 
@@ -74,10 +74,10 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Kilit |
 | %@ ile aç |
 | Parola ile aç |
-| Açılışta %@ sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez. |
-| Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez. |
+| Açılışta %@ istenir; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez. |
+| Açılışta telefonunun parolası istenir. Bu ayar açıkken araç takımlarında tutar görünmez. |
 | Hatırlatmalar |
-| Taksit hatırlatmaları |
+| Taksitleri hatırlat |
 | Ne zaman |
 | Aynı gün |
 | %lld gün önce |
@@ -87,7 +87,7 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Yedek |
 | Yedek al |
 | Yedek yükle |
-| Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır. |
+| Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır. |
 | Yedek kaydedildi. |
 | Yedek kaydedilemedi |
 | Örneği kapat |
@@ -115,12 +115,12 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Yedekte %@ |
 | ve %lld kayıt daha |
 | Onarılanlar |
-| %lld alan okunamadı ve güvenli bir değerle dolduruldu. |
+| Yedekteki %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et. |
 | Bu yedekteki her şey sende zaten var. |
 | %lld kayıt eklendi, %lld kayıt değişti. |
 | Yedek açılamadı |
-| Bu dosya bu uygulamanın yedeği değil. |
-| Bu yedek uygulamanın başka bir sürümüyle yazılmış. |
+| Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç. |
+| Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene. |
 | Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol. |
 | Kilidi aç |
 | Kilit açılmadı. |

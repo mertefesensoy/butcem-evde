@@ -77,7 +77,7 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 | Uygulamayı güncelle |
 | Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar. |
 | Bazı alanlar okunamadı |
-| %lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor. |
+| %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor. |
 | Telefon kilitli |
 | Kilidi açınca kayıtların görünür. |
 | Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor. |

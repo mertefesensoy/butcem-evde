@@ -72,7 +72,7 @@ struct NetWorthLake: View {
             parts.append(net.owed > 0 ? "\(String(localized: "Kalan borç")), \(format.lira(net.owed).spoken)" : String(localized: "Borç yok"))
         }
         parts.append(lastLine(format, spoken: true))
-        if case .water(let level) = net.lake { parts.append(String(localized: "Su \(format.progress(level))")) }
+        if case .water(let level) = net.lake { parts.append(String(localized: "Su seviyesi \(format.progress(level))")) }
         return Text(verbatim: parts.map { $0.hasSuffix(".") ? $0 : $0 + "." }.joined(separator: " "))
     }
 }

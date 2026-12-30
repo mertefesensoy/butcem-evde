@@ -12,7 +12,7 @@ Gelir, gider, yatırım, borç ve hedef kayıtları, bunların notları ve ayarl
 ## Nerede durur
 
 - Kayıtların, telefonunun içinde, uygulamanın kendi klasöründe durur. Telefonunda parola varsa, telefon kilitliyken bu dosya okunamaz.
-- Araç takımları (widget) için küçük, ayrı bir dosya vardır. İçinde hedefin, net varlığın ve gelecek 62 günün taksitleri bulunur. Uygulamanın kilidini açarsan bu dosyada tutar ve ad olmaz.
+- Araç takımları (widget) için küçük, ayrı bir dosya vardır. İçinde hedefin, net varlığın ve gelecek 62 günün taksitleri bulunur. Uygulama kilidi ayarı açıkken bu dosyada tutar ve ad olmaz.
 - iPhone'un kendi yedeği (iCloud ya da bilgisayar) açıksa, bu dosyalar başka uygulamalarınki gibi o yedeğe girebilir. O yedeği Apple ve sen yönetirsiniz.
 
 ## Kiminle paylaşılır
@@ -26,7 +26,7 @@ Yalnızca sen istersen bir şey dışarı çıkar:
 
 ## İzinler
 
-- **Face ID:** yalnızca uygulama kilidini açarsan. Yüzünü iOS tanır; uygulama yalnızca "açıldı" ya da "açılmadı" cevabını alır.
+- **Face ID:** yalnızca uygulama kilidini kullanırsan. Yüzünü iOS tanır; uygulama yalnızca "açıldı" ya da "açılmadı" cevabını alır.
 - **Bildirimler:** yalnızca taksit hatırlatmalarını açarsan. Bildirimler telefonunda hazırlanır, içlerinde tutar ya da ad yazmaz.
 
 ## Silme

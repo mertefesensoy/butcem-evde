@@ -94,11 +94,11 @@ struct AddMoneySheet: View {
     private func message(_ problem: NumberInput.Problem) -> String {
         switch problem {
         case .empty: String(localized: "Bu alan boş.")
-        case .notANumber: String(localized: "Bu bir sayı olarak okunamadı.")
+        case .notANumber: String(localized: "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi.")
         case .zero: String(localized: "Sıfırdan büyük bir sayı yaz.")
         case .tooLarge: String(localized: "Bu sayı çok büyük.")
         case .ambiguous(let small, let large):
-            String(localized: "İki türlü okunabiliyor: \(format.quantity(small)) ya da \(format.quantity(large)). Binlik ayırmadan yaz.")
+            String(localized: "İki türlü okunabiliyor: \(format.quantity(small)) ya da \(format.quantity(large)). Binleri ayırmadan yaz, 12345 gibi.")
         }
     }
 

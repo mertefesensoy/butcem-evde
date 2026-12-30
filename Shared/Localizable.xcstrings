@@ -199,24 +199,13 @@
         }
       }
     },
-    "%lld alan okunamadı ve güvenli bir değerle dolduruldu.": {
+    "%lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld alan okunamadı ve güvenli bir değerle dolduruldu."
-          }
-        }
-      }
-    },
-    "%lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor."
+            "value": "%lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor."
           }
         }
       }
@@ -276,13 +265,13 @@
         }
       }
     },
-    "%lld taksitin günü.": {
+    "%lld taksitin ödeme günü.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld taksitin günü."
+            "value": "%lld taksitin ödeme günü."
           }
         }
       }
@@ -639,13 +628,13 @@
         }
       }
     },
-    "Aylık yatırım tutarına eklemek için ayrıca kayıt gir.": {
+    "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aylık yatırım tutarına eklemek için ayrıca kayıt gir."
+            "value": "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
           }
         }
       }
@@ -694,24 +683,24 @@
         }
       }
     },
-    "Açılışta %@ sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.": {
+    "Açılışta %@ istenir; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Açılışta %@ sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez."
+            "value": "Açılışta %@ istenir; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez."
           }
         }
       }
     },
-    "Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez.": {
+    "Açılışta telefonunun parolası istenir. Bu ayar açıkken araç takımlarında tutar görünmez.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez."
+            "value": "Açılışta telefonunun parolası istenir. Bu ayar açıkken araç takımlarında tutar görünmez."
           }
         }
       }
@@ -969,24 +958,13 @@
         }
       }
     },
-    "Bu bir sayı olarak okunamadı.": {
+    "Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu bir sayı olarak okunamadı."
-          }
-        }
-      }
-    },
-    "Bu dosya bu uygulamanın yedeği değil.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu dosya bu uygulamanın yedeği değil."
+            "value": "Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç."
           }
         }
       }
@@ -1024,13 +1002,13 @@
         }
       }
     },
-    "Bu yedek uygulamanın başka bir sürümüyle yazılmış.": {
+    "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu yedek uygulamanın başka bir sürümüyle yazılmış."
+            "value": "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene."
           }
         }
       }
@@ -1042,6 +1020,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu yedekteki her şey sende zaten var."
+          }
+        }
+      }
+    },
+    "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi."
           }
         }
       }
@@ -1574,17 +1563,6 @@
         }
       }
     },
-    "Gelir %@, Gider %@, Yatırım %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gelir %@, Gider %@, Yatırım %@"
-          }
-        }
-      }
-    },
     "Gelir %@, gider %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1592,6 +1570,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelir %@, gider %@"
+          }
+        }
+      }
+    },
+    "Gelir %@, gider %@, yatırım %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelir %@, gider %@, yatırım %@"
           }
         }
       }
@@ -2168,13 +2157,13 @@
         }
       }
     },
-    "Kaydedilemedi. Uygulamayı aç.": {
+    "Kaydedilemedi. Uygulamayı açıp oradan ekle.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydedilemedi. Uygulamayı aç."
+            "value": "Kaydedilemedi. Uygulamayı açıp oradan ekle."
           }
         }
       }
@@ -2872,13 +2861,13 @@
         }
       }
     },
-    "Su %@": {
+    "Su seviyesi %@": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Su %@"
+            "value": "Su seviyesi %@"
           }
         }
       }
@@ -2905,17 +2894,6 @@
         }
       }
     },
-    "Sıfırdan büyük bir tutar söyle.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sıfırdan büyük bir tutar söyle."
-          }
-        }
-      }
-    },
     "Sıradaki taksit": {
       "extractionState": "manual",
       "localizations": {
@@ -2927,13 +2905,13 @@
         }
       }
     },
-    "Sıradaki taksitlerini ve gününü gör.": {
+    "Sıradaki taksitlerini ve ödeme gününü gör.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sıradaki taksitlerini ve gününü gör."
+            "value": "Sıradaki taksitlerini ve ödeme gününü gör."
           }
         }
       }
@@ -2945,17 +2923,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "TL"
-          }
-        }
-      }
-    },
-    "Taksit hatırlatmaları": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taksit hatırlatmaları"
           }
         }
       }
@@ -2978,6 +2945,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taksitler"
+          }
+        }
+      }
+    },
+    "Taksitleri hatırlat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taksitleri hatırlat"
           }
         }
       }
@@ -3143,6 +3121,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tutar"
+          }
+        }
+      }
+    },
+    "Tutar sıfırdan büyük olmalı. Kaç lira?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutar sıfırdan büyük olmalı. Kaç lira?"
           }
         }
       }
@@ -3423,13 +3412,13 @@
         }
       }
     },
-    "Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır.": {
+    "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır."
+            "value": "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır."
           }
         }
       }
@@ -3441,6 +3430,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yedekte %@"
+          }
+        }
+      }
+    },
+    "Yedekteki %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekteki %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et."
           }
         }
       }
@@ -3588,13 +3588,13 @@
         }
       }
     },
-    "kur bilgisi yok · %@ dolar olarak": {
+    "kur bilgisi yok · dolar olarak %@": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "kur bilgisi yok · %@ dolar olarak"
+            "value": "kur bilgisi yok · dolar olarak %@"
           }
         }
       }
@@ -3720,13 +3720,13 @@
         }
       }
     },
-    "İki türlü okunabiliyor: %@ ya da %@. Binlik ayırmadan yaz.": {
+    "İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İki türlü okunabiliyor: %@ ya da %@. Binlik ayırmadan yaz."
+            "value": "İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi."
           }
         }
       }

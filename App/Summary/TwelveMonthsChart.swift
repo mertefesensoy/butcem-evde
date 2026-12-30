@@ -100,7 +100,7 @@ struct TwelveMonthsChart: View {
         VStack(alignment: .leading, spacing: 2) {
             if let month = months.first(where: { $0.month.shortName(in: language) == selected }) {
                 Text(verbatim: month.month.name(in: language)).fontWeight(.semibold)
-                Text("Gelir \(format.lira(month.income).unbroken), Gider \(format.lira(month.spending).unbroken), Yatırım \(format.lira(month.investment).unbroken)")
+                Text("Gelir \(format.lira(month.income).unbroken), gider \(format.lira(month.spending).unbroken), yatırım \(format.lira(month.investment).unbroken)")
             } else {
                 Text("Bir aya dokun, tutarlarını gör.").quiet()
             }

@@ -1,1 +1,1 @@
-bütçe,taksit,harcama,tasarruf,birikim,borç,altın,hisse,fon,kredi,maaş,fatura,para
+bütçe,taksit,harcama,tasarruf,birikim,borç,altın,hisse,fon,döviz,kredi,varlık,maaş,portföy

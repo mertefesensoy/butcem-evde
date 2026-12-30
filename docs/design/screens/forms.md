@@ -38,7 +38,7 @@ A field of money ends in TL or USD, a quantity in nothing. A message takes the p
 | What is wrong | Message |
 |---|---|
 | Empty | Bu alan boş. |
-| Not a number | Bu bir sayı olarak okunamadı. |
+| Not a number | Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Zero where an amount is needed | Sıfırdan büyük bir sayı yaz. |
 | 18 digits or more | Bu sayı çok büyük. |
 
@@ -72,7 +72,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - An asset with several purchases shows "3 alım" and its averages. Making only the quantity smaller keeps the purchases. Any other change to quantity, cost, currency or rate makes them one, and the footer then says "Alımlar tek alım olarak birleşir."
 
 ## Alım ekle
-Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım tutarına eklemek için ayrıca kayıt gir."
+Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
 
 <a id="prices"></a>
 ## Fiyatları güncelle
@@ -101,9 +101,9 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Kaydedilmedi |
 | = %@ |
 | okunan %@ |
-| İki türlü okunabiliyor: %@ ya da %@. Binlik ayırmadan yaz. |
+| İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi. |
 | Bu alan boş. |
-| Bu bir sayı olarak okunamadı. |
+| Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Sıfırdan büyük bir sayı yaz. |
 | Bu sayı çok büyük. |
 | Yeni kayıt |
@@ -133,7 +133,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Alış fiyatı (TL) |
 | Alış fiyatı (USD) |
 | Yeni ort. maliyet |
-| Aylık yatırım tutarına eklemek için ayrıca kayıt gir. |
+| Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle. |
 | Dolar kuru (TL) |
 | Birim fiyatlar |
 | Fiyatları sen yazarsın; uygulama internete bağlanmaz. |

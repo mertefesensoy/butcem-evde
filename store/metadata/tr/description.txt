@@ -4,10 +4,10 @@ HEDEF
 Tek bir büyük hedef seç. Ekran bir göldür: dibi sıfır, üstteki çizgi hedefin fiyatı, su da biriktirdiğin kadar. Her ay ne kadar ayırdığını yazarsan hedefe hangi ayda ulaşacağını hesaplar.
 
 ÖZET VE AYLAR
-Net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Yatırım harcama sayılmaz. Satış, transfer ve devreden para toplamlara karışmaz.
+Net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Yatırım gider sayılmaz. Satış, transfer ve devreden para toplamlara karışmaz.
 
 BORÇ
-Kart taksitleri ve krediler, ay ay ne ödeyeceğin ve kaç taksitin kaldığı. Taksitler gider olarak ikinci kez yazılmaz.
+Kart taksitlerinin hangi ay ne kadar tutacağını, her borçta kaç taksit kaldığını gör. Kart taksitlerini ayrıca gider olarak yazma; kart ödemesinin içindedir.
 
 YATIRIM
 Hisse, fon, altın ve dolar varlıklarını alış fiyatıyla yaz. Güncel fiyatı da sen girersin; uygulama internetten fiyat çekmez.
