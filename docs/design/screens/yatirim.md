@@ -92,5 +92,6 @@ No live prices, no price chart, no ranking of best and worst, no "al" or "sat", 
 - [Design, the rules every screen shares](../README.md)
 - [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Özet, Aylar, Yatırım and Borç](../../implementations/2026-12-30-list-screens.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

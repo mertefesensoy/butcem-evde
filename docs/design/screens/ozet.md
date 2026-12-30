@@ -112,5 +112,6 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 - [Empty, sample, problems and undo](states.md)
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Özet, Aylar, Yatırım and Borç](../../implementations/2026-12-30-list-screens.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
