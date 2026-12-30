@@ -30,5 +30,8 @@
   "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.": {},
   "Yeni dosya açılamadı": {},
   "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat.": {},
-  "%@ kaydı": {}
+  "%@ kaydı": {},
+  "silindi": {},
+  "Geri alınamadı": {},
+  "Hedef": {}
 }
