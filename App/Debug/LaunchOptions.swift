@@ -66,6 +66,9 @@ struct LaunchOptions: Equatable, Sendable {
     /// `-still 1`: nothing moves. `stillWhenAsked()` stops SwiftUI's and UIKit's animations; a view that
     /// draws from a clock (`TimelineView`) has to look at this itself.
     var still = false
+    /// `-plain 1`: the sample without its notice, as somebody sees the app with records of their own. For the
+    /// App Store pictures (store/README.md).
+    var plain = false
     /// `-moment 380`: show the signature moment as it is this many milliseconds after the tap.
     var moment: Int?
 
@@ -110,6 +113,7 @@ extension LaunchOptions {
         }
         sample = value("sample") == "1"
         still = value("still") == "1"
+        plain = value("plain") == "1"
         today = value("today")
         tab = try oneOf("tab")
         sheet = try oneOf("sheet")

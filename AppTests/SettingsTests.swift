@@ -20,6 +20,7 @@ struct RestoreSummaryTests {
         #expect(example.total == sample.recordCount + sample.extraGoals.count)
         let last = try #require(example.records.last)
         #expect(last.name == BuiltInCategory.transport.label && last.now == "3.250,00 TL" && last.backup == "3.650,00 TL")
+        #expect(last.day == "20 Aralık 2026")
         #expect(example.settings.map(\.now) == ["40,00 TL"] && example.settings.map(\.backup) == ["41,20 TL"])
     }
 

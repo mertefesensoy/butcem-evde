@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# screens.sh <simulator id> <Sip.app> <out dir> <small|large|se> <tr|en> <look>...
+# screens.sh <simulator id> <Sip.app> <out dir> <small|large|se> <tr> <look>...
 #
 # Takes a picture of every built screen (screens.mjs) in each look: light, dark, light-xxl (the largest
 # accessibility text size), dark-xxl. Saves <out dir>/<screen>-<device>-<light|dark>-<language>[-xxl].png.
@@ -7,7 +7,7 @@
 #
 # A picture counts only when
 #   1. the app has said that this very screen is up (tmp/ready.txt, see App/Debug/ScreenReady.swift),
-#   2. two pictures in a row are identical,
+#   2. two pictures in a row are identical, or differ only in a text cursor, which blinks and fades,
 #   3. it isn't blank under the status bar, and
 #   4. it isn't the same as another screen's. Frames of the signature moment may be alike, but four of the
 #      six have to differ.
@@ -17,7 +17,7 @@
 set -euo pipefail
 SIM=$1 APP=$2 OUT=$3 DEVICE=$4 LANGUAGE=$5; shift 5
 here=$(cd "$(dirname "$0")" && pwd)
-case $LANGUAGE in tr) LOCALE=tr_TR ;; en) LOCALE=en_US ;; *) echo "unknown language $LANGUAGE"; exit 1 ;; esac
+case $LANGUAGE in tr) LOCALE=tr_TR ;; *) echo "unknown language $LANGUAGE"; exit 1 ;; esac
 
 list=$(node "$here/screens.mjs" --pictures "$DEVICE" light "$LANGUAGE")
 if [ -z "$list" ]; then echo "::warning::No screen calls .ready() yet, so there are no pictures."; exit 0; fi
@@ -63,6 +63,24 @@ print(len(colours))
 PY
 }
 
+# only_cursor <png> <png>: do the two differ in nothing but one spot of a text cursor's size?
+only_cursor() {
+  sips -s format bmp "$1" --out "$work/a.bmp" >/dev/null && sips -s format bmp "$2" --out "$work/b.bmp" >/dev/null &&
+    python3 - "$work/a.bmp" "$work/b.bmp" <<'PY'
+import struct, sys
+a, b = (open(path, "rb").read() for path in sys.argv[1:])
+start, = struct.unpack_from("<I", a, 10)
+width, height = struct.unpack_from("<ii", a, 18)
+size = struct.unpack_from("<H", a, 28)[0] // 8
+row = (width * size + 3) // 4 * 4
+if len(a) != len(b) or a[:start] != b[:start]:
+    sys.exit(1)
+rows = [y for y in range(start, start + abs(height) * row, row) if a[y:y + row] != b[y:y + row]]
+columns = [x for y in rows for x in range(width) if a[y + x * size:y + (x + 1) * size] != b[y + x * size:y + (x + 1) * size]] if len(rows) <= 240 else []
+sys.exit(0 if columns and rows[-1] - rows[0] < 240 * row and max(columns) - min(columns) < 12 else 1)
+PY
+}
+
 # take <name> <file> <list of this look's hashes>: sets WHY when it fails
 take() {
   local before="" now twin count
@@ -70,14 +88,14 @@ take() {
   for _ in $(seq 20); do
     xcrun simctl io "$SIM" screenshot "$2" >/dev/null 2>&1 || { WHY="simctl gave no picture"; sleep 1; continue; }
     now=$(shasum "$2" | cut -d' ' -f1)
-    if [ "$now" = "$before" ]; then
+    if [ "$now" = "$before" ] || { [ -n "$before" ] && only_cursor "$work/before.png" "$2"; }; then
       twin=$(awk -v h="$now" '$1 == h { print $2 }' "$3")
       count=$(colours "$2") || { WHY="the colours couldn't be counted"; return 1; }
       if [ "$count" -lt 4 ]; then WHY="blank"
       elif [ -n "$twin" ] && [ "${1#moment-}" = "$1" ]; then WHY="the same picture as $twin"
       else echo "$now $1" >> "$3"; return 0; fi
     fi
-    before=$now; sleep 1
+    before=$now; cp "$2" "$work/before.png"; sleep 1
   done
   return 1
 }

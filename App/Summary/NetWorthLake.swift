@@ -14,14 +14,18 @@ struct NetWorthLake: View {
         let format = NumberFormat(language: language)
         Lake(level: level.fraction, minHeight: 220) {
             VStack(alignment: .leading, spacing: 0) {
-                debt(format)
+                // `fixedSize`: an amount may shrink to fit the width, never to save height.
+                debt(format).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: Space.large)
-                Text(name).font(.subheadline)
-                Text(verbatim: format.lira(net.amount))
-                    .font(.figure)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                Text(lastLine(format, spoken: false)).font(.footnote).padding(.top, Space.tight)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(name).font(.subheadline)
+                    Text(verbatim: format.lira(net.amount))
+                        .font(.figure)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                    Text(lastLine(format, spoken: false)).font(.footnote).padding(.top, Space.tight)
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
             .padding(Space.standard)
         }

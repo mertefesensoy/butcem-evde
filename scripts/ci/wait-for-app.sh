@@ -13,7 +13,7 @@ while :; do
   state=$(gh api "$run/jobs?filter=latest&per_page=50" --jq '
     .jobs[] | select(.name == "'"$JOB"'")
     | [.status, .conclusion // "none", ([.steps[] | select(.name == "Build")][0].conclusion // "none"),
-       ([.steps[] | select(.name | contains("upload-artifact"))][0].conclusion // "none")] | join(" ")') || state="unknown"
+       ([.steps[] | select(.name == "Upload the app")][0].conclusion // "none")] | join(" ")') || state="unknown"
   [ "$state" = "$last" ] || echo "$(date +%T) $JOB: ${state:-not there yet} (job, its result, build, upload)"
   last=$state
   read -r status result build upload <<< "${state:-unknown}"

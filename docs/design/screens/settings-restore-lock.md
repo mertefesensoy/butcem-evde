@@ -33,7 +33,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 
 1. The file's name and "243 kayıt".
 2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez."
-3. **"Değişecek kayıtlar",** when there are any: each with its name, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
+3. **"Değişecek kayıtlar",** when there are any: each with its name, a transaction also with its day, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
 4. **"Değişecek ayarlar":** the name, "Şimdi 40,00 TL", "Yedekte 41,20 TL". Also the main goal's name, price, monthly saving and contribution. A toggle "Bunları da yükle", on (`includesSettings`); off, they stay listed, in `ikincil`.
 5. **"Onarılanlar",** when there are any: "Yedekteki 2 alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et."
 

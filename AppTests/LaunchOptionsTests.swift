@@ -3,6 +3,7 @@ import Testing
 
 struct LaunchOptionsTests {
     @Test func aPlainStartAsksForNothing() throws {
+        #expect(try LaunchOptions(arguments: ["-plain", "1"]).plain)
         let options = try LaunchOptions(arguments: ["/Sip.app/Sip", "-NSTreatUnknownArgumentsAsOpen", "NO"])
         #expect(options == LaunchOptions())
         #expect(options.startTab == .summary)

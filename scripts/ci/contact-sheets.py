@@ -70,7 +70,7 @@ def main(source, out):
     for screen, of in pictures.items():
         rows = [
             [(f"{device} {look}{size} {language}{mark(of[device, look, size, language])}", of[device, look, size, language])
-             for look, size in LOOKS for language in ("tr", "en") if (device, look, size, language) in of]
+             for look, size in LOOKS for language in ("tr",) if (device, look, size, language) in of]
             for device in ("small", "large", "se")
         ]
         sheet(rows, Path(out) / f"{screen}.png")

@@ -22,7 +22,7 @@ Decided by the owner on 2026-12-30. It replaces the icon of the build brief, whi
 ## Consequences
 
 - The icon and the mark inside the app are two drawings now. Both come from `scripts/brand/build.mjs`, and its check covers both.
-- A `.icon` that Xcode's `actool` refuses is dropped; the three PNGs then stay the icon.
+- **The icon ships as three PNGs, not as a layered `.icon`.** The three layers were built and tried in Xcode 27.2 ([run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975)). `actool` took them without a warning, but the flat icon it makes from them for iOS 17 to 25 has a bright rim along the rounded edge, which isn't in the owner's drawing. Glass, shadow and highlights were off in the file. The layered version is in the history at `f65d8b9`.
 
 ## Backlinks
 <!-- backlinks:start -->
