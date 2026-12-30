@@ -8,7 +8,8 @@ enum FormRoute: Hashable, Identifiable {
     /// Without a day it starts on today. A month's page passes `ledger.newRecordDay(in:today:)`.
     case newRecord(TransactionKind, day: Day? = nil)
     case editRecord(id: String)
-    case newAsset(AssetKind)
+    /// From Hedef the asset belongs to the goal account from the start.
+    case newAsset(AssetKind, inGoalAccount: Bool = false)
     case editAsset(id: String)
     case purchase(assetID: String)
     case prices
