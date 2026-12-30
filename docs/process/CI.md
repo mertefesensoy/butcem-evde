@@ -52,7 +52,20 @@ Look at `_overview.png` first, then at `<screen>.png`. Originals are called `<sc
 
 ## Audits
 
-`UITests/AccessibilityTests.swift` runs Apple's accessibility audit on the same list of screens, page by page, at the normal and at the largest text size. Findings we accept are in `UITests/AuditExceptions.swift`, each with its reason. A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApplication.open(...)` from `UITests/Screens.swift`.
+`UITests/AccessibilityTests.swift` runs Apple's accessibility audit on the same list of screens, page by page, at the normal and at the largest text size.
+
+| Branch | Which screens | Where |
+|--------|---------------|-------|
+| `agent/**` | The five tabs, and every screen that the commit message names: `fix(forms): yeni-kayit [ios]` | Both text sizes in the App job, iOS 27.2 |
+| `night`, `agent/join`, or `[audits]` in the message | All | Normal text in the App job; largest text in its own job on `macos-26`, iOS 26.5 |
+
+- A page takes about eight seconds. The audit gives up after 15; then each of its checks gets one more try alone, and a check that still doesn't finish is a failure with the page's name.
+- At the largest size the check "can this text grow" is left out, because nothing larger exists. It runs at the normal size.
+- What we accept is in `UITests/AuditExceptions.swift`, each with its reason. A contrast finding without an element is accepted only on a page where a text really lies under the tab bar or navigation bar; the test looks that up first.
+- When a finding names no element, the log lists every text on that page with its place (`AUDIT on the page`).
+- The artifacts `pages` and `pages-largest` show each page the audit looked at.
+
+A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApplication.open(...)` from `UITests/Screens.swift`.
 
 ## No network
 

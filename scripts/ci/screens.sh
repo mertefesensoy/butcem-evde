@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# screens.sh <simulator id> <Sip.app> <out dir> <small|large|se> <tr|en> <look>...
+# screens.sh <simulator id> <Sip.app> <out dir> <small|large|se> <tr> <look>...
 #
 # Takes a picture of every built screen (screens.mjs) in each look: light, dark, light-xxl (the largest
 # accessibility text size), dark-xxl. Saves <out dir>/<screen>-<device>-<light|dark>-<language>[-xxl].png.
@@ -17,7 +17,7 @@
 set -euo pipefail
 SIM=$1 APP=$2 OUT=$3 DEVICE=$4 LANGUAGE=$5; shift 5
 here=$(cd "$(dirname "$0")" && pwd)
-case $LANGUAGE in tr) LOCALE=tr_TR ;; en) LOCALE=en_US ;; *) echo "unknown language $LANGUAGE"; exit 1 ;; esac
+case $LANGUAGE in tr) LOCALE=tr_TR ;; *) echo "unknown language $LANGUAGE"; exit 1 ;; esac
 
 list=$(node "$here/screens.mjs" --pictures "$DEVICE" light "$LANGUAGE")
 if [ -z "$list" ]; then echo "::warning::No screen calls .ready() yet, so there are no pictures."; exit 0; fi

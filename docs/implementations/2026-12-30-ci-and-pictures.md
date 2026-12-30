@@ -30,6 +30,7 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 | `scripts/ci/screens.sh` | Takes the pictures, among them the signature moment and the widgets. |
 | `scripts/ci/home-screen.sh` | Puts the app on the first page of the Home Screen and takes its picture. |
 | `scripts/ci/simulator.sh` | Finds a simulator by name, or makes it (the iPhone SE). |
+| `scripts/ci/pages.sh` | Page-by-page sheets from a test result. |
 | `scripts/ci/wait-for-app.sh` | Waits until this run's build has been uploaded. |
 | `scripts/ci/contact-sheets.py` | One sheet per screen, an overview, and page-by-page sheets from the audits. |
 | `scripts/ci/check-no-network.mjs` | Reads the source for anything that could reach the network. |
@@ -41,6 +42,7 @@ Nobody here can run the app. Screens are judged from pictures that CI takes, so 
 - **A screen names itself.** `.ready(.newRecord)` writes `yeni-kayit` once the view has appeared. The script deletes the file before each start and waits for that exact name, so the tab behind a sheet can't pass for the sheet. [ADR-0040](../architecture/adr/0040-pictures-wait-for-the-app.md) has the reasons.
 - **One list.** The names are the enum's raw values, and "built" means that some view calls `.ready` with that case. Pictures, audits and the tab bar test all start from it.
 - **The audit scrolls.** Apple's audit sees only what is on the display, so the test runs it, swipes, and runs it again until the picture stops changing, at most eight times.
+- **An exception has to prove itself.** The audit reports contrast without an element where text lies under iOS's glass bars. The test reads the frames on the display first and accepts that finding only when such a text exists.
 - **Allowed modules, not forbidden ones.** The network check knows what may be imported. A framework nobody thought of fails like a third-party one.
 
 ## 5. Design Decisions
