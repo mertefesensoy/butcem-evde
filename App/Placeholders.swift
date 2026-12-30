@@ -5,12 +5,6 @@ import SwiftUI
 // Whoever builds the real one deletes its stand-in here, in the same commit. This is the one file that
 // everybody may edit, and only to delete.
 
-// MARK: Hedef
-
-struct GoalScreen: View {
-    var body: some View { NavigationStack { Text("Hedef").ready(.goal) } }
-}
-
 // MARK: Forms
 
 /// Draws the form for a route, inside a sheet.
