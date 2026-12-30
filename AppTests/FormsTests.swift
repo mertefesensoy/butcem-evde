@@ -131,6 +131,29 @@ struct TransactionDraftTests {
     }
 }
 
+/// The limits of names and notes.
+struct FormTextTests {
+    /// What the field shows is what the record keeps, also with a character that is several units long.
+    // covers: FR-TRX-001
+    @Test func nothingIsCutAfterSaving() {
+        #expect(String(repeating: "a", count: 81).cut(to: TextLimit.short).count == 80)
+        #expect("kısa".cut(to: TextLimit.short) == "kısa")
+        let family = "👨‍👩‍👧", long = String(repeating: "a", count: 78) + family
+        #expect(long.cut(to: TextLimit.short) == String(repeating: "a", count: 78))
+        for text in [String(repeating: "ş", count: 200), long + long] {
+            let note = text.cut(to: TextLimit.note), name = text.cut(to: TextLimit.short)
+            #expect(LedgerTransaction(day: today, category: TransactionCategory(.rent), note: note, amount: 1).note == note)
+            #expect(Goal(id: "x", name: name).name == name)
+        }
+    }
+
+    // covers: FR-TRX-001
+    @Test func returnIsNoPartOfANote() {
+        #expect("pazar\n".onOneLine == "pazar" && "pazar\nmanav".onOneLine == "pazar manav")
+        #expect("pazar ".onOneLine == "pazar " && "".onOneLine.isEmpty)
+    }
+}
+
 /// How the category chips are laid out.
 struct ChipTests {
     // covers: FR-TRX-005

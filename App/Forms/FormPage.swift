@@ -136,15 +136,17 @@ private struct FormPage: ViewModifier {
             }
         } catch {
             focus.point(at: error)
-            announce(error.reason.text(NumberFormat(language: model.language)))
+            AccessibilityNotification.Announcement(urgent: error.reason.text(NumberFormat(language: model.language))).post()
         }
     }
+}
 
-    /// The keyboard moves at the same moment, and VoiceOver would talk about that instead.
-    private func announce(_ message: String) {
+extension AccessibilityNotification.Announcement {
+    /// For a moment when the focus moves too, and VoiceOver would talk about that instead.
+    init(urgent message: String) {
         var announcement = AttributedString(message)
         announcement.accessibilitySpeechAnnouncementPriority = .high
-        AccessibilityNotification.Announcement(announcement).post()
+        self.init(announcement)
     }
 }
 

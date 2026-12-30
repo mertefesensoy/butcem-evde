@@ -9,6 +9,10 @@ final class FormsTests: XCTestCase {
         return app
     }
 
+    /// A field for names. It can grow, and iOS then calls it a text view.
+    @MainActor
+    private func text(_ name: String, in app: XCUIApplication) -> XCUIElement { app.descendants(matching: .any)[name].firstMatch }
+
     @MainActor
     private func keepPicture(_ name: String) {
         let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
@@ -70,7 +74,7 @@ final class FormsTests: XCTestCase {
     func testTheKeyboardLeavesTheFieldInSight() {
         let app = open("varlik", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
         let field = app.textFields["Alınan temettü"]
-        XCTAssertTrue(app.textFields["Ad veya kod"].waitForExistence(timeout: 60))
+        XCTAssertTrue(text("Ad veya kod", in: app).waitForExistence(timeout: 60))
         for _ in 0..<8 where !(field.exists && field.isHittable) { app.swipeUp(velocity: .slow) }
         field.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
@@ -84,7 +88,7 @@ final class FormsTests: XCTestCase {
     @MainActor
     func testTheArrowsLeadThroughAForm() {
         let app = open("yeni-varlik")
-        let name = app.textFields["Ad veya kod"]
+        let name = text("Ad veya kod", in: app)
         XCTAssertTrue(name.waitForExistence(timeout: 60))
         name.typeText("ABC")
         XCTAssertFalse(app.buttons["Önceki"].isEnabled)
@@ -101,7 +105,7 @@ final class FormsTests: XCTestCase {
     @MainActor
     func testPullingDownAChangedFormAsks() {
         let app = open("yeni-varlik")
-        let name = app.textFields["Ad veya kod"], add = app.buttons["Varlık ekle"].firstMatch
+        let name = text("Ad veya kod", in: app), add = app.buttons["Varlık ekle"].firstMatch
         func pullDown() {
             let bar = app.navigationBars["Yeni varlık"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             bar.press(forDuration: 0.1, thenDragTo: bar.withOffset(CGVector(dx: 0, dy: 600)))

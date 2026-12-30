@@ -27,7 +27,7 @@ struct TransactionForm: View {
                 CategorySection(draft: $draft, showAll: { showsAll = true })
                 Section {
                     DayRow(name: "Tarih", day: $draft.day)
-                    TextRow(name: "Açıklama", text: $draft.note, field: .note, prompt: "İsteğe bağlı")
+                    TextRow(name: "Açıklama", text: $draft.note, field: .note, prompt: "İsteğe bağlı", limit: TextLimit.note)
                 }
                 if !draft.isNew {
                     DeleteRow { [id = draft.id] in $0.deleteTransaction(id) }

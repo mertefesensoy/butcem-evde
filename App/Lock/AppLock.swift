@@ -61,6 +61,8 @@ final class AppLock {
     func unlock() async {
         guard isLocked, !isAsking else { return }
         isAsking = true
+        // Said again if this question isn't answered with a yes either.
+        hasFailed = false
         defer { isAsking = false }
         repeat {
             mayAsk = false

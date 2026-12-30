@@ -62,12 +62,14 @@ struct NumberRow: View {
     }
 }
 
-/// A line of text such as a name or a note.
+/// A name or a note. A long one takes more lines, so that all of it can be read while it is edited.
 struct TextRow: View {
     let name: LocalizedStringKey
     @Binding var text: String
     let field: FormField
     var prompt: LocalizedStringKey?
+    /// What a record keeps of it. More can't be typed, so that nothing is cut without a word.
+    var limit = TextLimit.short
     @Environment(AppModel.self) private var model
     @Environment(FormFocus.self) private var focus
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -79,7 +81,7 @@ struct TextRow: View {
             FieldLayout {
                 Text(name).accessibilityHidden(true).layoutPriority(1)
                 // Without any prompt the field would show its name a second time.
-                TextField(text: $text, prompt: prompt.map { Text($0).quiet() } ?? Text(verbatim: " ")) { Text(name) }
+                TextField(text: $text, prompt: prompt.map { Text($0).quiet() } ?? Text(verbatim: " "), axis: .vertical) { Text(name) }
                     .multilineTextAlignment(isLarge ? .leading : .trailing)
                     .submitLabel(.done)
                     .takesFocus(field, $isFocused)
@@ -93,7 +95,13 @@ struct TextRow: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { isFocused = true }
-        .onChange(of: text) { focus.edited(field) }
+        .onChange(of: text) {
+            // In a field with several lines Return writes a line break. Here it means "done", as its key says.
+            if text.contains(where: \.isNewline) { isFocused = false }
+            let kept = text.onOneLine.cut(to: limit)
+            if kept != text { text = kept }
+            focus.edited(field)
+        }
         .onChange(of: isFocused) { focus.keyboard(isAt: field, isFocused) }
         .id(field)
     }

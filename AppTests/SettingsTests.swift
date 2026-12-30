@@ -48,6 +48,12 @@ struct RestoreSummaryTests {
     }
 
     // covers: FR-BAK-002
+    @Test func theFilesNameHasNoEnding() {
+        #expect(RestoreSheet.shortName("Bütçem Evde yedek 2026-12-29.json") == "Bütçem Evde yedek 2026-12-29")
+        #expect(RestoreSheet.shortName("yedek.JSON") == "yedek" && RestoreSheet.shortName("yedek.txt") == "yedek.txt")
+    }
+
+    // covers: FR-BAK-002
     @Test func aLongListIsCutAndSaysHowManyMore() throws {
         var other = sample
         for i in other.transactions.indices.prefix(34) { other.transactions[i].amount += 1 }

@@ -92,7 +92,20 @@ extension String {
     /// Without the spaces around it.
     var withoutEdges: String { trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    /// A name, which must be there. The record's initialiser cuts it to the backup's limit.
+    /// With a space for every line break, and none at the end.
+    var onOneLine: String { split(whereSeparator: \.isNewline).joined(separator: " ") }
+
+    /// The beginning, no longer than a record keeps (`TextLimit`, in UTF-16 units), and never half a character.
+    func cut(to limit: Int) -> String {
+        guard utf16.count > limit else { return self }
+        var used = 0
+        return String(prefix { character in
+            used += character.utf16.count
+            return used <= limit
+        })
+    }
+
+    /// A name, which must be there.
     func needed(_ field: FormField) throws(FieldProblem) -> String {
         let name = withoutEdges
         if name.isEmpty { throw FieldProblem(field, .emptyName) }

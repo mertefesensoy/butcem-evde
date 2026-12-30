@@ -68,11 +68,11 @@ Planned before the code, one commit for each group.
 1. **Undo.** `AppModel.deletions` is a list; `offeredDeletion` is what the bar shows, and only that has a time. `undoDeletion()` takes the last one, because a deletion remembers its place among the records that were there then. An ordinary change hides the bar and keeps the list, except for a main goal that was typed again: putting the old one back would overwrite it. `registerUndo(with:)` tells the undo manager of the last deletion only and is called again after each round; several registered together would be one group, and one shake would bring back all of them.
 2. **Privacy.** A page "Gizlilik politikası" in Ayarlar with the text of `store/legal/privacy-policy.tr.md`, without the sentences that still have a gap for the owner. "Destek" appears in "Hakkında" as soon as one constant holds an address.
 3. **Reminders, sheets and the keypad.** The permission is read again whenever the app comes to the front. A tapped reminder opens Borç. Pulling down a changed form asks the question of "Vazgeç". Arrows and "Bitti" stand above the number pad. "Kaydet" and "Yükle" are filled on iOS 26.
-4. **Smaller things** in the forms, the restore preview, Ayarlar and the lock.
+4. **Smaller things:** names and notes stop at the length a record keeps and grow over several lines; the restore preview shows the file's name without its ending; the lock says "Kilit açılmadı, yeniden dene." to VoiceOver too, and the plain cover no longer calls itself locked. The rest is under [Not done](#not-done).
 
 **A tap that comes from outside waits in the model.** `askedTab` is set by a widget's link and by a tapped reminder. While the app is locked there is no `RootView` that could hear of it; `RootView` reads it as soon as it is there and sets it back to nil. The notification delegate is set in `SipApp.init`, because iOS hands over the tap that started the app right after the launch.
 
-**Pulling down a changed form.** UIKit tells the sheet's delegate that somebody tried (`presentationControllerDidAttemptToDismiss`), and that delegate is SwiftUI's. `onPullDown` puts its own in front, only while the form holds changes, and hands every call on; without that SwiftUI wouldn't learn that a sheet has closed, and it couldn't open again. If the sheet can't be found, the form behaves as before: it stays open and says nothing.
+**Pulling down a changed form.** UIKit tells the sheet's delegate that somebody tried (`presentationControllerDidAttemptToDismiss`), and that delegate is SwiftUI's. `onPullDown` puts its own in front, only while the form holds changes, and hands every call on; without that SwiftUI wouldn't learn that a sheet has closed, and it couldn't open again. If the sheet can't be found, the form behaves as before: it stays open and says nothing. Only the four calls about closing are handed on; whatever else SwiftUI's delegate may answer, such as an adaptive style, is silent while a form holds changes, because handing on everything needs an exception from Swift 6's isolation that nobody could compile here.
 
 **From field to field.** `FormFocus.current` is the field with the keyboard, `move(to:)` asks another one to take it. The page scrolls first, as with a wrong field.
 
@@ -97,6 +97,8 @@ Planned before the code, one commit for each group.
 | The policy's text is a copy in the code, and a test compares it with `store/legal` | A link to a published page; the String Catalog; the file as a resource | There is no address yet, and it can be read offline. In the catalog one document would be thirty loose texts. Whether Xcode copies a Markdown file from a synchronized folder can't be tried here |
 | "Kaydet" writes `Palette.golUstu` on göl by itself | Leaving the text to iOS | In dark mode göl is light, and white on it can't be read |
 | "Yazdıklarımı sil" when typed text is thrown away | "Sil" | "Sil" at the end of the same form deletes the record |
+| Names and notes stop at the length a record keeps | Cutting when saving, as before | Nobody saw that something was missing |
+| They grow over several lines, and Return only closes the keyboard | One line, as before | 120 characters can't be read in one line. A line break has no place in a row of a list |
 | Arrows only in forms with more than one field to type in | In all | "Yeni kayıt" goes on with a chip, and the bar would cover chips on the small iPhone |
 | What was tried decides the alert's words: a change, a deletion, an undo, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
 | Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |
@@ -108,8 +110,24 @@ Planned before the code, one commit for each group.
 - [ ] Pictures looked at: every form, settings, restore, lock and states, normal and largest text, dark
 - [ ] **On an iPhone:** Face ID, the passcode after it, turning the lock on and off, and removing the passcode while it is on
 - [ ] **On an iPhone:** the app switcher shows only the cover, also over an open form and with the keyboard up
+- [ ] On CI, new after the reviews: `ReminderDelegateTests`, `PrivacyPolicyTests`, `FormTextTests`, `theArrowsGoFromFieldToField`, the undo tests in `ModelTests.swift`; `testTheArrowsLeadThroughAForm`, `testPullingDownAChangedFormAsks`, `testThePrivacyPolicyIsInTheApp`
+- [ ] Pictures: the text on the filled "Kaydet" in dark mode; a form with a long name
 - [ ] **On an iPhone:** a reminder that comes while the app is open, a tap on one while it is closed and while it is locked, and Ayarlar after the notifications were turned off in iOS
 - [ ] **On an iPhone:** the locked-phone page right after a restart; saving a backup to Files and opening it again; shaking to undo
+
+<a id="not-done"></a>
+### Not done
+
+Findings of the reviews that wait for a later version. The code for them is written and never compiled, in commits 69982fc and c6528e4 on the branch `agent/forms`.
+
+- Restore preview: a sentence that a restore can't be undone, and how many other fields of a record differ.
+- Ayarlar: the names of the three rows that open a form in the colour of a button.
+- A new debt starts today, and today counts as paid; it should start on the same day next month.
+- Shorter form titles; "Varlığı düzenle", "Borcu düzenle", "Fiyatları güncelle" and "Varlık başına hedef" are cut at the largest text.
+- Categories: a row that adds the searched word, "Ara" instead of iOS's "Arayın", and "Yeni kategori" below the lists.
+- Chips: one very long category of the person's own leaves room for three chips instead of six.
+- "Yeni kayıt" at the largest text: the empty line under the amount pushes the categories down.
+- A widget or a reminder that is tapped while a sheet is open changes the tab behind the sheet.
 
 ## 7. Related Docs
 

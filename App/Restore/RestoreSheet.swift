@@ -13,10 +13,15 @@ struct RestoreSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     init(_ plan: RestorePlan, fileName: String, language: Language, onRestored: @escaping @MainActor (RestoreSummary) -> Void = { _ in }) {
-        self.fileName = fileName
+        self.fileName = RestoreSheet.shortName(fileName)
         summary = RestoreSummary(plan, language: language)
         self.onRestored = onRestored
         _plan = State(initialValue: plan)
+    }
+
+    /// The file's name without its ending: at the largest text a line would break inside ".json".
+    nonisolated static func shortName(_ fileName: String) -> String {
+        fileName.lowercased().hasSuffix(".json") ? String(fileName.dropLast(5)) : fileName
     }
 
     var body: some View {
