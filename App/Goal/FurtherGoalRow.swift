@@ -14,7 +14,8 @@ struct FurtherGoalRow: View {
 
     var body: some View {
         let old = player.old(for: now.id)
-        let layout = typeSize.isAccessibilitySize
+        // Where the row beside it stacks, too: with the button next to it, amounts broke inside a number.
+        let layout = typeSize.stacksRows
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.small))
             : AnyLayout(HStackLayout(spacing: Space.medium))
         TimelineView(.animation(paused: !player.isMoving(for: now.id))) { clock in
@@ -34,7 +35,7 @@ struct FurtherGoalRow: View {
                         .foregroundStyle(Color.primary)
                 }
                 Button(action: addMoney) {
-                    Label("\(now.goal.name): para ekle", systemImage: "plus.circle")
+                    Label("\(name): para ekle", systemImage: "plus.circle")
                         .labelStyle(.iconOnly)
                         .font(.title2)
                         .frame(minWidth: 44, minHeight: 44)
@@ -47,11 +48,14 @@ struct FurtherGoalRow: View {
         }
     }
 
+    /// Backups from the web version can hold a goal without one.
+    private var name: String { now.goal.name.isEmpty ? String(localized: "Hedef") : now.goal.name }
+
     private func row(_ progress: GoalProgress, drop: Moment.Frame?) -> some View {
         let format = NumberFormat(language: model.language)
         let amounts = "\(format.whole(progress.saved)) / \(format.lira(progress.goal.price))"
         let lines = [amounts, when(progress)].compactMap { $0 }
-        return GaugeRow(Text(progress.goal.name), format.progress(progress.level),
+        return GaugeRow(Text(name).foregroundStyle(Palette.gol), format.progress(progress.level),
                         note: Text(lines.joined(separator: "\n")), spokenNote: Text(lines.joined(separator: ", ").spoken)) {
             DropBowl(level: progress.level.fraction, drop: drop)
         }

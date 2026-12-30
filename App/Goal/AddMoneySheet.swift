@@ -31,7 +31,7 @@ struct AddMoneySheet: View {
                     if goal.id != Goal.mainID { Text(goal.name).quiet().textCase(nil) }
                 } footer: {
                     if goal.id == Goal.mainID {
-                        Text("Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür.").quiet()
+                        Text("Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür.").quiet()
                     }
                 }
             }

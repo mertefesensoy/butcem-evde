@@ -130,6 +130,32 @@ final class GoalTests: XCTestCase {
         XCTAssertLessThan(end, bar.frame.minY, "the bar still covers the button")
     }
 
+    // covers: FR-STO-004
+    @MainActor
+    func testALongPressOffersEditAndDelete() {
+        let app = open(details)
+        for name in ["Örnek Hisse C,", "Örnek tatil,"] {
+            let row = element(app, saying: name)
+            for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp() }
+            row.press(forDuration: 1.5)
+            XCTAssertTrue(app.buttons["Düzenle"].waitForExistence(timeout: 10), name)
+            XCTAssertTrue(app.buttons["Sil"].exists, name)
+            // Beside the menu: it closes and nothing else happens.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
+            XCTAssertTrue(app.buttons["Düzenle"].waitForNonExistence(timeout: 10), name)
+        }
+    }
+
+    /// Two sizes before the accessibility ones, the button already takes the room that the amounts need.
+    // covers: NFR-A11Y-003
+    @MainActor
+    func testWithLargeTextTheButtonStandsUnderTheFurtherGoal() {
+        let app = open(details, "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXL")
+        let goal = element(app, saying: "Örnek tatil,"), add = app.buttons["Örnek tatil: para ekle"]
+        for _ in 0..<8 where !(add.exists && add.isHittable) { app.swipeUp() }
+        XCTAssertGreaterThanOrEqual(add.frame.minY, goal.frame.maxY - 1)
+    }
+
     /// iOS draws this label on glass over the water, so the colour check can't know how it comes out.
     // covers: NFR-A11Y-001
     @MainActor
