@@ -15,10 +15,18 @@ related: [SRS, ARCHITECTURE, PARALLEL-WORK]
 |-------|--------|
 | [Hedef](screens/hedef.md) | The goal lake, adding money, details, further goals |
 | [Özet](screens/ozet.md) | The lake card, what net worth is made of, months and years |
+| [Aylar](screens/aylar.md) | The months, a month's categories and records |
+| [Yatırım](screens/yatirim.md) | Portfolio, crypto, cash, returns, dollar assets |
+| [Borç](screens/borc.md) | Instalment plans, loans, what the card will take |
 | [Forms](screens/forms.md) | New record, asset, purchase, prices, debt, goal |
+| [Settings, restore, lock](screens/settings-restore-lock.md) | Settings, backup, the restore preview, Face ID, the cover |
+| [States](screens/states.md) | Empty, sample, damaged file, locked phone, full disk, undo |
+| [Widgets](screens/widgets.md) | Home Screen and Lock Screen |
 | [Texts](texts.md) | The words that appear on more than one screen, in both languages |
 
 Sample numbers are the sample ledger on 2026-12-29 (`-sample 1 -today 2026-12-29`).
+
+Proposed decisions behind these pages: [two more colours](../architecture/adr/0020-two-more-colour-tokens.md), [what plays the drop](../architecture/adr/0021-what-plays-the-drop.md), [text on the lake](../architecture/adr/0022-text-on-the-lake.md), [deleting without a question](../architecture/adr/0023-delete-without-asking.md).
 
 ## 1. Colour
 
@@ -32,9 +40,9 @@ Sample numbers are the sample ledger on 2026-12-29 (`-sample 1 -today 2026-12-29
 
 ## 2. Numbers
 
-- `MoneyCore` writes every figure. Lira is `214.400 TL` in Turkish and `214,400 TL` in English; a percentage is `%43,9` and `43.9%`. Never put a literal `%` in a text: pass the finished percentage as `%@`.
-- Rows and headings show whole lira. A single record and an instalment show kuruş: `2.400,00 TL`.
-- Every amount says `TL`, except on a chart's axis.
+- `MoneyCore`'s `NumberFormat` writes every figure. Lira is `214.400 TL` in Turkish and `214,400 TL` in English; a percentage is `%43,9` and `43.9%`. Never put a literal `%` in a text: pass the finished percentage as `%@`.
+- **Rows and headings show whole lira,** `lira(_:)`, with `signedLira(_:)` for a result or a gain. **A single record, a price and an instalment show kuruş,** `price(_:in:)`: `2.400,00 TL`, `7,50 USD`. A lake's or a bowl's percentage is `progress(_:)`, which never says 100 before it is done.
+- Every amount says `TL` or `USD`, except on a chart's axis, `compact(_:)`: `80b`, `80K`.
 - Text styles: `.figure` for the one number a screen is about, `.figureSmall` for a pair of numbers, otherwise the row's own style with `.monospacedDigit()`.
 - An amount never breaks or ends in "…": one line, `minimumScaleFactor(0.5)`.
 - **Something missing** is a word, never 0 or a guess: "kur bilgisi yok", "Gelir yazılmamış". A dash alone isn't enough.
@@ -45,9 +53,9 @@ Sample numbers are the sample ledger on 2026-12-29 (`-sample 1 -today 2026-12-29
 - `NavigationStack`, inset grouped `List`, large title. Hedef is the only exception.
 - Toolbar on every tab: "Ayarlar" (`gearshape`) leading, "Ekle" (`plus`) trailing with a label that says what it adds. Hedef has "Ayrıntılar" trailing instead.
 - A list section is the card. Don't draw another one.
-- `Shared/Design/Style.swift` has the few shared parts: `AmountRow`, `FigureHeader`, `CompareBar`, `MissingNote`, `FilledButton`, `Space`. The lake is in `Shared/Water`, the bowl in `Shared/Brand`.
+- `Shared/Design/Style.swift` has the few shared parts: `AmountRow`, `GaugeRow` (a bowl beside a name and an amount), `FigureHeader`, `CompareBar`, `MissingNote`, `FilledButton`, `Space`. The lake is in `Shared/Water`, the bowl in `Shared/Brand`.
 - Bars that compare amounts with each other are `CompareBar`: no track, because a track says "of a limit".
-- Bowl sizes: 44 pt in a row, scaled with `@ScaledMetric(relativeTo: .body)` up to 88. The ring is always a tenth of the diameter. The number is always written beside it.
+- A bowl in a row is 44 pt and grows with the text up to 88; `GaugeRow` does it. The number is always written beside it, so the `Bowl` gets no label and VoiceOver skips it.
 
 ## 4. The largest text (AX1 to AX5)
 
@@ -75,7 +83,14 @@ Sample numbers are the sample ledger on 2026-12-29 (`-sample 1 -today 2026-12-29
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Aylar, the months](screens/aylar.md)
+- [Borç, instalments and loans](screens/borc.md)
 - [Forms, new record to goal](screens/forms.md)
 - [Hedef, the goal lake](screens/hedef.md)
 - [Özet, the summary](screens/ozet.md)
+- [Settings, backup, restore and the lock](screens/settings-restore-lock.md)
+- [Empty, sample, problems and undo](screens/states.md)
+- [Widgets](screens/widgets.md)
+- [Yatırım, the investments](screens/yatirim.md)
+- [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 <!-- backlinks:end -->

@@ -74,7 +74,7 @@ The Turkish text is the key in Swift. Use these exactly: the same key with anoth
 
 ## Stored words and their labels
 
-These Turkish words are stored in the backup and never change there. On screen they are labels.
+These Turkish words are stored in the backup and never change there. On screen they are labels. A dollar asset is stored as `USD`; its label in the currency picker is "Dolar", and amounts say USD.
 
 | Türkçe | English |
 |---|---|
@@ -89,7 +89,6 @@ These Turkish words are stored in the backup and never change there. On screen t
 | Nakit | Cash |
 | TL | TL |
 | Dolar | US dollars |
-| dolar | dollars |
 | Kredi kartı | Credit card |
 | Kredi | Loan |
 | Maaş | Salary |
@@ -125,4 +124,6 @@ These Turkish words are stored in the backup and never change there. On screen t
 ## Backlinks
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](README.md)
+- [Settings, backup, restore and the lock](screens/settings-restore-lock.md)
+- [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 <!-- backlinks:end -->

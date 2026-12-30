@@ -80,6 +80,36 @@ struct AmountRow: View {
     }
 }
 
+/// A bowl beside what it measures: a name, a note and an amount. At accessibility text sizes the bowl
+/// goes on top. The amount or the note must say the bowl's number, because the bowl is only a picture.
+struct GaugeRow<Gauge: View>: View {
+    private let name: Text
+    private let amount: String
+    private let note: Text?
+    private let gauge: Gauge
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var size: CGFloat = 44
+
+    init(_ name: Text, _ amount: String, note: Text? = nil, @ViewBuilder gauge: () -> Gauge) {
+        self.name = name
+        self.amount = amount
+        self.note = note
+        self.gauge = gauge()
+    }
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.small))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Space.medium))
+        layout {
+            gauge
+                .frame(width: min(size, 88), height: min(size, 88))
+                .accessibilityHidden(true)
+            AmountRow(name, amount, note: note)
+        }
+    }
+}
+
 /// The number at the top of a list screen, with its name above and a line below.
 struct FigureHeader: View {
     private let name: Text

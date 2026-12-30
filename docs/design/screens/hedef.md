@@ -49,7 +49,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 |---|---|
 | No price yet | No number, so no lake: [below](#no-goal-yet) |
 | No monthly saving | The date and duration become "Aylık birikim yazılmamış" |
-| More than 99 years | "99 yıldan uzun sürer", no duration line |
+| More than 99 years, or `timeLeft` is nil although something is saved monthly | "99 yıldan uzun sürer", no duration line |
 | 100% or more | The date becomes "Göl doldu"; the duration line goes; Kalan is 0 TL; the button stays |
 | A dollar asset in the goal account, no rate today | "Biriken, eksik" and the partial line under the two columns |
 | Sample | The sample line sits between the bar and the goal line, in `derin`: "Örnek veriler" and a "Kapat" button |
@@ -69,9 +69,9 @@ At 72% of the width, beside the percentage, not over it. The mark's 100 grid is 
 ## Ayrıntılar, a pushed list
 
 1. **"Örnek araç"** as header: Fiyatı 900.000 TL · Elindeki katkı 350.000 TL · Hedef hesabı 45.300 TL · Kalan 504.700 TL · "Hedefi düzenle".
-2. **"Ne kadar sürer?":** Aylık birikim **12.000 TL**, a `Slider` (steps of 100 TL, 100 to 2,5 times the saved amount), then **3 yıl 7 ay** in `.figureSmall` and "2030 Temmuz'da olur". Moving it only tries; nothing is saved. Without a saved amount it starts at a 36th of what is left, rounded to 100. Footer: "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır." Hidden at 100%.
+2. **"Ne kadar sürer?":** Aylık birikim **12.000 TL**, a `Slider` over `SavingTrial` (100 to 30.000 TL in steps of 100), then **3 yıl 7 ay** in `.figureSmall` and "2030 Temmuz'da olur". Moving it only tries; nothing is saved. Without a saved amount it starts at what would take three years. Footer: "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır." Hidden at 100%.
 3. **"Hedef hesabı":** Kâr / zarar **+3.300 TL (%7,9)** · Örnek Hisse C, "300 × 151,00 TL", 45.300 TL (opens the asset form; swipe deletes) · "Varlık ekle". Empty: only the button, footer "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir."
-4. **"Diğer hedefler":** each a bowl, name, "12.000 / 40.000 TL" and %30,0; a tap edits, a 44 pt `plus.circle` adds money, a swipe deletes. Last row "Hedef ekle". (The numbers are an example: the sample has none.)
+4. **"Diğer hedefler":** a `GaugeRow` each: bowl, "Örnek tatil", "21.000 / 60.000 TL" and **%35,0**, and with a monthly saving "2028 Ocak'ta olur". A tap edits, a 44 pt `plus.circle` adds money, a swipe deletes with [undo](states.md#undo). Last row "Hedef ekle".
 
 ## VoiceOver
 Order: percentage, goal, saved, left, button. "Örnek araç, %43,9, 2030 Temmuz'da olur, 3 yıl 7 ay, ayda 12.000 lira" (one element) · "Hedef, 900.000 lira" · "Biriken, 395.300 lira" · "Kalan, 504.700 lira" · "Para ekle". When the drop lands after 5.000 TL: "%44,5. Biriken 400.300 lira." The slider's value is spoken with the duration: "12.000 lira, 3 yıl 7 ay".
@@ -127,5 +127,7 @@ The year goes in as a `String`: an `Int` in a `Text` would be written "2.030".
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
 - [Özet, the summary](ozet.md)
+- [Empty, sample, problems and undo](states.md)
+- [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

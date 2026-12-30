@@ -13,6 +13,7 @@
  *          - a Swift file uses a colour this list can't vouch for (iOS's secondary or tertiary label
  *            colours, or a colour written as numbers). A line may opt out with a reason:
  *            `// contrast: vibrant on the Lock Screen`,
+ *          - the brand's generated file has a colour that differs from the token of its name,
  *          - one of KNOWN_BAD passes: the check itself would be broken.
  *   Large text gets no discount: 4.5:1 everywhere.
  *   A pair that isn't in PAIRS isn't allowed in the app. Add it here first.
@@ -50,7 +51,7 @@ const TEXT = 4.5;
 const MARK = 3;
 const plain = ['page', 'cell', 'sheetPage', 'sheetCell'];
 
-/** `on` is a surface or colour, or [front, back] when a translucent fill lies between. */
+/** `on` is a surface or colour, or [front, back] when a translucent fill lies between. `modes` is for a pair used only then. */
 const PAIRS = [
     { fg: 'label', on: [...plain, 'widget'], min: TEXT, use: 'primary text' },
     { fg: 'label', on: plain.map((s) => ['tertiaryFill', s]), min: TEXT, use: 'text on an unselected chip' },
@@ -66,6 +67,7 @@ const PAIRS = [
     { fg: 'derin', on: ['sig'], min: MARK, use: "the water's surface, the dotted goal line, the lake button's ring" },
     { fg: 'white', on: ['derin'], min: MARK, use: 'the lake button under water' },
     { fg: 'halka', on: [...plain, 'widget'], min: MARK, use: "the bowl's ring" },
+    { fg: 'su', on: ['cell', 'widget'], min: MARK, use: "a bowl's water with Increase Contrast", modes: ['light high'] },
     { fg: 'gelir', on: ['cell', 'page'], min: MARK, use: 'income dots and bars' },
     { fg: 'gider', on: ['cell', 'page'], min: MARK, use: 'spending dots and bars, never on a grey track' },
     { fg: 'yatirim', on: ['cell', 'page'], min: MARK, use: 'investment dots and bars' },
@@ -74,7 +76,7 @@ const PAIRS = [
 
 /** Drawn under the floor on purpose. Printed on every run so nobody forgets them. */
 const EXCEPTIONS = [
-    { fg: 'sig', on: 'cell', why: "the water in a bowl. The ring carries the shape, and a bowl never stands without its number beside it" },
+    { fg: 'sig', on: 'cell', why: "the water in a bowl. The ring carries the shape, a bowl never stands without its number beside it, and Increase Contrast draws it in su" },
     { fg: 'su', on: 'derin', why: 'ripples under water: decoration, no meaning' },
 ];
 
@@ -119,7 +121,7 @@ let count = 0;
 for (const mode of ['light', 'dark', 'light high', 'dark high']) {
     console.log(`\n${mode}`);
     for (const p of PAIRS) {
-        if (mode.endsWith('high') && !TOKENS[p.fg]?.high) continue;
+        if (p.modes ? !p.modes.includes(mode) : mode.endsWith('high') && !TOKENS[p.fg]?.high) continue;
         for (const on of p.on) {
             const m = measure(p.fg, on, mode);
             const ok = m.ratio >= p.min;
@@ -142,6 +144,12 @@ for (const k of KNOWN_BAD) {
 
 // Colours in the code that this list can't vouch for.
 const UNVOUCHED = /\.(secondary|tertiary|quaternary)\b(?!\w|System)|\b(secondary|tertiary|quaternary)Label\b|placeholderText|\b(UI)?Color\((red|hue|white|cgColor|\.sRGB|\.displayP3)\b/;
+/** The brand's shapes carry their own colours, so they can be drawn without an asset catalogue. Each must be the token of its name. */
+const BRAND = 'Shared/Brand/BrandShapes.swift';
+function brandColour(line) {
+    const m = /^\s*static let ([a-z]\w*?)(Dark)? = Color\(\.sRGB, red: 0x(\w\w) \/ 255, green: 0x(\w\w) \/ 255, blue: 0x(\w\w) \/ 255\)$/.exec(line);
+    return m && TOKENS[m[1]]?.[m[2] ? 'dark' : 'light'].toUpperCase() === `#${m[3]}${m[4]}${m[5]}`.toUpperCase();
+}
 function swiftFiles(dir) {
     const abs = path.join(ROOT, dir);
     if (!fs.existsSync(abs)) return [];
@@ -153,7 +161,8 @@ for (const f of files) {
     fs.readFileSync(path.join(ROOT, f), 'utf8').split(/\r?\n/).forEach((line, i) => {
         const code = line.replace(/\/\/(?!\s*contrast:).*$/, '');
         const m = code.match(UNVOUCHED);
-        if (m && !/\/\/\s*contrast:\s*\S/.test(line)) errors.push(`${f}:${i + 1}: "${m[0]}" isn't a checked colour. Use Palette.ikincil or another token, or say why: // contrast: <reason>`);
+        if (!m || (f === BRAND && brandColour(line))) return;
+        if (!/\/\/\s*contrast:\s*\S/.test(line)) errors.push(`${f}:${i + 1}: "${m[0]}" isn't a checked colour. Use Palette.ikincil or another token, or say why: // contrast: <reason>`);
     });
 }
 

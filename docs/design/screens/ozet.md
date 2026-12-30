@@ -39,21 +39,21 @@ At least 220 pt tall, the width of the section. **Its full height is everything 
 | Nothing owned, nothing owed, but records exist | No card. The list starts with this month |
 
 ## 2. What is missing (only when something is)
-"Dolarla tuttuğun %lld varlık sayılmadı: dolar kuru yazılmamış." with symbol `exclamationmark.circle` in `ikincil`, and the button "Dolar kurunu yaz", which opens [the price form](forms.md#prices).
+"Dolarla tuttuğun %lld varlık sayılmadı: dolar kuru yazılmamış." with symbol `exclamationmark.circle` in `ikincil`, and the button "Dolar kurunu yaz", which opens [the price form](forms.md#prices). The number counts the assets whose `missingRate` is `.today`, wherever they are kept.
 
 ## 3. "Nelerden oluşuyor?"
-`AmountRow`s in the demo's order, empty groups left out: Hisse 97.200 TL · Altın 47.200 TL · Fon 43.800 TL · Döviz · Kripto 36.000 TL · Nakit 15.000 TL · Diğer · Örnek araç hesabı 45.300 TL · **Kalan borç -70.100 TL**, the only one in red. They add up to net worth.
+`AmountRow`s in the demo's order, empty groups left out: Hisse 97.200 TL · Altın 47.200 TL · Fon 43.800 TL · Döviz · Kripto 36.000 TL · Nakit 15.000 TL · Diğer · Örnek araç hesabı 45.300 TL · **Kalan borç -70.100 TL**, the only one in red. They add up to net worth. Without a goal name the account is "Hedef hesabı".
 
 ## 4. "Aralık 2026"
-1. Bowl at 36,6% · Tasarruf oranı **%36,6**
+1. `GaugeRow`: bowl at 36,6%, Tasarruf oranı **%36,6**
 2. ● Gelir 84.500 TL (dot `gelir`)
 3. ● Gider 53.560 TL (dot `gider`)
 4. ● Yatırım 15.600 TL (dot `yatirim`)
 
 No income: no bowl, "Tasarruf oranı" with "Gelir yazılmamış". Spent more than earned: an empty bowl and the real number, "-%12,0". No records this month: one row, "Bu ayda kayıt yok."
 
-## 5. "Son 12 ay"
-Swift Charts, grouped `BarMark`s, always in the order Gelir, Gider, Yatırım, so the place says it as well as the colour. Legend above, leading. Height 210 pt, at accessibility sizes 280 with every third month labelled. The axis is short: "80 b" in Turkish, "80K" in English; from a million "1,2 mn", "1.2M".
+## 5. "Son 12 ay (TL)"
+Swift Charts, grouped `BarMark`s, always in the order Gelir, Gider, Yatırım, so the place says it as well as the colour. Legend above, leading. Height 210 pt, at accessibility sizes 280 with every third month labelled. The axis is short, `compact(_:)`: "80b" in Turkish, "80K" in English; from a million "1,2 mn", "1.2M".
 `chartXSelection` on a month writes under the chart: "**Kasım 2026**", then "Gelir 84.736 TL, Gider 55.808 TL, Yatırım 10.240 TL". Before that: "Bir aya dokun, tutarlarını gör."
 Chart's label: "Son 12 ayın geliri, gideri ve yatırımı". Fewer than 12 months: the empty ones stay, at zero.
 
@@ -67,7 +67,7 @@ A `Grid`: names leading, years as trailing columns with `.headline`.
 | Aylık ort. gider | 46.084 TL | 54.987 TL |
 | Aylık ort. yatırım | 10.300 TL | 11.133 TL |
 
-One year only: the header is "2026 yılı" and there is one column. Footer: "Ortalamalar, kayıt girdiğin ay sayısına bölünür." At accessibility sizes each line is a name with "2025: 69.746 TL" and "2026: 79.838 TL" under it. No arrows, no colour for better or worse.
+One year only: the header is "2026 yılı" and there is one column. A year without income has no rate: "Gelir yazılmamış". Footer: "Ortalamalar, kayıt girdiğin ay sayısına bölünür." At accessibility sizes each line is a name with "2025: 69.746 TL" and "2026: 79.838 TL" under it. No arrows, no colour for better or worse.
 
 ## Empty ledger
 No card. Section "Buradan başla": "İlk kaydı ekle", "Varlık ekle", "Borç ekle", footer "Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır." Then "Örnek verilerle gez", footer "Örnek veriler uydurmadır ve kaydedilmez."
@@ -90,7 +90,7 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 | Su %@ | Water at %@ |
 | Nelerden oluşuyor? | What it is made of |
 | %@ hesabı | %@ account |
-| Son 12 ay | Last 12 months |
+| Son 12 ay (TL) | Last 12 months (TL) |
 | Son 12 ayın geliri, gideri ve yatırımı | Income, spending and investing over the last 12 months |
 | Bir aya dokun, tutarlarını gör. | Tap a month to see its amounts. |
 | Gelir %@, Gider %@, Yatırım %@ | Income %@, Spending %@, Investing %@ |
@@ -107,5 +107,10 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 ## Backlinks
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
+- [Aylar, the months](aylar.md)
+- [Settings, backup, restore and the lock](settings-restore-lock.md)
+- [Empty, sample, problems and undo](states.md)
+- [Yatırım, the investments](yatirim.md)
+- [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

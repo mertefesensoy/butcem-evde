@@ -24,22 +24,25 @@ related: [DESIGN-RULES, SRS]
 ### The number field
 Name leading, number trailing, `.decimalPad`; at accessibility sizes the field goes under its name. It reads the keypad's own separator.
 
-**The value it understood stands under the field from the first digit,** trailing, `.footnote`, `ikincil`, starting with "=". Its line is always there, empty or not, so nothing jumps.
+**The value it understood stands under the field from the first digit,** trailing, `.footnote`, `ikincil`, starting with "=", written with `quantity(_:)` so no digit is lost. Its line is always there, empty or not, so nothing jumps.
 
 | Typed | Keypad | App in Turkish | App in English |
 |---|---|---|---|
 | 12345 | any | = 12.345 TL | = 12,345 TL |
-| 1250,5 | "," | = 1.250,50 TL | = 1,250.50 TL |
+| 1250,5 | "," | = 1.250,5 TL | = 1,250.5 TL |
 | 12.345 | "." | = 12,345 | = 12.345 |
-| 1.234.5 | "," | Bu sayı iki türlü okunabiliyor. Binlik ayırmadan yaz. | This can be read in two ways. Leave out the thousands separators. |
+| 1.234 (pasted) | "," | İki türlü okunabiliyor: 1,234 ya da 1.234. Binlik ayırmadan yaz. | This can be read as 1.234 or 1,234. Leave out the thousands separators. |
 
-A field of money ends in TL or dolar, a quantity in nothing. A message takes the place of the understood value and is red only after "Kaydet"; while typing it is `ikincil`. VoiceOver reads the field as "Tutar, 1250,5, okunan 1.250,50 lira".
+A field of money ends in TL or USD, a quantity in nothing. A message takes the place of the understood value and is red only after "Kaydet"; while typing it is `ikincil`. VoiceOver reads the field as "Tutar, 1250,5, okunan 1.250,5 lira".
 
 | What is wrong | Message |
 |---|---|
 | Empty | Bu alan boş. |
 | Not a number | Bu bir sayı olarak okunamadı. |
-| Zero or less where more is needed | Sıfırdan büyük bir sayı yaz. |
+| Zero where an amount is needed | Sıfırdan büyük bir sayı yaz. |
+| 18 digits or more | Bu sayı çok büyük. |
+
+**Needed:** the name, and above zero the amount of a record, an asset's quantity and price, a purchase's quantity and price, an instalment and its count, a goal's price. Everything else may stay empty.
 
 ## Yeni kayıt
 Opens at `.large` with the keypad up. On the small iPhone everything down to the chips is above the keypad.
@@ -65,20 +68,22 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 
 - Alış kuru, footer: "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir." It may stay empty, and never holds today's rate as a suggestion.
 - An old dollar asset opens with it empty and "kur bilgisi yok" as the prompt.
-- An asset with several purchases shows "3 alım" and its averages. Changing them makes it one purchase; the footer then says "Alımlar tek alım olarak birleşir."
+- An asset with several purchases shows "3 alım" and its averages. Making only the quantity smaller keeps the purchases. Any other change to quantity, cost, currency or rate makes them one, and the footer then says "Alımlar tek alım olarak birleşir."
 
 ## Alım ekle
-Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or dolar) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım tutarına eklemek için ayrıca kayıt gir."
+Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım tutarına eklemek için ayrıca kayıt gir."
 
 <a id="prices"></a>
 ## Fiyatları güncelle
-"Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin, dolar" 7,5), the day of the last change under it ("29 Aralık 2026"). Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
+"Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin (USD)" 7,5), the day of the last change under it ("29 Aralık 2026"). Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
 
 ## Borç
 "Yeni borç" / "Borcu düzenle". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."
 
 ## Hedef
-"Birikim hedefi": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal: Hedefin adı · Fiyatı (TL) · Biriken (TL).
+"Birikim hedefi": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal has the same fields, with "Biriken (TL)" instead of "Elindeki katkı (TL)" and the footer "Aylık birikim isteğe bağlıdır."
+
+The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back.
 
 ## Varlık başına hedef
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
@@ -95,10 +100,11 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Kaydedilmedi | Not saved |
 | = %@ | = %@ |
 | okunan %@ | read as %@ |
-| Bu sayı iki türlü okunabiliyor. Binlik ayırmadan yaz. | This can be read in two ways. Leave out the thousands separators. |
+| İki türlü okunabiliyor: %@ ya da %@. Binlik ayırmadan yaz. | This can be read as %@ or %@. Leave out the thousands separators. |
 | Bu alan boş. | This field is empty. |
 | Bu bir sayı olarak okunamadı. | This can't be read as a number. |
 | Sıfırdan büyük bir sayı yaz. | Enter a number above zero. |
+| Bu sayı çok büyük. | This number is too large. |
 | Yeni kayıt | New record |
 | Kaydı düzenle | Edit record |
 | Tür | Kind |
@@ -124,12 +130,11 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Alımlar tek alım olarak birleşir. | The purchases become a single one. |
 | Alınan adet | Quantity bought |
 | Alış fiyatı (TL) | Purchase price (TL) |
-| Alış fiyatı (dolar) | Purchase price (dollars) |
+| Alış fiyatı (USD) | Purchase price (USD) |
 | Yeni ort. maliyet | New avg. cost |
 | Aylık yatırım tutarına eklemek için ayrıca kayıt gir. | To count it in the month's investing, add a record too. |
 | Dolar kuru (TL) | Dollar rate (TL) |
 | Birim fiyatlar | Unit prices |
-| %@, %@ | %@, %@ |
 | Fiyatları sen yazarsın; uygulama internete bağlanmaz. | You enter the prices; the app never goes online. |
 | Yeni borç | New debt |
 | Borcu düzenle | Edit debt |
@@ -147,6 +152,8 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Aylık birikim (TL) | Monthly saving (TL) |
 | Biriken (TL) | Saved (TL) |
 | Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır. | What you already have is, for example, the value of a car you will sell. It isn't part of your net worth. It and the monthly saving are optional. |
+| Aylık birikim isteğe bağlıdır. | The monthly saving is optional. |
+| Hedefi kaldır | Remove goal |
 | Hedef (TL) | Target (TL) |
 | Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak. | Every stock, gold, fund and currency holding is measured against this amount. Leave it empty to turn it off. |
 
@@ -154,5 +161,8 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
 - [Özet, the summary](ozet.md)
+- [Settings, backup, restore and the lock](settings-restore-lock.md)
+- [Yatırım, the investments](yatirim.md)
+- [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
