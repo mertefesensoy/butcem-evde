@@ -59,6 +59,8 @@ struct AttackNumbersTests {
         #expect(slow.timeLeft() == nil && slow.trial.range.upperBound == 1000)
         #expect(GoalProgress.example(price: 11_999, monthly: 1).timeLeft()?.months == 11_999)
         #expect(GoalProgress.example(price: 12_000, monthly: 1).timeLeft() == nil)
+        // A kuruş left is one month, however much is saved.
+        #expect(GoalProgress.example(price: 1, saved: n("0.99"), monthly: n("100000000000000000")).timeLeft()?.months == 1)
         // Owing the goal: a contribution below zero leaves more to save, and an empty lake.
         let below = GoalProgress.example(price: 100, saved: -50, monthly: 10)
         #expect(below.remaining == 150 && below.level.fraction == 0 && below.timeLeft()?.months == 15)

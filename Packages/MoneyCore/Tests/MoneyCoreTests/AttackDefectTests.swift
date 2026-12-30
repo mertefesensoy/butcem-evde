@@ -138,4 +138,27 @@ struct AttackDefectTests {
         try store.save(loaded.ledger)
         #expect(files.contents[folder.appendingPathComponent("ledger-before-repair.json", isDirectory: false)] == original)
     }
+
+    // No app can enter a rate below zero, so in a file it is damage: counted, and "a setting that was never
+    // entered in the file doesn't erase the one here" (ADR-0015). It replaced a good rate, and every dollar
+    // asset lost its value.
+    // covers: FR-BAK-002, FR-BAK-004
+    @Test func aDamagedRateDoesNotReplaceAGoodOne() throws {
+        let backup = try read(#"{"surum":1,"ay":[{"id":"genel","usd":-40,"vh":-1}]}"#), sample = Ledger.sample(today: goldenDay)
+        #expect(backup.repairs == 2)
+        #expect(backup.ledger.settings == LedgerSettings())
+        #expect(RestorePlan(backup, into: sample).changesNothing)
+        #expect(RestorePlan(backup, into: sample).applied(to: sample).netWorth(today: goldenDay).amount == 214_400)
+    }
+
+    // "10^18 or more" is too large (`NumberInput.Problem`). A number just below it, with more digits than a
+    // `Decimal` holds, was rounded up to 10^18, saved, and read back from the file as zero.
+    // covers: FR-NUM-001
+    @Test func aNumberThatRoundsUpToTheLimitIsTooLarge() {
+        let nines = String(repeating: "9", count: 18)
+        #expect(Decimal(exact: nines + "." + String(repeating: "9", count: 21)) == nil)
+        #expect(NumberInput(separator: ",").read(nines + "," + String(repeating: "9", count: 21)) == .failure(.tooLarge))
+        #expect(Decimal(exact: nines + "." + String(repeating: "9", count: 20))?.exactText == nines + "." + String(repeating: "9", count: 20))
+        #expect(Decimal(exact: "0." + String(repeating: "9", count: 50)) == 1)
+    }
 }
