@@ -137,5 +137,6 @@ private extension [String: JSONValue] {
     func text(_ key: String) -> String? { if case .string(let text)? = self[key] { text } else { nil } }
     func flag(_ key: String) -> Bool? { if case .bool(let value)? = self[key] { value } else { nil } }
     func day(_ key: String) -> Day? { text(key).flatMap { Day($0) } }
-    func decimal(_ key: String) -> Decimal? { if case .number(let text)? = self[key] { Decimal(exact: text) } else { nil } }
+    /// Everything owned is quantity × price × rate, so it may pass the limit for typed numbers.
+    func decimal(_ key: String) -> Decimal? { if case .number(let text)? = self[key] { Decimal(exact: text, wholeDigits: 100) } else { nil } }
 }

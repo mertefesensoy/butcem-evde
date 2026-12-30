@@ -160,13 +160,13 @@ public struct Asset: Identifiable, Hashable, Sendable {
     }
 
     private static func scaled(_ lots: [Lot], to new: Decimal, of old: Decimal) -> [Lot] {
-        var left = new
-        return lots.enumerated().map { i, lot in
-            // Multiply first, and give the last lot the remainder, so the lots add up exactly.
-            let quantity = i == lots.count - 1 ? left : (lot.quantity * new / old).tidied
-            left -= quantity
-            return Lot(day: lot.day, quantity: quantity, unitPrice: lot.unitPrice, rate: lot.rate)
-        }
+        guard let largest = lots.indices.max(by: { lots[$0].quantity < lots[$1].quantity }) else { return [] }
+        // Multiply first, and give the largest lot the remainder, so the lots add up exactly. A small one could
+        // fall below zero by the rounding of the others.
+        var quantities = lots.map { ($0.quantity * new / old).tidied }
+        quantities[largest] = 0
+        quantities[largest] = new - quantities.sum { $0 }
+        return zip(lots, quantities).map { Lot(day: $0.day, quantity: $1, unitPrice: $0.unitPrice, rate: $0.rate) }
     }
 
     /// The lots, or none when they contradict the quantity or the average, or say nothing at all.
