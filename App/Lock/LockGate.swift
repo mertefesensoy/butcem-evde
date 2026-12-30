@@ -65,8 +65,12 @@ private struct Gate<Content: View>: View {
     }
 
     private func activate(_ scene: UIWindowScene?) {
-        Task { await lock.becameActive() }
         window.follow(lock, over: scene)
+        Task {
+            await lock.becameActive()
+            // Not left to `onChange` alone: a cover that stays would shut the person out.
+            window.follow(lock, over: nil)
+        }
     }
 }
 

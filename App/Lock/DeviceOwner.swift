@@ -16,7 +16,9 @@ enum DeviceOwner {
         let context = LAContext()
         var problem: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &problem) else {
-            return problem?.code == LAError.passcodeNotSet.rawValue ? .noPasscode : .refused
+            // Only this one answer may open the app, so it is checked to the letter.
+            let hasNoPasscode = problem?.domain == LAError.errorDomain && problem?.code == LAError.passcodeNotSet.rawValue
+            return hasNoPasscode ? .noPasscode : .refused
         }
         let isOwner = try? await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)
         return isOwner == true ? .confirmed : .refused
