@@ -18,12 +18,14 @@ final class AccessibilityTests: XCTestCase {
     @MainActor
     private func auditEveryScreen(largestText: Bool) throws {
         continueAfterFailure = true
+        // At the largest size no text can grow any more, so there is nothing to ask about growing.
+        let types = largestText ? XCUIAccessibilityAuditType.all.subtracting(.dynamicType) : .all
         // The audit answers these two by going through all text sizes, and a list that has been scrolled loses
         // its place at the first step. The recording of run 52687650605 shows Özet's year table and the last lines
         // of Özet and Yatırım leave the display before they have grown. The audit then calls them unsupported or
         // clipped, often without an element, judges the contrast of a text where another one stands by now, and the
         // next swipe starts far above. So it is asked at the top only, and on every other page the texts themselves
-        // are measured. At the largest text it isn't asked at all: that is one of the sizes it has gone through.
+        // are measured.
         let growing: XCUIAccessibilityAuditType = [.dynamicType, .textClipped]
         for screen in try Screen.built() {
             XCTContext.runActivity(named: screen.name) { _ in
@@ -32,7 +34,7 @@ final class AccessibilityTests: XCTestCase {
                 let pages = eachPage(of: screen, largestText: largestText) { app, page in
                     findings.measureButtons(page)
                     keep(page.picture, as: "\(screen.name)\(largestText ? "-xxl" : "")-page\(page.number)")
-                    audit(app, page, for: page.number == 1 && !largestText ? .all : .all.subtracting(growing), findings)
+                    audit(app, page, for: page.number == 1 ? types : types.subtracting(growing), findings)
                     if page.number > 1 && !largestText { findings.measure(page) }
                     return leftInPlace(app, page)
                 }
@@ -68,12 +70,12 @@ final class AccessibilityTests: XCTestCase {
     /// first page the audit does go through the text sizes, but there a list can't go back any further.
     @MainActor
     private func leftInPlace(_ app: XCUIApplication, _ page: AuditedPage) -> Bool {
-        if AuditedPage.atRest(app, page.screen, number: page.number, size: page.size).texts == page.texts { return true }
+        guard let moved = AuditedPage.atRest(app, page.screen, number: page.number, size: page.size).whatMoved(since: page) else { return true }
         if page.number == 1 {
-            print("AUDIT \(page.place): the texts aren't where they were before the audit")
+            print("AUDIT \(page.place): after the audit \(moved)")
             return true
         }
-        fail("\(page.place): the audit moved the list, so nobody looked at the end of this screen")
+        fail("\(page.place): after the audit \(moved), so nobody looked at the end of this screen")
         return false
     }
 

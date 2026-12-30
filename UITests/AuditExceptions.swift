@@ -26,6 +26,12 @@ struct AuditException {
                       let contrast = finding.contrast else { return false }
                 return ["Vazgeç", "Kaydet", "Ayrıntılar", "Ekle", "Bitti", "Yükle"].contains(button.label) && contrast.ratio >= 4.5
             },
+            // Run 52697890007. Borç has the same "Kalan borç", and there the audit has nothing to say about it.
+            AuditException(why: "it is whole: one line of this style is 60 points high at the largest text, and it is as wide as its words need") { finding, page in
+                guard finding.type == .textClipped, page.screen.name == "ozet", let text = finding.element else { return false }
+                let widths: [String: CGFloat] = ["Kalan borç": 219, "70.100 TL": 235]
+                return widths[text.label].map { text.frame.width >= $0 && text.frame.height >= 60 } == true
+            },
             AuditException(why: "iOS draws the buttons of a navigation bar and limits how far they grow") { finding, page in
                 finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isPartOfBar($0) } == true
             },
@@ -167,6 +173,25 @@ struct AuditedPage {
         self.found = found
         self.inBars = inBars
         self.heights = heights
+    }
+
+    /// Which text of `earlier` stands elsewhere by now, and how far away. A long list may load or drop rows that
+    /// nobody sees, so only texts that were on the display count, and only names that are there once.
+    func whatMoved(since earlier: AuditedPage) -> String? {
+        let now = onlyOnce, before = earlier.onlyOnce.values.filter { $0.frame.intersects(earlier.display) }
+        var farthest: (label: String, by: CGFloat)?
+        for text in before {
+            guard let same = now[text.name] else { continue }
+            let by = same.frame.minY - text.frame.minY
+            if abs(by) >= abs(farthest?.by ?? 0) { farthest = (text.label, by) }
+        }
+        guard let farthest else { return before.isEmpty ? nil : "none of its texts is there any more" }
+        guard abs(farthest.by) > 2 else { return nil }
+        return "\"\(farthest.label)\" stands \(Int(abs(farthest.by).rounded())) points further \(farthest.by > 0 ? "down" : "up")"
+    }
+
+    private var onlyOnce: [String: Finding.Element] {
+        Dictionary(grouping: found, by: \.name).compactMapValues { $0.count == 1 ? $0.first : nil }
     }
 
     /// A text that has scrolled behind a bar lies in the bar's frame too, so the place alone doesn't tell.
