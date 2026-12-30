@@ -45,7 +45,7 @@ The Swift files are in `Packages/MoneyCore`.
 |----------|----|-----|-------|
 | `Decimal(exact:wholeDigits:)` | Text the core wrote, and a limit | A number, or nil | Internal. Everything typed still goes through the limit of 18 |
 | `BackupReader.unique(_:)` | Records in file order | The records, each with its own id | An equal record with the same id counts once; no other record is dropped |
-| `LedgerStore.eraseEverything()` | Nothing | An empty ledger on disk, or an error | After an error the store is as it was before |
+| `LedgerStore.eraseEverything()` | Nothing | An empty ledger on disk, or an error | After an error the ledger's file is unchanged and saving works as before. The copies of damaged files may already be gone |
 
 ## 4. Mathematical / Statistical Details
 
@@ -61,11 +61,15 @@ The Swift files are in `Packages/MoneyCore`.
 | Equal records without an id are all kept | Count them once | Two equal coffees on one day are two; a record too many can be seen and deleted, a lost one can't |
 | A rate below zero in a backup is not a setting | Keep it and show the assets as missing a rate | It would replace a good rate on the phone when the backup is restored |
 
-**Open:** a sum the app makes itself, for example adding to the goal, can still reach 10^18. The file then holds a number that is read back as zero and counted as a repair. It takes about 10^18 lira, and the fix would change ADR-0011.
+**Open, for the owner:**
+
+- A sum the app makes itself, for example adding to the goal, can still reach 10^18. The file then holds a number that is read back as zero and counted as a repair. It takes about 10^18 lira, and the fix would change ADR-0011.
+- An erase removes the copies of damaged files before it empties the ledger, so an erase that fails halfway can leave the ledger without them. The other order would show an error with the ledger already empty.
 
 ## 6. Verification
 
 - [x] The `MoneyCore (Linux)` job is green with every test
+- [x] Each defect failed there first, except the slow opening of a file where thousands of records share one id: that code was replaced because its time grew with the square of the records
 - [ ] The same tests on Apple's Foundation, in the next iOS job
 
 ## 7. Related Docs
