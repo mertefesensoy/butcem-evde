@@ -48,7 +48,7 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 
 **Drafts are plain values.** Each form edits a draft, an `Equatable` struct that holds `NumberField`s. "Something would be lost" is `draft != start`. One throwing function turns the draft into a change of the ledger, or names the first field that is wrong and why. The views stay thin, and the rules are tested without a screen.
 
-**One frame.** `formPage(_:hasChanges:startsAt:onSaved:edit:)` belongs on the `Form` inside a form's `NavigationStack`. It runs `edit` when "Kaydet" is tapped. A problem goes to `FormFocus`, which every row reads: the page scrolls to the field first, because a row off the screen doesn't exist yet, then the row takes the keyboard by itself. A failed write shows its alert here, because the alert over the tabs can't appear above a sheet.
+**One frame.** `formPage(_:hasChanges:startsAt:onSaved:edit:)` belongs on the `Form` inside a form's `NavigationStack`. It runs `edit` when "Kaydet" is tapped. A problem goes to `FormFocus`, which every row reads: the page scrolls to the field first, because a row off the screen doesn't exist yet, then the row takes the keyboard by itself. A failed write shows its alert here, because the alert over the tabs can't appear above a sheet. At the accessibility text sizes the row that is typed in moves to the upper part of the page: iOS keeps the digits above the keyboard, but the line that says how they were read stayed behind it.
 
 **A form remembers what it was opened with.** `FormSheet` builds the draft once. If it looked its record up again, deleting the record would empty the sheet while it is still closing.
 

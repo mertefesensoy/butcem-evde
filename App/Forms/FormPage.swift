@@ -7,6 +7,8 @@ final class FormFocus {
     private(set) var problem: FieldProblem?
     /// The field that should take the keyboard. It answers with `take(_:)` as soon as it is on screen.
     private(set) var wanted: FormField?
+    /// The field that was typed in last.
+    private(set) var typed: FormField?
     /// The form did its work and is closing. A second tap while it does would write a deleted record back.
     @ObservationIgnored var isDone = false
 
@@ -20,6 +22,7 @@ final class FormFocus {
     /// The message goes when the field changes.
     func edited(_ field: FormField) {
         if problem?.field == field { problem = nil }
+        typed = field
     }
 
     func take(_ field: FormField) -> Bool {
@@ -56,6 +59,7 @@ private struct FormPage: ViewModifier {
     @State private var asksToDiscard = false
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?,
          edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) {
@@ -72,6 +76,12 @@ private struct FormPage: ViewModifier {
                 // A row that is off the screen doesn't exist yet, so it can't take the keyboard before this.
                 .onChange(of: focus.problem) {
                     if let field = focus.problem?.field { scroll.scrollTo(field, anchor: .center) }
+                }
+                // iOS keeps only the digits above the keyboard. In large text the line under them, how the number was
+                // read (FR-NUM-003), stays behind it, so the row goes to the upper part of the page.
+                .onChange(of: focus.typed) {
+                    guard typeSize.isAccessibilitySize, let field = focus.typed else { return }
+                    scroll.scrollTo(field, anchor: UnitPoint(x: 0.5, y: 0.2))
                 }
         }
         .environment(focus)
