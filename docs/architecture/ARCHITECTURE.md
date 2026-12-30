@@ -50,6 +50,7 @@ DEBUG builds read these; a release build ignores them.
 | `-plain 1` | The sample without its notice, for the App Store pictures |
 | `-moment 380` | Hold the signature moment as it is this many milliseconds after the tap |
 | `-still 1` | No animation, for steady pictures |
+| `-nokeyboard 1` | Forms open with the keyboard closed, for the audits only |
 
 When a screen has finished laying out, it exposes the accessibility identifier `ready`.
 

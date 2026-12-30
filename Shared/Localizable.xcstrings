@@ -2267,17 +2267,6 @@
         }
       }
     },
-    "Kaydı düzenle": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydı düzenle"
-          }
-        }
-      }
-    },
     "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır.": {
       "extractionState": "manual",
       "localizations": {
@@ -2285,6 +2274,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır."
+          }
+        }
+      }
+    },
+    "Kayıt": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
           }
         }
       }

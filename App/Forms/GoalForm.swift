@@ -32,7 +32,7 @@ struct GoalDraft: Equatable {
     }
 }
 
-/// "Birikim hedefi", the main one or a further one.
+/// "Hedef", the main one or a further one.
 struct GoalForm: View {
     @State private var draft: GoalDraft
     private let start: GoalDraft
@@ -62,7 +62,7 @@ struct GoalForm: View {
                     DeleteRow(title: draft.isMain ? "Hedefi kaldır" : "Sil") { [id = draft.id] in $0.deleteGoal(id) }
                 }
             }
-            .formPage("Birikim hedefi", hasChanges: draft != start, startsAt: draft.isNew ? .name : nil, edit: draft.change)
+            .formPage("Hedef", hasChanges: draft != start, startsAt: draft.isNew ? .name : nil, edit: draft.change)
         }
     }
 }

@@ -29,7 +29,8 @@ struct AmountField: View {
                 Text(verbatim: Self.unit)
                     .font(.system(size: fit.size / 2, weight: .bold))
                     .quiet()
-                    .accessibilityHidden(true)
+                    // Not hidden: until there is a digit, nothing else says that the amount is in lira.
+                    .accessibilityLabel(Text(verbatim: " \(Self.unit)".spoken))
             }
             // The line keeps its height when the digits get smaller.
             .frame(maxWidth: .infinity, minHeight: largest * 1.2)

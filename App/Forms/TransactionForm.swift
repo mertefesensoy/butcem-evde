@@ -1,7 +1,7 @@
 import MoneyCore
 import SwiftUI
 
-/// "Yeni kayıt" and "Kaydı düzenle": the amount first, then a category, then "Kaydet" (FR-TRX-006).
+/// "Yeni kayıt" and "Kayıt": the amount first, then a category, then "Kaydet" (FR-TRX-006).
 struct TransactionForm: View {
     @State private var draft: TransactionDraft
     @State private var showsAll: Bool
@@ -34,7 +34,7 @@ struct TransactionForm: View {
                 }
             }
             .listSectionSpacing(.compact)
-            .formPage(draft.isNew ? "Yeni kayıt" : "Kaydı düzenle", hasChanges: draft.differs(from: start),
+            .formPage(draft.isNew ? "Yeni kayıt" : "Kayıt", hasChanges: draft.differs(from: start),
                       startsAt: draft.isNew && !showsAll ? .amount : nil,
                       edit: draft.change)
             .navigationDestination(isPresented: $showsAll) {

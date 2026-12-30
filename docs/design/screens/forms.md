@@ -64,7 +64,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - No category on "Kaydet": "Bir kategori seç." under the chips.
 - A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
 - **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
-- "Kaydı düzenle" is the same form with the values filled in and the keypad down.
+- "Kayıt" is the same form with the values filled in and the keypad down.
 
 ## Varlık
 "Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ort. birim maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
@@ -84,7 +84,7 @@ Title "Alım ekle", the asset's name as the section's header. Alınan adet · Al
 "Yeni borç" / "Borç". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."
 
 ## Hedef
-"Birikim hedefi": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal has the same fields, with "Biriken (TL)" instead of "Elindeki katkı (TL)" and the footer "Aylık birikim isteğe bağlıdır."
+"Hedef": Hedefin adı · Fiyatı (TL) · Elindeki katkı (TL) · Aylık birikim (TL). Footer: "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır." A further goal has the same fields, with "Biriken (TL)" instead of "Elindeki katkı (TL)" and the footer "Aylık birikim isteğe bağlıdır."
 
 The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the assets in its account stay, and the [undo bar](states.md#undo) brings it back.
 
@@ -109,7 +109,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Sıfırdan büyük bir sayı yaz. |
 | Bu sayı çok büyük. |
 | Yeni kayıt |
-| Kaydı düzenle |
+| Kayıt |
 | Tür |
 | Tutar |
 | Kategori |
@@ -148,7 +148,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Kalan %@ |
 | Tarihi gelen taksitler ödenmiş sayılır. |
 | 1 ile 600 arasında bir tam sayı yaz. |
-| Birikim hedefi |
+| Hedef |
 | Hedefin adı |
 | Fiyatı (TL) |
 | Elindeki katkı (TL) |
