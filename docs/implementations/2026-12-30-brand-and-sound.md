@@ -96,8 +96,9 @@ Measured from the finished 16-bit samples. "Highest pitch" comes from the time b
   - one byte of `drip.wav` changed
   - the sound 2 dB louder, longer than 0.2 s, without its last fade, or starting at full height
 - [x] The app icon's light, dark and tinted pictures compile without a warning about them, Xcode 27.2, [run 52676676406](https://github.com/mertefesensoy/sip/actions/runs/52676676406). That job failed for another reason, a warning about stripping signed binaries
-- [ ] The Swift files compile (iOS job)
-- [ ] The bowl looks right in the app and in a tinted and a Lock Screen widget
+- [x] The Swift files compile without warnings ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603))
+- [x] The bowl looks right in the app and in the gallery of widgets, light and dark
+- [ ] The same in a tinted widget and on a real Lock Screen
 - [x] The layered `AppIcon.icon` of this record was never compiled. The icon and the wordmark were replaced the same day, and a layered version of the new icon was tried and dropped: [Bütçem Evde](2026-12-30-butcem-evde.md)
 - [ ] Needs an iPhone: the drip can be heard and isn't annoying, the silent switch mutes it, music keeps playing, and it lands with the haptic
 

@@ -120,7 +120,7 @@ For `docs/BABAM-ICIN.md`.
 - [x] `swift test --package-path Packages/MoneyCore` on Linux, golden numbers included: 117 tests ([run](https://github.com/mertefesensoy/sip/actions/runs/52682684242))
 - [x] `swift test --package-path Packages/DemoDefects` on Linux: the six defects are real, and both cores open each other's backups (same run)
 - [x] `ModelTests` in the iOS simulator, the first ten tests ([run](https://github.com/mertefesensoy/sip/actions/runs/52680527913))
-- [ ] `repairsAreToldOnce`, written after that run, in the iOS simulator. Look for it in the joined app's run
+- [x] `repairsAreToldOnce`, written after that run, passes ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603))
 - [x] Eleven guards of the core have been seen to fail (below)
 - [x] The web version's own code opens `sample.json` and gets a net worth of 214.400 and a debt of 70.100. Run by hand with Node on 2026-12-30; the script isn't in the repository, its output is `sample-through-web.json`
 

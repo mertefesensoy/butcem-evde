@@ -82,7 +82,7 @@ Nothing here needs a physical device.
 - [ ] `audit.sh` on a Mac, going on after a real hang.
 - [ ] The audits with every screen in one run, without findings.
 - [ ] The dark and the tinted icon on the Home Screen. The dark picture has a dark wallpaper but light icons.
-- [ ] `check-release.sh` on a real release build.
+- [x] `check-release.sh` on a real release build ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603)).
 
 What the first audits of all 25 screens taught (run 52687650605): the test looked at the same page up to eight times, because a cursor or a scroll bar made two pictures differ, and it measured lists that were still springing back, about 22 points beside the text. Most contrast findings in the middle of a screen come from that. Real ones were the text fields: with a prompt of their own they had no name for VoiceOver.
 

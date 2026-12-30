@@ -72,7 +72,7 @@ A quadratic curve with ends P, R and control point Q is the cubic with control p
 - [x] Every script check in `ci.yml` passes here
 - [x] MoneyCore's tests on Linux, with the golden numbers: green in [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). This work changes only the app group and the backup's file name there
 - [x] The app builds without a warning, Xcode 27.2, iOS 27.2 SDK, [run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975). In the built app the display name is "Bütçem Evde", the identifier `com.mertefesensoy.butcemevde`, and Turkish the only language
-- [ ] The tests pass on the simulator
+- [x] The tests pass on the simulator ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603); one of 29 interface tests skipped itself there and passed in [run 52710063799](https://github.com/mertefesensoy/sip/actions/runs/52710063799))
 - [x] A layered `.icon` was tried and dropped. Three layers, one picture per look; stacked, they equal the flat pictures within 1 of 255. `actool` 27.2 compiled them without a warning, and all nine pictures were in the app ([run 52687018975](https://github.com/mertefesensoy/sip/actions/runs/52687018975)). But Xcode's own flat icon, which iOS 17 to 25 show, got a bright rim: up to (180, 205, 210) where the frame is (11, 79, 92). A build with only PNGs has no rim there. How iOS 26 draws the layers wasn't needed for the decision
 - [ ] Needs an iPhone: does Siri understand "Bütçem Evde ile kayıt ekle"?
 

@@ -92,9 +92,9 @@ Planned before the code, one commit for each group.
 
 ## 6. Verification
 
-- [ ] `AppTests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` on CI
-- [ ] `UITests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` on CI
-- [ ] Pictures looked at: every form, settings, restore, lock and states, normal and largest text, dark
+- [x] `AppTests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` on CI ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603))
+- [x] `UITests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` on CI (same run)
+- [x] Pictures looked at: every form, settings, restore, lock and states, normal and largest text, dark (same run). They show the top of each screen
 - [ ] **On an iPhone:** Face ID, the passcode after it, turning the lock on and off, and removing the passcode while it is on
 - [ ] **On an iPhone:** the app switcher shows only the cover, also over an open form and with the keyboard up
 - [ ] **On an iPhone:** the locked-phone page right after a restart; saving a backup to Files and opening it again; shaking to undo

@@ -62,9 +62,9 @@ For the lake card let L be the level, a and b the heights of the two texts, 16 t
 ## 6. Verification
 
 - [x] `node scripts/docs/check-docs.mjs`, `scripts/strings/build.mjs`, `scripts/design/texts.mjs` and `check-contrast.mjs` pass.
-- [ ] CI, MoneyCore: `aHundredPercentMeansDone`, `aRecordFarAway`, `aRecordInAWrongYearIsOneRow`, `theWidgetsLevelReadsAsInTheApp`.
-- [ ] CI, app tests: `LakeCardTests`, `IntentTests`.
-- [ ] CI, interface tests: `FormsTests` and `SettingsTests` find the fields by their names.
+- [x] CI, MoneyCore: `aHundredPercentMeansDone`, `aRecordFarAway`, `aRecordInAWrongYearIsOneRow`, `theWidgetsLevelReadsAsInTheApp`.
+- [x] CI, app tests: `LakeCardTests`, `IntentTests`.
+- [x] CI, interface tests: `FormsTests` and `SettingsTests` find the fields by their names. All three in [run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603).
 - [ ] Pictures of Borç at the largest text looked at.
 - [ ] On a device: VoiceOver says "Tutar" in Yeni kayıt. Siri understands "Bütçem Evde ile Market ekle".
 

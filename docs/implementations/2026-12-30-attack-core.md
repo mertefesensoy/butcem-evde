@@ -70,7 +70,7 @@ The Swift files are in `Packages/MoneyCore`.
 
 - [x] The `MoneyCore (Linux)` job is green with every test
 - [x] Each defect failed there first, except the slow opening of a file where thousands of records share one id: that code was replaced because its time grew with the square of the records
-- [ ] The same tests on Apple's Foundation, in the next iOS job
+- [x] The same tests on Apple's Foundation: all 174 on the Mac ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603))
 
 ## 7. Related Docs
 

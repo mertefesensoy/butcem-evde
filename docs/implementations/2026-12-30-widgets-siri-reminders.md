@@ -61,7 +61,7 @@ See [ADR-0090](../architecture/adr/0090-what-a-locked-phone-shows.md), [ADR-0100
 
 - Unit tests: the timeline's days, debt on a payment day, a spoken category, the sample left alone, one reminder a day, today's reminder, the limit.
 - `WidgetTextTests`: every figure up to 999 billion, every word of a sentence and the smallest "kaldı" line fit 109 points; the hidden net worth names the lock that hides it.
-- [ ] Pictures of the gallery (`araclar`), again: the right column and the last two rows of the left one are drawn at AX5 at the size of an iPhone SE. No figure ends in dots, no word is broken, and Hedef says "504.700 TL kaldı" at the normal size.
+- [x] Pictures of the gallery (`araclar`), looked at in light and dark ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603)): the right column and the last two rows of the left one are drawn at AX5 at the size of an iPhone SE. No figure ends in dots, no word is broken, and Hedef says "504.700 TL kaldı" at the normal size.
 - **Needs an iPhone:** widgets on a real Home Screen and Lock Screen, Siri, a reminder arriving.
 
 ## 7. Related Docs
