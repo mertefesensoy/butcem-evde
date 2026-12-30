@@ -57,45 +57,57 @@ jobs:
   ios:
     name: App (iOS)
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      # The iOS 27.0 runtime hangs on this image: https://github.com/actions/runner-images/issues/15609
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
-      - name: Toolchain and simulator
-        shell: bash
-        run: |
-          set -euo pipefail
-          xcodebuild -version; swift --version 2>&1 | head -1; xcodebuild -showsdks | grep -i 'iphoneos'
-          SIM=$(scripts/ci/simulator.sh "iPhone 17e")
-          echo "SIM=$SIM" >> "$GITHUB_ENV"
-          (xcrun simctl boot "$SIM" || true) &
+      - name: Toolchain
+        run: sw_vers; xcodebuild -version; swift --version 2>&1 | head -1; xcodebuild -showsdks | grep -i iphoneos
       - name: Texts
         run: node scripts/strings/build.mjs --write
+      # No simulator is running yet: a booted one slows the compiler about tenfold on this image.
       - name: Build
+        timeout-minutes: 20
         shell: bash
         run: |
           set -o pipefail
-          xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
-            -derivedDataPath build 2>&1 | tee build.log | grep -E "error:|warning:|\*\* " | sort | uniq -c || true
-          grep -q "TEST BUILD SUCCEEDED" build.log
+          xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
+            -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log \
+            | { grep -E "error:|warning:|\*\* " || true; } | sort | uniq -c
       - name: No warnings
         shell: bash
         run: |
           # Xcode's own notes about metadata extraction aren't about our code.
           if grep -E "warning:" build.log | grep -v "Metadata extraction skipped" | sort -u; then exit 1; fi
       - name: Every text on screen is in both languages
+        if: ${{ !cancelled() }}
         run: node scripts/strings/build.mjs --used build/Build/Intermediates.noindex/Sip.build
+      # Saved before the simulator starts, because a hung runner keeps no log.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-build
+          path: |
+            build.log
+            build/Build/Products/Debug-iphonesimulator/Sip.app
+          retention-days: 7
       - name: Test
+        timeout-minutes: 25
         shell: bash
         run: |
           set -o pipefail
+          SIM=$(scripts/ci/simulator.sh "iPhone 17e")
+          xcrun simctl bootstatus "$SIM" -b | tail -2; uptime
           xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
-            -derivedDataPath build -resultBundlePath tests.xcresult 2>&1 | tee test.log \
+            -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
             | grep -E "error:|Test Case|✔|✘|Executed|Test run|\*\* "
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ios-logs
+          name: ios-tests
           path: |
-            build.log
             test.log
+            tests.xcresult
           retention-days: 7
