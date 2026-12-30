@@ -150,6 +150,15 @@ public struct Asset: Identifiable, Hashable, Sendable {
 
     // MARK: Lots
 
+    /// This asset with the purchases of `other`, if it has none itself and is the same holding.
+    func keepingLots(of other: Asset) -> Asset {
+        guard lots.isEmpty, other.id == id, other.currency == currency, other.quantity == quantity, other.averageCost == averageCost
+        else { return self }
+        var asset = self
+        asset.lots = other.lots
+        return asset
+    }
+
     private static func scaled(_ lots: [Lot], to new: Decimal, of old: Decimal) -> [Lot] {
         var left = new
         return lots.enumerated().map { i, lot in

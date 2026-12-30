@@ -142,7 +142,7 @@ struct AssetTests {
         // Changing only the rate also counts: the person knows better.
         edit = AssetEdit(asset)
         edit.purchaseRate = 35
-        #expect(asset.applying(edit, today: goldenDay).liraCost == 3000 * 35)
+        #expect(asset.applying(edit, today: goldenDay).liraCost == 105_000)
     }
 
     // covers: FR-AST-002
