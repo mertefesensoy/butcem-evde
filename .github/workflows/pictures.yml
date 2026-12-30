@@ -1,106 +1,48 @@
-# Every built screen, on a small and a large iPhone, in both languages, light and dark, and at the largest
-# text size. One job builds; four open the app and take pictures; one makes a contact sheet per screen.
-# Runs on night when the app changed, and on pictures/** (push a branch with that name to ask for a full set).
-# An agent's branch gets a small set from ci.yml instead.
-# Result: the artifacts contact-sheets and pictures-*. How to get them: docs/process/CI.md.
-
+# Throwaway: does the app that xcode-27 built (run 52681697167) run in the iOS 26.5 simulator of macos-26?
 name: Pictures
-
 on:
   push:
-    branches: [night, 'pictures/**']
-    paths: ['App/**', 'Shared/**', 'Strings/**', 'Packages/MoneyCore/Sources/**', 'Sip.xcodeproj/**', 'scripts/ci/**', '.github/workflows/pictures.yml']
-
+    branches: ['pictures/**']
 permissions:
   contents: read
-
-# A set that has started is finished: on a busy night it would otherwise be cancelled every time.
-# Of the pushes that wait, only the newest stays.
-concurrency:
-  group: pictures-${{ github.ref }}
-  cancel-in-progress: false
-
-env:
-  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
-
+  actions: read
 jobs:
-  build:
-    name: Build
-    runs-on: xcode-27
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v7
-      - name: Texts
-        run: node scripts/strings/build.mjs --write
-      - name: Build
-        shell: bash
-        run: |
-          set -o pipefail
-          xcodebuild build -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
-            -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log \
-            | { grep -E "error:|\*\* " || true; } | sort | uniq -c
-      # A tar, because an artifact loses the permission to run the app.
-      - run: tar -czf Sip.app.tgz -C build/Build/Products/Debug-iphonesimulator Sip.app
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: pictures-app
-          path: |
-            Sip.app.tgz
-            build.log
-          retention-days: 7
-
   take:
-    name: Take (${{ matrix.device }}, ${{ matrix.language }})
-    needs: build
-    runs-on: xcode-27
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      max-parallel: 3 # ci.yml needs a machine on night too, and the account has five
-      matrix:
-        device: [small, large]
-        language: [tr, en]
+    name: Xcode 27 app on iOS 26
+    runs-on: macos-26
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:
-          name: pictures-app
-      - run: tar -xzf Sip.app.tgz
+          name: ios-build
+          run-id: 52681697167
+          github-token: ${{ github.token }}
+      # An artifact loses the permission to run.
+      - run: |
+          mv build/Build/Products/Debug-iphonesimulator/Sip.app . && find Sip.app -type f \( -name 'Sip*' -o -name '*.dylib' \) -exec chmod +x {} \; && ls -lR Sip.app | head -40
+          codesign --verify --deep --verbose Sip.app || true
+          xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -E "iPhone (SE|1[23] mini)"
       - name: Boot
         timeout-minutes: 15
         shell: bash
         run: |
-          SIM=$(bash scripts/ci/simulator.sh "${{ matrix.device == 'small' && 'iPhone 17e' || 'iPhone 17 Pro Max' }}")
-          echo "SIM=$SIM" >> "$GITHUB_ENV"
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep "$SIM"
           xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
       - name: Pictures
-        run: >
-          bash scripts/ci/screens.sh "$SIM" Sip.app pictures ${{ matrix.device }} ${{ matrix.language }}
-          light dark ${{ matrix.device == 'small' && 'light-xxl' || '' }}
+        run: bash scripts/ci/screens.sh "$SIM" Sip.app pictures small tr light dark light-xxl
+      - name: What keeps the machine busy
+        if: ${{ !cancelled() }}
+        run: uptime; top -l 2 -o cpu -n 15 -stats pid,command,cpu,time | tail -16
+      - name: Contact sheets
+        if: ${{ !cancelled() && hashFiles('pictures/*.png') != '' }}
+        run: python3 -m venv /tmp/p && /tmp/p/bin/pip install --quiet pillow && /tmp/p/bin/python scripts/ci/contact-sheets.py pictures contact-sheets
       - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: pictures-${{ matrix.device }}-${{ matrix.language }}
-          path: pictures
-          if-no-files-found: ignore
-          retention-days: 14
-
-  sheets:
-    name: Contact sheets
-    needs: take
-    if: ${{ !cancelled() && needs.take.result != 'skipped' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: pictures-*-*
-          path: pictures
-      - run: pip install --quiet pillow && python scripts/ci/contact-sheets.py pictures contact-sheets
-      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
         with:
           name: contact-sheets
-          path: contact-sheets
-          retention-days: 30
+          path: |
+            pictures
+            contact-sheets
+          retention-days: 14
