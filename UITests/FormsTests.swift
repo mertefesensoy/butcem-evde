@@ -96,6 +96,34 @@ final class FormsTests: XCTestCase {
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
     }
 
+    /// Nothing that was typed goes without a question, and the sheet still opens and closes as before.
+    // covers: FR-TRX-006
+    @MainActor
+    func testPullingDownAChangedFormAsks() {
+        let app = open("yeni-varlik")
+        let name = app.textFields["Ad veya kod"], add = app.buttons["Varlık ekle"].firstMatch
+        func pullDown() {
+            let bar = app.navigationBars["Yeni varlık"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            bar.press(forDuration: 0.1, thenDragTo: bar.withOffset(CGVector(dx: 0, dy: 600)))
+        }
+        XCTAssertTrue(name.waitForExistence(timeout: 60))
+        pullDown()
+        XCTAssertTrue(name.waitForNonExistence(timeout: 10), "nothing was typed, so nothing is asked")
+        add.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        name.typeText("ABC")
+        pullDown()
+        let discard = app.buttons["Yazdıklarımı sil"]
+        XCTAssertTrue(discard.waitForExistence(timeout: 10))
+        XCTAssertTrue(name.exists)
+        keepPicture("yeni-varlik-vazgec")
+        discard.tap()
+        XCTAssertTrue(name.waitForNonExistence(timeout: 10))
+        add.tap()
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        XCTAssertNotEqual(name.value as? String, "ABC")
+    }
+
     /// Deleting asks nothing, and the bar brings the record back.
     // covers: FR-STO-004
     @MainActor

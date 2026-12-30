@@ -3455,6 +3455,17 @@
         }
       }
     },
+    "Yazdıklarımı sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazdıklarımı sil"
+          }
+        }
+      }
+    },
     "Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez.": {
       "comment": "The second meaning of \"Evde\" in the name. True only while the app has no network and no account (ADR-0120).",
       "extractionState": "manual",

@@ -17,7 +17,7 @@ related: [DESIGN-RULES, SRS]
 - A sheet with its own `NavigationStack` and `Form`, inline title, "Vazgeç" leading and "Kaydet" trailing (`.confirmationAction`). On iOS 26 "Kaydet" is filled with göl (`ConfirmButton`), because "Vazgeç" is the same capsule beside it. Its text is `Palette.golUstu`: look at the dark picture, it must not be white on light göl.
 - **"Kaydet" is always enabled.** If something is wrong, nothing is saved, the first wrong field gets the focus, its message appears under it in `kotu` with `exclamationmark.circle`, and VoiceOver hears it. No alert for a typing mistake. The message goes when the field changes.
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
-- With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
+- With changes, "Vazgeç" and pulling the sheet down ask: "Yazdıkların silinsin mi?", "Yazdıklarımı sil" (destructive) and "Yazmaya devam et". Without changes both just close. SwiftUI only keeps the sheet open (`interactiveDismissDisabled(hasChanges)`); that someone tried comes from UIKit, through `onPullDown`.
 - An existing record has "Sil" as its last row, red. It deletes at once and the undo bar appears behind the closing sheet: no question, because it can be undone.
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
 - A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
@@ -101,6 +101,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Türkçe |
 |---|
 | Yazdıkların silinsin mi? |
+| Yazdıklarımı sil |
 | Önceki |
 | Sonraki |
 | Bitti |

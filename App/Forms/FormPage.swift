@@ -46,7 +46,7 @@ extension View {
     /// "Vazgeç" and "Kaydet", the first wrong field, and the alert for a change that couldn't be saved.
     ///
     /// - Parameters:
-    ///   - hasChanges: something would be lost. Then a swipe doesn't close the form and "Vazgeç" asks.
+    ///   - hasChanges: something would be lost. Then "Vazgeç" and pulling the sheet down ask first.
     ///   - startsAt: the field that has the keyboard when the form opens.
     ///   - fields: what can be typed in, from top to bottom. With more than one there are arrows and "Bitti" above
     ///     the keyboard, because the number pad has no key that goes on.
@@ -93,7 +93,8 @@ private struct FormPage: ViewModifier {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Vazgeç") { if hasChanges { asksToDiscard = true } else { dismiss() } }
                     .confirmationDialog("Yazdıkların silinsin mi?", isPresented: $asksToDiscard, titleVisibility: .visible) {
-                        Button("Sil", role: .destructive) { dismiss() }
+                        // Not "Sil", which deletes the record at the end of this form.
+                        Button("Yazdıklarımı sil", role: .destructive) { dismiss() }
                         Button("Yazmaya devam et", role: .cancel) {}
                     }
             }
@@ -112,6 +113,7 @@ private struct FormPage: ViewModifier {
             }
         }
         .interactiveDismissDisabled(hasChanges)
+        .onPullDown(isWatched: hasChanges) { asksToDiscard = true }
         .saveProblemAlert($failure)
     }
 

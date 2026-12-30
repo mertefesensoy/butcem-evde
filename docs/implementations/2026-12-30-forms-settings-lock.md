@@ -29,6 +29,7 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | `App/Forms/FormSheet.swift` | Opens the form for a `FormRoute` and keeps what it was opened with |
 | `App/Forms/FormField.swift` | The places in a form that can be wrong, the messages, and `Reading`: what stands under a number |
 | `App/Forms/FormPage.swift` | The frame of every form: "Vazgeç", "Kaydet", the first wrong field, a failed write; and the row that deletes |
+| `App/Forms/PullDown.swift` | Tells a form that somebody pulled it down while it holds changes |
 | `App/Forms/FormRows.swift` | The rows: number, text, day, and their layout at accessibility sizes |
 | `App/Forms/TransactionDraft.swift`, `TransactionForm.swift` | "Yeni kayıt" and "Kaydı düzenle" |
 | `App/Forms/AmountField.swift`, `CategoryChips.swift`, `CategoryPage.swift` | The large amount, the chips, the list of all categories |
@@ -71,6 +72,8 @@ Planned before the code, one commit for each group.
 
 **A tap that comes from outside waits in the model.** `askedTab` is set by a widget's link and by a tapped reminder. While the app is locked there is no `RootView` that could hear of it; `RootView` reads it as soon as it is there and sets it back to nil. The notification delegate is set in `SipApp.init`, because iOS hands over the tap that started the app right after the launch.
 
+**Pulling down a changed form.** UIKit tells the sheet's delegate that somebody tried (`presentationControllerDidAttemptToDismiss`), and that delegate is SwiftUI's. `onPullDown` puts its own in front, only while the form holds changes, and hands every call on; without that SwiftUI wouldn't learn that a sheet has closed, and it couldn't open again. If the sheet can't be found, the form behaves as before: it stays open and says nothing.
+
 **From field to field.** `FormFocus.current` is the field with the keyboard, `move(to:)` asks another one to take it. The page scrolls first, as with a wrong field.
 
 ## 4. Mathematical / Statistical Details
@@ -93,6 +96,7 @@ Planned before the code, one commit for each group.
 | After "Geri al" the bar offers the deletion before, while its time runs | The bar goes, the rest by shaking | Few people know that a phone can be shaken |
 | The policy's text is a copy in the code, and a test compares it with `store/legal` | A link to a published page; the String Catalog; the file as a resource | There is no address yet, and it can be read offline. In the catalog one document would be thirty loose texts. Whether Xcode copies a Markdown file from a synchronized folder can't be tried here |
 | "Kaydet" writes `Palette.golUstu` on göl by itself | Leaving the text to iOS | In dark mode göl is light, and white on it can't be read |
+| "Yazdıklarımı sil" when typed text is thrown away | "Sil" | "Sil" at the end of the same form deletes the record |
 | Arrows only in forms with more than one field to type in | In all | "Yeni kayıt" goes on with a chip, and the bar would cover chips on the small iPhone |
 | What was tried decides the alert's words: a change, a deletion, an undo, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
 | Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |
