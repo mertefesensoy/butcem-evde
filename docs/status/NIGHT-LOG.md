@@ -23,6 +23,12 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 07:08 | Nothing: the whole session was paused from 03:56 to 07:08, agents included | | The skeleton's iOS build, again |
 | 07:16 | The skeleton compiles with Xcode 27.2 in 55 seconds, and every text it shows was found in both languages | [Run](https://github.com/mertefesensoy/sip/actions/runs/52676676406) stopped at the no-warnings check: a missing `COPY_PHASE_STRIP = NO`, now set. Its tests didn't run | |
 | 07:34 | Merged: MoneyCore's rules and API with the golden numbers green, the six defects proven against the untouched demo, brand shapes, bowl, sound, colours, contrast check, nine screen briefs | [Core](https://github.com/mertefesensoy/sip/actions/runs/52678660187), [brand](https://github.com/mertefesensoy/sip/actions/runs/52679479461) and design green on Linux | iOS build of all of it |
+| 07:57 | The lake compiles with Xcode 27.2; 27 app tests and the interface test pass on the iOS 27.2 simulator | [Goal, first part](https://github.com/mertefesensoy/sip/actions/runs/52681697167) green | Özet, Aylar, Yatırım, Borç |
+| 07:56 | The four list screens compile without warnings | [Run](https://github.com/mertefesensoy/sip/actions/runs/52682546320): build green, pictures and tests still running | Look at the pictures |
+| 08:03 | Store texts, privacy policy, support page and review notes, as drafts | `node scripts/store/check.mjs` | |
+| 08:04 | All branches joined on `agent/join`: lists, goal, forms, widgets, Siri, reminders, core, brand. One run replaces five that were waiting for a machine | [First joined run](https://github.com/mertefesensoy/sip/actions/runs/52684264632) waiting | |
+| 08:07 | **The owner's three decisions:** the app is called "Bütçem Evde", its icon is the lake in a frame with a ₺ wallet, and it is in Turkish only | One agent, branch `agent/butcem-evde` | Merge it, then the reviews |
+| 08:07 | The core is finished: 117 tests, eleven guards broken on purpose, ten caught at once and the eleventh after a new test | [Linux run](https://github.com/mertefesensoy/sip/actions/runs/52683924226) green | An attack round by somebody else |
 
 ## Deviations
 
@@ -32,10 +38,13 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 
 - **07:20, two of the owner's files were overwritten.** The brand agent's first mutation check wrote to the Windows temp folder and replaced two files there, `a.exe` (from 26 December) and `o` (from 23 December). Their old contents are gone; the names look like compiler output. Both were left as they are now. Agents no longer use that folder.
 
+- **07:54, a run was lost.** My push to `agent/summary` cancelled a run that had been given a machine seconds before. Since then I look at the running job before each push.
+
 ## Runner problems
 
 - The `xcode-27` image `20261216.0451.1` is overloaded as soon as an iOS 27 simulator boots, and its iOS 27.0 runtime can hang: [runner-images 15609](https://github.com/actions/runner-images/issues/15609), [15553](https://github.com/actions/runner-images/issues/15553). GitHub has merged a fix but not released it.
 - A job that gets no machine within 15 minutes is cancelled by GitHub ("The job was not acquired by Runner"). `gh run rerun <id> --failed` asks again.
+- `macos-26` machines are free within seconds. An app built with Xcode 27 runs in their iOS 26.5 simulator ([trial](https://github.com/mertefesensoy/sip/actions/runs/52682658358)), so pictures move there and `xcode-27` only builds and tests.
 - `macos-26` works as a fallback: the demo built with Xcode 26.6, passed its tests and was photographed there in 10 minutes ([run](https://github.com/mertefesensoy/sip/actions/runs/52676557559)). It has no iOS 27 SDK.
 
 ## Backlinks
