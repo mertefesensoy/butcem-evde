@@ -50,6 +50,7 @@ final class AccessibilityTests: XCTestCase {
         let app = XCUIApplication.open(screen, largestText: largestText, keyboard: false)
         let size = largestText ? "largest text" : "normal text"
         var page = AuditedPage.atRest(app, screen, number: 1, size: size)
+        if app.datePickers.firstMatch.exists { print("AUDIT date picker:\n\(app.datePickers.firstMatch.debugDescription)") }
         while look(app, page) {
             guard page.number < 20 else {
                 XCTFail("\(page.place): still something new, so nobody looked at the end of this screen")

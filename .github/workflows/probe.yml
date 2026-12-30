@@ -1,0 +1,84 @@
+# Throwaway: which text does "Potentially inaccessible text" mean? The date row with and without a hidden name,
+# then every screen with the new audit code. One job, one push.
+name: Probe
+
+on:
+  push:
+    branches: [probe/date-row]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Date row and all audits
+    runs-on: xcode-27
+    timeout-minutes: 80
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/strings/build.mjs --write
+      - name: Build
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
+            -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log \
+            | { grep -E "error:|warning:|\*\* " || true; } | sort | uniq -c
+      - name: Boot
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
+          xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
+      - name: The date's name hidden, as before
+        timeout-minutes: 8
+        continue-on-error: true
+        shell: bash
+        env:
+          TEST_RUNNER_HIDENAME: 1
+        run: |
+          mkdir before && cd before
+          bash ../scripts/ci/audit.sh normal "kayit -sheet,borc-kaydi -sheet" -project ../Sip.xcodeproj -scheme Sip \
+            -destination "id=$SIM" -derivedDataPath ../build ARCHS=arm64
+      - name: Every screen, the five in question first
+        if: ${{ !cancelled() && env.SIM != '' }}
+        timeout-minutes: 40
+        shell: bash
+        run: |
+          first="kayit -sheet,borc-kaydi -sheet,varlik-hedefi -sheet,para-ekle -sheet,ozet -tab"
+          rest=$(node scripts/ci/screens.mjs --audits | grep -vE "^(kayit|borc-kaydi|varlik-hedefi|para-ekle|ozet) " | paste -sd, -)
+          bash scripts/ci/audit.sh normal "$first,$rest" -project Sip.xcodeproj -scheme Sip \
+            -destination "id=$SIM" -derivedDataPath build ARCHS=arm64
+      - name: Unit tests
+        if: ${{ !cancelled() && env.SIM != '' }}
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" -only-testing:SipTests \
+            -derivedDataPath build ARCHS=arm64 2>&1 | tee unit.log | grep --line-buffered -E "error:|✘|Executed|Test run|\*\* "
+      - name: Pages
+        if: ${{ !cancelled() }}
+        run: bash scripts/ci/pages.sh pages audits-*.xcresult; bash scripts/ci/pages.sh pages-before before/audits-*.xcresult
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: probe-pages
+          path: |
+            pages
+            pages-before
+            build.log
+            unit.log
+            audits-*.log
+            before/*.log
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: probe-results
+          path: audits-*.xcresult
+          retention-days: 3

@@ -34,6 +34,7 @@ extension XCUIApplication {
         if largestText {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         }
+        if ProcessInfo.processInfo.environment["HIDENAME"] != nil { app.launchArguments.append("-hidename") }
         if !keyboard { app.launchArguments += ["-nokeyboard", "1"] }
         app.launch()
         XCTAssertTrue(app.isReady(on: screen), "\(screen.name) was never ready", file: file, line: line)
