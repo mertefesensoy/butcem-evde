@@ -38,6 +38,8 @@ struct GoalFigures: View {
 
     /// Texts start here; the dotted line runs from edge to edge.
     private static let side: CGFloat = 20
+    /// A saving that is tiny beside the price needs up to six places, "%0,000001".
+    static let smallestFigureScale: CGFloat = 0.3
 
     private var format: NumberFormat { NumberFormat(language: model.language) }
 
@@ -105,7 +107,7 @@ struct GoalFigures: View {
                 .font(.system(size: figureSize, weight: .bold))
                 .monospacedDigit()
                 .lineLimit(1)
-                .minimumScaleFactor(0.5)
+                .minimumScaleFactor(Self.smallestFigureScale)
             Text(headline).font(.title3.weight(.semibold))
             if let pace {
                 Text(pace).font(.subheadline)

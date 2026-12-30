@@ -86,7 +86,8 @@ struct GoalDetails: View {
             if group.hasNoReturn {
                 AmountRow(Text("Kâr / zarar"), String(localized: "kur bilgisi yok"))
             } else if group.cost > 0 {
-                AmountRow(Text("Kâr / zarar"), gain(group), note: leftOut(group), tone: Palette.tone(group.gain))
+                AmountRow(Text("Kâr / zarar"), format.signedLira(group.gain),
+                          note: Self.gainNote(group, format).map { Text(verbatim: $0) }, tone: Palette.tone(group.gain))
             }
             ForEach(group.holdings) { holding in
                 assetRow(holding)
@@ -101,31 +102,30 @@ struct GoalDetails: View {
         }
     }
 
-    /// "+3.300 TL (+%7,9)".
-    private func gain(_ group: HoldingGroup) -> String {
-        let amount = format.signedLira(group.gain)
-        return group.gainRatio.map { "\(amount) (\(format.percent($0, signed: true)))" } ?? amount
-    }
-
-    private func leftOut(_ group: HoldingGroup) -> Text? {
-        group.isPartial ? Text("\(group.leftOut) varlık sayılmadı: kur bilgisi yok.") : nil
+    /// "+%7,9", and what the gain leaves out. Under the amount: on one line both were shrunk to half at the
+    /// largest text.
+    static func gainNote(_ group: HoldingGroup, _ format: NumberFormat) -> String? {
+        let parts = [
+            group.gainRatio.map { format.percent($0, signed: true) },
+            group.isPartial ? String(localized: "\(group.leftOut) varlık sayılmadı: kur bilgisi yok.") : nil,
+        ].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     private func assetRow(_ holding: Holding) -> some View {
         let asset = holding.asset
         // Cash is counted in units of 1, which says nothing.
         let units = asset.kind == .cash ? nil : "\(format.quantity(asset.quantity)) × \(format.price(asset.price, in: asset.currency))"
-        return Button {
-            openForm(.editAsset(id: asset.id))
-        } label: {
-            AmountRow(Text(asset.name), holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
+        let edit: @MainActor () -> Void = { openForm(.editAsset(id: asset.id)) }
+        return Button(action: edit) {
+            // A tap opens the form, so the name has the colour of a button, as cash has on Yatırım.
+            AmountRow(Text(asset.name).foregroundStyle(Palette.gol),
+                      holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
                       note: units.map { Text($0) }, spokenNote: units.map { Text($0.spoken) })
                 .contentShape(Rectangle())
         }
         .foregroundStyle(Color.primary)
-        .swipeActions {
-            Button("Sil", systemImage: "trash", role: .destructive) { model.deleteAsset(asset.id) }
-        }
+        .modifier(DeleteAndEdit(edit: edit) { model.deleteAsset(asset.id) })
     }
 
     // MARK: Further goals
@@ -134,9 +134,7 @@ struct GoalDetails: View {
         Section {
             ForEach(model.ledger.extraGoalProgress) { goal in
                 FurtherGoalRow(now: goal, player: player) { addMoney(goal.id) }
-                    .swipeActions {
-                        Button("Sil", systemImage: "trash", role: .destructive) { model.deleteGoal(goal.id) }
-                    }
+                    .modifier(DeleteAndEdit(edit: { openForm(.goal(id: goal.id)) }, delete: { model.deleteGoal(goal.id) }))
             }
             Button("Hedef ekle") { openForm(.goal(id: nil)) }
         } header: {
