@@ -25,6 +25,11 @@ struct AuditException {
             AuditException(why: "iOS draws the buttons of a navigation bar and limits how far they grow") { finding, page in
                 finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isInBar($0.frame) } == true
             },
+            // Hidden in TwelveMonthsChart and YearComparison: the legend, the hint and the axis; the names and years.
+            AuditException(why: "beside the chart and in the year table, texts are hidden from VoiceOver because each bar and each amount says its month or year and its name itself") { finding, page in
+                finding.type == .elementDetection && finding.element == nil && page.screen.name == "ozet"
+                    && page.texts.contains { $0.contains("Son 12 ayın geliri, gideri ve yatırımı") }
+            },
             AuditException(why: "a month's value in the chart, for VoiceOver; nobody has to hit it") { finding, page in
                 let months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
                 return finding.type == .hitRegion && page.screen.name == "ozet"
