@@ -35,6 +35,7 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | `App/Restore/RestoreSummary.swift`, `RestoreSheet.swift` | What a restore would do, as lines and as a sheet, and picking the file |
 | `App/Lock/AppLock.swift`, `LockGate.swift`, `DeviceOwner.swift` | The rules of the lock, its window, and the question to iOS |
 | `App/States/LoadProblemScreen.swift`, `SaveProblemAlert.swift`, `Undo.swift` | A file that can't be read, a change that can't be saved, the undo bar |
+| `App/Model/AppModel.swift` | `SaveProblem` says what was tried: a change, a deletion, a restore, or starting over |
 | `App/RootView.swift` | `.showsUndoBar()` on each tab's screen |
 | `App/Placeholders.swift` | Gone: nothing is a stand-in any more |
 | `Strings/forms.json`, `settings.json`, `states.json` | The texts |
@@ -69,6 +70,7 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | Dollar cash keeps its purchase rate while the amount is the same or less | Dropping it | The form doesn't show it for cash, so it must not change silently |
 | "Yükle" is off when only settings differ and they are left out | A button that does nothing | It says at once that nothing would happen |
 | A file that can't be read for another reason gets a calm page of its own, without "Boş başla" | The damaged-file page | The file may be fine, so nothing should invite to replace it |
+| The reading of a number stands inside the field's 44 pt | A line that comes and goes; a line of its own | Nothing jumps while typing, and an empty row has no hole. Found in the first pictures |
 | What was tried decides the alert's words: a change, a deletion, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
 | Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |
 

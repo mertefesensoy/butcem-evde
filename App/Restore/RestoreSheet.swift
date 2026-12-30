@@ -54,7 +54,7 @@ struct RestoreSheet: View {
                     }
                 }
             }
-            .saveProblemAlert($failure, after: .restore)
+            .saveProblemAlert($failure)
         }
     }
 

@@ -33,8 +33,16 @@ final class AppModel {
     struct SaveProblem: Identifiable, Hashable {
         let id = UUID()
         let problem: StorageProblem
+        let attempt: Attempt
         /// It was a deletion: the record is still there.
-        let wasDeletion: Bool
+        var wasDeletion: Bool { attempt == .deletion }
+
+        /// What was being done. The words of the alert depend on it.
+        enum Attempt: Hashable {
+            case change, deletion, restore
+            /// "Boş başla", beside a damaged file.
+            case startOver
+        }
     }
 
     private var own = Ledger()
@@ -69,7 +77,7 @@ final class AppModel {
     /// Saves the ledger with this change, then shows it. Returns whether it was saved; if not, nothing has
     /// changed and `saveProblem` says why.
     @discardableResult
-    func change(_ edit: (inout Ledger) -> Void) -> Bool { save(edit, isDeletion: false) }
+    func change(_ edit: (inout Ledger) -> Void) -> Bool { save(edit, as: .change) }
 
     @discardableResult
     func deleteTransaction(_ id: String) -> Bool { delete { $0.deleteTransaction(id) } }
@@ -99,7 +107,7 @@ final class AppModel {
         do {
             try store.eraseEverything()
         } catch {
-            saveProblem = SaveProblem(problem: error, wasDeletion: true)
+            saveProblem = SaveProblem(problem: error, attempt: .deletion)
             return false
         }
         show(Ledger())
@@ -108,12 +116,12 @@ final class AppModel {
 
     private func delete(_ remove: (inout Ledger) -> Ledger.Deletion?) -> Bool {
         var deletion: Ledger.Deletion?
-        guard save({ deletion = remove(&$0) }, isDeletion: true) else { return false }
+        guard save({ deletion = remove(&$0) }, as: .deletion) else { return false }
         if deletion != nil { lastDeletion = deletion }
         return deletion != nil
     }
 
-    private func save(_ edit: (inout Ledger) -> Void, isDeletion: Bool) -> Bool {
+    private func save(_ edit: (inout Ledger) -> Void, as attempt: SaveProblem.Attempt) -> Bool {
         var changed = ledger
         edit(&changed)
         if changed == ledger { return true }
@@ -125,7 +133,7 @@ final class AppModel {
         do {
             try store.save(changed)
         } catch {
-            saveProblem = SaveProblem(problem: error, wasDeletion: isDeletion)
+            saveProblem = SaveProblem(problem: error, attempt: attempt)
             return false
         }
         show(changed)
@@ -180,11 +188,13 @@ final class AppModel {
 
     /// Starts with an empty ledger. The damaged file is kept beside it, never deleted.
     @discardableResult
-    func startOverKeepingDamagedFile() -> Bool {
+    func startOverKeepingDamagedFile() -> Bool { setDamagedFileAside(for: .startOver) }
+
+    private func setDamagedFileAside(for attempt: SaveProblem.Attempt) -> Bool {
         do {
             _ = try store.setDamagedFileAside(today: today)
         } catch {
-            saveProblem = SaveProblem(problem: error, wasDeletion: false)
+            saveProblem = SaveProblem(problem: error, attempt: attempt)
             return false
         }
         ownProblem = nil
@@ -230,8 +240,8 @@ final class AppModel {
     @discardableResult
     func restore(_ plan: RestorePlan) -> Bool {
         guard sample == nil else { return false }
-        if ownProblem == .damaged, !startOverKeepingDamagedFile() { return false }
-        return change { $0 = plan.applied(to: $0) }
+        if ownProblem == .damaged, !setDamagedFileAside(for: .restore) { return false }
+        return save({ $0 = plan.applied(to: $0) }, as: .restore)
     }
 
     // MARK: Widgets
