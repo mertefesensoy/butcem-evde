@@ -66,7 +66,11 @@ struct RestoreSheet: View {
         } header: {
             Text("Ne olacak?").quiet()
         } footer: {
-            Text("Sende olup yedekte olmayan kayıtlar silinmez.").quiet()
+            VStack(alignment: .leading, spacing: Space.tight) {
+                Text("Sende olup yedekte olmayan kayıtlar silinmez.").quiet()
+                // While the records can't be read there is nothing to back up.
+                if model.loadProblem == nil { Text("Bu geri alınamaz. Önce yedek alabilirsin.").quiet() }
+            }
         }
     }
 

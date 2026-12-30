@@ -1002,6 +1002,17 @@
         }
       }
     },
+    "Bu geri alınamaz. Önce yedek alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu geri alınamaz. Önce yedek alabilirsin."
+          }
+        }
+      }
+    },
     "Bu sayı çok büyük.": {
       "extractionState": "manual",
       "localizations": {
