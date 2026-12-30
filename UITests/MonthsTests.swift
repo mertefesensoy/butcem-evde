@@ -15,19 +15,26 @@ final class MonthsTests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
     }
 
+    /// Asks only the buttons. XCTest writes a line to the log for every element it compares, and when nobody reads the log
+    /// fast enough, a search through the whole page waits for it until it times out (run 52702595350: the app's main
+    /// thread stood in `writev`, called by XCTest).
+    private func button(_ part: String, in app: XCUIApplication) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    }
+
     /// A month opens, a category opens, and its record is there with kuruş.
     @MainActor
     func testAMonthOpensToItsRecords() {
         let app = open(tab: "aylar")
-        let december = text("+30.940 lira", in: app)
+        let december = button("+30.940 lira", in: app)
         XCTAssertTrue(december.waitForExistence(timeout: 30))
         december.tap()
         XCTAssertTrue(app.navigationBars["Aralık 2026"].waitForExistence(timeout: 10))
         XCTAssertTrue(text("%36,6", in: app).exists)
-        let rent = text("Kira, 23.400 lira", in: app)
+        let rent = button("Kira, 23.400 lira", in: app)
         XCTAssertTrue(rent.waitForExistence(timeout: 10))
         rent.tap()
-        XCTAssertTrue(text("23.400,00 lira", in: app).waitForExistence(timeout: 10))
+        XCTAssertTrue(button("23.400,00 lira", in: app).waitForExistence(timeout: 10))
     }
 
     /// The lake card is one sentence with every number in it.

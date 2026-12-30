@@ -107,9 +107,15 @@ struct BrandTests {
     /// Keeps a picture of the drawings with the results, for a person to look at.
     @Test func aPictureOfTheDrawings() throws {
         for scheme in [ColorScheme.light, .dark] {
-            let renderer = ImageRenderer(content: BrandSheet().environment(\.colorScheme, scheme))
-            renderer.scale = 3
-            let picture = try #require(renderer.uiImage?.pngData())
+            // On a busy machine the drawing sometimes isn't ready in time and iOS writes no PNG (run 52702595350:
+            // "image provider timed out"). Drawn again, it is; a drawing that never comes still fails.
+            var drawn: Data?
+            for _ in 1...3 where drawn == nil {
+                let renderer = ImageRenderer(content: BrandSheet().environment(\.colorScheme, scheme))
+                renderer.scale = 3
+                drawn = renderer.uiImage?.pngData()
+            }
+            let picture = try #require(drawn)
             Attachment.record(picture, named: "brand-\(scheme == .dark ? "dark" : "light").png")
         }
     }
