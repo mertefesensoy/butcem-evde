@@ -1,6 +1,8 @@
 import Foundation
 import MoneyCore
+import SwiftUI
 import Testing
+import UIKit
 @testable import Sip
 
 /// Which days a widget is drawn for, and when it stops trusting its figures.
@@ -40,5 +42,67 @@ struct WidgetEntryTests {
     @Test func aLinkNamesItsTab() throws {
         let url = try #require(WidgetLink.url("borc"))
         #expect(WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) == .debts)
+    }
+}
+
+/// Whether the texts of a small widget fit the narrowest one there is: 141 points on a zoomed iPhone SE, less the
+/// system's margins. iOS gives widgets every text size up to AX5.
+@MainActor
+struct WidgetTextTests {
+    private let room: CGFloat = 141 - 2 * 16
+
+    private static let sizes: [UIContentSizeCategory] = [
+        .extraSmall, .small, .medium, .large, .extraLarge, .extraExtraLarge, .extraExtraExtraLarge, .accessibilityMedium,
+        .accessibilityLarge, .accessibilityExtraLarge, .accessibilityExtraExtraLarge, .accessibilityExtraExtraExtraLarge,
+    ]
+
+    private func sizes(upTo largest: DynamicTypeSize) -> [UIContentSizeCategory] {
+        Self.sizes.filter { size in DynamicTypeSize(size).map { $0 <= largest } ?? false }
+    }
+
+    private func width(_ text: String, _ style: UIFont.TextStyle, _ size: UIContentSizeCategory, isBold: Bool = false) -> CGFloat {
+        let traits = UITraitCollection(preferredContentSizeCategory: size)
+        let points = UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).pointSize
+        let font = isBold ? UIFont.monospacedDigitSystemFont(ofSize: points, weight: .bold) : UIFont.systemFont(ofSize: points)
+        return (text as NSString).size(withAttributes: [.font: font]).width
+    }
+
+    // covers: FR-WID-001
+    @Test(arguments: ["%43,9", "%0,000001", "12.214.400 TL", "-12.214.400 TL", "999.999.999.999 TL"])
+    func aFigureIsNeverCutOff(figure: String) {
+        let allowed = sizes(upTo: WidgetText.largestFigure)
+        #expect(allowed.count == 8)
+        for size in allowed {
+            #expect(width(figure, .title2, size, isBold: true) * WidgetText.smallestFigureScale <= room)
+        }
+    }
+
+    // covers: FR-WID-001
+    @Test(arguments: [
+        "Güncellemek için uygulamayı aç", "Uygulama kilidi gizliyor", "Kilidi açınca görünür", "Henüz hedef yok", "Henüz kayıt yok",
+    ])
+    func noWordOfASentenceIsBroken(sentence: String) {
+        let allowed = sizes(upTo: WidgetText.largestSentence)
+        #expect(allowed.count == 5)
+        for size in allowed {
+            for word in sentence.split(separator: " ") { #expect(width(String(word), .subheadline, size) <= room) }
+        }
+    }
+
+    /// The smallest form of the last line; below that the whole line goes.
+    // covers: FR-LAK-003
+    @Test func whatIsLeftFitsUpToTensOfMillions() {
+        #expect(width("504.700 TL kaldı", .footnote, .large) <= room)
+        #expect(width("12.504.700 TL kaldı", .caption2, .large) <= room)
+    }
+
+    /// Unlocking the phone shows nothing while the app's own lock is on, so the widget mustn't promise it.
+    // covers: FR-WID-001
+    @Test func aHiddenAmountSaysWhichLockHidesIt() {
+        let today = Day(year: 2026, month: 12, day: 29)!
+        let snapshot = WidgetSnapshot(.sample(today: today), today: today, hidesAmounts: true)
+        #expect(snapshot.netWorth(on: today) == nil)
+        #expect(NetWorthWidgetView.whyHidden(byApp: snapshot.hidesAmounts) == "Uygulama kilidi gizliyor")
+        #expect(NetWorthWidgetView.whyHidden(byApp: false) == "Kilidi açınca görünür")
     }
 }

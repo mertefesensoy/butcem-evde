@@ -7,6 +7,7 @@ struct PaymentsWidgetView: View {
     let entry: SnapshotEntry
     let family: WidgetFamily
     @Environment(\.redactionReasons) private var redaction
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         if let snapshot = entry.snapshot {
@@ -44,37 +45,56 @@ struct PaymentsWidgetView: View {
         }
     }
 
+    /// With large text the number of instalments goes, never the amount. Locked there is no amount.
     private func summary(_ payments: [Payment], _ day: Day, _ format: NumberFormat, isLocked: Bool) -> some View {
-        VStack(alignment: .leading, spacing: Space.tight) {
-            Text("Sıradaki taksit").quiet().font(.subheadline)
-            Text(verbatim: day.shortText(in: .ofApp)).font(.title2.bold()).widgetAccentable()
-            Spacer(minLength: 0)
-            Text("\(payments.count) taksit").font(.subheadline)
-            if !isLocked {
-                Text(verbatim: format.price(payments.total, in: .lira))
-                    .font(.subheadline.weight(.semibold))
-                    .monospacedDigit()
-                    .accessibilityLabel(Text(verbatim: format.price(payments.total, in: .lira).spoken))
-                    .isPrivate()
+        func page(count: Bool) -> some View {
+            VStack(alignment: .leading, spacing: Space.tight) {
+                Text("Sıradaki taksit").quiet().font(.subheadline)
+                Text(verbatim: day.shortText(in: .ofApp)).font(.title2.bold()).widgetAccentable()
+                Spacer(minLength: 0)
+                if count { Text("\(payments.count) taksit").font(.subheadline) }
+                if !isLocked {
+                    Text(verbatim: format.price(payments.total, in: .lira))
+                        .font(.subheadline.weight(.semibold))
+                        .monospacedDigit()
+                        .accessibilityLabel(Text(verbatim: format.price(payments.total, in: .lira).spoken))
+                        .isPrivate()
+                }
             }
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .dynamicTypeSize(...WidgetText.largestLine)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
         }
-        .lineLimit(1)
-        .minimumScaleFactor(0.5)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        return ViewThatFits(in: .vertical) {
+            page(count: true)
+            page(count: isLocked)
+        }
     }
 
+    /// At accessibility text sizes the amount goes under the name: beside it, a letter or two of the name were left.
     private func rows(_ payments: [Payment], _ count: Int, _ day: Day, _ format: NumberFormat) -> some View {
-        VStack(alignment: .leading, spacing: Space.tight) {
-            Text(verbatim: day.longText(in: .ofApp)).font(.headline).widgetAccentable()
+        let isStacked = typeSize.isAccessibilitySize
+        let row = isStacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.small))
+        return VStack(alignment: .leading, spacing: Space.tight) {
+            Text("Sıradaki taksit, \(day.shortText(in: .ofApp))")
+                .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .dynamicTypeSize(...WidgetText.largestFigure)
+                .widgetAccentable()
             Spacer(minLength: 0)
             ForEach(Array(payments.prefix(count).enumerated()), id: \.offset) { _, payment in
-                HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+                row {
                     Text(verbatim: payment.name).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
                     Text(verbatim: format.price(payment.amount, in: .lira))
                         .monospacedDigit()
                         .lineLimit(1)
-                        .fixedSize()
+                        .minimumScaleFactor(0.5)
+                        .fixedSize(horizontal: !isStacked, vertical: false)
                         .accessibilityLabel(Text(verbatim: format.price(payment.amount, in: .lira).spoken))
                 }
                 .font(.subheadline)
