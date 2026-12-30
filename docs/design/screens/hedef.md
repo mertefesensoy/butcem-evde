@@ -58,7 +58,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 `ContentUnavailableView`, on the normal background: symbol `flag`, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
 
 ## Adding money
-"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", one amount field with the keypad up and the value it understood, "Vazgeç" and "Ekle". Footer: "Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", one amount field with the keypad up and the value it understood, "Vazgeç" and "Ekle". Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
 It is saved first. Then the sheet closes, and when it is gone the moment starts: the old level and numbers stay until the drop lands at 380 ms.
 
 ### Where the drop falls
@@ -70,8 +70,8 @@ At 72% of the width, beside the percentage, not over it. The mark's 100 grid is 
 
 1. **"Örnek araç"** as header: Fiyatı 900.000 TL · Elindeki katkı 350.000 TL · Hedef hesabı 45.300 TL · Kalan 504.700 TL · "Hedefi düzenle".
 2. **"Ne kadar sürer?":** Aylık birikim **12.000 TL**, a `Slider` over `SavingTrial` (100 to 30.000 TL in steps of 100), then **3 yıl 7 ay** in `.figureSmall` and "2030 Temmuz'da olur". Moving it only tries; nothing is saved. Without a saved amount it starts at what would take three years. Footer: "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır." Hidden at 100%.
-3. **"Hedef hesabı":** Kâr / zarar **+3.300 TL (+%7,9)** · Örnek Hisse C, "300 × 151,00 TL", 45.300 TL (opens the asset form; swipe deletes) · "Varlık ekle". Empty: only the button, footer "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir."
-4. **"Diğer hedefler":** a `GaugeRow` each: bowl, "Örnek tatil", "21.000 / 60.000 TL" and **%35,0**, and with a monthly saving "2028 Ocak'ta olur". A tap edits, a 44 pt `plus.circle` adds money, a swipe deletes with [undo](states.md#undo). Last row "Hedef ekle".
+3. **"Hedef hesabı":** Kâr / zarar **+3.300 TL**, below it "+%7,9" · Örnek Hisse C in `gol`, "300 × 151,00 TL", 45.300 TL (opens the asset form; a swipe deletes, a long press offers both) · "Varlık ekle". Empty: only the button, footer "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir."
+4. **"Diğer hedefler":** a `GaugeRow` each: bowl, "Örnek tatil" in `gol` ("Hedef" without a name), "21.000 / 60.000 TL" and **%35,0**, and with a monthly saving "2028 Ocak'ta olur". A tap edits, a 44 pt `plus.circle` adds money (under the goal from xxLarge on), a swipe deletes with [undo](states.md#undo), a long press offers both. Last row "Hedef ekle".
 
 ## VoiceOver
 Order: percentage, goal, saved, left, button. "Örnek araç, %43,9, 2030 Temmuz'da olur, 3 yıl 7 ay, ayda 12.000 lira" (one element) · "Hedef, 900.000 lira" · "Biriken, 395.300 lira" · "Kalan, 504.700 lira" · "Para ekle". When the drop lands after 5.000 TL: "%44,5. Biriken 400.300 lira." The slider's value is spoken with the duration: "12.000 lira, 3 yıl 7 ay".
@@ -95,7 +95,7 @@ No chart, bowl, icon or picture of the goal on the lake, no edit controls, no pr
 | Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör. |
 | Hedef belirle |
 | Hedefi düzenle |
-| Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür. |
+| Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür. |
 | Fiyatı |
 | Elindeki katkı |
 | Hedef hesabı |

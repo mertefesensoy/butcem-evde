@@ -2,6 +2,7 @@ import Foundation
 import MoneyCore
 import SwiftUI
 import Testing
+import UIKit
 @testable import Sip
 
 private let today = Day("2026-12-29")!
@@ -210,5 +211,41 @@ struct TabTintTests {
     @Test func onlyTheTabOverTheWaterHasTheNeighboursColour() {
         #expect(AppTab.goal.labelTint == Color.primary)
         for tab in AppTab.allCases where tab != .goal { #expect(tab.labelTint == Palette.gol) }
+    }
+}
+
+@MainActor
+struct GoalTextTests {
+    private let format = NumberFormat(language: .turkish)
+
+    // covers: FR-AST-003, FR-GOL-001
+    @Test func theShareStandsUnderTheGain() {
+        var ledger = Ledger.sample(today: today)
+        #expect(format.signedLira(ledger.goalAccount.gain) == "+3.300 TL")
+        #expect(GoalDetails.gainNote(ledger.goalAccount, format) == "+%7,9")
+
+        // A dollar asset without a rate: the note has to say that the gain leaves it out.
+        ledger.settings.dollarRate = 0
+        var edit = AssetEdit(inGoalAccount: true)
+        edit.currency = .dollar
+        edit.quantity = 1
+        edit.averageCost = 1
+        edit.price = 1
+        ledger.assets.append(Asset(edit, today: today))
+        #expect(GoalDetails.gainNote(ledger.goalAccount, format)?.hasPrefix("+%7,9 · 1 ") == true)
+        #expect(GoalDetails.gainNote(Ledger().goalAccount, format) == nil)
+    }
+
+    /// The percentage never says 0 for a real saving, so it can be long: 1 TL of 100 million.
+    // covers: FR-LAK-001, NFR-A11Y-003
+    @Test func theLongestPercentageFitsTheNarrowestLake() {
+        let longest = format.progress(WaterLevel(ratio: 1 / Decimal(100_000_000)))
+        #expect(longest == "%0,000001")
+        let largest = UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge)
+        let points = UIFontMetrics(forTextStyle: .largeTitle).scaledValue(for: 72, compatibleWith: largest)
+        let font = UIFont.monospacedDigitSystemFont(ofSize: points, weight: .bold)
+        let width = (longest as NSString).size(withAttributes: [.font: font]).width
+        // 320 points with a zoomed display, less 20 on each side.
+        #expect(width * GoalFigures.smallestFigureScale <= 280)
     }
 }

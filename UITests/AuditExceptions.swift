@@ -139,6 +139,7 @@ struct AuditedPage {
 
     /// The contrast by WCAG between the most common colour in this part of the picture and the one that
     /// differs most from it. A colour counts from a thousandth of the pixels, so a stray one doesn't.
+    @MainActor
     func contrast(in frame: CGRect) -> Double? {
         guard let image = picture.image.cgImage, display.width > 0 else { return nil }
         let scale = CGFloat(image.width) / display.width
