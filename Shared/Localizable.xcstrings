@@ -144,17 +144,6 @@
         }
       }
     },
-    "%@, %@ eklendi.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, %@ eklendi."
-          }
-        }
-      }
-    },
     "%@, ayda %@": {
       "extractionState": "manual",
       "localizations": {
@@ -173,6 +162,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@. Biriken %@."
+          }
+        }
+      }
+    },
+    "%@: %@, %@ eklendi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@ eklendi."
           }
         }
       }
@@ -947,6 +947,17 @@
         }
       }
     },
+    "Boş bırakırsan kategoriden anlaşılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boş bırakırsan kategoriden anlaşılır."
+          }
+        }
+      }
+    },
     "Bu alan boş.": {
       "extractionState": "manual",
       "localizations": {
@@ -987,6 +998,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu geri alınamaz. Yedeğin yoksa önce yedek al."
+          }
+        }
+      }
+    },
+    "Bu geri alınamaz. Önce yedek alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu geri alınamaz. Önce yedek alabilirsin."
           }
         }
       }

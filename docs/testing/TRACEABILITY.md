@@ -13,15 +13,14 @@ related: [SRS, TEST-STRATEGY]
 
 ## Summary
 
-- Requirements: **64** (status: constraint 4 · deferred 3 · implemented 56 · planned 1)
-- Implemented **Must** requirements with an automated test: **47 / 51** (92 %; target 100 %)
-- Implemented requirements with any verification (test, reviewed picture or inspection): **55 / 56**
+- Requirements: **64** (status: constraint 4 · deferred 3 · implemented 55 · planned 2)
+- Implemented **Must** requirements with an automated test: **47 / 50** (94 %; target 100 %)
+- Implemented requirements with any verification (test, reviewed picture or inspection): **54 / 55**
 
 ## Implemented Must requirements without an automated test
 
 - [NFR-A11Y-005](../srs/SRS.md#nfr-a11y-005): Colour is never the only signal. (verify: S)
 - [NFR-UX-001](../srs/SRS.md#nfr-ux-001): Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. (verify: I)
-- [NFR-UX-002](../srs/SRS.md#nfr-ux-002): Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers w… (verify: I)
 - [NFR-CI-001](../srs/SRS.md#nfr-ci-001): The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text… (verify: T)
 
 ## Matrix
@@ -89,7 +88,7 @@ related: [SRS, TEST-STRATEGY]
 | [NFR-A11Y-005](../srs/SRS.md#nfr-a11y-005) | Colour is never the only signal. | Must | 1.0 | implemented | — | [PRODUCT](../../PRODUCT.md), [IMPL-2026-12-30-design-foundations](../implementations/2026-12-30-design-foundations.md) |
 | [NFR-I18N-001](../srs/SRS.md#nfr-i18n-001) | The whole app is in Turkish, also on a phone set to another language, and CI fails on a text in any other lang… | Must | 1.0 | implemented | [LaunchTests.swift](../../UITests/LaunchTests.swift)<br>[build.mjs](../../scripts/strings/build.mjs) | — |
 | [NFR-UX-001](../srs/SRS.md#nfr-ux-001) | Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. | Must | 1.0 | implemented | — | [IMPL-2026-12-30-design-foundations](../implementations/2026-12-30-design-foundations.md) |
-| [NFR-UX-002](../srs/SRS.md#nfr-ux-002) | Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers w… | Must | 1.0 | implemented | — | [REVIEWS-2026-12-30](../reviews/2026-12-30-reviews.md) |
+| [NFR-UX-002](../srs/SRS.md#nfr-ux-002) | Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers w… | Must | 1.0 | planned | — | [REVIEWS-2026-12-30](../reviews/2026-12-30-reviews.md) |
 | [NFR-BRD-001](../srs/SRS.md#nfr-brd-001) | The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and… | Must | 1.0 | implemented | [BrandTests.swift](../../AppTests/BrandTests.swift)<br>[build.mjs](../../scripts/brand/build.mjs)<br>[name.mjs](../../scripts/brand/name.mjs) | [IMPL-2026-12-30-brand-and-sound](../implementations/2026-12-30-brand-and-sound.md) |
 | [NFR-CI-001](../srs/SRS.md#nfr-ci-001) | The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text… | Must | 1.0 | implemented | — | [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md) |
 

@@ -18,8 +18,9 @@ struct AddRecordIntent: AppIntent {
     @Parameter(title: "Kategori", requestValueDialog: "Hangi kategori?")
     var category: CategoryEntity
 
-    @Parameter(title: "Tür", default: .spending)
-    var kind: RecordKind
+    /// Siri never asks for it. With a fixed "Gider" here, "Maaş ekle" booked a salary as spending.
+    @Parameter(title: "Tür", description: "Boş bırakırsan kategoriden anlaşılır.")
+    var kind: RecordKind?
 
     @Dependency private var model: AppModel
 
@@ -28,7 +29,7 @@ struct AddRecordIntent: AppIntent {
     }
 
     init() {}
-    init(amount: Double, category: CategoryEntity, kind: RecordKind = .spending) {
+    init(amount: Double, category: CategoryEntity, kind: RecordKind? = nil) {
         self.amount = amount
         self.category = category
         self.kind = kind
@@ -40,9 +41,9 @@ struct AddRecordIntent: AppIntent {
             throw amount >= 1 ? $amount.needsValueError("Bu sayı çok büyük. Kaç lira?")
                 : $amount.needsValueError("Tutar sıfırdan büyük olmalı. Kaç lira?")
         }
-        let record = try model.addRecord(exact, category: category, kind: kind.stored)
+        let record = try model.addRecord(exact, category: category, kind: kind?.stored)
         let written = NumberFormat(language: model.language).price(record.amount, in: .lira)
-        return .result(dialog: "\(record.category.label), \(written) eklendi.")
+        return .result(dialog: "\(record.kind.label): \(record.category.label), \(written) eklendi.")
     }
 
     /// What the person said, or nil when that can't be an amount. The shortest text of the number is what they
@@ -65,17 +66,29 @@ extension AppModel {
         }
     }
 
-    /// Always into the person's own records: the sample is closed first.
-    func addRecord(_ amount: Decimal, category: CategoryEntity, kind: TransactionKind) throws -> LedgerTransaction {
+    /// Always into the person's own records: the sample is closed first. Without a kind, the category says it.
+    func addRecord(_ amount: Decimal, category: CategoryEntity, kind said: TransactionKind? = nil) throws -> LedgerTransaction {
         refresh()
         if isSample { closeSample() }
         if loadProblem != nil { throw IntentProblem.cannotRead }
+        let kind = said ?? self.kind(of: TransactionCategory(stored: category.id))
         let record = LedgerTransaction(day: today, kind: kind, category: category.category(for: kind), amount: amount)
         guard change({ $0.put(record) }) else {
             saveProblem = nil // Said here, not in an alert the next time the app opens.
             throw IntentProblem.cannotSave
         }
         return record
+    }
+
+    /// The kind of a record when nobody says it. A built-in category belongs to exactly one kind, so a sale or a
+    /// transfer stays out of the totals here too. For the person's own words it is the kind that most of their
+    /// records with this category have, and spending for a new word.
+    private func kind(of category: TransactionCategory) -> TransactionKind {
+        if let builtIn = category.builtIn {
+            return TransactionKind.allCases.first { $0.builtInCategories.contains(builtIn) } ?? .spending
+        }
+        let uses = Dictionary(grouping: ledger.transactions.filter { $0.category == category }, by: \.kind).mapValues(\.count)
+        return TransactionKind.allCases.max { uses[$0, default: 0] < uses[$1, default: 0] } ?? .spending
     }
 }
 

@@ -32,12 +32,13 @@ struct AuditException {
                 return ["Vazgeç", "Kaydet", "Ayrıntılar", "Ekle", "Bitti", "Yükle"].contains(button.label) && contrast.ratio >= 4.5
             },
             // Run 52697890007. Borç has the same "Kalan borç", and there the audit has nothing to say about it.
-            // The numbers are from the log, which rounds a frame outwards, so the frame is rounded here too.
-            AuditException(why: "it is whole: one line of this style is 60 points high at the largest text, and it is as wide as its words need") { finding, page in
+            // One line of this style (49 points at the largest text) is 58.5 points high. The log rounds a frame outwards
+            // and so says 59 or 60, depending on where the text stands (run 52826399575); compare the real frame.
+            // The widths are what iOS gives the words when they have room: 219 and 235 in the log.
+            AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
                 guard finding.type == .textClipped, page.screen.name == "ozet", let text = finding.element else { return false }
-                let widths: [String: CGFloat] = ["Kalan borç": 219, "70.100 TL": 235]
-                let frame = text.frame.integral
-                return widths[text.label].map { frame.width >= $0 && frame.height >= 60 } == true
+                let widths: [String: CGFloat] = ["Kalan borç": 218, "70.100 TL": 234]
+                return widths[text.label].map { text.frame.width > $0 && text.frame.height > 58 } == true
             },
             // The sheet is as high as its content needs. Look at it again when that changes: this can't measure it.
             AuditException(why: "the recording of run 52707617621 shows it whole at every text size, and the sheet grows with it") { finding, page in

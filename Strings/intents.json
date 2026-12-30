@@ -6,7 +6,8 @@
   "${amount} lira, ${category} ekle": {},
   "Bu sayı çok büyük. Kaç lira?": {},
   "Tutar sıfırdan büyük olmalı. Kaç lira?": {},
-  "%@, %@ eklendi.": {},
+  "%@: %@, %@ eklendi.": {},
+  "Boş bırakırsan kategoriden anlaşılır.": {},
   "Kayıtların okunamadı. Uygulamayı aç.": {},
   "Kaydedilemedi. Uygulamayı açıp oradan ekle.": {},
   "%lld taksitin ödeme günü.": {}

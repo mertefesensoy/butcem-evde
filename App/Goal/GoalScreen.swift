@@ -229,8 +229,8 @@ struct GoalScreen: View {
 extension AppTab {
     /// The tint of the selected tab, for the `TabView`. iOS 26 draws the label on glass, and over the lake's water
     /// that glass is dark: `gol` was 4.29:1 there, and 3.82:1 with a text behind it. In the neighbours' colour the
-    /// label can be read, and the pill still says which tab it is.
-    var labelTint: Color { self == .goal ? .primary : Palette.gol }
+    /// label can be read, and the pill still says which tab it is. Özet has a lake too, which slides under the bar.
+    var labelTint: Color { self == .goal || self == .summary ? .primary : Palette.gol }
 }
 
 /// Before iOS 26 the tab bar is see-through over a scroll view that ends at its edge.

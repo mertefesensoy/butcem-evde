@@ -73,7 +73,7 @@ struct SettingsScreen: View {
     }
 }
 
-/// A figure that opens its form.
+/// A figure that opens its form. Its name is teal, as on Yatırım: a black one looked like a plain figure.
 private struct FigureButton: View {
     private let name: Text
     private let figure: String
@@ -86,7 +86,7 @@ private struct FigureButton: View {
     }
 
     var body: some View {
-        Button(action: open) { AmountRow(name, figure).contentShape(Rectangle()) }
+        Button(action: open) { AmountRow(name.foregroundStyle(Palette.gol), figure).contentShape(Rectangle()) }
             .foregroundStyle(Color.primary)
     }
 }

@@ -13,7 +13,7 @@
 | The app: builds without warnings, all its tests passed, and Apple's accessibility audit finds nothing unexplained on 25 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 174 core tests, 132 app tests, 29 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/52730900202) |
 | Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 244 pictures. I looked at all of them, and compared the last run's with them by machine | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52730900202) and [the last one](https://github.com/mertefesensoy/sip/actions/runs/52771219805) |
 | The audit at the largest text size | *Partly.* It went through 20 of 25 screens to their ends. The other five are under [Not green](#not-green). iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52771219805) |
-| The design of the screens | Reviewers who built none of it gave every screen at least 16 of 20 in critique and in audit ([reviews](docs/reviews/2026-12-30-reviews.md)). They were AI agents, and nobody has scored the latest changes |
+| The design of the screens | *Below your gate.* Tonight two new AI reviewers, who built none of it, looked at the finished app. Nothing Critical. But in critique 12 of 16 screens got 15 to 15.7 points instead of 16, and in audit Para ekle and the widgets got 15. The morning's reviewer had given every screen at least 16. [Scores and findings](docs/reviews/2026-12-30-reviews.md) |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
@@ -91,7 +91,7 @@ Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinte
 
 Guideline 3.2.1(viii) says money management apps "should be submitted by the financial institution performing such services". 5.1.1(ix) says apps in regulated fields such as financial services should come from "a legal entity that provides the services, and not by an individual developer". (Guidelines of 16 October 2026.)
 
-Bütçem Evde performs no financial service: it is a notebook that adds up what you type. It could still be refused. The [review notes](store/review-notes.md) and the [store text](store/metadata/tr/description.txt) say so, as drafts; nothing was sent to Apple. **Apple asks for two things only you can give:** an address where people reach you (1.5), and a public web page with the privacy policy (5.1.1(i)). Both texts are drafted in [store/legal](store/README.md), and I published nothing.
+Bütçem Evde performs no financial service: it is a notebook that adds up what you type. It could still be refused. The [review notes](store/review-notes.md) and the [store text](store/metadata/tr/description.txt) say so, as drafts; nothing was sent to Apple. **Apple asks for two things only you can give, and refuses the app without them:** an address where people reach you (1.5), and a public web page with the privacy policy (5.1.1(i)). Put the address into `Support.address` in [PrivacyPolicy.swift](App/Settings/PrivacyPolicy.swift); then Ayarlar shows the row "Destek". Fill in `[TARİH]`, `[AD]` and `[DESTEK E-POSTASI]` in the two texts in [store/legal](store/README.md), and copy the policy into `PrivacyPolicy.swift` as well; a test compares the two. I published nothing.
 
 ## What went wrong
 
