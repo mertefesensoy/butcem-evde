@@ -1,7 +1,7 @@
 ---
 id: ADR-INDEX
 title: Architecture decision records
-status: approved
+status: index
 date: 2026-12-30
 owner: Mert Efe Şensoy
 ---

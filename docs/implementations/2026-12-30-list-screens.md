@@ -9,7 +9,7 @@ related: [SRS, ARCHITECTURE, SCREEN-OZET, SCREEN-AYLAR, SCREEN-YATIRIM, SCREEN-B
 
 # 2026-12-30: Özet, Aylar, Yatırım and Borç
 
-**Status:** In progress
+**Status:** Complete. Built with Xcode 27.2 and tested on simulators with iOS 27.2 and 26.5; nothing ran on a real iPhone.
 **Branch:** `agent/summary`
 
 ---
@@ -68,5 +68,6 @@ The rules are in [MoneyCore's record](2026-12-30-moneycore.md). Two things are d
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Roadmap](../roadmap/ROADMAP.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

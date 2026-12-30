@@ -9,7 +9,7 @@ related: [SRS, ADR-0110]
 
 # 2026-12-30: Store pack
 
-**Status:** In progress
+**Status:** Complete as drafts. Nothing was sent to Apple or published.
 **Branch:** `agent/store`
 
 ---
@@ -52,5 +52,5 @@ See [ADR-0110](../architecture/adr/0110-a-notebook-not-a-financial-service.md).
 
 ## Backlinks
 <!-- backlinks:start -->
-_No other document links here yet._
+- [Roadmap](../roadmap/ROADMAP.md)
 <!-- backlinks:end -->

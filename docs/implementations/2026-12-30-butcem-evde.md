@@ -9,7 +9,7 @@ related: [ADR-0120, ADR-0121, ADR-0122, IMPL-2026-12-30-brand-and-sound]
 
 # 2026-12-30: The name Bütçem Evde, the wallet icon, and Turkish only
 
-**Status:** In progress. The script checks and the iOS build pass, and the name fits on the Home Screen; the tests aren't green yet.
+**Status:** Complete. Built with Xcode 27.2 and tested on simulators with iOS 27.2 and 26.5; nothing ran on a real iPhone.
 **Branch:** `agent/butcem-evde`
 
 ---

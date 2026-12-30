@@ -9,7 +9,7 @@ related: [DESIGN-RULES, SRS, ADR-0020, ADR-0021, ADR-0022, ADR-0023, IMPL-2026-1
 
 # 2026-12-30: Colours, the contrast check, shared parts and the screen briefs
 
-**Status:** In progress. The scripts run and are checked; the Swift hasn't been compiled, and no screen has been built from the briefs yet.
+**Status:** Complete, except what section 6 leaves open.
 **Branch:** `agent/design`
 
 ---

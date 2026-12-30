@@ -67,6 +67,7 @@ Look at `_overview.png` first, then at `<screen>.png`. Originals are called `<sc
 - The audit often says no to a text that does grow. So the test opens the screen once more at the largest text and measures: at least 1.3 times as high, or it's a failure. Below the first page it measures every text in this way, asked or not. `AUDIT not measured` names those that look different at the largest text, such as the year table in Özet.
 - **No test looks for cut-off texts below the first page.** Look at `pages-largest-1` and `-2`, and at every `lineLimit` in the code.
 - When the simulator hangs on a screen, XCTest ends the whole test. `scripts/ci/audit.sh` then names that screen, which is a failure in any case, and goes on with the rest; the screen that hung gets its next chance last. Three tries at most.
+- **"Timed out while evaluating UI query" or "App event loop idle notification not received" in one interface test:** the app didn't answer for a minute or more. It happened five times on 30 December on iOS 27.2, at 07:45, 08:41, 08:55, 09:01 and 14:50 UTC. In three of them (07:45 in [run 52702595350](https://github.com/mertefesensoy/sip/actions/runs/52702595350), 08:55, and 14:50 in [run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805)) iOS started 40 to 50 processes of its own within two minutes, among them the ones that draw the lock screen's wallpapers, which is too much for three cores. At 09:01 there were only about 16, and 08:41 wasn't looked at. **A fault of the app isn't ruled out:** three of the 33 test runs that open Ayrıntılar waited 60 seconds or more at the first start, and no other test waited longer than 19. No stack of the app was recorded. So restart the job on the same commit, and if Ayrıntılar stalls again, take a sample of the app (`xcrun simctl spawn booted` with `sample`) before anything else. The session log inside `tests.xcresult` lists new processes (`kAXPidStatusChangedNotification`).
 - What we accept is in `UITests/AuditExceptions.swift`, each with its reason. A contrast finding is accepted when the text really lies under a bar or isn't on the display at all, for an empty line, and for six named buttons in the navigation bar when a picture of the same run measures at least 4.5 to 1.
 - The log says the measured contrast of every contrast finding, and on which page it was measured. It isn't measured where a text of another element lies in the same place, because then nobody can say whose colour it was. A button in the bar with something scrolled behind it is measured on the first page without that.
 - "Potentially inaccessible text" without an element most likely means a text with `accessibilityHidden(true)` that no other element covers, such as a unit beside its field. Let the field cover it, or don't hide it.
@@ -82,8 +83,10 @@ A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApp
 ## Backlinks
 <!-- backlinks:start -->
 - [Bütçem Evde: read this first](../../CLAUDE.md)
+- [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [The unchanged demo on the iOS SDK](../implementations/2026-12-30-demo-baseline.md)
+- [Night log, 2026-12-30](../status/NIGHT-LOG.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

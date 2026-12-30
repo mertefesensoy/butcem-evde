@@ -9,7 +9,7 @@ related: [SRS, DESIGN-RULES]
 
 # 2026-12-30 — Fixes after the design review and the attack with extreme data
 
-**Status:** In progress
+**Status:** Built and tested with Xcode 27.2, except what section 6 leaves open. Five screens still need their audit at the largest text, and nothing ran on a real iPhone.
 **Branch:** `agent/join`
 
 ---

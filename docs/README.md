@@ -1,7 +1,7 @@
 ---
 id: DOCS-MAP
 title: Documentation map
-status: approved
+status: index
 date: 2026-12-30
 owner: Mert Efe Şensoy
 ---

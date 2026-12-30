@@ -9,7 +9,7 @@ related: [SRS, ARCHITECTURE, SCREEN-WIDGETS, ADR-0017, ADR-0090, ADR-0100, ADR-0
 
 # 2026-12-30: Widgets, Siri and reminders
 
-**Status:** In progress
+**Status:** Complete. Built with Xcode 27.2 and tested on simulators with iOS 27.2 and 26.5; nothing ran on a real iPhone.
 **Branch:** `agent/widgets`
 
 ---
@@ -72,5 +72,6 @@ See [ADR-0090](../architecture/adr/0090-what-a-locked-phone-shows.md), [ADR-0100
 ## Backlinks
 <!-- backlinks:start -->
 - [Fixes after the design review and the attack with extreme data](2026-12-30-review-fixes.md)
+- [Roadmap](../roadmap/ROADMAP.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

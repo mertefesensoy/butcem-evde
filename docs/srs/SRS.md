@@ -48,208 +48,208 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 ### 3.1 Numbers and money
 
 #### FR-NUM-001
-**Statement:** Money, quantities, prices and rates are exact decimals from the keypad to the file and back; no value passes through binary floating point. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Money, quantities, prices and rates are exact decimals from the keypad to the file and back; no value passes through binary floating point. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-NUM-002
-**Statement:** Typed numbers are read with the keypad's own decimal separator, so 12.345 typed on a "." keypad is twelve and a bit, never twelve thousand. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Typed numbers are read with the keypad's own decimal separator, so 12.345 typed on a "." keypad is twelve and a bit, never twelve thousand. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-NUM-003
-**Statement:** While a number is typed, the form shows the value it understood, with grouping. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** While a number is typed, the form shows the value it understood, with grouping. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-NUM-004
-**Statement:** Opening a record and saving it without a change leaves every number the same, on both kinds of keypad. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Opening a record and saving it without a change leaves every number the same, on both kinds of keypad. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-NUM-005
-**Statement:** Numbers are written the Turkish way, 1.234,56 and %43,9, whatever the phone's language and region. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Numbers are written the Turkish way, 1.234,56 and %43,9, whatever the phone's language and region. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.2 Calendar
 
 #### FR-CAL-001
-**Statement:** Days are calendar days without a time zone, and the 31st falls back to a short month's last day. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Days are calendar days without a time zone, and the 31st falls back to a short month's last day. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-CAL-002
-**Statement:** If the app stays open past midnight, or returns the next day, every figure is recalculated for the new day. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** If the app stays open past midnight, or returns the next day, every figure is recalculated for the new day. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.3 Transactions and months
 
 #### FR-TRX-001
-**Statement:** A transaction has a day, a kind, a category, an optional note and an amount; the kinds are spending, income, investment, investment sale, transfer and carry-over. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** A transaction has a day, a kind, a category, an optional note and an amount; the kinds are spending, income, investment, investment sale, transfer and carry-over. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-TRX-002
-**Statement:** Investing is not spending, and sales, transfers and carry-overs stay out of the income, spending and investment totals. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Investing is not spending, and sales, transfers and carry-overs stay out of the income, spending and investment totals. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-TRX-003
-**Statement:** The savings rate is income minus spending, divided by income; with no income there is no rate. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The savings rate is income minus spending, divided by income; with no income there is no rate. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-TRX-004
-**Statement:** Yearly averages divide by the number of months that have records. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Yearly averages divide by the number of months that have records. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-TRX-005
-**Statement:** The categories a person uses most are offered first, and "Diğer" is always in sight for spending. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The categories a person uses most are offered first, and "Diğer" is always in sight for spending. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-TRX-006
-**Statement:** A new record starts with the amount, large, with the keypad up; frequent categories are chips, and saving takes at most three taps after the digits. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** A new record starts with the amount, large, with the keypad up; frequent categories are chips, and saving takes at most three taps after the digits. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 ### 3.4 Assets
 
 #### FR-AST-001
-**Statement:** An asset's value is quantity times price, times today's rate for a dollar asset; the portfolio leaves out crypto, cash and the goal account. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** An asset's value is quantity times price, times today's rate for a dollar asset; the portfolio leaves out crypto, cash and the goal account. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-AST-002
-**Statement:** A dollar asset's cost in lira uses the rate stored with each purchase, so the exchange gain is part of the return. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** A dollar asset's cost in lira uses the rate stored with each purchase, so the exchange gain is part of the return. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-AST-003
-**Statement:** When a purchase rate is missing the app says "kur bilgisi yok", shows the gain in dollars only, leaves the asset out of lira returns and says that the total is partial; it never guesses a rate. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** When a purchase rate is missing the app says "kur bilgisi yok", shows the gain in dollars only, leaves the asset out of lira returns and says that the total is partial; it never guesses a rate. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-AST-004
-**Statement:** Adding a purchase recalculates the average cost and keeps the purchase as a lot. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Adding a purchase recalculates the average cost and keeps the purchase as a lot. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-AST-005
-**Statement:** The portfolio's return is profit or loss plus dividends received. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The portfolio's return is profit or loss plus dividends received. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.5 Instalments
 
 #### FR-DBT-001
-**Statement:** An instalment due today or earlier counts as paid. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** An instalment due today or earlier counts as paid. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-DBT-002
-**Statement:** The card plan adds up the remaining card instalments month by month, and the app says they are not entered again as spending. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The card plan adds up the remaining card instalments month by month, and the app says they are not entered again as spending. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.6 Goals
 
 #### FR-GOL-001
-**Statement:** The main goal's progress is what the person already has towards it plus the goal account, divided by its price; that contribution isn't part of net worth. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The main goal's progress is what the person already has towards it plus the goal account, divided by its price; that contribution isn't part of net worth. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-GOL-002
-**Statement:** The time left is the remaining amount divided by the monthly saving, rounded up to whole months, and the month it would be reached is shown. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The time left is the remaining amount divided by the monthly saving, rounded up to whole months, and the month it would be reached is shown. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-GOL-003
-**Statement:** Money can be added to the main goal from the lake with an amount alone. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Money can be added to the main goal from the lake with an amount alone. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-GOL-004
-**Statement:** Further goals can be kept beside the main one, each with a name, a price and an amount saved, and they survive a trip through the web version. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Further goals can be kept beside the main one, each with a name, a price and an amount saved, and they survive a trip through the web version. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.7 Summary
 
 #### FR-SUM-001
-**Statement:** Net worth is every asset's value minus the instalments left. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Net worth is every asset's value minus the instalments left. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-SUM-002
-**Statement:** The summary shows what net worth is made of, this month, the last twelve months and the last two years with records. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** The summary shows what net worth is made of, this month, the last twelve months and the last two years with records. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-SUM-003
-**Statement:** For the sample ledger on 2026-12-29 the app gives net worth 214.400, portfolio 188.200, return 25.100, debt 70.100, left to goal 504.700, "3 yıl 7 ay" at 12.000 a month, December income 84.500 and spending 53.560, and a card plan of 4250, 4250, 4250, 4250, 2400. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** For the sample ledger on 2026-12-29 the app gives net worth 214.400, portfolio 188.200, return 25.100, debt 70.100, left to goal 504.700, "3 yıl 7 ay" at 12.000 a month, December income 84.500 and spending 53.560, and a card plan of 4250, 4250, 4250, 4250, 2400. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.8 Storage and backup
 
 #### FR-STO-001
-**Statement:** A change is written to the file atomically before it is shown, and a file that can't be read is never overwritten. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** A change is written to the file atomically before it is shown, and a file that can't be read is never overwritten. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-STO-002
-**Statement:** The ledger file has an explicit protection class, a locked phone is told apart from a damaged file, and widgets read only a small separate snapshot. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** The ledger file has an explicit protection class, a locked phone is told apart from a damaged file, and widgets read only a small separate snapshot. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-STO-003
-**Statement:** A full disk, a damaged file and an empty ledger each have a clear screen that says what happened and what to do. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** A full disk, a damaged file and an empty ledger each have a clear screen that says what happened and what to do. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-STO-004
-**Statement:** Deleting a record can be undone. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Deleting a record can be undone. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-BAK-001
-**Statement:** Backups written by the web version and by the demo open without loss, and backups written here open there. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Backups written by the web version and by the demo open without loss, and backups written here open there. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-BAK-002
-**Statement:** Before anything is restored, a preview shows what would be added, what would be replaced and which settings would change, and nothing is written until the person agrees. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** Before anything is restored, a preview shows what would be added, what would be replaced and which settings would change, and nothing is written until the person agrees. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-BAK-003
-**Statement:** The Turkish words stored in a backup are separate from the labels on screen, so the app's language never changes a backup. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The Turkish words stored in a backup are separate from the labels on screen, so the app's language never changes a backup. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-BAK-004
-**Statement:** Damaged fields in a backup fall back to safe values, and the preview says how many were repaired. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Damaged fields in a backup fall back to safe values, and the preview says how many were repaired. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.9 The water
 
 #### FR-LAK-001
-**Statement:** The goal lake fills the screen: the bottom is zero, a dotted line near the top is the goal price, and the water stands at the real percentage. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** The goal lake fills the screen: the bottom is zero, a dotted line near the top is the goal price, and the water stands at the real percentage. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-LAK-002
-**Statement:** The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt is larger it is empty and says so. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt is larger it is empty and says so. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-LAK-003
-**Statement:** The bowl gauge fills to the percentage of its inside height, full always means done, and it is never used for spending against a limit. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** The bowl gauge fills to the percentage of its inside height, full always means done, and it is never used for spending against a limit. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-LAK-004
-**Statement:** When money goes into savings or a goal, one drop falls, lands at 380 ms with a sound, a light haptic and the numbers changing, and the water rests at its new level by 980 ms; a second tap finishes it at once, and nothing else plays it. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** When money goes into savings or a goal, one drop falls, lands at 380 ms with a sound, a light haptic and the numbers changing, and the water rests at its new level by 980 ms; a second tap finishes it at once, and nothing else plays it. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-LAK-005
-**Statement:** The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 ### 3.10 Privacy and security
 
 #### FR-SEC-001
-**Statement:** An optional Face ID lock, off by default, covers the app until the person unlocks it, with the passcode as fallback. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** An optional Face ID lock, off by default, covers the app until the person unlocks it, with the passcode as fallback. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-SEC-002
-**Statement:** The app switcher shows a cover instead of amounts. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** The app switcher shows a cover instead of amounts. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-SEC-003
-**Statement:** The app makes no network call and links no third-party code. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The app makes no network call and links no third-party code. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.11 Outside the app
 
 #### FR-WID-001
-**Statement:** Home Screen and Lock Screen widgets show the goal, net worth and the next instalments, and hide amounts on a locked phone; the Lock Screen bowl shows no amounts at all. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** T, S, D
+**Statement:** Home Screen and Lock Screen widgets show the goal, net worth and the next instalments, and hide amounts on a locked phone; the Lock Screen bowl shows no amounts at all. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S, D
 
 #### FR-INT-001
-**Statement:** A record can be added from Shortcuts and Siri with an amount, a category and a kind, after the phone is unlocked. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** A record can be added from Shortcuts and Siri with an amount, a category and a kind, after the phone is unlocked. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-NTF-001
-**Statement:** Instalment reminders are off until switched on, arrive before the due day, and show no amounts on the Lock Screen. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** Instalment reminders are off until switched on, arrive before the due day, and show no amounts on the Lock Screen. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-SHP-001
-**Statement:** The store pack has Turkish text, a privacy policy and support drafts, review notes, and 6.9-inch pictures made from real captures. · **Pri:** Should · **Target:** 1.0 · **Status:** planned · **Verify:** I
+**Statement:** The store pack has Turkish text, a privacy policy and support drafts, review notes, and 6.9-inch pictures made from real captures. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** I
 
 ### 3.12 Stretch
 
 #### FR-EXP-001
-**Statement:** Transactions can be exported as CSV that opens correctly in a Turkish or an English spreadsheet and can't carry a formula. · **Pri:** Could · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Transactions can be exported as CSV that opens correctly in a Turkish or an English spreadsheet and can't carry a formula. · **Pri:** Could · **Target:** 1.0 · **Status:** deferred · **Verify:** T
 
 #### FR-INF-001
-**Statement:** The return can be shown after inflation, from a yearly figure the person types; the app never supplies one. · **Pri:** Could · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The return can be shown after inflation, from a yearly figure the person types; the app never supplies one. · **Pri:** Could · **Target:** 1.0 · **Status:** deferred · **Verify:** T
 
 #### FR-PAD-001
-**Statement:** The app has a layout made for iPad. · **Pri:** Could · **Target:** 1.0 · **Status:** planned · **Verify:** S
+**Statement:** The app has a layout made for iPad. · **Pri:** Could · **Target:** 1.0 · **Status:** deferred · **Verify:** S
 
 ### 3.13 Quality
 
 #### NFR-A11Y-001
-**Statement:** Every pair of text and background the app draws passes 4.5:1, and every mark that carries meaning passes 3:1, in light and dark; CI fails otherwise. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** Every pair of text and background the app draws passes 4.5:1, and every mark that carries meaning passes 3:1, in light and dark; CI fails otherwise. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### NFR-A11Y-002
-**Statement:** Every screen works with VoiceOver, and the water's level is spoken as a number. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, D
+**Statement:** Every screen works with VoiceOver, and the water's level is spoken as a number. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### NFR-A11Y-003
 **Statement:** Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 points. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
 
 #### NFR-A11Y-004
-**Statement:** With Reduce Motion on, the signature moment is a crossfade and nothing moves across the screen. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** With Reduce Motion on, the signature moment is a crossfade and nothing moves across the screen. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### NFR-A11Y-005
-**Statement:** Colour is never the only signal. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** S
+**Statement:** Colour is never the only signal. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** S
 
 #### NFR-I18N-001
-**Statement:** The whole app is in Turkish, also on a phone set to another language, and CI fails on a text in any other language or on a text that is missing from the catalog. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The whole app is in Turkish, also on a phone set to another language, and CI fails on a text in any other language or on a text that is missing from the catalog. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### NFR-UX-001
-**Statement:** Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** I
+**Statement:** Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** I
 
 #### NFR-UX-002
-**Statement:** Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers who did not build it. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** I
+**Statement:** Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers who did not build it. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** I
 
 #### NFR-BRD-001
-**Statement:** The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and CI fails if they differ. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and CI fails if they differ. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### NFR-CI-001
-**Statement:** The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text and brand checks on Linux and the build and tests on iOS. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T
+**Statement:** The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text and brand checks on Linux and the build and tests on iOS. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ## Backlinks
 <!-- backlinks:start -->

@@ -14,19 +14,19 @@ related: [SRS]
 | Part | Scope | State |
 |------|-------|-------|
 | The demo builds on the iOS SDK, with before pictures | Must | [done](../implementations/2026-12-30-demo-baseline.md) |
-| `MoneyCore`: exact numbers, purchase rates, backups | Must | planned |
-| All tabs, forms and settings in the new design | Must | planned |
-| The lake, the bowl and the signature moment | Must | planned |
-| Accessibility | Must | planned |
-| Face ID lock and the app switcher cover | Must | planned |
-| Undo, restore preview, empty, error and full-disk states | Must | planned |
-| Scripted brand kit | Must | planned |
-| Widgets | Should | planned |
-| App Intents, instalment reminders | Should | planned |
-| Store pack | Should | planned |
+| `MoneyCore`: exact numbers, purchase rates, backups | Must | [done](../implementations/2026-12-30-moneycore.md) |
+| All tabs, forms and settings in the new design | Must | [done](../implementations/2026-12-30-list-screens.md) |
+| The lake, the bowl and the signature moment | Must | [done](../implementations/2026-12-30-goal-lake.md) |
+| Accessibility | Must | [built; five screens not fully audited at the largest text](../implementations/2026-12-30-review-fixes.md) |
+| Face ID lock and the app switcher cover | Must | [done](../implementations/2026-12-30-forms-settings-lock.md) |
+| Undo, restore preview, empty, error and full-disk states | Must | [done](../implementations/2026-12-30-forms-settings-lock.md) |
+| Scripted brand kit | Must | [done](../implementations/2026-12-30-brand-and-sound.md) |
+| Widgets | Should | [done](../implementations/2026-12-30-widgets-siri-reminders.md) |
+| App Intents, instalment reminders | Should | [done](../implementations/2026-12-30-widgets-siri-reminders.md) |
+| Store pack | Should | [drafts done](../implementations/2026-12-30-store-pack.md) |
 | CSV export | Stretch | Core green and the settings row written on `agent/stretch`; waits until every Must is reviewed |
 | Return after inflation | Stretch | Needs a decision: it needs the day of every purchase, and neither old backups nor the asset form have it, so today it would say "unknown" for every asset |
-| iPad layout | Stretch | planned |
+| iPad layout | Stretch | Not started |
 
 ## Later, not planned in detail
 

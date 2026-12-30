@@ -9,7 +9,7 @@ related: [IMPL-2026-12-30-moneycore]
 
 # 2026-12-30: Attacking the core, and nine repairs
 
-**Status:** In progress
+**Status:** Complete. Every defect was proven by a failing test first; `MoneyCore` is green on Linux and on the Mac.
 **Branch:** `agent/attack-core`
 
 ---
