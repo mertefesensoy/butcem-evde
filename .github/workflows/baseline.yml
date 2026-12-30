@@ -1,0 +1,127 @@
+# The unchanged demo in demo/ios: does it compile against the real iOS SDK, do its own
+# tests pass, and what does it look like? The pictures are the "before" set.
+# It runs only when demo/ or this file changes, so it costs nothing after the first night.
+
+name: Demo baseline
+
+on:
+  push:
+    branches: [night]
+    paths: ['demo/**', '.github/workflows/baseline.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baseline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Demo core tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.3-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Wrap the untouched core and its tests in a throwaway package
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=/tmp/demo-core
+          mkdir -p "$P/Sources/ButceYatirim" "$P/Tests/ButceYatirimTests"
+          cp demo/ios/ButceYatirim/Cekirdek/*.swift "$P/Sources/ButceYatirim/"
+          cp demo/ios/ButceYatirimTests/*.swift "$P/Tests/ButceYatirimTests/"
+          cat > "$P/Package.swift" <<'EOF'
+          // swift-tools-version: 6.0
+          import PackageDescription
+          let package = Package(
+              name: "DemoCore",
+              targets: [
+                  .target(name: "ButceYatirim", swiftSettings: [.swiftLanguageMode(.v5)]),
+                  .testTarget(name: "ButceYatirimTests", dependencies: ["ButceYatirim"], swiftSettings: [.swiftLanguageMode(.v5)]),
+              ]
+          )
+          EOF
+          swift --version
+          swift test --package-path "$P"
+
+  ios:
+    name: Demo build, tests and pictures (iOS)
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Toolchain and simulators
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers; xcodebuild -version; swift --version 2>&1 | head -2
+          xcodebuild -showsdks | grep -i ios
+          # Newest runtime that has the device, so the label's default image decides the iOS version.
+          pick() { xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          want = sys.argv[1]
+          found = []
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if m:
+                  found += [((int(m[1]), int(m[2])), d["udid"]) for d in devices if d["name"] == want]
+          if not found:
+              sys.exit("no simulator called " + want)
+          print(max(found)[1])
+          ' "$1"; }
+          xcrun simctl list devices available | grep -E 'iOS|iPhone' || true
+          SMALL=$(pick "iPhone 17e"); LARGE=$(pick "iPhone 18 Pro Max")
+          echo "SMALL=$SMALL" >> "$GITHUB_ENV"; echo "LARGE=$LARGE" >> "$GITHUB_ENV"
+          # Boot now, in the background; the first boot takes minutes and the build does not need it.
+          xcrun simctl boot "$SMALL" & xcrun simctl boot "$LARGE" & wait
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project demo/ios/ButceYatirim.xcodeproj -scheme ButceYatirim \
+            -destination "id=$SMALL" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log \
+            | grep -E "error:|warning:|\*\* " | sort | uniq -c
+      - name: Test
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project demo/ios/ButceYatirim.xcodeproj -scheme ButceYatirim \
+            -destination "id=$SMALL" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log \
+            | grep -E "error:|Test Case|Executed|\*\* "
+      - name: Before pictures
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP=build/Build/Products/Debug-iphonesimulator/ButceYatirim.app
+          BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
+          shoot() { # device, name
+            xcrun simctl bootstatus "$1" -b >/dev/null
+            xcrun simctl status_bar "$1" override --time 9:41 --batteryState charged --batteryLevel 100
+            xcrun simctl install "$1" "$APP"
+            for look in light dark; do
+              xcrun simctl ui "$1" appearance "$look"
+              for tab in 0 1 2 3 4; do
+                xcrun simctl launch --terminate-running-process "$1" "$BID" -ornek 1 -sekme "$tab" >/dev/null
+                sleep 5
+                xcrun simctl io "$1" screenshot "before/$2-$look-tab$tab.png" >/dev/null
+              done
+            done
+          }
+          mkdir -p before
+          shoot "$SMALL" iphone-17e & A=$!
+          shoot "$LARGE" iphone-18-pro-max & B=$!
+          wait $A; wait $B
+          ls -la before
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: demo-baseline
+          path: |
+            build.log
+            test.log
+            before
+          retention-days: 30
