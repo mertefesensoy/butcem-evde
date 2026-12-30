@@ -9,7 +9,7 @@ related: [SCREEN-FORMS, SCREEN-SETTINGS, SCREEN-STATES, SRS]
 
 # 2026-12-30: Forms, settings, restore, the lock and the states
 
-**Status:** Plan
+**Status:** In progress
 **Branch:** `agent/forms`
 
 ---
@@ -20,22 +20,64 @@ The demo's forms read a number without showing what they understood, report ever
 
 Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs/SRS.md#fr-trx-001), 005 and 006, [FR-AST-002](../srs/SRS.md#fr-ast-002) to 004, [FR-STO-003](../srs/SRS.md#fr-sto-003) and 004, [FR-BAK-001](../srs/SRS.md#fr-bak-001) to 004, [FR-SEC-001](../srs/SRS.md#fr-sec-001) and 002, [FR-LAK-005](../srs/SRS.md#fr-lak-005).
 
-## 2. Plan
+## 2. What Changed
 
-1. `App/Forms`: the number field that shows the value it understood, one frame for every form, and the new-record form. Pushed first, because other screens open it.
-2. The other forms: asset with its purchase rate, purchase, prices, debt, goal, target per asset.
-3. `App/Restore`: the preview of a restore, and saving a backup.
-4. `App/Lock`: the cover for the app switcher and the Face ID lock.
-5. `App/States`: the pages for a file that can't be read, the save alert and the undo bar.
-6. `App/Settings`.
-
-Each stand-in in `App/Placeholders.swift` goes in the commit that adds the real part.
+| File | Change |
+|------|--------|
+| `App/Forms/FormSheet.swift` | Opens the form for a `FormRoute` and keeps what it was opened with |
+| `App/Forms/FormField.swift` | The places in a form that can be wrong, the messages, and `Reading`: what stands under a number |
+| `App/Forms/FormPage.swift` | The frame of every form: "Vazgeç", "Kaydet", the first wrong field, a failed write; and the row that deletes |
+| `App/Forms/FormRows.swift` | The rows: number, text, day, and their layout at accessibility sizes |
+| `App/Forms/TransactionDraft.swift`, `TransactionForm.swift` | "Yeni kayıt" and "Kaydı düzenle" |
+| `App/Forms/AmountField.swift`, `CategoryChips.swift`, `CategoryPage.swift` | The large amount, the chips, the list of all categories |
+| `App/Forms/AssetForm.swift`, `PurchaseForm.swift`, `PricesForm.swift`, `DebtForm.swift`, `GoalForm.swift` | The other forms, each with its draft |
+| `App/Settings/SettingsScreen.swift` | "Ayarlar" |
+| `App/Restore/RestoreSummary.swift`, `RestoreSheet.swift` | What a restore would do, as lines and as a sheet, and picking the file |
+| `App/Lock/AppLock.swift`, `LockGate.swift`, `DeviceOwner.swift` | The rules of the lock, its window, and the question to iOS |
+| `App/States/LoadProblemScreen.swift`, `SaveProblemAlert.swift`, `Undo.swift` | A file that can't be read, a change that can't be saved, the undo bar |
+| `App/RootView.swift` | `.showsUndoBar()` on each tab's screen |
+| `App/Placeholders.swift` | Gone: nothing is a stand-in any more |
+| `Strings/forms.json`, `settings.json`, `states.json` | The texts |
+| `AppTests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift`; `UITests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` | Rules without a screen; journeys and pictures |
 
 ## 3. Implementation Approach
 
-- **Drafts are plain values.** Each form edits a draft, an `Equatable` struct that holds `NumberField`s. A throwing function turns it into a change of the ledger, or names the first field that is wrong and why. The views stay thin and the rules can be tested without a screen.
-- **No figure is calculated here.** Averages, instalments paid and what a restore would change are asked from `MoneyCore`.
-- **The lock's rules are a small state machine** that knows nothing of UIKit or Face ID; who asks for Face ID is passed in.
+**Drafts are plain values.** Each form edits a draft, an `Equatable` struct that holds `NumberField`s. "Something would be lost" is `draft != start`. One throwing function turns the draft into a change of the ledger, or names the first field that is wrong and why. The views stay thin, and the rules are tested without a screen.
+
+**One frame.** `formPage(_:hasChanges:startsAt:onSaved:edit:)` belongs on the `Form` inside a form's `NavigationStack`. It runs `edit` when "Kaydet" is tapped. A problem goes to `FormFocus`, which every row reads: the page scrolls to the field first, because a row off the screen doesn't exist yet, then the row takes the keyboard by itself. A failed write shows its alert here, because the alert over the tabs can't appear above a sheet.
+
+**A form remembers what it was opened with.** `FormSheet` builds the draft once. If it looked its record up again, deleting the record would empty the sheet while it is still closing.
+
+**No figure is calculated here.** The new average is `asset.adding(lot).averageCost`, the instalments paid are `debt.status(today:)`, "Alımlar tek alım olarak birleşir." compares the purchases before and after `applying`.
+
+**The lock is a state machine** that knows nothing of windows or Face ID (`AppLock`). `LockGate` tells it what the scene does and draws the result in a `UIWindow` above alerts, because a view in the app's own window lies under its sheets. The app locks in the background only. A yes that belongs to a question from before the background opens nothing. Until the first unlock the app's content isn't built at all; later it stays, so an open form keeps its text.
+
+**Undo lives in two places.** `showsUndoAndSaveProblems()` around the tabs owns the ten seconds, the announcement and the `UndoManager`; `showsUndoBar()` draws the bar inside each tab, where the safe area ends above the tab bar.
+
+## 4. Mathematical / Statistical Details
+
+- **Size of the amount.** With d and u the widths of the digits at 56 pt and of "TL" at 28 pt (both scaled with the text size), g the gap with room for the cursor, and w the row's width, everything is drawn at the share min(1, max(½, (w − g) / (d + u))).
+- **Chips on three rows.** Chips are placed in order, and a new row starts when the next one doesn't fit. A row's width is always the sum of some neighbouring chips and the gaps between them, so the narrowest width that needs at most three rows is the smallest such sum that does. The layout reports it as its ideal width, and `ViewThatFits` drops the least used category until that fits. "Diğer" is never dropped.
+
+## 5. Design Decisions
+
+| Decision | Alternatives considered | Why this one |
+|----------|------------------------|--------------|
+| The lock opens on a phone without a passcode, [ADR-0080](../architecture/adr/0080-a-phone-without-a-passcode-opens.md) | Staying locked | Nobody is shut out of their own records |
+| A price that was emptied is a mistake, an emptied dollar rate isn't | Zero for both | A price of zero makes an asset worth nothing without a word; a missing rate has its own messages |
+| Prices that weren't touched aren't checked | Checking all | An old asset without a price would keep everybody from saving the rest |
+| Dollar cash keeps its purchase rate while the amount is the same or less | Dropping it | The form doesn't show it for cash, so it must not change silently |
+| "Yükle" is off when only settings differ and they are left out | A button that does nothing | It says at once that nothing would happen |
+| A file that can't be read for another reason gets a calm page of its own, without "Boş başla" | The damaged-file page | The file may be fine, so nothing should invite to replace it |
+
+## 6. Verification
+
+- [ ] `AppTests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` on CI
+- [ ] `UITests/FormsTests.swift`, `SettingsTests.swift`, `LockTests.swift` on CI
+- [ ] Pictures looked at: every form, settings, restore, lock and states, normal and largest text, dark
+- [ ] **On an iPhone:** Face ID, the passcode after it, turning the lock on and off, and removing the passcode while it is on
+- [ ] **On an iPhone:** the app switcher shows only the cover, also over an open form and with the keyboard up
+- [ ] **On an iPhone:** the locked-phone page right after a restart; saving a backup to Files and opening it again; shaking to undo
 
 ## 7. Related Docs
 

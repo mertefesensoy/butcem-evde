@@ -29,6 +29,9 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 08:04 | All branches joined on `agent/join`: lists, goal, forms, widgets, Siri, reminders, core, brand. One run replaces five that were waiting for a machine | [First joined run](https://github.com/mertefesensoy/sip/actions/runs/52684264632) waiting | |
 | 08:07 | **The owner's three decisions:** the app is called "Bütçem Evde", its icon is the lake in a frame with a ₺ wallet, and it is in Turkish only | One agent, branch `agent/butcem-evde` | Merge it, then the reviews |
 | 08:07 | The core is finished: 117 tests, eleven guards broken on purpose, ten caught at once and the eleventh after a new test | [Linux run](https://github.com/mertefesensoy/sip/actions/runs/52683924226) green | An attack round by somebody else |
+| 08:10 | First real pictures of Özet, Aylar, the month page, Yatırım and Borç. Looked at all of them: the golden numbers are right; figures beside bars had shrunk to half and the sample notice filled the first screen at the largest text size. Both fixed | [Run](https://github.com/mertefesensoy/sip/actions/runs/52682546320), iPhone 17e with iOS 27.2 | Pictures of the other screens |
+| 08:16 | The whole app compiled for the first time with goal, forms, settings, restore, lock, undo, widgets, Siri and reminders: no errors, no warnings. `MoneyCore`'s tests ran on a Mac for the first time in the same run | [Run](https://github.com/mertefesensoy/sip/actions/runs/52685113299), Xcode 27.2 | App tests, UI tests, pictures on iOS 26 |
+| 08:21 | The CSV table for a spreadsheet (Stretch, core only) is green on Linux and waits on `agent/stretch` until every Must is reviewed | [Linux run](https://github.com/mertefesensoy/sip/actions/runs/52685876200) green | Merge the new name and icon |
 
 ## Deviations
 
@@ -49,7 +52,7 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 
 ## Backlinks
 <!-- backlinks:start -->
-- [Şıp: read this first](../../CLAUDE.md)
+- [Bütçem Evde: read this first](../../CLAUDE.md)
 - [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)

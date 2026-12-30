@@ -33,7 +33,7 @@ struct YearComparison: View {
                     } else {
                         Text(verbatim: line.name)
                         ForEach(years) { year in
-                            Text(verbatim: "\(year.year): \(line.value(year))")
+                            Text(verbatim: "\(year.year): \(line.value(year).unbroken)")
                                 .monospacedDigit()
                                 .accessibilityLabel(Text(verbatim: "\(year.year): \(line.value(year).spoken)"))
                         }

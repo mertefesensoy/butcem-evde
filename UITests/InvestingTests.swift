@@ -21,8 +21,10 @@ final class InvestingTests: XCTestCase {
         let app = open(tab: "yatirim")
         XCTAssertTrue(text("Portföy, 188.200 lira", in: app).waitForExistence(timeout: 30))
         XCTAssertTrue(text("+25.100 lira", in: app).exists)
+        // The list draws a row only when it is near: scroll to it, as a person does.
         let stock = text("Örnek Hisse A", in: app)
-        XCTAssertTrue(stock.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !(stock.exists && stock.isHittable) { app.swipeUp() }
+        XCTAssertTrue(stock.isHittable, "the first asset can be reached by scrolling")
         stock.tap()
         XCTAssertTrue(text("Ortalama maliyet", in: app).waitForExistence(timeout: 10))
     }
@@ -31,7 +33,7 @@ final class InvestingTests: XCTestCase {
     func testAPlanSaysHowMuchIsPaid() {
         let app = open(tab: "borc")
         XCTAssertTrue(text("Kalan borç, 70.100 lira", in: app).waitForExistence(timeout: 30))
-        let phone = text("Telefon taksiti, 4 / 9 ödendi", in: app)
+        let phone = text("Telefon taksiti, 9 taksitin 4 tanesi ödendi", in: app)
         XCTAssertTrue(phone.waitForExistence(timeout: 10))
         phone.tap()
         XCTAssertTrue(text("10 Ocak 2027", in: app).waitForExistence(timeout: 10))

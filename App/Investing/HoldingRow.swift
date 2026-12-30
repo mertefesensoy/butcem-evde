@@ -34,7 +34,7 @@ struct HoldingRow: View {
             Text(verbatim: format.percent(share, signed: true)).foregroundStyle(share < 0 ? Palette.kotu : Palette.gelir)
         }
         if holding.missingRate == .purchase, let share = holding.ownGainRatio {
-            return Text("kur bilgisi yok · \(colored(share)) dolar olarak")
+            return Text("kur bilgisi yok · dolar olarak \(colored(share))")
         }
         guard let share = holding.missingRate == .today ? holding.ownGainRatio : holding.gainRatio else {
             return Text(verbatim: asset.kind.label)

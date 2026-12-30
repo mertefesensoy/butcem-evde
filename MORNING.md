@@ -16,17 +16,24 @@
 
 **After:** *open*
 
+## Decided by you
+
+The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/0120-name-butcem-evde.md)), the icon with the wallet ([ADR-0121](docs/architecture/adr/0121-lake-and-wallet-icon.md)) and Turkish only ([ADR-0122](docs/architecture/adr/0122-turkish-only.md)). [What changed](docs/implementations/2026-12-30-butcem-evde.md), and what of the old name remains and why.
+
+**The name under the icon:** *open: a picture of the Home Screen on the iPhone SE decides whether "Bütçem Evde" fits.*
+
 ## Waiting for your decision
 
 | Question | My recommendation |
 |---|---|
 | Licence. Part of the code and all the rules are your father's, and the repository is public without a licence | Ask him first. Until then "all rights reserved" stays, which is what no licence means |
-| Bundle id `com.mertefesensoy.sip` ([ADR-0004](docs/architecture/adr/0004-identifiers.md)) | Keep it, but decide before the first upload: it can't be changed after |
+| **Where to sell it.** The app is in Turkish only, but that doesn't require a Turkey-only store | All storefronts, so that Turks abroad can download it. The page says that the app is in Turkish |
+| **Is the name free?** Several "Bütçem" apps and an "Ev Bütçem" already exist | Before the first upload, search the App Store and the trademark registers (TÜRKPATENT, and EUIPO if you sell in Europe) for "Bütçem Evde", and reserve the name in App Store Connect. I haven't searched the registers, and I'm no lawyer |
 | Who publishes the app (see App Review below) | You, as an individual, with the notes below; a company account if Apple refuses |
 | What plays the drop ([ADR-0021](docs/architecture/adr/0021-what-plays-the-drop.md)): only "Para ekle", not an investment record | Keep |
 | Deleting without a question, with undo ([ADR-0023](docs/architecture/adr/0023-delete-without-asking.md)) | Keep |
 | How the App Store page describes the app ([ADR-0110](docs/architecture/adr/0110-a-notebook-not-a-financial-service.md)) | A notebook, in the Finance category |
-| Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or Şıp's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
+| Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
 
 ## Not verified
@@ -37,16 +44,16 @@ Nothing ran on a real iPhone, and nobody has heard the sound. iOS 17 and 18 are 
 
 1. **Drop (2 min).** Hedef, "Para ekle", an amount, save. Does the drop land together with the sound and the tap in your hand? Is the sound pleasant? Again with the silent switch on: no sound. Again with Reduce Motion on: a fade, no drop.
 2. **Lock (2 min).** Settings, turn on Face ID. Leave the app and come back: it asks. Look at the app switcher: no amounts.
-3. **Widgets (3 min).** Add all three to the Home Screen and "Hedef" to the Lock Screen. Lock the phone and swipe to Today View: are amounts hidden? They stay visible if access is allowed in iOS and Şıp's lock is off ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)).
+3. **Widgets (3 min).** Add all three to the Home Screen and "Hedef" to the Lock Screen. Lock the phone and swipe to Today View: are amounts hidden? They stay visible if access is allowed in iOS and the app's lock is off ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)).
 4. **Reminder (1 min to set up).** Enter a debt with an instalment tomorrow, turn on reminders with "1 gün önce" before ten in the morning. It should come at ten, without an amount.
-5. **Siri (1 min).** "Şıp ile kayıt ekle." Does Siri understand the name?
+5. **Siri (1 min).** "Bütçem Evde ile kayıt ekle." Does Siri understand the name?
 6. **Your father's backup (1 min).** Restore a real one from his app. Do the preview and the totals match his? Keep that file out of the repository.
 
 ## To TestFlight
 
 1. Join the Apple Developer Program, or use your membership, and accept its agreements.
 2. In Xcode, set your team on the `Sip` and `SipWidgets` targets; it registers the two bundle ids and the app group.
-3. In App Store Connect, create the app with that bundle id and check that the name "Şıp" is free.
+3. In App Store Connect, create the app with the bundle id `com.mertefesensoy.butcemevde` and the name "Bütçem Evde". If the name is taken, it says so there. After the first upload the bundle id can't change.
 4. Archive, upload, answer the export question (the app has no encryption of its own).
 5. Add yourself and your father as internal testers. Internal testing needs no review.
 
@@ -54,7 +61,7 @@ Nothing ran on a real iPhone, and nobody has heard the sound. iOS 17 and 18 are 
 
 Guideline 3.2.1(viii) says money management apps "should be submitted by the financial institution performing such services". 5.1.1(ix) says apps in regulated fields such as financial services should come from "a legal entity that provides the services, and not by an individual developer". (Guidelines of 16 October 2026.)
 
-Şıp performs no financial service: it is a notebook that adds up what you type. It could still be refused. The [review notes](store/review-notes.md) and the [store text](store/metadata/tr/description.txt) say so, as drafts; nothing was sent to Apple. The privacy policy and support page in [store/legal](store/README.md) need a public contact address and a date from you.
+Bütçem Evde performs no financial service: it is a notebook that adds up what you type. It could still be refused. The [review notes](store/review-notes.md) and the [store text](store/metadata/tr/description.txt) say so, as drafts; nothing was sent to Apple. The privacy policy and support page in [store/legal](store/README.md) need a public contact address and a date from you.
 
 ## What went wrong
 
@@ -67,4 +74,4 @@ macOS minutes used: *open* (free, because the repository is public).
 
 ## Babana mesaj
 
-> Baba, bütçe uygulamanı gerçek bir iPhone uygulamasına çeviriyorum, adı Şıp. Hesap kuralların aynen duruyor, örnek verilerdeki sonuçlar seninkilerle aynı. Altı yerde küçük hatalar bulup düzelttim; en önemlisi, dolarla aldığın varlıklarda kur kazancı görünmüyordu. Neyin neden değiştiğini yazdım: docs/BABAM-ICIN.md. Senden üç şey rica ediyorum: kendi yedeğini yükleyip toplamlar tutuyor mu bakar mısın, dolar varlıklarının alış günündeki kurlarını bulabilir misin, bir de kodun internette herkese açık durması senin için uygun mu?
+> Baba, bütçe uygulamanı gerçek bir iPhone uygulamasına çeviriyorum, adı Bütçem Evde. Hesap kuralların aynen duruyor, örnek verilerdeki sonuçlar seninkilerle aynı. Altı yerde küçük hatalar bulup düzelttim; en önemlisi, dolarla aldığın varlıklarda kur kazancı görünmüyordu. Neyin neden değiştiğini yazdım: docs/BABAM-ICIN.md. Senden üç şey rica ediyorum: kendi yedeğini yükleyip toplamlar tutuyor mu bakar mısın, dolar varlıklarının alış günündeki kurlarını bulabilir misin, bir de kodun internette herkese açık durması senin için uygun mu?

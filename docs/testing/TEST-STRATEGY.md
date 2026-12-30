@@ -35,7 +35,7 @@ Face ID, haptics, sound, notifications, file protection and Lock Screen widgets 
 
 ## 5. Pictures
 
-Every screen, on a small and a large iPhone, light and dark, in Turkish and English, and at the largest text size. Someone looks at each before it counts.
+Every screen, on a small and a large iPhone, light and dark, in Turkish, and at the largest text size. Someone looks at each before it counts.
 
 ## 6. When a screen is done
 

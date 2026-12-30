@@ -4,15 +4,13 @@
     "CFBundleDisplayName" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Şıp" } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şıp" } }
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bütçem Evde" } }
       }
     },
     "NSFaceIDUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "So that only you can open Şıp." } },
-        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şıp'ı yalnızca sen açabilesin diye." } }
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bütçem Evde'yi yalnızca sen açabilesin diye." } }
       }
     }
   },

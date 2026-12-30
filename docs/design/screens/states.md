@@ -63,29 +63,29 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Henüz kayıt yok | No records yet |
-| Bir gelir ya da gider yazınca ayların burada görünür. | Your months appear here once you enter an income or a spending. |
-| Değişiklikler kaydedilmez. | Changes aren't saved. |
-| Kayıtların okunamadı | Your records couldn't be read |
-| Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı. | The file seems damaged. It is still there as it was; nothing was written over it. |
-| Dosyayı paylaş | Share the file |
-| Boş başla | Start empty |
-| Yeni bir dosyayla başlansın mı? | Start with a new file? |
-| Okunamayan dosya silinmez, telefonunda kalır. | The unreadable file isn't deleted; it stays on your phone. |
-| Uygulamayı güncelle | Update the app |
-| Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar. | Your records were written by a newer version of the app. They are still there as they were. |
-| Bazı alanlar okunamadı | Some fields couldn't be read |
-| %lld alan okunamadı ve güvenli bir değerle dolduruldu. Dosyanın eski hâli telefonunda duruyor. | one: %lld field couldn't be read and was given a safe value. The file as it was is kept on your phone. / other: %lld fields couldn't be read and were given safe values. The file as it was is kept on your phone. |
-| Telefon kilitli | The phone is locked |
-| Kilidi açınca kayıtların görünür. | Your records appear when you unlock it. |
-| Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor. | Your phone is out of space. Free some up and save again; what you typed is still here. |
-| Kayıt silinmedi, olduğu gibi duruyor. | The record wasn't deleted; it is still there. |
-| Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene. | The file couldn't be written. What you typed is still here; try again. |
-| %@ silindi | %@ deleted |
-| %@ silindi. Geri alabilirsin. | %@ deleted. You can undo this. |
-| Geri alındı. | Undone. |
+| Türkçe |
+|---|
+| Henüz kayıt yok |
+| Bir gelir ya da gider yazınca ayların burada görünür. |
+| Değişiklikler kaydedilmez. |
+| Kayıtların okunamadı |
+| Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı. |
+| Dosyayı paylaş |
+| Boş başla |
+| Yeni bir dosyayla başlansın mı? |
+| Okunamayan dosya silinmez, telefonunda kalır. |
+| Uygulamayı güncelle |
+| Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar. |
+| Bazı alanlar okunamadı |
+| %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor. |
+| Telefon kilitli |
+| Kilidi açınca kayıtların görünür. |
+| Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor. |
+| Kayıt silinmedi, olduğu gibi duruyor. |
+| Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene. |
+| %@ silindi |
+| %@ silindi. Geri alabilirsin. |
+| Geri alındı. |
 
 ## Backlinks
 <!-- backlinks:start -->

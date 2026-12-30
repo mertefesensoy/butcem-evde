@@ -58,7 +58,7 @@ private struct MonthRow: View {
         if summary.hasRecords {
             let income = format.lira(summary.income), spending = format.lira(summary.spending)
             AmountRow(name, format.signedLira(summary.left),
-                      note: Text("Gelir \(income), gider \(spending)"),
+                      note: Text("Gelir \(income.unbroken), gider \(spending.unbroken)"),
                       spokenNote: Text("Gelir \(income.spoken), gider \(spending.spoken)"),
                       tone: Palette.tone(summary.left))
         } else {

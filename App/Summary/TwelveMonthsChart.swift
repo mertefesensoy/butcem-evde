@@ -28,6 +28,11 @@ struct TwelveMonthsChart: View {
         VStack(alignment: .leading, spacing: Space.medium) {
             legend
             chart.frame(height: typeSize.isAccessibilitySize ? 280 : 210)
+            if typeSize.isAccessibilitySize, let first = months.first, let last = months.last {
+                // Names under the bars would print over each other at this size.
+                Text(verbatim: "\(first.month.name(in: language)) – \(last.month.name(in: language))")
+                    .quiet().font(.caption).accessibilityHidden(true)
+            }
             selection
         }
         .padding(.vertical, Space.small)
@@ -74,7 +79,7 @@ struct TwelveMonthsChart: View {
             }
         }
         .chartYAxis {
-            AxisMarks { mark in
+            AxisMarks(values: .automatic(desiredCount: typeSize.isAccessibilitySize ? 2 : 4)) { mark in
                 AxisGridLine()
                 AxisValueLabel {
                     if let value = mark.as(Double.self) { Text(verbatim: format.compact(Decimal(value))).quiet().font(.caption) }
@@ -84,10 +89,10 @@ struct TwelveMonthsChart: View {
         .accessibilityLabel(Text("Son 12 ayın geliri, gideri ve yatırımı"))
     }
 
-    /// Counted from this month backwards, so that this month always has its name.
+    /// Every second one, counted from this month backwards, so that this month always has its name.
     private var labelledMonths: [String] {
-        let step = typeSize.isAccessibilitySize ? 3 : 2
-        return months.enumerated().filter { ($0.offset - months.count + 1) % step == 0 }.map { $0.element.month.shortName(in: language) }
+        if typeSize.isAccessibilitySize { return [] }
+        return months.enumerated().filter { ($0.offset - months.count + 1) % 2 == 0 }.map { $0.element.month.shortName(in: language) }
     }
 
     @ViewBuilder private var selection: some View {
@@ -95,7 +100,7 @@ struct TwelveMonthsChart: View {
         VStack(alignment: .leading, spacing: 2) {
             if let month = months.first(where: { $0.month.shortName(in: language) == selected }) {
                 Text(verbatim: month.month.name(in: language)).fontWeight(.semibold)
-                Text("Gelir \(format.lira(month.income)), Gider \(format.lira(month.spending)), Yatırım \(format.lira(month.investment))")
+                Text("Gelir \(format.lira(month.income).unbroken), gider \(format.lira(month.spending).unbroken), yatırım \(format.lira(month.investment).unbroken)")
             } else {
                 Text("Bir aya dokun, tutarlarını gör.").quiet()
             }

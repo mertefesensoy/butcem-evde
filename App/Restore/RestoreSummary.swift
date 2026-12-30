@@ -102,8 +102,8 @@ struct RestoreSummary: Equatable {
 extension AppModel.RestoreProblem {
     var text: String {
         switch self {
-        case .notABackup: String(localized: "Bu dosya bu uygulamanın yedeği değil.")
-        case .unknownVersion: String(localized: "Bu yedek uygulamanın başka bir sürümüyle yazılmış.")
+        case .notABackup: String(localized: "Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç.")
+        case .unknownVersion: String(localized: "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene.")
         case .unreadable: String(localized: "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.")
         }
     }

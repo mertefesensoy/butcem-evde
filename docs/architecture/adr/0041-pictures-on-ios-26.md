@@ -35,6 +35,7 @@ The image `macos-26` has Xcode 26.6 and the iOS 26.5 simulator. The app that `xc
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Architecture decision records](README.md)
 - [Launch options, pictures, audits and the no-network check](../../implementations/2026-12-30-ci-and-pictures.md)
 - [Continuous integration](../../process/CI.md)
 <!-- backlinks:end -->

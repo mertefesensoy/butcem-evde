@@ -9,8 +9,8 @@ private let today = Day("2026-12-29")!
 struct RestoreSummaryTests {
     private let sample = Ledger.sample(today: today)
 
-    private func summary(_ backup: Ledger, into ledger: Ledger, _ language: Language = .turkish) throws -> RestoreSummary {
-        RestoreSummary(RestorePlan(try Backup.read(Backup.write(backup), today: today), into: ledger), language: language)
+    private func summary(_ backup: Ledger, into ledger: Ledger) throws -> RestoreSummary {
+        RestoreSummary(RestorePlan(try Backup.read(Backup.write(backup), today: today), into: ledger), language: .turkish)
     }
 
     // covers: FR-BAK-002
@@ -39,10 +39,10 @@ struct RestoreSummaryTests {
         other.assets[0].name = "Yeni ad"
         other.debts[0].name = "Tablet"
         other.extraGoals[0].saved = 0
-        let lines = try summary(other, into: sample, .english).records
+        let lines = try summary(other, into: sample).records
         #expect(lines.count == 6)
         #expect(lines.allSatisfy { $0.now != $0.backup })
-        #expect(lines[1].backup == "2 January 2026")
+        #expect(lines[1].backup == "2 Ocak 2026")
         #expect(lines[3].name == sample.assets[0].name && lines[3].backup == "Yeni ad")
     }
 

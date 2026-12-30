@@ -55,14 +55,16 @@ struct InvestingScreen: View {
             if let target = portfolio.target, let share = portfolio.targetShare {
                 Section {
                     let text = "\(format.whole(portfolio.value)) / \(format.lira(target))"
+                    // A slash is read as a division.
+                    let spoken = Text("Hedef \(format.lira(target).spoken), şu an \(format.lira(portfolio.value).spoken)")
                     VStack(alignment: .leading, spacing: Space.small) {
-                        AmountRow(Text(verbatim: text).accessibilityLabel(Text(verbatim: text.spoken)), format.percent(share))
+                        AmountRow(Text(verbatim: text).accessibilityLabel(spoken), format.percent(share))
                         ProgressView(value: min(1, max(0, share.drawable))).tint(Palette.yatirim).accessibilityHidden(true)
                     }
                 } header: {
                     Text("Hedefe ilerleme").quiet()
                 } footer: {
-                    Text("\(portfolio.holdings.count) varlık, varlık başına \(format.lira(ledger.settings.assetTarget))").quiet()
+                    Text("\(portfolio.holdings.count) varlık, varlık başına \(format.lira(ledger.settings.assetTarget).unbroken)").quiet()
                 }
             }
             holdings("Varlıklar", portfolio, isLast: crypto.isEmpty && cash.isEmpty)

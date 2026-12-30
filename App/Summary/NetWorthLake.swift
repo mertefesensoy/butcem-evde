@@ -59,7 +59,7 @@ struct NetWorthLake: View {
 
     private func lastLine(_ format: NumberFormat, spoken: Bool) -> String {
         let amount = format.lira(net.lake == .debtIsLarger ? -net.amount : net.owned)
-        let text = spoken ? amount.spoken : amount
+        let text = spoken ? amount.spoken : amount.unbroken
         return net.lake == .debtIsLarger
             ? String(localized: "Borcun, varlıklarından \(text) fazla.")
             : String(localized: "Varlıklarının toplamı \(text)")
@@ -72,7 +72,7 @@ struct NetWorthLake: View {
             parts.append(net.owed > 0 ? "\(String(localized: "Kalan borç")), \(format.lira(net.owed).spoken)" : String(localized: "Borç yok"))
         }
         parts.append(lastLine(format, spoken: true))
-        if case .water(let level) = net.lake { parts.append(String(localized: "Su \(format.progress(level))")) }
+        if case .water(let level) = net.lake { parts.append(String(localized: "Su seviyesi \(format.progress(level))")) }
         return Text(verbatim: parts.map { $0.hasSuffix(".") ? $0 : $0 + "." }.joined(separator: " "))
     }
 }

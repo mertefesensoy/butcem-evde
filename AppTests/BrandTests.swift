@@ -52,8 +52,7 @@ struct BrandTests {
     // covers: FR-NUM-005, FR-LAK-003
     @Test func theSpokenPercentageIsTheWrittenOne() {
         #expect(Bowl.percentage(0.4392, language: .turkish) == "%43,9")
-        #expect(Bowl.percentage(0.4392, language: .english) == "43.9%")
-        #expect(Bowl.percentage(0.99999, language: .english) == "99.9%")
+        #expect(Bowl.percentage(0.99999, language: .turkish) == "%99,9")
         #expect(Bowl.percentage(1, language: .turkish) == "%100,0")
     }
 
@@ -71,11 +70,23 @@ struct BrandTests {
     }
 
     // covers: NFR-BRD-001
-    @Test func theWordmarksBowlIsHollow() {
+    @Test func theNamesThreeDropsAreRoundAndAlike() {
         let word = BrandWordmark().path(in: Brand.wordmarkFrame)
-        #expect(word.contains(CGPoint(x: 370, y: 68)), "the ring of the p")
-        #expect(!word.contains(CGPoint(x: 312, y: 68)), "its inside")
-        #expect(word.contains(CGPoint(x: 62, y: 172)), "the cedilla, a round dot")
+        for middle in [CGPoint(x: 74, y: -62.9), CGPoint(x: 95, y: -62.9), CGPoint(x: 177.2, y: 15)] {
+            #expect(word.contains(middle))
+            // Round, with a radius of 6.6: every way out crosses the edge between 6.3 and 6.9.
+            for step in 0..<8 {
+                let way = CGFloat(step) * .pi / 4
+                let near = CGPoint(x: middle.x + 6.3 * cos(way), y: middle.y + 6.3 * sin(way))
+                let far = CGPoint(x: middle.x + 6.9 * cos(way), y: middle.y + 6.9 * sin(way))
+                #expect(word.contains(near) && !word.contains(far))
+            }
+        }
+        #expect(!word.contains(CGPoint(x: 29.6, y: -24.5)), "the b's inside is open")
+        #expect(word.contains(CGPoint(x: 12, y: -30)), "its stem isn't")
+        // On the lake the ç's drop lies deeper, under the water.
+        #expect(Brand.wordmarkSunkenDrop.boundingRect.minY > Brand.wordmarkWaterline)
+        #expect(!Brand.wordmarkAboveWater.contains(CGPoint(x: 177.2, y: 15)))
     }
 
     // covers: NFR-BRD-001
@@ -153,7 +164,7 @@ private struct BrandSheet: View {
                     .aspectRatio(Brand.wordmarkFrame.size, contentMode: .fit)
             }
             .frame(height: 80)
-            BrandWordmarkInLake().frame(width: 225, height: 150)
+            BrandWordmarkInLake().frame(width: 350, height: 120)
         }
         .padding(20)
         .background(colorScheme == .dark ? Color.black : .white)

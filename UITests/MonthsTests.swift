@@ -34,7 +34,7 @@ final class MonthsTests: XCTestCase {
     @MainActor
     func testTheLakeCardSaysItsNumbers() {
         let app = open(tab: "ozet")
-        let card = text("Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su %75,4.", in: app)
+        let card = text("Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su seviyesi %75,4.", in: app)
         XCTAssertTrue(card.waitForExistence(timeout: 30))
     }
 }
