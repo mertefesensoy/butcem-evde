@@ -17,11 +17,3 @@ extension View {
     /// The undo bar and the alert for a change that couldn't be saved, over the tabs.
     func showsUndoAndSaveProblems() -> some View { self }
 }
-
-// MARK: Lock
-
-/// Shows its content only while the app is unlocked, and covers it in the app switcher.
-struct LockGate<Content: View>: View {
-    @ViewBuilder let content: Content
-    var body: some View { content }
-}

@@ -3424,6 +3424,23 @@
         }
       }
     },
+    "Kayıtlarını göstermek için.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To show your records."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarını göstermek için."
+          }
+        }
+      }
+    },
     "Kaç lira?": {
       "extractionState": "manual",
       "localizations": {
@@ -3437,6 +3454,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaç lira?"
+          }
+        }
+      }
+    },
+    "Kilidi aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilidi aç"
           }
         }
       }
@@ -3488,6 +3522,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilit ayarını değiştirmek için."
+          }
+        }
+      }
+    },
+    "Kilit açılmadı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not unlocked."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit açılmadı."
           }
         }
       }
@@ -5569,6 +5620,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi %@"
+          }
+        }
+      }
+    },
+    "Şıp kilitli": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şıp is locked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şıp kilitli"
           }
         }
       }
