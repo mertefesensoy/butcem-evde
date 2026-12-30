@@ -13,7 +13,7 @@ related: [SRS]
 
 | Part | Scope | State |
 |------|-------|-------|
-| The demo builds on the iOS SDK, with before pictures | Must | in progress |
+| The demo builds on the iOS SDK, with before pictures | Must | [done](../implementations/2026-12-30-demo-baseline.md) |
 | `MoneyCore`: exact numbers, purchase rates, backups | Must | planned |
 | All tabs, forms and settings in the Şıp design | Must | planned |
 | The lake, the bowl and the signature moment | Must | planned |

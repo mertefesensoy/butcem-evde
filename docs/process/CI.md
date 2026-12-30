@@ -28,5 +28,6 @@ There is no Mac on this project ([CON-001](../srs/SRS.md#con-001)), so GitHub Ac
 <!-- backlinks:start -->
 - [Şıp: read this first](../../CLAUDE.md)
 - [Documentation map](../README.md)
+- [The unchanged demo on the iOS SDK](../implementations/2026-12-30-demo-baseline.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

@@ -48,6 +48,8 @@ When a screen has finished laying out, it exposes the accessibility identifier `
 ## Backlinks
 <!-- backlinks:start -->
 - [Documentation map](../README.md)
+- [Brand drawings, the bowl and the drip](../implementations/2026-12-30-brand-and-sound.md)
+- [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
