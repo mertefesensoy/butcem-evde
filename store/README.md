@@ -7,7 +7,7 @@ Drafts for the App Store page. **Nothing here has been sent to Apple or publishe
 | `metadata/tr` | Name, subtitle, keywords, promotional text, description, in the folder name that App Store Connect tools read |
 | `legal/` | Privacy policy and support page |
 | `review-notes.md` | What App Review should know, and what to do if it refuses |
-| `screenshots/` | Six 6.9-inch pictures (1320 × 2868) with the sample data, straight from the iPhone 17 Pro Max simulator with iOS 26.5 ([run](https://github.com/mertefesensoy/sip/actions/runs/52697890007), code `391d1b8`). Nothing was added or retouched |
+| `screenshots/` | Six 6.9-inch pictures (1320 × 2868) with the sample data, straight from the iPhone 17 Pro Max simulator with iOS 26.5 (code `391d1b8`, see the [night log](../docs/status/NIGHT-LOG.md) at 11:16). Nothing was added or retouched |
 
 `node scripts/store/check.mjs` checks lengths, the name and subtitle, that every text is Turkish, and forbidden claims. Before submitting, run it with `--final`: it then also fails on every [PLACEHOLDER].
 
