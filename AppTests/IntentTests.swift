@@ -29,6 +29,31 @@ struct IntentTests {
         #expect(record.category.stored == "Kedi maması")
     }
 
+    /// Siri asks for the amount and the category only. "Maaş ekle" was once saved as spending.
+    // covers: FR-INT-001
+    @Test(arguments: [
+        (BuiltInCategory.salary, TransactionKind.income), (.extraIncome, .income), (.groceries, .spending), (.other, .spending),
+        (.goldPurchase, .investment), (.investmentSale, .sale), (.shortTermFund, .transfer),
+    ])
+    func withoutAKindTheCategorySaysIt(category: BuiltInCategory, kind: TransactionKind) throws {
+        let record = try model().addRecord(5000, category: CategoryEntity(typed: category.label))
+        #expect(record.kind == kind && record.category == TransactionCategory(category))
+    }
+
+    // covers: FR-INT-001
+    @Test func aPersonsOwnCategoryHasTheKindItWasUsedFor() throws {
+        let model = model(), rent = CategoryEntity(typed: "Dükkân kirası")
+        #expect(try model.addRecord(100, category: rent, kind: .income).kind == .income)
+        #expect(try model.addRecord(200, category: rent).kind == .income)
+        #expect(try model.addRecord(300, category: CategoryEntity(typed: "Kedi maması")).kind == .spending)
+    }
+
+    /// What someone chooses in Shortcuts counts for more than the category.
+    // covers: FR-INT-001
+    @Test func aChosenKindStays() throws {
+        #expect(try model().addRecord(100, category: CategoryEntity(typed: "Maaş"), kind: .spending).kind == .spending)
+    }
+
     /// The sample is only looked at: a record that someone dictates is their own.
     // covers: FR-INT-001
     @Test func itNeverLandsInTheSample() throws {

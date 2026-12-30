@@ -14,7 +14,7 @@ related: [DESIGN-RULES, SRS]
 ## Ayarlar
 A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at once.
 
-1. **"Hedefler ve kur":** Birikim hedefi **900.000 TL** · Varlık başına hedef **100.000 TL** · Dolar kuru **40,00 TL**. Each opens its [form](forms.md); the value is "Yok" when empty.
+1. **"Hedefler ve kur":** Birikim hedefi **900.000 TL** · Varlık başına hedef **100.000 TL** · Dolar kuru **40,00 TL**. Each opens its [form](forms.md), so its name is `gol`; the value is "Yok" when empty.
 2. **"Ses":** toggle "Damla sesi", on. Footer "Hedefine para eklediğinde çalar. Sessiz modda çalmaz."
 3. **"Kilit":** toggle "Face ID ile aç", off. Footer "Açılışta Face ID sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez." On a phone with Touch ID the word is Touch ID, without either it is "Parola ile aç".
 4. **"Hatırlatmalar"** (wave 4): toggle "Taksitleri hatırlat", off; when on, a `Picker` "Ne zaman": "Aynı gün", "1 gün önce", "3 gün önce". Footer "Bildirimde tutar yazmaz." Permission is asked when the toggle is turned on. Refused in iOS: the toggle goes back off, with "Bildirimlere iOS ayarlarından izin ver." and the button "iOS ayarlarını aç".
@@ -32,7 +32,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 `fileImporter`, then a sheet "Yedeği yükle", "Vazgeç" and "Yükle". **Nothing is written before "Yükle".**
 
 1. The file's name and "243 kayıt".
-2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez."
+2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez." and, unless the records can't be read, "Bu geri alınamaz. Önce yedek alabilirsin."
 3. **"Değişecek kayıtlar",** when there are any: each with its name, a transaction also with its day, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
 4. **"Değişecek ayarlar":** the name, "Şimdi 40,00 TL", "Yedekte 41,20 TL". Also the main goal's name, price, monthly saving and contribution. A toggle "Bunları da yükle", on (`includesSettings`); off, they stay listed, in `ikincil`.
 5. **"Onarılanlar",** when there are any: "Yedekteki 2 alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et."
@@ -112,6 +112,7 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Değişecek |
 | Aynı kalacak |
 | Sende olup yedekte olmayan kayıtlar silinmez. |
+| Bu geri alınamaz. Önce yedek alabilirsin. |
 | Değişecek kayıtlar |
 | Değişecek ayarlar |
 | Bunları da yükle |
