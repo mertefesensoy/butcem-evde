@@ -71,7 +71,7 @@ _None._
 | [FR-LAK-005](../srs/SRS.md#fr-lak-005) | The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. | Must | 1.0 | planned | — | — |
 | [FR-SEC-001](../srs/SRS.md#fr-sec-001) | An optional Face ID lock, off by default, covers the app until the person unlocks it, with the passcode as fal… | Must | 1.0 | planned | — | — |
 | [FR-SEC-002](../srs/SRS.md#fr-sec-002) | The app switcher shows a cover instead of amounts. | Must | 1.0 | planned | — | — |
-| [FR-SEC-003](../srs/SRS.md#fr-sec-003) | The app makes no network call and links no third-party code. | Must | 1.0 | planned | — | — |
+| [FR-SEC-003](../srs/SRS.md#fr-sec-003) | The app makes no network call and links no third-party code. | Must | 1.0 | planned | — | [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md) |
 | [FR-WID-001](../srs/SRS.md#fr-wid-001) | Home Screen and Lock Screen widgets show the goal, net worth and the next instalments, and hide amounts on a l… | Should | 1.0 | planned | — | — |
 | [FR-INT-001](../srs/SRS.md#fr-int-001) | A record can be added from Shortcuts and Siri with an amount, a category and a kind, after the phone is unlock… | Should | 1.0 | planned | — | — |
 | [FR-NTF-001](../srs/SRS.md#fr-ntf-001) | Instalment reminders are off until switched on, arrive before the due day, and show no amounts on the Lock Scr… | Should | 1.0 | planned | — | — |
@@ -80,15 +80,15 @@ _None._
 | [FR-INF-001](../srs/SRS.md#fr-inf-001) | The return can be shown after inflation, from a yearly figure the person types; the app never supplies one. | Could | 1.0 | planned | — | — |
 | [FR-PAD-001](../srs/SRS.md#fr-pad-001) | The app has a layout made for iPad. | Could | 1.0 | planned | — | — |
 | [NFR-A11Y-001](../srs/SRS.md#nfr-a11y-001) | Every pair of text and background the app draws passes 4.5:1, and every mark that carries meaning passes 3:1, … | Must | 1.0 | planned | — | [PRODUCT](../../PRODUCT.md) |
-| [NFR-A11Y-002](../srs/SRS.md#nfr-a11y-002) | Every screen works with VoiceOver, and the water's level is spoken as a number. | Must | 1.0 | planned | — | — |
-| [NFR-A11Y-003](../srs/SRS.md#nfr-a11y-003) | Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 po… | Must | 1.0 | planned | — | — |
+| [NFR-A11Y-002](../srs/SRS.md#nfr-a11y-002) | Every screen works with VoiceOver, and the water's level is spoken as a number. | Must | 1.0 | planned | — | [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md) |
+| [NFR-A11Y-003](../srs/SRS.md#nfr-a11y-003) | Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 po… | Must | 1.0 | planned | — | [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md) |
 | [NFR-A11Y-004](../srs/SRS.md#nfr-a11y-004) | With Reduce Motion on, the signature moment is a crossfade and nothing moves across the screen. | Must | 1.0 | planned | — | — |
 | [NFR-A11Y-005](../srs/SRS.md#nfr-a11y-005) | Colour is never the only signal. | Must | 1.0 | planned | — | [PRODUCT](../../PRODUCT.md) |
 | [NFR-I18N-001](../srs/SRS.md#nfr-i18n-001) | The whole app is in Turkish and English, and CI fails on a text that lacks either. | Must | 1.0 | planned | [build.mjs](../../scripts/strings/build.mjs) | — |
 | [NFR-UX-001](../srs/SRS.md#nfr-ux-001) | Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. | Must | 1.0 | planned | — | — |
 | [NFR-UX-002](../srs/SRS.md#nfr-ux-002) | Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers w… | Must | 1.0 | planned | — | — |
 | [NFR-BRD-001](../srs/SRS.md#nfr-brd-001) | The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and… | Must | 1.0 | planned | — | — |
-| [NFR-CI-001](../srs/SRS.md#nfr-ci-001) | The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text… | Must | 1.0 | planned | — | — |
+| [NFR-CI-001](../srs/SRS.md#nfr-ci-001) | The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text… | Must | 1.0 | planned | — | [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md) |
 
 ## Backlinks
 <!-- backlinks:start -->

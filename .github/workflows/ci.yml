@@ -79,8 +79,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          # COPY_PHASE_STRIP=NO: Xcode otherwise warns that it can't strip the signed widget extension.
           xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
-            -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log \
+            COPY_PHASE_STRIP=NO -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log \
             | { grep -E "error:|warning:|\*\* " || true; } | sort | uniq -c
       - name: No warnings
         shell: bash
