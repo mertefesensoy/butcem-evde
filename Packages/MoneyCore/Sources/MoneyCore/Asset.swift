@@ -82,7 +82,7 @@ public struct Asset: Identifiable, Hashable, Sendable {
         guard currency == .dollar else { return quantity * averageCost }
         // Nothing paid needs no rate.
         if quantity == 0 || averageCost == 0 { return 0 }
-        if lots.isEmpty { return nil }
+        if lots.isEmpty { return 0 }
         var total: Decimal = 0
         for lot in lots where lot.unitPrice != 0 {
             guard let rate = lot.rate else { return nil }
