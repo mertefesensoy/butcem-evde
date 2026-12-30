@@ -40,19 +40,16 @@ extension View {
     /// - Parameters:
     ///   - hasChanges: something would be lost. Then a swipe doesn't close the form and "Vazgeç" asks.
     ///   - startsAt: the field that has the keyboard when the form opens.
-    ///   - onSaved: called once, after the change is on the disk and before the form closes.
     ///   - edit: reads the form. Returns the change to the ledger, or throws the first problem.
     func formPage(_ title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField? = nil,
-                  onSaved: @escaping @MainActor () -> Void = {},
                   edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) -> some View {
-        modifier(FormPage(title: title, hasChanges: hasChanges, startsAt: field, onSaved: onSaved, edit: edit))
+        modifier(FormPage(title: title, hasChanges: hasChanges, startsAt: field, edit: edit))
     }
 }
 
 private struct FormPage: ViewModifier {
     let title: LocalizedStringKey
     let hasChanges: Bool
-    let onSaved: @MainActor () -> Void
     let edit: @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void
     @State private var focus: FormFocus
     @State private var failure: AppModel.SaveProblem?
@@ -60,11 +57,10 @@ private struct FormPage: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
-    init(title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?, onSaved: @escaping @MainActor () -> Void,
+    init(title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?,
          edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) {
         self.title = title
         self.hasChanges = hasChanges
-        self.onSaved = onSaved
         self.edit = edit
         _focus = State(initialValue: FormFocus(startsAt: field))
     }
@@ -103,7 +99,6 @@ private struct FormPage: ViewModifier {
             let change = try edit()
             if model.change(change) {
                 focus.isDone = true
-                onSaved()
                 dismiss()
             } else {
                 failure = model.takeSaveProblem()

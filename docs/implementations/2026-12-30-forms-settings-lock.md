@@ -69,6 +69,8 @@ Requirements: [FR-NUM-002](../srs/SRS.md#fr-num-002) to 004, [FR-TRX-001](../srs
 | Dollar cash keeps its purchase rate while the amount is the same or less | Dropping it | The form doesn't show it for cash, so it must not change silently |
 | "Yükle" is off when only settings differ and they are left out | A button that does nothing | It says at once that nothing would happen |
 | A file that can't be read for another reason gets a calm page of its own, without "Boş başla" | The damaged-file page | The file may be fine, so nothing should invite to replace it |
+| What was tried decides the alert's words: a change, a deletion, a restore, "Boş başla" | One text for every failed write | Only somebody who typed something can keep what they typed |
+| Saving a record gives no haptic | `.success`, as the brief first said | The one that celebrates belongs to the drop, and this one would also play for spending |
 
 ## 6. Verification
 
