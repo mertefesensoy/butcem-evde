@@ -76,7 +76,7 @@ jobs:
     name: App (iOS)
     if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]') || contains(github.event.head_commit.message, '[audits]')
     runs-on: xcode-27
-    timeout-minutes: 75
+    timeout-minutes: 90
     env:
       # The iOS 27.0 runtime hangs on this image: https://github.com/actions/runner-images/issues/15609
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -158,40 +158,52 @@ jobs:
           SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100
+      # The audits come after the tests of what people do, so that a long audit can't take those along.
       - name: Test
         if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
-        timeout-minutes: 40
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
+            -skip-testing:SipUITests/AccessibilityTests \
+            -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
+            | grep --line-buffered -E "error:|Test Case|✔|✘|Executed|Test run|\*\* "
+      - name: Audit
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
+        timeout-minutes: 35
         shell: bash
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -o pipefail
-          # The interface tests get their list of screens from here (UITests/Screens.swift): all of them, or
-          # the tabs and the screens that the commit message names.
-          skip=()
+          # The audits get their list of screens from here (UITests/Screens.swift): all of them, or the tabs
+          # and the screens that the commit message names.
+          only=AccessibilityTests
           if [ "$AUDITS" = all ]; then
             export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --audits | paste -sd, -)
-            skip=(-skip-testing:SipUITests/AccessibilityTests/testEveryScreenPassesTheAuditAtTheLargestText)
+            only=AccessibilityTests/testEveryScreenPassesTheAudit
           else
             export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --audits "$MESSAGE" | paste -sd, -)
           fi
           echo "Audits: $TEST_RUNNER_SCREENS"
-          xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" ${skip[@]+"${skip[@]}"} \
-            -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
-            | grep --line-buffered -E "error:|Test Case|✔|✘|Executed|Test run|AUDIT|\*\* "
+          xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" -only-testing:SipUITests/$only \
+            -derivedDataPath build ARCHS=arm64 -resultBundlePath audits.xcresult 2>&1 | tee audit.log \
+            | grep --line-buffered -E "error:|Test Case|Executed|AUDIT|\*\* "
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-tests
           path: |
             test.log
+            audit.log
             tests.xcresult
           retention-days: 7
           overwrite: true
       # What the audits saw, from the top of each screen to its end.
       - name: Pages
-        if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('tests.xcresult/Info.plist') != '' }}
-        run: bash scripts/ci/pages.sh tests.xcresult pages
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' && hashFiles('audits.xcresult/Info.plist') != '' }}
+        run: bash scripts/ci/pages.sh audits.xcresult pages
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && hashFiles('pages/*.png') != '' }}
         with:
@@ -264,6 +276,8 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      # With the tests and the audits that makes four Macs at once.
+      max-parallel: 2
       matrix:
         device: ${{ fromJSON((github.ref == 'refs/heads/night' || github.ref == 'refs/heads/agent/join' || contains(github.event.head_commit.message, '[pictures]')) && '["se","small","large"]' || '["small"]') }}
     steps:
