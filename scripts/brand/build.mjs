@@ -10,6 +10,7 @@
  *   in : the geometry below, and the colours in the front matter of DESIGN.md.
  *   out: brand/source/*.svg            compared byte for byte
  *        Shared/Brand/BrandShapes.swift    compared byte for byte
+ *        App/AppIcon.icon                  compared byte for byte
  *        brand/png/*.png and the app icon's pictures, compared pixel by pixel with a drawing made here.
  *        The kit's own pictures pass, so they stay as they came; a picture that no longer matches the
  *        geometry is drawn again by raster.mjs. The app icon's pictures are copies of the kit's.
@@ -154,6 +155,46 @@ const texts = {
         + `<rect x="0" y="${one(surface)}" width="100" height="100" fill="${sig}" clip-path="url(#g54461)"></rect>`
         + `<circle cx="50" cy="50" r="${one(BOWL.inside + BOWL.ring / 2)}" fill="none" stroke="${derin}" stroke-width="${BOWL.ring}"></circle></svg>`,
 };
+
+// ── The layered app icon ─────────────────────────────────────────────────────
+// Apple describes the format only through Icon Composer. The keys below are ones that icons in public iOS
+// projects use, and the build is what proves that they are accepted. Everything is flat, as in the kit: the
+// glass, the shadow and the shine that Icon Composer adds by itself are off.
+const ICON = 'App/AppIcon.icon';
+const CANVAS = 1024;
+const rounded = ({ y, half }) => {    // a line with round ends: a box with a circle on each
+    const r = MARK.rippleWidth / 2;
+    return [...box(MARK.axis - half, y - r, 2 * half, 2 * r), ...circle(MARK.axis - half, y, r), ...circle(MARK.axis + half, y, r)];
+};
+const onCanvas = (commands) => curves(commands).map(([c, ...v]) => [c, ...v.map((value) => (value * CANVAS) / G)]);
+const solid = (hex) => ({ solid: `srgb:${[1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(5)).join(',')},1.00000` });
+/** One value for each look of the icon; the first is for all looks that aren't named. */
+const looks = (light, dark, tinted) => [{ value: light }, { appearance: 'dark', value: dark }, { appearance: 'tinted', value: tinted }];
+// From the back to the front.
+const iconLayers = [
+    { name: '1-lake', path: [...lakeBox, ...column(MARK.column)], colour: 'water' },
+    { name: '2-bead', path: circle(MARK.bead.x, MARK.bead.y, MARK.bead.r), colour: 'water' },
+    { name: '3-ripples', path: MARK.ripples.flatMap(rounded), colour: 'sky', ripples: true },
+];
+for (const { name, path: shape, colour: part } of iconLayers) {
+    texts[`${ICON}/Assets/${name}.svg`] = svg(CANVAS, CANVAS, [0, 0, CANVAS, CANVAS], `<path fill="${ICONS.light[part]}" d="${d(onCanvas(shape))}"/>`);
+}
+texts[`${ICON}/icon.json`] = `${JSON.stringify({
+    'fill-specializations': [{ value: solid(ICONS.light.sky) }, { appearance: 'dark', value: solid(ICONS.dark.sky) }],
+    groups: [{
+        layers: iconLayers.map(({ name, colour: part, ripples }) => ({
+            'fill-specializations': looks(...['light', 'dark', 'tinted'].map((look) => solid(ICONS[look][part]))),
+            glass: false,
+            ...(ripples && { 'hidden-specializations': looks(...['light', 'dark', 'tinted'].map((look) => !ICONS[look].ripples)) }),
+            'image-name': `${name}.svg`,
+            name,
+        })).reverse(),    // the file lists the front first
+        shadow: { kind: 'none', opacity: 0.5 },
+        specular: false,
+        translucency: { enabled: false, value: 0.5 },
+    }],
+    'supported-platforms': { squares: ['iOS'] },
+}, null, 2)}\n`;
 
 // ── SwiftUI ──────────────────────────────────────────────────────────────────
 const s = (v) => String(+v.toFixed(4));
@@ -319,10 +360,6 @@ struct BrandWordmark: Shape {
 `;
 
 // ── Pictures ─────────────────────────────────────────────────────────────────
-const rounded = ({ y, half }) => {    // a line with round ends: a box with a circle on each
-    const r = MARK.rippleWidth / 2;
-    return [...box(MARK.axis - half, y - r, 2 * half, 2 * r), ...circle(MARK.axis - half, y, r), ...circle(MARK.axis + half, y, r)];
-};
 const dot = (x, y, r, fill) => ({ path: circle(x, y, r), fill });
 const markBody = curves(column(MARK.column));
 const iconShapes = ({ sky, water, ripples }) => [
