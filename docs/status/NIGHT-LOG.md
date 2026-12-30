@@ -49,7 +49,7 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 
 ## Backlinks
 <!-- backlinks:start -->
-- [Şıp: read this first](../../CLAUDE.md)
+- [Bütçem Evde: read this first](../../CLAUDE.md)
 - [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)

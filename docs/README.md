@@ -27,6 +27,7 @@ owner: Mert Efe Şensoy
 ## Records
 
 - [Brand drawings, the bowl and the drip](implementations/2026-12-30-brand-and-sound.md)
+- [The name Bütçem Evde, the wallet icon, and Turkish only](implementations/2026-12-30-butcem-evde.md)
 - [The unchanged demo on the iOS SDK](implementations/2026-12-30-demo-baseline.md)
 - [Colours, the contrast check, shared parts and the screen briefs](implementations/2026-12-30-design-foundations.md)
 - [MoneyCore, the rules without an interface](implementations/2026-12-30-moneycore.md)
@@ -35,5 +36,5 @@ owner: Mert Efe Şensoy
 ## Backlinks
 <!-- backlinks:start -->
 - [Contributing](../CONTRIBUTING.md)
-- [Şıp](../README.md)
+- [Bütçem Evde](../README.md)
 <!-- backlinks:end -->
