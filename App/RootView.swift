@@ -42,5 +42,6 @@ struct RootView: View {
             GoalScreen().showsUndoBar().tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
             DebtsScreen().showsUndoBar().tabItem { Label("Borç", systemImage: "creditcard") }.tag(AppTab.debts)
         }
+        .tint(tab.labelTint)
     }
 }
