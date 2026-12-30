@@ -1911,6 +1911,23 @@
         }
       }
     },
+    "Değişiklikler kaydedilmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes aren't saved."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklikler kaydedilmez."
+          }
+        }
+      }
+    },
     "Diğer": {
       "extractionState": "manual",
       "localizations": {
@@ -5802,23 +5819,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Örnek veriler uydurmadır ve kaydedilmez."
-          }
-        }
-      }
-    },
-    "Örnek verilere bakıyorsun. Değişiklikler kaydedilmez.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're looking at sample data. Changes aren't saved."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Örnek verilere bakıyorsun. Değişiklikler kaydedilmez."
           }
         }
       }

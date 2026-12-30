@@ -4,7 +4,7 @@ title: Continuous integration
 status: draft
 date: 2026-12-30
 owner: Mert Efe Şensoy
-related: [TEST-STRATEGY, ADR-0040]
+related: [TEST-STRATEGY, ADR-0040, ADR-0041]
 ---
 
 # Continuous integration
@@ -15,10 +15,11 @@ There is no Mac on this project ([CON-001](../srs/SRS.md#con-001)), so GitHub Ac
 |----------|---------|--------------|
 | `ci.yml`, Checks | Linux | Project file, texts, documents, contrast, brand, no network |
 | `ci.yml`, MoneyCore | Linux, `swift:6.4-noble` | The core's tests, warnings as errors |
-| `ci.yml`, App | `xcode-27` | Build without warnings, text coverage, pictures, unit and interface tests, audits. On `night` always; on `agent/**` when the last commit message contains `[ios]` |
-| `pictures.yml` | `xcode-27` | The full set of pictures, on `night` and `pictures/**` |
+| `ci.yml`, App | `xcode-27` | Builds without warnings with the iOS 27 SDK, checks text coverage, runs the core's tests on the Mac, then the unit and interface tests with the audits on iOS 27.2 |
+| `ci.yml`, Pictures | `macos-26` | Opens the app of that same build on iOS 26.5 and takes the pictures |
 | `baseline.yml` | Linux and `xcode-27` | The unchanged demo, only when it or the workflow changes |
 
+- The App and Pictures jobs run on `night`, and on `agent/**` when the last commit message contains `[ios]`. Everything else runs in every push.
 - Pushes to `night` and `agent/**` run `ci.yml`; a newer push cancels the older run, including one that has just been given a machine. A commit that changes only documents gets `[skip ci]`.
 - macOS runners are free because the repository is public. About five jobs run at once, so batch pushes.
 - **Compile first, boot later.** On image `20261216.0451.1` a booted iOS 27 simulator keeps the 3-core machine overloaded, compiles run about ten times slower, and the iOS 27.0 runtime can hang ([runner-images 15609](https://github.com/actions/runner-images/issues/15609), [15553](https://github.com/actions/runner-images/issues/15553)). So jobs build without a simulator, use Xcode 27.2 with the iOS 27.2 runtime as GitHub's maintainers suggest, boot one simulator at a time, and upload the build before they boot it.
@@ -29,17 +30,23 @@ There is no Mac on this project ([CON-001](../srs/SRS.md#con-001)), so GitHub Ac
 
 A screen is photographed as soon as it calls `.ready(.<name>)` ([ADR-0040](../architecture/adr/0040-pictures-wait-for-the-app.md)). `node scripts/ci/screens.mjs` lists what is built and what isn't. The names are in `App/Debug/LaunchOptions.swift`.
 
+**The pictures show iOS 26, the tests run on iOS 27.** The app is the same build, made with the iOS 27 SDK. Machines with iOS 27 are the scarce ones, so they only build and test ([ADR-0041](../architecture/adr/0041-pictures-on-ios-26.md)). What iOS 27 draws differently isn't in the pictures. The artifact `pages`, which the audits make, does show iOS 27.
+
 | You want | Do this | You get |
 |----------|---------|---------|
-| Your own screens | `[ios]` in the last commit message on `agent/**` | Artifact `pictures`: small iPhone, Turkish, light, dark and the largest text. Artifact `pages`: each screen from top to bottom at both text sizes |
-| Every screen in every look | Push a branch named `pictures/<anything>`, or merge into `night` | Artifact `contact-sheets`, and `pictures-<device>-<language>` with the originals |
+| Your own screens | `[ios]` in the last commit message on `agent/**` | Small iPhone |
+| Every device | `[pictures]` in the last commit message, or a push to `night` or `agent/join` | Small (17e), large (17 Pro Max) and iPhone SE |
+
+Every device gets every built screen in Turkish: light, dark, and light with the largest text. The small iPhone adds the widgets (`araclar`) and the signature moment as one strip (`moment`). The small iPhone and the SE add the Home Screen with our icon and its label (`home-screen`), light and dark.
 
 ```bash
-gh run list --branch agent/goal --limit 3                 # find the run
-gh run download <run id> -n pictures -D <an empty folder>  # works while the tests still run
+gh run list --branch agent/goal --limit 3                          # find the run
+gh run download <run id> -n contact-sheets -D <an empty folder>    # one sheet per screen
+gh run download <run id> -n pictures-small -D <an empty folder>    # the originals; also -large and -se
+gh run download <run id> -n pages -D <an empty folder>             # iOS 27: each screen from top to bottom
 ```
 
-Look at `contact-sheets/_overview.png` first, then at `contact-sheets/<screen>.png`. Originals are called `<screen>-<small|large>-<light|dark>-<tr|en>[-xxl].png`. All show the sample ledger on 29 December 2026.
+Look at `_overview.png` first, then at `<screen>.png`. Originals are called `<screen>-<small|large|se>-<light|dark>-tr[-xxl].png`. All show the sample ledger on 29 December 2026.
 
 "never ready" means that the screen didn't call `.ready`, or that its sheet didn't open. "The same picture as" means that two screens look alike, usually because a sheet didn't open.
 

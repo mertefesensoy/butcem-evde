@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# screens.sh <simulator id> <Sip.app> <out dir> <small|large> <tr|en> <look>...
+# screens.sh <simulator id> <Sip.app> <out dir> <small|large|se> <tr|en> <look>...
 #
 # Takes a picture of every built screen (screens.mjs) in each look: light, dark, light-xxl (the largest
 # accessibility text size), dark-xxl. Saves <out dir>/<screen>-<device>-<light|dark>-<language>[-xxl].png.
@@ -9,7 +9,8 @@
 #   1. the app has said that this very screen is up (tmp/ready.txt, see App/Debug/ScreenReady.swift),
 #   2. two pictures in a row are identical,
 #   3. it isn't blank under the status bar, and
-#   4. it isn't the same as another screen's.
+#   4. it isn't the same as another screen's. Frames of the signature moment may be alike, but four of the
+#      six have to differ.
 # Waiting for 2 alone isn't enough: on a slow runner two white launch screens in a row passed as steady
 # (run 52676557559). Exit 1 if any screen has no such picture; the others are still taken, and the last
 # picture of the failed one goes to <out dir>/failed.
@@ -18,8 +19,8 @@ SIM=$1 APP=$2 OUT=$3 DEVICE=$4 LANGUAGE=$5; shift 5
 here=$(cd "$(dirname "$0")" && pwd)
 case $LANGUAGE in tr) LOCALE=tr_TR ;; en) LOCALE=en_US ;; *) echo "unknown language $LANGUAGE"; exit 1 ;; esac
 
-SCREENS=$(node "$here/screens.mjs" --built)
-if [ -z "$SCREENS" ]; then echo "::warning::No screen calls .ready() yet, so there are no pictures."; exit 0; fi
+list=$(node "$here/screens.mjs" --pictures "$DEVICE" light "$LANGUAGE")
+if [ -z "$list" ]; then echo "::warning::No screen calls .ready() yet, so there are no pictures."; exit 0; fi
 
 BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist")
 mkdir -p "$OUT"
@@ -29,10 +30,10 @@ xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --bat
 xcrun simctl install "$SIM" "$APP"
 READY="$(xcrun simctl get_app_container "$SIM" "$BID" data)/tmp/ready.txt"
 
-# launch <name> <-tab|-sheet>: sets PID, or WHY when it fails
+# launch <launch arguments>: sets PID, or WHY when it fails
 launch() {
   rm -f "$READY"
-  PID=$(xcrun simctl launch --terminate-running-process "$SIM" "$BID" -sample 1 -today 2026-12-29 -still 1 "$2" "$1" \
+  PID=$(xcrun simctl launch --terminate-running-process "$SIM" "$BID" -sample 1 -today 2026-12-29 -still 1 "$@" \
     -AppleLanguages "($LANGUAGE)" -AppleLocale "$LOCALE" | awk '{print $NF}') || { WHY="simctl couldn't start the app"; return 1; }
 }
 
@@ -73,7 +74,7 @@ take() {
       twin=$(awk -v h="$now" '$1 == h { print $2 }' "$3")
       count=$(colours "$2") || { WHY="the colours couldn't be counted"; return 1; }
       if [ "$count" -lt 4 ]; then WHY="blank"
-      elif [ -n "$twin" ]; then WHY="the same picture as $twin"
+      elif [ -n "$twin" ] && [ "${1#moment-}" = "$1" ]; then WHY="the same picture as $twin"
       else echo "$now $1" >> "$3"; return 0; fi
     fi
     before=$now; sleep 1
@@ -82,11 +83,11 @@ take() {
 }
 
 # The first start after a boot can take minutes. It isn't part of any picture.
-first=$(echo "$SCREENS" | head -1)
 xcrun simctl ui "$SIM" content_size large
 started=$SECONDS
-# shellcheck disable=SC2086 # name and option are two words
-launch $first && wait_ready "${first% *}" 420 || { echo "::error::The app never opened: $WHY"; exit 1; }
+read -r _ ready arguments <<< "$list"
+# shellcheck disable=SC2086 # the arguments are meant to be split
+launch $arguments && wait_ready "$ready" 420 || { echo "::error::The app never opened: $WHY"; exit 1; }
 echo "$(date +%T) the app opened after $((SECONDS - started)) s; load $(sysctl -n vm.loadavg)"
 
 failed=0
@@ -96,15 +97,22 @@ for look in "$@"; do
   if [ "$look" != "${look%-xxl}" ]; then suffix=-xxl; size=accessibility-extra-extra-extra-large; fi
   xcrun simctl ui "$SIM" content_size $size
   seen="$work/$look"; : > "$seen"
-  while read -r name option <&3; do
+  list=$(node "$here/screens.mjs" --pictures "$DEVICE" "$look" "$LANGUAGE")
+  while read -r name ready arguments <&3; do
     file="$OUT/$name-$DEVICE-${look%-xxl}-$LANGUAGE$suffix.png"
     started=$SECONDS
-    if launch "$name" "$option" && wait_ready "$name" 120 && take "$name" "$file" "$seen"; then
+    # shellcheck disable=SC2086
+    if launch $arguments && wait_ready "$ready" 120 && take "$name" "$file" "$seen"; then
       echo "$(date +%T) $file $((SECONDS - started)) s"
     else
       failed=1; echo "::error::$file: $WHY"
       if [ -f "$file" ]; then mkdir -p "$OUT/failed"; mv "$file" "$OUT/failed/"; fi
     fi
-  done 3<<< "$SCREENS"
+  done 3<<< "$list"
+  frames=$(grep -c ' moment-' "$seen" || true)
+  different=$(grep ' moment-' "$seen" | cut -d' ' -f1 | sort -u | wc -l | tr -d ' ' || true)
+  if [ "$frames" -gt 0 ] && [ "$different" -lt 4 ]; then
+    failed=1; echo "::error::The moment stands still: only $different different pictures in $frames frames"
+  fi
 done
 exit $failed

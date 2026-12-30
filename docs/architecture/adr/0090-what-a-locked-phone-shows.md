@@ -34,6 +34,7 @@ One extension. Three rules:
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Günaydın Mert](../../../MORNING.md)
 - [Architecture decision records](README.md)
 - [Widgets, Siri and reminders](../../implementations/2026-12-30-widgets-siri-reminders.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
