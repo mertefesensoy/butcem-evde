@@ -30,7 +30,7 @@ _None._
 | [CON-003](../srs/SRS.md#con-003) | The backup format is shared. Field names, their meaning and `surum` 1 stay readable by the web version, which … | — | — | constraint | — | — |
 | [CON-004](../srs/SRS.md#con-004) | iOS 17 is the minimum, built with the iOS 27 SDK, Swift 6 language mode and no warnings. | — | — | constraint | — | — |
 | [FR-NUM-001](../srs/SRS.md#fr-num-001) | Money, quantities, prices and rates are exact decimals from the keypad to the file and back; no value passes t… | Must | 1.0 | planned | — | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
-| [FR-NUM-002](../srs/SRS.md#fr-num-002) | Typed numbers are read with the keypad's own decimal separator, so 12.345 typed on a "." keypad is twelve and … | Must | 1.0 | planned | — | — |
+| [FR-NUM-002](../srs/SRS.md#fr-num-002) | Typed numbers are read with the keypad's own decimal separator, so 12.345 typed on a "." keypad is twelve and … | Must | 1.0 | planned | — | [SCREEN-FORMS](../design/screens/forms.md) |
 | [FR-NUM-003](../srs/SRS.md#fr-num-003) | While a number is typed, the form shows the value it understood, with grouping. | Must | 1.0 | planned | — | — |
 | [FR-NUM-004](../srs/SRS.md#fr-num-004) | Opening a record and saving it without a change leaves every number the same, on both kinds of keypad. | Must | 1.0 | planned | — | — |
 | [FR-NUM-005](../srs/SRS.md#fr-num-005) | Numbers are written the way the app's language writes them: 1.234,56 and %43,9 in Turkish, 1,234.56 and 43.9% … | Must | 1.0 | planned | — | — |
@@ -41,19 +41,19 @@ _None._
 | [FR-TRX-003](../srs/SRS.md#fr-trx-003) | The savings rate is income minus spending, divided by income; with no income there is no rate. | Must | 1.0 | planned | — | — |
 | [FR-TRX-004](../srs/SRS.md#fr-trx-004) | Yearly averages divide by the number of months that have records. | Must | 1.0 | planned | — | — |
 | [FR-TRX-005](../srs/SRS.md#fr-trx-005) | The categories a person uses most are offered first, and "Diğer" is always in sight for spending. | Must | 1.0 | planned | — | — |
-| [FR-TRX-006](../srs/SRS.md#fr-trx-006) | A new record starts with the amount, large, with the keypad up; frequent categories are chips, and saving take… | Must | 1.0 | planned | — | — |
+| [FR-TRX-006](../srs/SRS.md#fr-trx-006) | A new record starts with the amount, large, with the keypad up; frequent categories are chips, and saving take… | Must | 1.0 | planned | — | [SCREEN-FORMS](../design/screens/forms.md) |
 | [FR-AST-001](../srs/SRS.md#fr-ast-001) | An asset's value is quantity times price, times today's rate for a dollar asset; the portfolio leaves out cryp… | Must | 1.0 | planned | — | — |
-| [FR-AST-002](../srs/SRS.md#fr-ast-002) | A dollar asset's cost in lira uses the rate stored with each purchase, so the exchange gain is part of the ret… | Must | 1.0 | planned | — | — |
-| [FR-AST-003](../srs/SRS.md#fr-ast-003) | When a purchase rate is missing the app says "kur bilgisi yok", shows the gain in dollars only, leaves the ass… | Must | 1.0 | planned | — | — |
+| [FR-AST-002](../srs/SRS.md#fr-ast-002) | A dollar asset's cost in lira uses the rate stored with each purchase, so the exchange gain is part of the ret… | Must | 1.0 | planned | — | [SCREEN-FORMS](../design/screens/forms.md) |
+| [FR-AST-003](../srs/SRS.md#fr-ast-003) | When a purchase rate is missing the app says "kur bilgisi yok", shows the gain in dollars only, leaves the ass… | Must | 1.0 | planned | — | [SCREEN-OZET](../design/screens/ozet.md) |
 | [FR-AST-004](../srs/SRS.md#fr-ast-004) | Adding a purchase recalculates the average cost and keeps the purchase as a lot. | Must | 1.0 | planned | — | — |
 | [FR-AST-005](../srs/SRS.md#fr-ast-005) | The portfolio's return is profit or loss plus dividends received. | Must | 1.0 | planned | — | — |
 | [FR-DBT-001](../srs/SRS.md#fr-dbt-001) | An instalment due today or earlier counts as paid. | Must | 1.0 | planned | — | — |
 | [FR-DBT-002](../srs/SRS.md#fr-dbt-002) | The card plan adds up the remaining card instalments month by month, and the app says they are not entered aga… | Must | 1.0 | planned | — | — |
-| [FR-GOL-001](../srs/SRS.md#fr-gol-001) | The main goal's progress is what the person already has towards it plus the goal account, divided by its price… | Must | 1.0 | planned | — | — |
+| [FR-GOL-001](../srs/SRS.md#fr-gol-001) | The main goal's progress is what the person already has towards it plus the goal account, divided by its price… | Must | 1.0 | planned | — | [SCREEN-HEDEF](../design/screens/hedef.md) |
 | [FR-GOL-002](../srs/SRS.md#fr-gol-002) | The time left is the remaining amount divided by the monthly saving, rounded up to whole months, and the month… | Must | 1.0 | planned | — | — |
 | [FR-GOL-003](../srs/SRS.md#fr-gol-003) | Money can be added to the main goal from the lake with an amount alone. | Must | 1.0 | planned | — | — |
 | [FR-GOL-004](../srs/SRS.md#fr-gol-004) | Further goals can be kept beside the main one, each with a name, a price and an amount saved, and they survive… | Should | 1.0 | planned | — | — |
-| [FR-SUM-001](../srs/SRS.md#fr-sum-001) | Net worth is every asset's value minus the instalments left. | Must | 1.0 | planned | — | — |
+| [FR-SUM-001](../srs/SRS.md#fr-sum-001) | Net worth is every asset's value minus the instalments left. | Must | 1.0 | planned | — | [SCREEN-OZET](../design/screens/ozet.md) |
 | [FR-SUM-002](../srs/SRS.md#fr-sum-002) | The summary shows what net worth is made of, this month, the last twelve months and the last two years with re… | Must | 1.0 | planned | — | — |
 | [FR-SUM-003](../srs/SRS.md#fr-sum-003) | For the sample ledger on 2026-12-29 the app gives net worth 214.400, portfolio 188.200, return 25.100, debt 70… | Must | 1.0 | planned | — | [IMPL-2026-12-30-night-plan](../implementations/2026-12-30-night-plan.md), [TEST-STRATEGY](TEST-STRATEGY.md) |
 | [FR-STO-001](../srs/SRS.md#fr-sto-001) | A change is written to the file atomically before it is shown, and a file that can't be read is never overwrit… | Must | 1.0 | planned | — | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
@@ -64,10 +64,10 @@ _None._
 | [FR-BAK-002](../srs/SRS.md#fr-bak-002) | Before anything is restored, a preview shows what would be added, what would be replaced and which settings wo… | Must | 1.0 | planned | — | — |
 | [FR-BAK-003](../srs/SRS.md#fr-bak-003) | The Turkish words stored in a backup are separate from the labels on screen, so the app's language never chang… | Must | 1.0 | planned | — | [ARCHITECTURE](../architecture/ARCHITECTURE.md) |
 | [FR-BAK-004](../srs/SRS.md#fr-bak-004) | Damaged fields in a backup fall back to safe values, and the preview says how many were repaired. | Must | 1.0 | planned | — | — |
-| [FR-LAK-001](../srs/SRS.md#fr-lak-001) | The goal lake fills the screen: the bottom is zero, a dotted line near the top is the goal price, and the wate… | Must | 1.0 | planned | — | — |
-| [FR-LAK-002](../srs/SRS.md#fr-lak-002) | The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt i… | Must | 1.0 | planned | — | — |
+| [FR-LAK-001](../srs/SRS.md#fr-lak-001) | The goal lake fills the screen: the bottom is zero, a dotted line near the top is the goal price, and the wate… | Must | 1.0 | planned | — | [SCREEN-HEDEF](../design/screens/hedef.md) |
+| [FR-LAK-002](../srs/SRS.md#fr-lak-002) | The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt i… | Must | 1.0 | planned | — | [SCREEN-OZET](../design/screens/ozet.md) |
 | [FR-LAK-003](../srs/SRS.md#fr-lak-003) | The bowl gauge fills to the percentage of its inside height, full always means done, and it is never used for … | Must | 1.0 | planned | — | — |
-| [FR-LAK-004](../srs/SRS.md#fr-lak-004) | When money goes into savings or a goal, one drop falls, lands at 380 ms with a sound, a light haptic and the n… | Must | 1.0 | planned | — | — |
+| [FR-LAK-004](../srs/SRS.md#fr-lak-004) | When money goes into savings or a goal, one drop falls, lands at 380 ms with a sound, a light haptic and the n… | Must | 1.0 | planned | — | [SCREEN-HEDEF](../design/screens/hedef.md) |
 | [FR-LAK-005](../srs/SRS.md#fr-lak-005) | The drop's sound is synthesised, shorter than 0.2 seconds, obeys the silent switch and has a setting. | Must | 1.0 | planned | — | — |
 | [FR-SEC-001](../srs/SRS.md#fr-sec-001) | An optional Face ID lock, off by default, covers the app until the person unlocks it, with the passcode as fal… | Must | 1.0 | planned | — | — |
 | [FR-SEC-002](../srs/SRS.md#fr-sec-002) | The app switcher shows a cover instead of amounts. | Must | 1.0 | planned | — | — |
@@ -79,7 +79,7 @@ _None._
 | [FR-EXP-001](../srs/SRS.md#fr-exp-001) | Transactions can be exported as CSV that opens correctly in a Turkish or an English spreadsheet and can't carr… | Could | 1.0 | planned | — | — |
 | [FR-INF-001](../srs/SRS.md#fr-inf-001) | The return can be shown after inflation, from a yearly figure the person types; the app never supplies one. | Could | 1.0 | planned | — | — |
 | [FR-PAD-001](../srs/SRS.md#fr-pad-001) | The app has a layout made for iPad. | Could | 1.0 | planned | — | — |
-| [NFR-A11Y-001](../srs/SRS.md#nfr-a11y-001) | Every pair of text and background the app draws passes 4.5:1, and every mark that carries meaning passes 3:1, … | Must | 1.0 | planned | — | [PRODUCT](../../PRODUCT.md) |
+| [NFR-A11Y-001](../srs/SRS.md#nfr-a11y-001) | Every pair of text and background the app draws passes 4.5:1, and every mark that carries meaning passes 3:1, … | Must | 1.0 | planned | [check-contrast.mjs](../../scripts/design/check-contrast.mjs) | [PRODUCT](../../PRODUCT.md) |
 | [NFR-A11Y-002](../srs/SRS.md#nfr-a11y-002) | Every screen works with VoiceOver, and the water's level is spoken as a number. | Must | 1.0 | planned | — | — |
 | [NFR-A11Y-003](../srs/SRS.md#nfr-a11y-003) | Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 po… | Must | 1.0 | planned | — | — |
 | [NFR-A11Y-004](../srs/SRS.md#nfr-a11y-004) | With Reduce Motion on, the signature moment is a crossfade and nothing moves across the screen. | Must | 1.0 | planned | — | — |

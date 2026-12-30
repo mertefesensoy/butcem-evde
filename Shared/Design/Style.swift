@@ -1,0 +1,167 @@
+import SwiftUI
+
+// What several screens share. The rules are in docs/design/README.md. No texts here: callers bring them.
+
+/// Distances in points.
+enum Space {
+    static let tight: CGFloat = 4
+    static let small: CGFloat = 8
+    static let medium: CGFloat = 12
+    static let standard: CGFloat = 16
+    static let large: CGFloat = 24
+}
+
+extension Font {
+    /// The one number a screen is about.
+    static var figure: Font { .largeTitle.bold().monospacedDigit() }
+    /// One of a few numbers of equal weight.
+    static var figureSmall: Font { .title2.bold().monospacedDigit() }
+}
+
+extension Text {
+    /// Secondary text. iOS's own secondary colour is too light on white (check-contrast.mjs).
+    func quiet() -> Text { foregroundStyle(Palette.ikincil) }
+}
+
+extension String {
+    /// A finished amount as VoiceOver should say it: "70.100 lira". "Lira" is the word in both languages.
+    var spoken: String { replacingOccurrences(of: " TL", with: " lira") }
+}
+
+/// A name and its amount. At accessibility text sizes the amount goes under the name.
+/// VoiceOver reads it as one sentence.
+struct AmountRow: View {
+    private let name: Text
+    private let amount: String
+    private let note: Text?
+    private let dot: Color?
+    private let tone: Color
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .body) private var dotSize: CGFloat = 10
+
+    /// - Parameters:
+    ///   - amount: finished text from MoneyCore, with its unit.
+    ///   - dot: a colour that repeats what the name says, never the only sign of it.
+    ///   - tone: `Palette.gelir` or `Palette.kotu` only where the amount carries its own sign.
+    init(_ name: Text, _ amount: String, note: Text? = nil, dot: Color? = nil, tone: Color = .primary) {
+        self.name = name
+        self.amount = amount
+        self.note = note
+        self.dot = dot
+        self.tone = tone
+    }
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
+        layout {
+            HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+                if let dot {
+                    Circle().fill(dot).frame(width: dotSize, height: dotSize).accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    name
+                    if let note {
+                        note.quiet().font(.subheadline)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Text(amount)
+                .fontWeight(.semibold)
+                .monospacedDigit()
+                .foregroundStyle(tone)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .accessibilityLabel(amount.spoken)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The number at the top of a list screen, with its name above and a line below.
+struct FigureHeader: View {
+    private let name: Text
+    private let amount: String
+    private let note: Text?
+
+    init(_ name: Text, _ amount: String, note: Text? = nil) {
+        self.name = name
+        self.amount = amount
+        self.note = note
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.tight) {
+            name.quiet().font(.subheadline)
+            Text(amount)
+                .font(.figure)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .accessibilityLabel(amount.spoken)
+            if let note {
+                note.quiet().font(.subheadline)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, Space.tight)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Compares an amount with the largest one beside it. It has no track, because a track would say
+/// "of a limit". The amount is always written next to it, so VoiceOver skips the bar.
+struct CompareBar: View {
+    /// From 0 to 1, where 1 is the largest amount in the group.
+    let share: Double
+    let color: Color
+
+    var body: some View {
+        let part = CGFloat(min(1, max(0, share)))
+        GeometryReader { space in
+            Capsule().fill(color).frame(width: space.size.width * part)
+        }
+        .frame(height: 6)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Says what a total leaves out.
+struct MissingNote: View {
+    private let text: Text
+
+    init(_ text: Text) { self.text = text }
+
+    var body: some View {
+        Label {
+            text.quiet().font(.subheadline)
+        } icon: {
+            Image(systemName: "exclamationmark.circle").foregroundStyle(Palette.ikincil)
+        }
+    }
+}
+
+/// The one main action of an empty or a problem screen. Its label stays readable on gol in dark mode,
+/// where iOS would write white.
+struct FilledButton: View {
+    private let title: Text
+    private let action: @MainActor () -> Void
+
+    init(_ title: Text, action: @escaping @MainActor () -> Void) {
+        self.title = title
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            title
+                .fontWeight(.semibold)
+                .foregroundStyle(Palette.golUstu)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .tint(Palette.gol)
+    }
+}
