@@ -14,7 +14,7 @@
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
-**After:** *open*
+**After**, with his sample data ([dark](docs/pictures/after/bes-sekme-koyu.jpg)): ![The five tabs of Bütçem Evde](docs/pictures/after/bes-sekme-acik.jpg)
 
 ## Decided by you
 
