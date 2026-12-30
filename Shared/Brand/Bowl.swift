@@ -42,7 +42,7 @@ struct Bowl: View {
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement()
         .accessibilityLabel(label ?? Text(verbatim: ""))
-        .accessibilityValue(Text(verbatim: Self.percentage(level, language: Language(code: Bundle.main.preferredLocalizations.first ?? "tr"))))
+        .accessibilityValue(Text(verbatim: Self.percentage(level, language: .ofApp)))
         .accessibilityHidden(label == nil)
     }
 

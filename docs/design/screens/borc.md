@@ -51,23 +51,23 @@ No interest or early payment sums (the app doesn't know the rate), no red total,
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Kalan taksitlerin toplamı | The instalments still to pay |
-| Kredi kartı taksitleri | Card instalments |
-| Kalan toplam | Total left |
-| %@ ödemesi | %@ payment |
-| Karta düşecek taksitler | Instalments coming to the card |
-| Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir. | Don't enter these as spending too: they are part of the credit card payment. |
-| Krediler ve diğer borçlar | Loans and other debts |
-| Bitenler | Paid off |
-| %lld / %lld ödendi, ayda %@ | %lld of %lld paid, %@ a month |
-| Kalan taksit | Instalments left |
-| Sonraki ödeme | Next payment |
-| Son ödeme | Last payment |
-| Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır. | Add your card instalments and loans. Each instalment counts as paid once its date comes. |
+| Türkçe |
+|---|
+| Kalan taksitlerin toplamı |
+| Kredi kartı taksitleri |
+| Kalan toplam |
+| %@ ödemesi |
+| Karta düşecek taksitler |
+| Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir. |
+| Krediler ve diğer borçlar |
+| Bitenler |
+| %lld / %lld ödendi, ayda %@ |
+| Kalan taksit |
+| Sonraki ödeme |
+| Son ödeme |
+| Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır. |
 
-"Bitti" on a finished plan is the shared key "Bitti", which is "Done" in English too.
+"Bitti" on a finished plan is the shared key "Bitti".
 
 ## Backlinks
 <!-- backlinks:start -->

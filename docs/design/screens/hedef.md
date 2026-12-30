@@ -81,34 +81,34 @@ No chart, bowl, icon or picture of the goal on the lake, no edit controls, no pr
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Ayrıntılar | Details |
-| Biriken | Saved |
-| Biriken, eksik | Saved, partial |
-| Para ekle | Add money |
-| %@, ayda %@ | %@ at %@ a month |
-| Aylık birikim yazılmamış | No monthly saving entered |
-| 99 yıldan uzun sürer | Takes more than 99 years |
-| Göl doldu | The lake is full |
-| Henüz hedef yok | No goal yet |
-| Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör. | Enter its price to see how much is done and how long it will take. |
-| Hedef belirle | Set a goal |
-| Hedefi düzenle | Edit goal |
-| Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür. | Added to “Birikim” in the goal account. If it came from another account, lower that amount too. |
-| Fiyatı | Price |
-| Elindeki katkı | What you already have |
-| Hedef hesabı | Goal account |
-| Ne kadar sürer? | How long will it take? |
-| Aylık birikim | Monthly saving |
-| Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır. | Slide to try it. Returns aren't counted; the price and your savings are assumed to grow at the same rate. |
-| Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir. | Assets you mark “In the goal account” are collected here. |
-| Diğer hedefler | Other goals |
-| Hedef ekle | Add a goal |
-| %@ / %@ | %@ / %@ |
-| %@: para ekle | Add money to %@ |
-| %@. Biriken %@. | %@. Saved %@. |
-| %@ olur | You get there %@ |
+| Türkçe |
+|---|
+| Ayrıntılar |
+| Biriken |
+| Biriken, eksik |
+| Para ekle |
+| %@, ayda %@ |
+| Aylık birikim yazılmamış |
+| 99 yıldan uzun sürer |
+| Göl doldu |
+| Henüz hedef yok |
+| Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör. |
+| Hedef belirle |
+| Hedefi düzenle |
+| Hedef hesabındaki Birikim'e eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür. |
+| Fiyatı |
+| Elindeki katkı |
+| Hedef hesabı |
+| Ne kadar sürer? |
+| Aylık birikim |
+| Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır. |
+| Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir. |
+| Diğer hedefler |
+| Hedef ekle |
+| %@ / %@ |
+| %@: para ekle |
+| %@. Biriken %@. |
+| %@ olur |
 
 The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 

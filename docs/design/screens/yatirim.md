@@ -60,32 +60,32 @@ No live prices, no price chart, no ranking of best and worst, no "al" or "sat", 
 
 ## Texts
 
-| Türkçe | English |
-|---|---|
-| Portföy | Portfolio |
-| Portföy, eksik | Portfolio, partial |
-| Kripto, nakit ve hedef hesabı hariç | Without crypto, cash and the goal account |
-| Toplam getiri | Total return |
-| Toplam getiri, eksik | Total return, partial |
-| Temettü dahil | Dividends included |
-| Son fiyat %@ | Last price %@ |
-| Yok | None |
-| Hedefe ilerleme | Progress to target |
-| %lld varlık, varlık başına %@ | one: %lld asset, %@ per asset / other: %lld assets, %@ per asset |
-| Varlıklar | Assets |
-| %@ · hedefin %@ kadarı | %@ · %@ of target |
-| %@ · %@ | %@ · %@ |
-| Fiyat | Price |
-| Ortalama maliyet | Average cost |
-| Toplam maliyet | Total cost |
-| Hedef hesabındaki varlıklar Hedef sekmesinde. | Assets in the goal account are on the Goal tab. |
-| Dolar olarak %@ | In dollars %@ |
-| kur bilgisi yok · %@ dolar olarak | no exchange rate · %@ in dollars |
-| Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor. | No exchange rate at purchase, so the gain in lira isn't known. |
-| Alış kurunu yaz | Enter the purchase rate |
-| %lld varlık sayılmadı: kur bilgisi yok. | one: %lld asset isn't counted: no exchange rate. / other: %lld assets aren't counted: no exchange rate. |
-| Henüz varlık yok | No assets yet |
-| Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle. | Add your stocks, gold, funds, currency, crypto and cash. |
+| Türkçe |
+|---|
+| Portföy |
+| Portföy, eksik |
+| Kripto, nakit ve hedef hesabı hariç |
+| Toplam getiri |
+| Toplam getiri, eksik |
+| Temettü dahil |
+| Son fiyat %@ |
+| Yok |
+| Hedefe ilerleme |
+| %lld varlık, varlık başına %@ |
+| Varlıklar |
+| %@ · hedefin %@ kadarı |
+| %@ · %@ |
+| Fiyat |
+| Ortalama maliyet |
+| Toplam maliyet |
+| Hedef hesabındaki varlıklar Hedef sekmesinde. |
+| Dolar olarak %@ |
+| kur bilgisi yok · %@ dolar olarak |
+| Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor. |
+| Alış kurunu yaz |
+| %lld varlık sayılmadı: kur bilgisi yok. |
+| Henüz varlık yok |
+| Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle. |
 
 ## Backlinks
 <!-- backlinks:start -->

@@ -28,7 +28,11 @@ struct SummaryScreen: View {
         } header: {
             Text("Buradan başla").quiet()
         } footer: {
-            Text("Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır.").quiet()
+            VStack(alignment: .leading, spacing: Space.small) {
+                Text("Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır.").quiet()
+                // The second meaning of the name's "Evde". It goes if the app ever gets a network or an account.
+                Text("Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez.").quiet()
+            }
         }
         if !model.isSample {
             Section {
