@@ -187,28 +187,25 @@ final class GoalTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(add.frame.minY, goal.frame.maxY - 1)
     }
 
-    /// iOS draws this label on glass over the water, so the colour check can't know how it comes out.
+    /// iOS draws this label on glass over the water, so the colour check can't know how it comes out. Only in light:
+    /// on CI the app stays light when a test sets `XCUIDevice.appearance`. The pictures job shows dark.
     // covers: NFR-A11Y-001
     @MainActor
     func testTheSelectedTabCanBeReadOverTheWater() throws {
         continueAfterFailure = true
-        defer { XCUIDevice.shared.appearance = .light }
-        for (look, appearance) in [("light", XCUIDevice.Appearance.light), ("dark", .dark)] {
-            XCUIDevice.shared.appearance = appearance
-            for isLargest in [false, true] {
-                let place = "\(look), \(isLargest ? "largest" : "normal") text"
-                let app = XCUIApplication.open(lake, largestText: isLargest)
-                let tab = app.tabBars.buttons["Hedef"]
-                XCTAssertTrue(tab.waitForExistence(timeout: 30), place)
-                let label = tab.screenshot()
-                let contrast = try XCTUnwrap(label.image.cgImage?.contrastOfItsLabel, place)
-                let picture = XCTAttachment(screenshot: label)
-                picture.name = "tab-label-\(look)\(isLargest ? "-xxl" : "")"
-                picture.lifetime = .keepAlways
-                add(picture)
-                print("TAB LABEL \(place): \(String(format: "%.2f", contrast)):1")
-                XCTAssertGreaterThanOrEqual(contrast, 4.5, place)
-            }
+        for isLargest in [false, true] {
+            let place = isLargest ? "largest text" : "normal text"
+            let app = XCUIApplication.open(lake, largestText: isLargest)
+            let tab = app.tabBars.buttons["Hedef"]
+            XCTAssertTrue(tab.waitForExistence(timeout: 30), place)
+            let label = tab.screenshot()
+            let contrast = try XCTUnwrap(label.image.cgImage?.contrastOfItsLabel, place)
+            let picture = XCTAttachment(screenshot: label)
+            picture.name = "tab-label\(isLargest ? "-xxl" : "")"
+            picture.lifetime = .keepAlways
+            add(picture)
+            print("TAB LABEL \(place): \(String(format: "%.2f", contrast)):1")
+            XCTAssertGreaterThanOrEqual(contrast, 4.5, place)
         }
     }
 
@@ -218,12 +215,7 @@ final class GoalTests: XCTestCase {
     func testPicturesOfTheMarkInLittleAir() {
         keep(open(lake, "-moment", "560", "-filled", "95"), "moment-lake-95")
         // In a full bowl only the fall is seen: across the ring, into the water.
-        defer { XCUIDevice.shared.appearance = .light }
-        for (time, filled, name) in [
-            ("560", "0", "moment-bowl-40"), ("300", "85", "moment-bowl-85"), ("250", "100", "moment-bowl-100"),
-            ("250", "100", "moment-bowl-100-dark"),
-        ] {
-            XCUIDevice.shared.appearance = name.hasSuffix("dark") ? .dark : .light
+        for (time, filled, name) in [("560", "0", "moment-bowl-40"), ("300", "85", "moment-bowl-85"), ("250", "100", "moment-bowl-100")] {
             let app = open(details, "-moment", time, "-filled", filled)
             let add = app.buttons["Örnek tatil: para ekle"]
             for _ in 0..<6 where !(add.exists && add.isHittable) { app.swipeUp() }
