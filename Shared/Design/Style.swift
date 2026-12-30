@@ -34,6 +34,7 @@ struct AmountRow: View {
     private let name: Text
     private let amount: String
     private let note: Text?
+    private let spokenNote: Text?
     private let dot: Color?
     private let tone: Color
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -41,12 +42,14 @@ struct AmountRow: View {
 
     /// - Parameters:
     ///   - amount: finished text from MoneyCore, with its unit.
+    ///   - spokenNote: the same note for VoiceOver, needed when it has an amount in it: pass `amount.spoken`.
     ///   - dot: a colour that repeats what the name says, never the only sign of it.
     ///   - tone: `Palette.gelir` or `Palette.kotu` only where the amount carries its own sign.
-    init(_ name: Text, _ amount: String, note: Text? = nil, dot: Color? = nil, tone: Color = .primary) {
+    init(_ name: Text, _ amount: String, note: Text? = nil, spokenNote: Text? = nil, dot: Color? = nil, tone: Color = .primary) {
         self.name = name
         self.amount = amount
         self.note = note
+        self.spokenNote = spokenNote
         self.dot = dot
         self.tone = tone
     }
@@ -63,7 +66,7 @@ struct AmountRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     name
                     if let note {
-                        note.quiet().font(.subheadline)
+                        note.quiet().font(.subheadline).accessibilityLabel(spokenNote ?? note)
                     }
                 }
             }
@@ -86,14 +89,16 @@ struct GaugeRow<Gauge: View>: View {
     private let name: Text
     private let amount: String
     private let note: Text?
+    private let spokenNote: Text?
     private let gauge: Gauge
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var size: CGFloat = 44
 
-    init(_ name: Text, _ amount: String, note: Text? = nil, @ViewBuilder gauge: () -> Gauge) {
+    init(_ name: Text, _ amount: String, note: Text? = nil, spokenNote: Text? = nil, @ViewBuilder gauge: () -> Gauge) {
         self.name = name
         self.amount = amount
         self.note = note
+        self.spokenNote = spokenNote
         self.gauge = gauge()
     }
 
@@ -105,7 +110,7 @@ struct GaugeRow<Gauge: View>: View {
             gauge
                 .frame(width: min(size, 88), height: min(size, 88))
                 .accessibilityHidden(true)
-            AmountRow(name, amount, note: note)
+            AmountRow(name, amount, note: note, spokenNote: spokenNote)
         }
     }
 }

@@ -30,6 +30,7 @@ related: [SCREEN-HEDEF, SRS]
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Design system: Şıp](../../../DESIGN.md)
 - [Günaydın Mert](../../../MORNING.md)
 - [Architecture decision records](README.md)
 - [Design, the rules every screen shares](../../design/README.md)

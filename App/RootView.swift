@@ -1,13 +1,34 @@
+import MoneyCore
 import SwiftUI
 
+/// The five tabs, or the page that says why the records can't be shown. Forms open here, over the tabs,
+/// so that no screen has to know another one.
 struct RootView: View {
+    @Environment(AppModel.self) private var model
+    @State private var tab = LaunchOptions.current.startTab
+    @State private var form: FormRoute?
+
     var body: some View {
-        TabView {
-            Text("Özet").tabItem { Label("Özet", systemImage: "house") }
-            Text("Aylar").tabItem { Label("Aylar", systemImage: "calendar") }
-            Text("Yatırım").tabItem { Label("Yatırım", systemImage: "chart.line.uptrend.xyaxis") }
-            Text("Hedef").tabItem { Label("Hedef", systemImage: "flag") }
-            Text("Borç").tabItem { Label("Borç", systemImage: "creditcard") }
+        if let problem = model.loadProblem {
+            LoadProblemScreen(problem: problem)
+        } else {
+            tabs
+                .showsUndoAndSaveProblems()
+                .environment(\.openForm, OpenForm { form = $0 })
+                .sheet(item: $form) { FormSheet(route: $0) }
+                .task {
+                    if let sheet = LaunchOptions.current.sheet { form = FormRoute(sheet, in: model.ledger) }
+                }
+        }
+    }
+
+    private var tabs: some View {
+        TabView(selection: $tab) {
+            SummaryScreen().tabItem { Label("Özet", systemImage: "house") }.tag(AppTab.summary)
+            MonthsScreen().tabItem { Label("Aylar", systemImage: "calendar") }.tag(AppTab.months)
+            InvestingScreen().tabItem { Label("Yatırım", systemImage: "chart.line.uptrend.xyaxis") }.tag(AppTab.investing)
+            GoalScreen().tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
+            DebtsScreen().tabItem { Label("Borç", systemImage: "creditcard") }.tag(AppTab.debts)
         }
     }
 }

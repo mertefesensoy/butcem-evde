@@ -16,7 +16,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 
 1. **"Hedefler ve kur":** Birikim hedefi **900.000 TL** · Varlık başına hedef **100.000 TL** · Dolar kuru **40,00 TL**. Each opens its [form](forms.md); the value is "Yok" when empty.
 2. **"Ses":** toggle "Damla sesi", on. Footer "Hedefine para eklediğinde çalar. Sessiz modda çalmaz."
-3. **"Kilit":** toggle "Face ID ile aç", off. Footer "Açılışta Face ID sorulur; olmazsa telefonunun parolası. Kilit açıkken araçlarda tutar görünmez." On a phone with Touch ID the word is Touch ID, without either it is "Parola ile aç".
+3. **"Kilit":** toggle "Face ID ile aç", off. Footer "Açılışta Face ID sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez." On a phone with Touch ID the word is Touch ID, without either it is "Parola ile aç".
 4. **"Hatırlatmalar"** (wave 4): toggle "Taksit hatırlatmaları", off; when on, a `Picker` "Ne zaman": "Aynı gün", "1 gün önce", "3 gün önce". Footer "Bildirimde tutar yazmaz." Permission is asked when the toggle is turned on. Refused in iOS: the toggle goes back off, with "Bildirimlere iOS ayarlarından izin ver." and the button "iOS ayarlarını aç".
 5. **"Yedek":** "Yedek al" (`square.and.arrow.up`) and "Yedek yükle" (`square.and.arrow.down`). Footer "Yedek, bütün kayıtlarını içeren okunabilir bir dosyadır. Web uygulamasından aldığın yedek de açılır."
 6. **"Örnek veriler":** "Örnek verilerle gez" or "Örneği kapat". Footer as in [texts](../texts.md#sample-ledger).
@@ -33,8 +33,8 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 
 1. The file's name and "243 kayıt".
 2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez."
-3. **"Değişecek kayıtlar",** when there are any: each with its name, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". More than 20: the first 20, then "ve 14 kayıt daha".
-4. **"Değişecek ayarlar":** the name, "Şimdi 40,00 TL", "Yedekte 41,20 TL". Also the goal and the further goals.
+3. **"Değişecek kayıtlar",** when there are any: each with its name, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
+4. **"Değişecek ayarlar":** the name, "Şimdi 40,00 TL", "Yedekte 41,20 TL". Also the main goal's name, price, monthly saving and contribution. A toggle "Bunları da yükle", on (`includesSettings`); off, they stay listed, in `ikincil`.
 5. **"Onarılanlar",** when there are any: "2 alan okunamadı ve güvenli bir değerle dolduruldu."
 
 (These numbers are an example.) Everything the same: "Bu yedekteki her şey sende zaten var." and only "Kapat". After "Yükle" the sheet closes and the line under the button says "12 kayıt eklendi, 3 kayıt değişti."
@@ -74,8 +74,8 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Kilit | Lock |
 | %@ ile aç | Unlock with %@ |
 | Parola ile aç | Unlock with passcode |
-| Açılışta %@ sorulur; olmazsa telefonunun parolası. Kilit açıkken araçlarda tutar görünmez. | Asks for %@ when the app opens, or your phone's passcode if that fails. While the lock is on, widgets show no amounts. |
-| Açılışta telefonunun parolası sorulur. Kilit açıkken araçlarda tutar görünmez. | Asks for your phone's passcode when the app opens. While the lock is on, widgets show no amounts. |
+| Açılışta %@ sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez. | Asks for %@ when the app opens, or your phone's passcode if that fails. While this is on, widgets show no amounts. |
+| Açılışta telefonunun parolası sorulur. Bu ayar açıkken araç takımlarında tutar görünmez. | Asks for your phone's passcode when the app opens. While this is on, widgets show no amounts. |
 | Hatırlatmalar | Reminders |
 | Taksit hatırlatmaları | Instalment reminders |
 | Ne zaman | When |
@@ -110,6 +110,7 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Sende olup yedekte olmayan kayıtlar silinmez. | Records you have that aren't in the backup are kept. |
 | Değişecek kayıtlar | Records to be replaced |
 | Değişecek ayarlar | Settings that change |
+| Bunları da yükle | Restore these too |
 | Şimdi %@ | Now %@ |
 | Yedekte %@ | In the backup %@ |
 | ve %lld kayıt daha | one: and %lld more record / other: and %lld more records |

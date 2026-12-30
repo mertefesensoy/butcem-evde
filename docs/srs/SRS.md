@@ -272,6 +272,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Widgets](../design/screens/widgets.md)
 - [Yatırım, the investments](../design/screens/yatirim.md)
 - [Brand drawings, the bowl and the drip](../implementations/2026-12-30-brand-and-sound.md)
+- [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 - [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
