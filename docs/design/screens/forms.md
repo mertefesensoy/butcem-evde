@@ -19,12 +19,14 @@ related: [DESIGN-RULES, SRS]
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
 - With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
 - An existing record has "Sil" as its last row, red. It deletes at once and the undo bar appears behind the closing sheet: no question, because it can be undone.
-- `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`.
+- `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
+- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
+- A date stands on one line with its name, and under it only at accessibility sizes.
 
 ### The number field
 Name leading, number trailing, `.decimalPad`; at accessibility sizes the field goes under its name. It reads the keypad's own separator.
 
-**The value it understood stands under the field from the first digit,** trailing, `.footnote`, `ikincil`, starting with "=", written with `quantity(_:)` so no digit is lost. Its line is always there, empty or not, so nothing jumps.
+**The value it understood stands under the field from the first digit,** trailing, `.footnote`, `ikincil`, starting with "=", written with `quantity(_:)` so no digit is lost. Its line is always there, empty or not, so nothing jumps. Up to text size xLarge it stands in the lower part of the 44 pt that belong to the field, so that an empty row has no hole at its bottom.
 
 | Typed | Keypad | What stands under the field |
 |---|---|---|
@@ -61,7 +63,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - Each kind remembers its own chosen category while the form is open.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
 - A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
-- **Largest text:** the kind is a menu `Picker`; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
+- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
 - "Kaydı düzenle" is the same form with the values filled in and the keypad down.
 
 ## Varlık

@@ -212,6 +212,24 @@ struct ModelTests {
         #expect(phone.open().device.isLockOn)
     }
 
+    /// The damaged file is aside by then, so only the problem itself can say that it was a restore.
+    // covers: FR-STO-003, FR-BAK-002
+    @Test func aRestoreOverADamagedFileThatFailsSaysSo() throws {
+        let file = phone.files.folder.appendingPathComponent(LedgerStore.fileName), damaged = Data("bozuk".utf8)
+        try FileManager.default.createDirectory(at: phone.files.folder, withIntermediateDirectories: true)
+        try damaged.write(to: file)
+        let model = phone.open()
+        let plan = try model.restorePlan(from: Backup.write(Ledger.sample(today: phone.today)))
+        phone.files.writeError = .fileWriteOutOfSpace
+        #expect(!model.restore(plan))
+        #expect(model.saveProblem?.attempt == .restore && model.loadProblem == nil && model.ledger.isEmpty)
+        let aside = phone.files.folder.appendingPathComponent("ledger-damaged-2026-12-29.json")
+        #expect(try Data(contentsOf: aside) == damaged)
+        phone.files.writeError = nil
+        #expect(model.restore(plan))
+        #expect(phone.savedLedger == Ledger.sample(today: phone.today))
+    }
+
     // covers: FR-BAK-002
     @Test func aPlanIsCarriedOutInOneWrite() throws {
         let model = phone.open()
@@ -220,6 +238,7 @@ struct ModelTests {
         #expect(plan.settings.contains(.dollarRate(old: 45, new: 40)))
         phone.files.writeError = .fileWriteOutOfSpace
         #expect(!model.restore(plan))
+        #expect(model.saveProblem?.attempt == .restore)
         #expect(model.ledger.recordCount == 1)
         phone.files.writeError = nil
         #expect(model.restore(plan))
