@@ -23,12 +23,6 @@ struct InvestingScreen: View {
     var body: some View { NavigationStack { Text("Yatırım").ready(.investing) } }
 }
 
-// MARK: Hedef
-
-struct GoalScreen: View {
-    var body: some View { NavigationStack { Text("Hedef").ready(.goal) } }
-}
-
 // MARK: Borç
 
 struct DebtsScreen: View {
