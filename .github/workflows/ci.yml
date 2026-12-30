@@ -154,7 +154,7 @@ jobs:
         run: |
           set -o pipefail
           # The interface tests get the list of built screens from here (UITests/Screens.swift).
-          export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --built | paste -sd, -)
+          export TEST_RUNNER_SCREENS=$(node scripts/ci/screens.mjs --audits | paste -sd, -)
           xcodebuild test-without-building -project Sip.xcodeproj -scheme Sip -destination "id=$SIM" \
             -derivedDataPath build ARCHS=arm64 -resultBundlePath tests.xcresult 2>&1 | tee test.log \
             | grep --line-buffered -E "error:|Test Case|✔|✘|Executed|Test run|AUDIT|\*\* "
