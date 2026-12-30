@@ -24,7 +24,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 8. **"Bütün verilerimi sil",** red. Not shown with the sample.
 9. **"Hakkında":** Sürüm 1.0 (1).
 
-- **Yedek al** opens the system's `fileExporter`. File name `Bütçem Evde yedek 2026-12-30.json`. After saving, a line under the button: "Yedek kaydedildi." Cancelling says nothing. If it fails, an alert "Yedek kaydedilemedi" with iOS's reason.
+- **Yedek al** opens the system's `fileExporter`. File name `Bütçem Evde yedek 2026-12-30.json`. After saving, a line under the button: "Yedek kaydedildi." Cancelling says nothing. If it fails, an alert "Yedek kaydedilemedi", "Dosya yazılamadı. Başka bir yer seçip yeniden dene."
 - **Deleting everything** asks: "Bütün verilerin silinsin mi?", "Bu geri alınamaz. Yedeğin yoksa önce yedek al.", "Hepsini sil" (destructive), "Vazgeç". It is the only question of its kind in the app, because it is the only deletion without undo. Afterwards the sheet closes and Özet shows its [empty state](ozet.md#empty-ledger).
 - **With the sample open,** "Yedek al" and "Yedek yükle" are disabled; the footer says "Örnek açıkken yedek alınmaz ve yüklenmez."
 
@@ -35,7 +35,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez."
 3. **"Değişecek kayıtlar",** when there are any: each with its name, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
 4. **"Değişecek ayarlar":** the name, "Şimdi 40,00 TL", "Yedekte 41,20 TL". Also the main goal's name, price, monthly saving and contribution. A toggle "Bunları da yükle", on (`includesSettings`); off, they stay listed, in `ikincil`.
-5. **"Onarılanlar",** when there are any: "2 alan okunamadı ve güvenli bir değerle dolduruldu."
+5. **"Onarılanlar",** when there are any: "Yedekteki 2 alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et."
 
 (These numbers are an example.) Everything the same: "Bu yedekteki her şey sende zaten var." and only "Kapat". After "Yükle" the sheet closes and the line under the button says "12 kayıt eklendi, 3 kayıt değişti."
 
@@ -44,7 +44,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 | Not a backup | Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç. |
 | Another `surum` | Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene. |
 | Can't be read | Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol. |
-| No space | [Disk full](states.md#disk-full) |
+| It can't be written after "Yükle" | "Kaydedilmedi", "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene." The preview stays open |
 
 ## The lock and the cover
 **Cover** (always, lock on or off): as soon as the scene isn't active, `systemBackground` with the one-colour wordmark **bütçem evde** in `halka`, 200 pt wide, centred. No animation, and it covers open sheets too, so it is a window above everything.
@@ -90,6 +90,8 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır. |
 | Yedek kaydedildi. |
 | Yedek kaydedilemedi |
+| Dosya yazılamadı. Başka bir yer seçip yeniden dene. |
+| Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene. |
 | Örneği kapat |
 | Örnek açıkken yedek alınmaz ve yüklenmez. |
 | Gizlilik |
@@ -130,6 +132,7 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 ## Backlinks
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
+- [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
 - [Widgets, Siri and reminders](../../implementations/2026-12-30-widgets-siri-reminders.md)

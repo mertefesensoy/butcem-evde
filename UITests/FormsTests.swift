@@ -64,6 +64,21 @@ final class FormsTests: XCTestCase {
         keepPicture("yeni-kayit-dark")
     }
 
+    /// The last number of a long form, at the largest text: the keyboard must not cover it.
+    // covers: FR-NUM-003
+    @MainActor
+    func testTheKeyboardLeavesTheFieldInSight() {
+        let app = open("varlik", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        let field = app.textFields["Alınan temettü"]
+        XCTAssertTrue(app.textFields["Ad veya kod"].waitForExistence(timeout: 60))
+        for _ in 0..<8 where !(field.exists && field.isHittable) { app.swipeUp(velocity: .slow) }
+        field.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        field.typeText("1")
+        keepPicture("varlik-klavye-ax5")
+        XCTAssertLessThanOrEqual(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
+    }
+
     /// Deleting asks nothing, and the bar brings the record back.
     // covers: FR-STO-004
     @MainActor
@@ -73,7 +88,7 @@ final class FormsTests: XCTestCase {
         let delete = app.buttons["Sil"]
         for _ in 0..<4 where !delete.isHittable { app.swipeUp() }
         delete.tap()
-        let bar = app.staticTexts["Ulaşım ve araç silindi"]
+        let bar = app.staticTexts["Ulaşım ve araç kaydı silindi"]
         XCTAssertTrue(bar.waitForExistence(timeout: 8))
         keepPicture("geri-al")
         app.buttons["Geri al"].tap()
