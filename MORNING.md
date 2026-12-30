@@ -48,7 +48,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
 | Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
 | iPad layout (Stretch) | Not started |
-| Small repairs in the forms, such as cut titles at the largest text | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why); mostly written on `agent/forms`, never compiled |
+| Small repairs in the forms, such as arrows above the number pad and cut titles at the largest text | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Most are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
 | Undo after "Para ekle" | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
 | Speed with thousands of records | Never measured |
 
