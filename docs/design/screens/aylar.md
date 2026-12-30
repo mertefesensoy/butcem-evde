@@ -1,0 +1,65 @@
+---
+id: SCREEN-AYLAR
+title: Aylar, the months
+status: draft
+date: 2026-12-30
+owner: Mert Efe Şensoy
+related: [DESIGN-RULES, SRS]
+---
+
+# Aylar
+
+[Shared rules](../README.md) · [FR-TRX-002](../../srs/SRS.md#fr-trx-002) · [FR-TRX-003](../../srs/SRS.md#fr-trx-003) · [FR-LAK-003](../../srs/SRS.md#fr-lak-003) · [FR-STO-004](../../srs/SRS.md#fr-sto-004)
+
+**What the person wants:** what did a month leave me, where did it go, and let me fix a record.
+
+## The list of months
+Large title "Aylar", "Ayarlar" leading, "Kayıt ekle" trailing (today's date). One section per year, newest first, header "2026". Every month from the first record to this one is there, and later ones if they have records.
+
+`NavigationLink` rows, each an `AmountRow`: "Aralık" with **+30.940 TL**, note "Gelir 84.500 TL, gider 53.560 TL". Then Kasım **+28.928 TL**, Ekim **+26.964 TL**, … Ocak **+15.984 TL**; under "2025" Aralık **+27.772 TL**, … Eylül **+16.600 TL**. The amount is `gelir` with "+", `kotu` with "-", primary at 0. A month without records: note "Kayıt yok", no amount.
+
+The tab opens on this list and remembers the open month while the app runs. No chart: the twelve months are drawn on Özet.
+
+## A month (pushed, inline title "Aralık 2026")
+"Kayıt ekle" trailing uses today in this month and the first day in any other.
+
+1. **`FigureHeader`:** Ay sonucu, **+30.940 TL**, "Gelirden gider çıkınca kalan". In the primary colour: the sign says it.
+2. **The month's figures:** bowl and Tasarruf oranı **%36,6** · ● Gelir 84.500 TL · ● Gider 53.560 TL · ● Yatırım 15.600 TL. No income or a negative rate: as on [Özet](ozet.md#4-aralık-2026).
+3. **"Giderler",** largest first, each a `DisclosureGroup` with an `AmountRow` and a `CompareBar` in `gider` under it (1 is the largest category). This is the screen's one chart.
+   Kira 23.400 TL · Kredi kartı ödemesi 14.300 TL · Market 11.700 TL · Ulaşım ve araç 3.250 TL · Elektrik 910 TL
+4. **"Gelirler":** Maaş 78.000 TL · Ek gelir 6.500 TL. No bars.
+5. **"Yatırımlar":** Hisse alımı 15.600 TL. No bars.
+6. **"Diğer hareketler":** transfers, sales and carry-overs, footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz." Left out when there are none.
+
+**Open a category** and its records appear, oldest first: "15 Aralık" with **14.300,00 TL**, note the person's own note if there is one. A tap edits. A swipe from the right deletes at once, with the [undo bar](states.md#undo); "Düzenle" is also in the context menu and among VoiceOver's actions.
+
+**A month without records:** figures 1 and 2 are left out; "Bu ayda kayıt yok." and the button "Kayıt ekle".
+
+## Largest text
+Rows become columns, the bowl goes above its text, bars keep the full width. The disclosure arrow stays trailing. Nothing is hidden.
+
+## VoiceOver
+"Aralık, artı 30.940 lira, gelir 84.500 lira, gider 53.560 lira". A category: "Kira, 23.400 lira, kapalı". A record: "15 Aralık, 14.300 lira", actions "Düzenle" and "Sil". Year headers are headings.
+
+## Not here
+No lake, no pie, no budget limit per category, no comparison with the month before, no colour for "too much". Card instalments don't appear by themselves: they are inside the card payment the person wrote down.
+
+## Texts
+
+| Türkçe | English |
+|---|---|
+| Gelir %@, gider %@ | Income %@, spending %@ |
+| Kayıt yok | No records |
+| Ay sonucu | Month's result |
+| Gelirden gider çıkınca kalan | What is left of income after spending |
+| Giderler | Spending |
+| Gelirler | Income |
+| Yatırımlar | Investing |
+| Diğer hareketler | Other entries |
+
+## Backlinks
+<!-- backlinks:start -->
+- [Design, the rules every screen shares](../README.md)
+- [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
+- [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
+<!-- backlinks:end -->

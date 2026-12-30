@@ -80,6 +80,8 @@ const projectConfigs = configurations('project', {
     ALWAYS_SEARCH_USER_PATHS: 'NO',
     CLANG_ENABLE_MODULES: 'YES',
     CLANG_ENABLE_OBJC_ARC: 'YES',
+    // As in Xcode's own templates: a signed widget extension can't be stripped while it is copied.
+    COPY_PHASE_STRIP: 'NO',
     ENABLE_USER_SCRIPT_SANDBOXING: 'YES',
     GCC_NO_COMMON_BLOCKS: 'YES',
     IPHONEOS_DEPLOYMENT_TARGET: '17.0',

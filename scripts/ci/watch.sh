@@ -20,7 +20,7 @@ while :; do
     if [ -n "$failed" ]; then
       echo "$failed" | while IFS='|' read -r id name _; do
         echo "=== $name failed: https://github.com/$repo/actions/runs/$run/job/$id"
-        gh api "repos/$repo/actions/jobs/$id/logs" 2>/dev/null | sed -E 's/^[0-9TZ:.-]+ //' \
+        gh api --allow-escape-sequences "repos/$repo/actions/jobs/$id/logs" | sed -E $'s/\x1b\\[[0-9;]*m//g; s/^[0-9TZ:.-]+ //' \
           | grep -vE '^\s*$|^##\[(group|endgroup)' | grep -E 'error|warning:|✖|✘|failed|Fatal|##\[error' | sort -u | head -60
       done
       exit 1
