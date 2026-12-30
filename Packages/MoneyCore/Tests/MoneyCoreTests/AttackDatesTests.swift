@@ -54,7 +54,7 @@ struct AttackDatesTests {
         for i in stride(from: 0, to: count, by: count > 14 ? 37 : 1) {
             let due = day(expected[i])
             let before = debt.status(today: due.adding(days: -1)), on = debt.status(today: due), after = debt.status(today: due.adding(days: 1))
-            #expect([before.paid, on.paid, after.paid] == [i, i + 1, i + 1])
+            #expect(before.paid == i && on.paid == i + 1 && after.paid == i + 1)
             #expect(before.nextPayment == due)
             #expect(on.remainingAmount == Decimal(count - i - 1) * n("10.01"))
             #expect(on.nextPayment?.text == (i + 1 < count ? expected[i + 1] : nil))
@@ -151,7 +151,9 @@ struct AttackDatesTests {
         #expect(zip(months, months.dropFirst()).allSatisfy { $0.month.adding(1) == $1.month })
         for month in months {
             let prefix = String(month.month.day(1).text.prefix(7))
-            #expect([month.income, month.spending, month.investment] == [total(prefix, .income), total(prefix, .spending), total(prefix, .investment)])
+            #expect(month.income == total(prefix, .income))
+            #expect(month.spending == total(prefix, .spending))
+            #expect(month.investment == total(prefix, .investment))
             #expect(month.hasRecords == ledger.transactions.contains { $0.day.text.hasPrefix(prefix) })
             #expect((month.savingsRate == nil) == (month.income == 0))
             for kinds in [TransactionKind.counted, TransactionKind.uncounted] {
