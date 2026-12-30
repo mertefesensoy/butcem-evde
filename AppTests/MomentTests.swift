@@ -9,7 +9,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func itStartsWithTheBeadAtTheTopAndTheOldLevel() {
-        #expect(moment.frame(at: 0) == .init(level: 0.4, bead: .falling(1), column: 0, hasLanded: false))
+        #expect(moment.frame(at: 0) == .init(rest: 0.5, level: 0.4, bead: .falling(1), column: 0, hasLanded: false))
         // A clock can ask a little too early.
         #expect(moment.frame(at: -0.01) == moment.frame(at: 0))
     }
@@ -24,7 +24,7 @@ struct MomentTests {
 
     // covers: FR-LAK-004
     @Test func itLandsAt380Milliseconds() {
-        #expect(moment.frame(at: 0.38) == .init(level: 0.4, bead: .thrown(0), column: 0, hasLanded: true))
+        #expect(moment.frame(at: 0.38) == .init(rest: 0.5, level: 0.4, bead: .thrown(0), column: 0, hasLanded: true))
     }
 
     // covers: FR-LAK-004
