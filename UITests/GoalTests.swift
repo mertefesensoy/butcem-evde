@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// Hedef: adding money raises the lake, or fills a further goal's bowl. CI takes the pictures (scripts/ci/screens.sh).
@@ -129,6 +130,31 @@ final class GoalTests: XCTestCase {
         XCTAssertLessThan(end, bar.frame.minY, "the bar still covers the button")
     }
 
+    /// iOS draws this label on glass over the water, so the colour check can't know how it comes out.
+    // covers: NFR-A11Y-001
+    @MainActor
+    func testTheSelectedTabCanBeReadOverTheWater() throws {
+        continueAfterFailure = true
+        defer { XCUIDevice.shared.appearance = .light }
+        for (look, appearance) in [("light", XCUIDevice.Appearance.light), ("dark", .dark)] {
+            XCUIDevice.shared.appearance = appearance
+            for isLargest in [false, true] {
+                let place = "\(look), \(isLargest ? "largest" : "normal") text"
+                let app = XCUIApplication.open(lake, largestText: isLargest)
+                let tab = app.tabBars.buttons["Hedef"]
+                XCTAssertTrue(tab.waitForExistence(timeout: 30), place)
+                let label = tab.screenshot()
+                let contrast = try XCTUnwrap(label.image.cgImage?.contrastOfItsLabel, place)
+                let picture = XCTAttachment(screenshot: label)
+                picture.name = "tab-label-\(look)\(isLargest ? "-xxl" : "")"
+                picture.lifetime = .keepAlways
+                add(picture)
+                print("TAB LABEL \(place): \(String(format: "%.2f", contrast)):1")
+                XCTAssertGreaterThanOrEqual(contrast, 4.5, place)
+            }
+        }
+    }
+
     /// Pictures only: the mark where there is little air above the water. CI's strip shows it at 49%.
     // covers: FR-LAK-004
     @MainActor
@@ -148,5 +174,43 @@ final class GoalTests: XCTestCase {
         picture.name = name
         picture.lifetime = .keepAlways
         add(picture)
+    }
+}
+
+private extension CGImage {
+    /// For the picture of a tab, an icon with its label below: the contrast between the most frequent colour behind
+    /// the label and the pixel that differs most from it. The letters are thin, so that one is their full colour.
+    var contrastOfItsLabel: Double? {
+        let area = CGRect(x: width / 5, y: height * 62 / 100, width: width * 3 / 5, height: height * 30 / 100)
+        guard let label = cropping(to: area), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        let columns = label.width, rows = label.height
+        var bytes = [UInt8](repeating: 0, count: columns * rows * 4)
+        let isDrawn = bytes.withUnsafeMutableBytes { memory in
+            guard let context = CGContext(
+                data: memory.baseAddress, width: columns, height: rows, bitsPerComponent: 8, bytesPerRow: columns * 4,
+                space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+            ) else { return false }
+            context.draw(label, in: CGRect(x: 0, y: 0, width: columns, height: rows))
+            return true
+        }
+        guard isDrawn else { return nil }
+        var counts: [[UInt8]: Int] = [:]
+        for pixel in stride(from: 0, to: bytes.count, by: 4) { counts[Array(bytes[pixel..<pixel + 3]), default: 0] += 1 }
+        guard let ground = counts.max(by: { $0.value < $1.value })?.key else { return nil }
+        return counts.keys.map { Self.contrast($0, ground) }.max()
+    }
+
+    private static func contrast(_ one: [UInt8], _ other: [UInt8]) -> Double {
+        let light = max(luminance(one), luminance(other)), dark = min(luminance(one), luminance(other))
+        return (light + 0.05) / (dark + 0.05)
+    }
+
+    /// WCAG 2.2, relative luminance.
+    private static func luminance(_ colour: [UInt8]) -> Double {
+        let parts = colour.map { byte -> Double in
+            let part = Double(byte) / 255
+            return part <= 0.04045 ? part / 12.92 : pow((part + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
     }
 }
