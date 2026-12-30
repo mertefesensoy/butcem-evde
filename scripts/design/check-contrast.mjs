@@ -44,6 +44,7 @@ const SURFACES = {
 const SYSTEM = {
     label: { light: '#000000', dark: '#FFFFFF' },
     white: { light: '#FFFFFF', dark: '#FFFFFF' },
+    systemFill: { light: '#787880@0.2', dark: '#787880@0.36' }, // the strongest grey iOS puts behind a bar
     tertiaryFill: { light: '#767680@0.12', dark: '#767680@0.24' }, // tertiarySystemFill, an unselected chip
     secondaryLabel: { light: '#3C3C43@0.6', dark: '#EBEBF5@0.6' },
 };
@@ -71,6 +72,7 @@ const PAIRS = [
     { fg: 'gelir', on: ['cell', 'page'], min: MARK, use: 'income dots and bars' },
     { fg: 'gider', on: ['cell', 'page'], min: MARK, use: 'spending dots and bars, never on a grey track' },
     { fg: 'yatirim', on: ['cell', 'page'], min: MARK, use: 'investment dots and bars' },
+    { fg: 'yatirim', on: [['systemFill', 'cell']], min: MARK, use: 'the progress bar to the target, on iOS\'s grey track' },
     { fg: 'gol', on: ['cell', 'page', 'sheetPage', 'sheetCell'], min: MARK, use: 'a filled button, a selected chip, a slider' },
 ];
 
