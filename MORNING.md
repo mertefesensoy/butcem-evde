@@ -15,7 +15,7 @@
 | The same audit at the largest text size | All 32 screens to their ends, nothing unexplained. iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
 | What you asked for on 31 December: a new design, a loading skeleton, a question before anything is deleted, buttons that copy, and a faster core. Also three things you didn't ask for on that day: a search on Aylar, taking back money you just added, and the records as a table for a spreadsheet (your Stretch item "CSV export") | iOS 27.2 and 26.5 simulators, [run](https://github.com/mertefesensoy/sip/actions/runs/53007219311) |
 | The tests notice when a safeguard is missing | I switched off 15 of the app's safeguards, one at a time. A test noticed 14. The last one now has its own test, which notices it too: [first run](https://github.com/mertefesensoy/sip/actions/runs/53022210311), [second run](https://github.com/mertefesensoy/sip/actions/runs/53027589710) |
-| The design of the screens | Every screen has 16 to 19 of 20 in critique and 17 to 20 in audit, and nothing is Critical. Two new AI reviewers, who built none of it, looked at the new design on 31 December. This one counts a little differently from the one of 30 December, who gave 15 to 16.5, so not all of the gain is progress. What they found was repaired afterwards, and nobody has scored it again. [Scores and findings](docs/reviews/2026-12-31-reviews.md) |
+| The design of the screens | Every screen has 16 to 19 of 20 in critique and 17 to 20 in audit, and nothing is Critical. Two new AI reviewers, who built none of it, looked at the new design on 31 December. This one counts a little differently from the one of 30 December, who gave 15 to 16.5, so not all of the gain is progress. Most of what they found was repaired afterwards, the rest is under [Not done](#not-done), and nobody has scored it again. [Scores and findings](docs/reviews/2026-12-31-reviews.md) |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
@@ -118,7 +118,7 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
 - **GitHub's Macs are scarce this week**, the `xcode-27` ones ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)) and in the afternoon the `macos-26` ones too. A job that gets none within 15 minutes is dropped and shows as "cancelled"; restarting it is all it needs. The laptop was also in standby on 30 December from 15:16 to 16:05 and from 18:24 to 20:03, and on 31 December from 16:38 to 18:54.
 
-macOS minutes used by 00:37 on 1 January: 5,948 in 216 jobs (free, because the repository is public).
+macOS minutes used by 00:37 on 1 January: 4,502 in 157 jobs (free, because the repository is public). Earlier versions of this page said 4,831 by 14:54 on 31 December. That was too high: I had counted some jobs twice, and 3,682 is right for that time.
 
 ## Babana mesaj
 
