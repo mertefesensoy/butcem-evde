@@ -71,6 +71,10 @@ jobs:
       - name: The demo's defects are real
         if: ${{ !cancelled() && hashFiles('Packages/DemoDefects/Package.swift') != '' }}
         run: swift test --package-path Packages/DemoDefects
+      # Prints a table and judges nothing: this machine is shared.
+      - name: Speed with thousands of records
+        if: ${{ !cancelled() && hashFiles('Packages/Speed/Package.swift') != '' }}
+        run: swift run -c release --package-path Packages/Speed
 
   ios:
     name: App (iOS)
