@@ -1,7 +1,7 @@
 import MoneyCore
 import SwiftUI
 
-/// The five tabs, or the page that says why the records can't be shown. Forms open here, over the tabs,
+/// The five tabs, or the page that says why the records can't be shown, or nothing yet while they are read. Forms open here, over the tabs,
 /// so that no screen has to know another one.
 struct RootView: View {
     @Environment(AppModel.self) private var model
@@ -16,18 +16,25 @@ struct RootView: View {
         #endif
     }
 
-    @ViewBuilder private var app: some View {
-        if let problem = model.loadProblem {
+    private var app: some View {
+        Group { content }
+            // A tap on a widget opens its tab. Out here, because it may be what starts the app: then the records
+            // aren't there yet.
+            .onOpenURL { url in
+                if let asked = WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) { tab = asked }
+            }
+    }
+
+    @ViewBuilder private var content: some View {
+        if model.isLoading {
+            LoadingScreen()
+        } else if let problem = model.loadProblem {
             LoadProblemScreen(problem: problem)
         } else {
             tabs
                 .showsUndoAndSaveProblems()
                 .environment(\.openForm, OpenForm { form = $0 })
                 .sheet(item: $form) { FormSheet(route: $0) }
-                // A tap on a widget opens its tab.
-                .onOpenURL { url in
-                    if let asked = WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) { tab = asked }
-                }
                 .task {
                     guard let sheet = LaunchOptions.current.sheet else { return }
                     // Only in the sample, which is never written.

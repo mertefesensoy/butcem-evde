@@ -26,6 +26,7 @@ Numbers are handed out in tens, so parallel work never collides: 0001 ground, 00
 | [0015](0015-backup-and-restore.md) | One backup format for three apps, read forgivingly, restored by merging | proposed |
 | [0016](0016-the-ledger-file.md) | The ledger file is never overwritten unless it was read | proposed |
 | [0017](0017-the-widgets-snapshot.md) | Widgets get a small file that follows the calendar | proposed |
+| [0018](0018-the-first-reading.md) | The file is read beside the screen when the app starts | proposed |
 | [0020](0020-two-more-colour-tokens.md) | Our own secondary text colour, and a colour for text on göl | proposed |
 | [0021](0021-what-plays-the-drop.md) | The drop plays only where water rises in front of the person | proposed |
 | [0022](0022-text-on-the-lake.md) | Text on a lake stays where it is and changes colour at the waterline | proposed |

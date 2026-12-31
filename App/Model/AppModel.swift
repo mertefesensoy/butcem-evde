@@ -13,6 +13,9 @@ final class AppModel {
     var ledger: Ledger { sample ?? own }
     /// Follows the clock: at midnight, and when the app comes back.
     private(set) var today: Day
+    /// The first reading of the file hasn't ended: `ledger` is empty because nothing is known yet, and nothing
+    /// can be changed. Always false in the sample (ADR-0018).
+    var isLoading: Bool { sample == nil && isReading }
     /// Why there are no records to show. The states screen replaces the whole app then. Nil in the sample.
     var loadProblem: StorageProblem? { sample == nil ? ownProblem : nil }
     /// How many damaged fields of the person's file got a safe value while it was loaded, for an alert. Set it
@@ -51,6 +54,11 @@ final class AppModel {
     }
 
     private var own = Ledger()
+    /// From the start until the first reading has ended. Until then `own` says nothing about the person.
+    private var isReading = true
+    /// `refresh()` was called in that time, so it is called once more at the end.
+    @ObservationIgnored private var missedRefresh = false
+    @ObservationIgnored private var firstReading: Task<Void, Never>?
     private var sample: Ledger?
     private var ownProblem: StorageProblem?
     private var ownRepairs = 0
@@ -74,7 +82,12 @@ final class AppModel {
         self.language = language
         device = DeviceSettings(defaults)
         today = clock()
-        load()
+        let reader = store.reader, day = today
+        firstReading = Task { [weak self] in
+            // Detached, because the main actor has to draw meanwhile.
+            let reading = await Task.detached(priority: .userInitiated) { reader.read(today: day) }.value
+            self?.finishFirstReading(reading)
+        }
         if showsSample { openSample() }
         device.lockChanged = { [weak self] in self?.updateWidgets() }
     }
@@ -82,7 +95,8 @@ final class AppModel {
     // MARK: Changing records
 
     /// Saves the ledger with this change, then shows it. Returns whether it was saved; if not, nothing has
-    /// changed and `saveProblem` says why.
+    /// changed and `saveProblem` says why. While `isLoading` it does nothing and says nothing: no screen with
+    /// records is there yet.
     @discardableResult
     func change(_ edit: (inout Ledger) -> Void) -> Bool {
         guard save(edit, as: .change) else { return false }
@@ -134,7 +148,7 @@ final class AppModel {
     /// Deletes every record of the person. The only deletion without undo.
     @discardableResult
     func eraseEverything() -> Bool {
-        guard sample == nil else { return false }
+        guard sample == nil, !isLoading else { return false }
         do {
             try store.eraseEverything()
         } catch {
@@ -156,6 +170,7 @@ final class AppModel {
     }
 
     private func save(_ edit: (inout Ledger) -> Void, as attempt: SaveProblem.Attempt) -> Bool {
+        guard !isLoading else { return false }
         var changed = ledger
         edit(&changed)
         if changed == ledger { return true }
@@ -194,10 +209,26 @@ final class AppModel {
 
     // MARK: Loading and the clock
 
-    /// Reads the file: at launch, and for "try again".
+    /// Returns when the first reading has ended, whatever it found. For Siri, who may be the one that starts
+    /// the app.
+    func loaded() async { await firstReading?.value }
+
+    private func finishFirstReading(_ reading: LedgerStore.Reading) {
+        isReading = false
+        take { () throws(StorageProblem) -> LedgerStore.Loaded in try store.load(reading) }
+        if missedRefresh { refresh() }
+    }
+
+    /// Reads the file again, for "try again" and when the phone was unlocked. At once and not beside the screen:
+    /// `loadProblem` stays until the result is known, so its page isn't taken away and brought back.
     func load() {
+        guard !isReading else { return }
+        take { () throws(StorageProblem) -> LedgerStore.Loaded in try store.load(today: today) }
+    }
+
+    private func take(_ load: () throws(StorageProblem) -> LedgerStore.Loaded) {
         do {
-            let loaded = try store.load(today: today)
+            let loaded = try load()
             own = loaded.ledger
             ownRepairs = loaded.repairs
             ownProblem = nil
@@ -212,6 +243,10 @@ final class AppModel {
     func refresh() {
         let day = clock()
         if day != today { today = day }
+        guard !isReading else {
+            missedRefresh = true
+            return
+        }
         if ownProblem == .locked { load() } else { updateWidgets() }
     }
 
@@ -238,7 +273,7 @@ final class AppModel {
     // MARK: Backup
 
     /// The person's own records as a file, never the sample. Nil when they couldn't be loaded.
-    var backup: BackupDocument? { ownProblem == nil ? BackupDocument(data: Backup.write(own)) : nil }
+    var backup: BackupDocument? { ownProblem == nil && !isReading ? BackupDocument(data: Backup.write(own)) : nil }
     var backupFileName: String { Backup.fileName(today: today) }
 
     /// What opening this file would do. Nothing is written (FR-BAK-002).
@@ -272,7 +307,7 @@ final class AppModel {
     /// Restores with one write. A damaged ledger file is moved aside first.
     @discardableResult
     func restore(_ plan: RestorePlan) -> Bool {
-        guard sample == nil else { return false }
+        guard sample == nil, !isLoading else { return false }
         if ownProblem == .damaged, !setDamagedFileAside(for: .restore) { return false }
         guard save({ $0 = plan.applied(to: $0) }, as: .restore) else { return false }
         forgetDeletions()
@@ -283,7 +318,7 @@ final class AppModel {
 
     /// Only the person's own figures, and only when they were read.
     private func updateWidgets() {
-        guard ownProblem == nil else { return }
+        guard ownProblem == nil, !isReading else { return }
         let snapshot = WidgetSnapshot(own, today: today, hidesAmounts: device.isLockOn)
         // When handing it over fails, the next refresh tries again.
         if snapshot != published, publish(snapshot) { published = snapshot }

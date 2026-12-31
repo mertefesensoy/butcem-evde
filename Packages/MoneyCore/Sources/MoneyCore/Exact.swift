@@ -83,7 +83,8 @@ extension Decimal {
     /// The number as plain digits with a point: no grouping, no exponent, no trailing zeros.
     public var exactText: String {
         var text = description
-        guard text.contains(".") else { return text }
+        // Bytes first: this runs for every number whenever the file is saved, and hardly any ends like that.
+        guard let last = text.utf8.last, last == UInt8(ascii: "0") || last == UInt8(ascii: "."), text.contains(".") else { return text }
         while text.hasSuffix("0") { text.removeLast() }
         if text.hasSuffix(".") { text.removeLast() }
         return text

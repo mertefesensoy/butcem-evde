@@ -36,12 +36,12 @@ enum AppSheet: String, CaseIterable, Sendable {
     case cover = "ortu"
     case damagedFile = "bozuk-dosya"
     case lockedPhone = "kilitli-telefon"
+    case loading = "yukleniyor"
     case widgets = "araclar"
     case emptySummary = "bos-ozet"
     case emptyMonths = "bos-aylar"
     case emptyInvesting = "bos-yatirim"
     case emptyDebts = "bos-borc"
-    case loading = "yukleniyor"
 
     /// A tab without records.
     var isEmptyTab: Bool { [.emptySummary, .emptyMonths, .emptyInvesting, .emptyDebts].contains(self) }

@@ -8,15 +8,17 @@ import Testing
 struct IntentTests {
     private let today = Day(year: 2026, month: 12, day: 29)!
 
-    private func model(showsSample: Bool = false) -> AppModel {
+    private func model(showsSample: Bool = false) async -> AppModel {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        return AppModel(store: LedgerStore(folder: folder), defaults: UserDefaults(suiteName: UUID().uuidString)!,
+        let model = AppModel(store: LedgerStore(folder: folder), defaults: UserDefaults(suiteName: UUID().uuidString)!,
                         showsSample: showsSample, clock: { today }, publish: { _ in true })
+        await model.loaded()
+        return model
     }
 
     // covers: FR-INT-001
-    @Test func aSpokenCategoryBecomesTheStoredOne() throws {
-        let model = model()
+    @Test func aSpokenCategoryBecomesTheStoredOne() async throws {
+        let model = await model()
         let record = try model.addRecord(250, category: CategoryEntity(typed: BuiltInCategory.groceries.label), kind: .spending)
         #expect(record.category == TransactionCategory(.groceries))
         #expect(model.ledger.transactions == [record])
@@ -24,8 +26,8 @@ struct IntentTests {
     }
 
     // covers: FR-INT-001
-    @Test func anUnknownWordStaysAsItWasSaid() throws {
-        let record = try model().addRecord(40, category: CategoryEntity(typed: "Kedi maması"), kind: .spending)
+    @Test func anUnknownWordStaysAsItWasSaid() async throws {
+        let record = try await model().addRecord(40, category: CategoryEntity(typed: "Kedi maması"), kind: .spending)
         #expect(record.category.stored == "Kedi maması")
     }
 
@@ -35,14 +37,14 @@ struct IntentTests {
         (BuiltInCategory.salary, TransactionKind.income), (.extraIncome, .income), (.groceries, .spending), (.other, .spending),
         (.goldPurchase, .investment), (.investmentSale, .sale), (.shortTermFund, .transfer),
     ])
-    func withoutAKindTheCategorySaysIt(category: BuiltInCategory, kind: TransactionKind) throws {
-        let record = try model().addRecord(5000, category: CategoryEntity(typed: category.label))
+    func withoutAKindTheCategorySaysIt(category: BuiltInCategory, kind: TransactionKind) async throws {
+        let record = try await model().addRecord(5000, category: CategoryEntity(typed: category.label))
         #expect(record.kind == kind && record.category == TransactionCategory(category))
     }
 
     // covers: FR-INT-001
-    @Test func aPersonsOwnCategoryHasTheKindItWasUsedFor() throws {
-        let model = model(), rent = CategoryEntity(typed: "Dükkân kirası")
+    @Test func aPersonsOwnCategoryHasTheKindItWasUsedFor() async throws {
+        let model = await model(), rent = CategoryEntity(typed: "Dükkân kirası")
         #expect(try model.addRecord(100, category: rent, kind: .income).kind == .income)
         #expect(try model.addRecord(200, category: rent).kind == .income)
         #expect(try model.addRecord(300, category: CategoryEntity(typed: "Kedi maması")).kind == .spending)
@@ -50,14 +52,14 @@ struct IntentTests {
 
     /// What someone chooses in Shortcuts counts for more than the category.
     // covers: FR-INT-001
-    @Test func aChosenKindStays() throws {
-        #expect(try model().addRecord(100, category: CategoryEntity(typed: "Maaş"), kind: .spending).kind == .spending)
+    @Test func aChosenKindStays() async throws {
+        #expect(try await model().addRecord(100, category: CategoryEntity(typed: "Maaş"), kind: .spending).kind == .spending)
     }
 
     /// The sample is only looked at: a record that someone dictates is their own.
     // covers: FR-INT-001
-    @Test func itNeverLandsInTheSample() throws {
-        let model = model(showsSample: true)
+    @Test func itNeverLandsInTheSample() async throws {
+        let model = await model(showsSample: true)
         let record = try model.addRecord(250, category: CategoryEntity(TransactionCategory(.rent)), kind: .spending)
         #expect(!model.isSample)
         #expect(model.ledger.transactions == [record])

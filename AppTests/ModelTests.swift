@@ -39,7 +39,14 @@ private final class Phone {
         defaults.removePersistentDomain(forName: name)
     }
 
-    func open(sample: Bool = false) -> AppModel {
+    /// The app after its first reading.
+    func open(sample: Bool = false) async -> AppModel {
+        let model = start(sample: sample)
+        await model.loaded()
+        return model
+    }
+    /// The app at its first moment.
+    func start(sample: Bool = false) -> AppModel {
         AppModel(store: LedgerStore(folder: files.folder, files: files), defaults: defaults, language: .turkish, showsSample: sample,
                  clock: { self.today }, publish: { self.snapshots.append($0); return self.widgetsAnswer })
     }
@@ -55,25 +62,25 @@ struct ModelTests {
         LedgerTransaction(id: id, day: phone.today, category: TransactionCategory(.groceries), amount: amount)
     }
 
-    private func openWithRecords() -> (model: AppModel, before: Ledger) {
-        let model = phone.open()
+    private func openWithRecords() async -> (model: AppModel, before: Ledger) {
+        let model = await phone.open()
         model.change { $0 = Ledger.sample(today: phone.today) }
         return (model, model.ledger)
     }
 
     // covers: FR-STO-001
-    @Test func aChangeIsOnTheDiskAndOnTheScreen() {
-        let model = phone.open()
+    @Test func aChangeIsOnTheDiskAndOnTheScreen() async {
+        let model = await phone.open()
         #expect(model.ledger.isEmpty && model.loadProblem == nil)
         #expect(model.change { $0.put(record(5)) })
         #expect(model.ledger.transactions.count == 1)
         #expect(phone.savedLedger == model.ledger)
-        #expect(phone.open().ledger == model.ledger)
+        #expect(await phone.open().ledger == model.ledger)
     }
 
     // covers: FR-STO-001, FR-STO-003
-    @Test func aFailedSaveChangesNothing() {
-        let model = phone.open()
+    @Test func aFailedSaveChangesNothing() async {
+        let model = await phone.open()
         model.change { $0.put(record(5)) }
         let before = model.ledger
         phone.files.writeError = .fileWriteOutOfSpace
@@ -89,11 +96,11 @@ struct ModelTests {
     }
 
     // covers: FR-STO-001, FR-STO-003
-    @Test func aDamagedFileStopsEverythingAndStays() throws {
+    @Test func aDamagedFileStopsEverythingAndStays() async throws {
         let file = phone.files.folder.appendingPathComponent(LedgerStore.fileName), damaged = Data("bozuk".utf8)
         try FileManager.default.createDirectory(at: phone.files.folder, withIntermediateDirectories: true)
         try damaged.write(to: file)
-        let model = phone.open()
+        let model = await phone.open()
         #expect(model.loadProblem == .damaged)
         #expect(!model.change { $0.put(record(5)) })
         #expect(try Data(contentsOf: file) == damaged)
@@ -114,11 +121,11 @@ struct ModelTests {
     }
 
     // covers: FR-STO-003, FR-BAK-004
-    @Test func repairsAreToldOnce() throws {
+    @Test func repairsAreToldOnce() async throws {
         let original = Data(#"{"surum":1,"tx":[{"id":"a","d":"2026-12-01","tur":"Gelir","kat":"K","not":"","a":"?"}],"as":[],"de":[],"ay":[]}"#.utf8)
         try FileManager.default.createDirectory(at: phone.files.folder, withIntermediateDirectories: true)
         try original.write(to: phone.files.folder.appendingPathComponent(LedgerStore.fileName))
-        let model = phone.open()
+        let model = await phone.open()
         #expect(model.repairs == 1 && model.loadProblem == nil && model.ledger.transactions.map(\.amount) == [0])
         model.openSample()
         #expect(model.repairs == 0)
@@ -129,16 +136,16 @@ struct ModelTests {
         #expect(model.repairs == 0)
         // Saving writes a clean file and keeps the old one.
         #expect(model.change { $0.put(record(5)) })
-        #expect(phone.open().repairs == 0)
+        #expect(await phone.open().repairs == 0)
         #expect(try Data(contentsOf: phone.files.folder.appendingPathComponent("ledger-before-repair.json")) == original)
-        #expect(Phone().open().repairs == 0)
+        #expect(await Phone().open().repairs == 0)
     }
 
     // covers: FR-STO-002
-    @Test func aLockedPhoneIsWaitedFor() {
-        phone.open().change { $0.put(record(5)) }
+    @Test func aLockedPhoneIsWaitedFor() async {
+        await phone.open().change { $0.put(record(5)) }
         phone.files.readError = .fileReadNoPermission
-        let model = phone.open()
+        let model = await phone.open()
         #expect(model.loadProblem == .locked)
         model.refresh()
         #expect(model.loadProblem == .locked)
@@ -149,8 +156,8 @@ struct ModelTests {
     }
 
     // covers: FR-STO-004
-    @Test func whatWasDeletedComesBackOneAfterTheOther() {
-        let (model, before) = openWithRecords()
+    @Test func whatWasDeletedComesBackOneAfterTheOther() async {
+        let (model, before) = await openWithRecords()
         #expect(model.deleteAsset(before.assets[2].id))
         #expect(model.deleteAsset(before.assets[0].id))
         #expect(model.deleteGoal(Goal.mainID))
@@ -166,8 +173,8 @@ struct ModelTests {
 
     /// After ten seconds, or after another change, only the bar is gone.
     // covers: FR-STO-004
-    @Test func aDeletionCanBeUndoneAfterTheBarIsGone() {
-        let (model, before) = openWithRecords()
+    @Test func aDeletionCanBeUndoneAfterTheBarIsGone() async {
+        let (model, before) = await openWithRecords()
         model.deleteDebt(before.debts[0].id)
         model.stopOfferingUndo()
         #expect(model.offeredDeletion == nil && model.deletions.count == 1)
@@ -181,8 +188,8 @@ struct ModelTests {
     }
 
     // covers: FR-STO-004
-    @Test func anUndoOverwritesNoNewGoal() {
-        let (model, before) = openWithRecords()
+    @Test func anUndoOverwritesNoNewGoal() async {
+        let (model, before) = await openWithRecords()
         model.deleteTransaction(before.transactions[0].id)
         model.deleteGoal(Goal.mainID)
         model.change { $0.goal = Goal(id: Goal.mainID, name: "Tekne", price: 5) }
@@ -191,8 +198,8 @@ struct ModelTests {
     }
 
     // covers: FR-STO-004, FR-BAK-002
-    @Test func otherRecordsHaveNothingToUndo() throws {
-        let (model, before) = openWithRecords()
+    @Test func otherRecordsHaveNothingToUndo() async throws {
+        let (model, before) = await openWithRecords()
         func delete() { #expect(model.deleteAsset(model.ledger.assets[0].id) && !model.deletions.isEmpty) }
         delete()
         let plan = try model.restorePlan(from: Backup.write(before))
@@ -211,8 +218,8 @@ struct ModelTests {
     }
 
     // covers: FR-STO-003, FR-STO-004
-    @Test func anUndoThatCannotBeSavedIsOfferedAgain() {
-        let (model, before) = openWithRecords()
+    @Test func anUndoThatCannotBeSavedIsOfferedAgain() async {
+        let (model, before) = await openWithRecords()
         model.deleteAsset(before.assets[1].id)
         model.stopOfferingUndo()
         phone.files.writeError = .fileWriteOutOfSpace
@@ -225,8 +232,8 @@ struct ModelTests {
 
     /// Shaking the phone goes through the undo manager.
     // covers: FR-STO-004
-    @Test func oneShakeBringsBackOneRecord() {
-        let (model, before) = openWithRecords()
+    @Test func oneShakeBringsBackOneRecord() async {
+        let (model, before) = await openWithRecords()
         let manager = UndoManager()
         model.deleteAsset(before.assets[4].id)
         model.registerUndo(with: manager)
@@ -251,8 +258,8 @@ struct ModelTests {
     }
 
     // covers: FR-SUM-003
-    @Test func theSampleIsNeverWritten() {
-        let model = phone.open()
+    @Test func theSampleIsNeverWritten() async {
+        let model = await phone.open()
         model.change { $0.put(record(5)) }
         let own = model.ledger, count = phone.snapshots.count
         model.openSample()
@@ -264,12 +271,12 @@ struct ModelTests {
         #expect(model.backup?.data == Backup.write(own), "a backup never holds the sample")
         model.closeSample()
         #expect(model.ledger == own && !model.isSample && model.deletions.isEmpty)
-        #expect(phone.open(sample: true).isSample)
+        #expect(await phone.open(sample: true).isSample)
     }
 
     // covers: FR-CAL-002
-    @Test func aNewDayIsNoticed() {
-        let model = phone.open()
+    @Test func aNewDayIsNoticed() async {
+        let model = await phone.open()
         model.change { $0 = Ledger.sample(today: phone.today) }
         #expect(phone.snapshots.last?.day == phone.today)
         phone.today = Day("2027-01-10")!
@@ -281,8 +288,8 @@ struct ModelTests {
     }
 
     // covers: FR-STO-002
-    @Test func widgetsHearOfTheLockAndOnlyOfWhatChanged() {
-        let model = phone.open()
+    @Test func widgetsHearOfTheLockAndOnlyOfWhatChanged() async {
+        let model = await phone.open()
         model.change { $0 = Ledger.sample(today: phone.today) }
         let count = phone.snapshots.count
         model.refresh()
@@ -295,16 +302,16 @@ struct ModelTests {
         phone.widgetsAnswer = true
         model.refresh()
         #expect(phone.snapshots.count == count + 2)
-        #expect(phone.open().device.isLockOn)
+        #expect(await phone.open().device.isLockOn)
     }
 
     /// The damaged file is aside by then, so only the problem itself can say that it was a restore.
     // covers: FR-STO-003, FR-BAK-002
-    @Test func aRestoreOverADamagedFileThatFailsSaysSo() throws {
+    @Test func aRestoreOverADamagedFileThatFailsSaysSo() async throws {
         let file = phone.files.folder.appendingPathComponent(LedgerStore.fileName), damaged = Data("bozuk".utf8)
         try FileManager.default.createDirectory(at: phone.files.folder, withIntermediateDirectories: true)
         try damaged.write(to: file)
-        let model = phone.open()
+        let model = await phone.open()
         let plan = try model.restorePlan(from: Backup.write(Ledger.sample(today: phone.today)))
         phone.files.writeError = .fileWriteOutOfSpace
         #expect(!model.restore(plan))
@@ -317,8 +324,8 @@ struct ModelTests {
     }
 
     // covers: FR-BAK-002
-    @Test func aPlanIsCarriedOutInOneWrite() throws {
-        let model = phone.open()
+    @Test func aPlanIsCarriedOutInOneWrite() async throws {
+        let model = await phone.open()
         model.change { $0.put(record(5)); $0.settings.dollarRate = 45 }
         let plan = try model.restorePlan(from: Backup.write(Ledger.sample(today: phone.today)))
         #expect(plan.settings.contains(.dollarRate(old: 45, new: 40)))
@@ -336,14 +343,14 @@ struct ModelTests {
     }
 
     // covers: FR-SEC-001, FR-LAK-005
-    @Test func settingsOfThisPhone() {
-        let device = phone.open().device
+    @Test func settingsOfThisPhone() async {
+        let device = await phone.open().device
         #expect(!device.isLockOn && device.isDropSoundOn && !device.areRemindersOn && device.reminderLead == .dayBefore)
         device.isDropSoundOn = false
         device.areRemindersOn = true
         device.reminderLead = .threeDaysBefore
         #expect(!DropSound(defaults: phone.defaults).isOn)
-        let again = phone.open().device
+        let again = await phone.open().device
         #expect(!again.isDropSoundOn && again.areRemindersOn && again.reminderLead == .threeDaysBefore)
     }
 }

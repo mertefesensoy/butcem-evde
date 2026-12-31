@@ -39,6 +39,13 @@ private final class FakeFiles: FileAccess, @unchecked Sendable {
     var names: [String] { contents.keys.map(\.lastPathComponent).sorted() }
 }
 
+private extension LedgerStore {
+    func open() throws -> LedgerStore {
+        _ = try load(today: goldenDay)
+        return self
+    }
+}
+
 struct LedgerStoreTests {
     private let files = FakeFiles()
     private let folder = URL(fileURLWithPath: "/ledger", isDirectory: true)
@@ -58,6 +65,24 @@ struct LedgerStoreTests {
         #expect(!again.isNew && again.ledger == sample)
         try first.save(Ledger())
         #expect(try store().load(today: goldenDay).ledger == Ledger())
+    }
+
+    /// Reading may happen beside the screen. Only taking the result over makes the store ready to save.
+    // covers: FR-STO-001
+    @Test func aReadingAloneAllowsNoSaving() throws {
+        try LedgerStore(folder: folder, files: files).open().save(sample)
+        let waiting = store(), before = files.writeCount
+        let reading = waiting.reader.read(today: goldenDay)
+        #expect(throws: StorageProblem.self) { try waiting.save(Ledger()) }
+        #expect(files.writeCount == before)
+        #expect(try waiting.load(reading).ledger == sample)
+        try waiting.save(Ledger())
+        #expect(files.writeCount == before + 1)
+
+        files[waiting.file] = Data("bozuk".utf8)
+        let damaged = store()
+        #expect(throws: StorageProblem.damaged) { try damaged.load(damaged.reader.read(today: goldenDay)) }
+        #expect(throws: StorageProblem.damaged) { try damaged.save(sample) }
     }
 
     // covers: FR-STO-001, FR-STO-003

@@ -13,6 +13,16 @@ public struct MonthSummary: Identifiable, Hashable, Sendable {
     /// (Income − spending) ÷ income. Nil without income (FR-TRX-003).
     public var savingsRate: Decimal? { income > 0 ? left.divided(by: income) : nil }
     public init(month: Month) { self.month = month }
+
+    mutating func add(_ transaction: LedgerTransaction) {
+        hasRecords = true
+        switch transaction.kind {
+        case .income: income += transaction.amount
+        case .spending: spending += transaction.amount
+        case .investment: investment += transaction.amount
+        case .sale, .transfer, .carryOver: break
+        }
+    }
 }
 
 /// One year's totals and its averages over the months that have records (FR-TRX-004).
@@ -45,46 +55,63 @@ extension Ledger {
     /// Every month from the first record to today's month, or to the last record if that is later, with
     /// the empty ones in between.
     public func months(today: Day) -> [MonthSummary] {
-        var found: [Month: MonthSummary] = [:]
+        var first = Month(today), last = first
         for transaction in transactions {
-            var summary = found[transaction.month] ?? MonthSummary(month: transaction.month)
-            summary.hasRecords = true
-            switch transaction.kind {
-            case .income: summary.income += transaction.amount
-            case .spending: summary.spending += transaction.amount
-            case .investment: summary.investment += transaction.amount
-            case .sale, .transfer, .carryOver: break
-            }
-            found[transaction.month] = summary
+            first = min(first, transaction.month)
+            last = max(last, transaction.month)
         }
-        let now = Month(today)
-        let first = min(found.keys.min() ?? now, now), last = max(found.keys.max() ?? now, now)
-        return (0...(last.index - first.index)).map { first.adding($0) }.map { found[$0] ?? MonthSummary(month: $0) }
+        // Every screen with totals goes through here with all records, so each finds its month by position.
+        var months = (0...(last.index - first.index)).map { MonthSummary(month: first.adding($0)) }
+        for transaction in transactions { months[transaction.month.index - first.index].add(transaction) }
+        return months
+    }
+
+    /// One month alone, with zeros when it has no records. Adds up only that month's records.
+    public func summary(of month: Month) -> MonthSummary {
+        var summary = MonthSummary(month: month)
+        for transaction in transactions where transaction.month == month { summary.add(transaction) }
+        return summary
     }
 
     /// The months a list shows: without the empty ones after today and without empty years. A single record
     /// with a wrong year would otherwise put hundreds of empty months around this one.
     public func monthsToList(today: Day) -> [MonthSummary] {
-        let all = months(today: today), now = Month(today)
-        let years = Set(all.filter(\.hasRecords).map(\.month.year)).union([now.year])
-        return all.filter { $0.hasRecords || ($0.month <= now && years.contains($0.month.year)) }
+        months(today: today).toList(today: today)
     }
 
     /// This month, with zeros when it has no records.
-    public func thisMonth(today: Day) -> MonthSummary {
-        months(today: today).first { $0.month == Month(today) } ?? MonthSummary(month: Month(today))
+    public func thisMonth(today: Day) -> MonthSummary { summary(of: Month(today)) }
+    /// Always twelve, ending with today's month.
+    public func lastTwelveMonths(today: Day) -> [MonthSummary] { months(today: today).lastTwelve(today: today) }
+    /// The last two years that have records, the earlier one first.
+    public func years(today: Day) -> [YearSummary] { months(today: today).lastTwoYears }
+}
+
+/// The same questions for months that are already added up. A screen that asks more than one of them calls
+/// `months(today:)` once, because that goes through all records.
+extension [MonthSummary] {
+    /// See `Ledger.monthsToList`.
+    public func toList(today: Day) -> [MonthSummary] {
+        let now = Month(today)
+        let years = Set(filter(\.hasRecords).map(\.month.year)).union([now.year])
+        return filter { $0.hasRecords || ($0.month <= now && years.contains($0.month.year)) }
     }
 
-    /// Always twelve, ending with today's month.
-    public func lastTwelveMonths(today: Day) -> [MonthSummary] {
-        let known = Dictionary(uniqueKeysWithValues: months(today: today).map { ($0.month, $0) })
+    /// See `Ledger.thisMonth`.
+    public func thisMonth(today: Day) -> MonthSummary {
+        first { $0.month == Month(today) } ?? MonthSummary(month: Month(today))
+    }
+
+    /// See `Ledger.lastTwelveMonths`.
+    public func lastTwelve(today: Day) -> [MonthSummary] {
+        let known = Dictionary(uniqueKeysWithValues: map { ($0.month, $0) })
         return (0..<12).map { Month(today).adding($0 - 11) }.map { known[$0] ?? MonthSummary(month: $0) }
     }
 
-    /// The last two years that have records, the earlier one first.
-    public func years(today: Day) -> [YearSummary] {
+    /// See `Ledger.years`.
+    public var lastTwoYears: [YearSummary] {
         var found: [Int: YearSummary] = [:]
-        for month in months(today: today) where month.hasRecords {
+        for month in self where month.hasRecords {
             var year = found[month.month.year] ?? YearSummary(year: month.month.year)
             year.income += month.income
             year.spending += month.spending
@@ -92,9 +119,11 @@ extension Ledger {
             year.monthsWithRecords += 1
             found[month.month.year] = year
         }
-        return Array(found.values.sorted { $0.year < $1.year }.suffix(2))
+        return [YearSummary](found.values.sorted { $0.year < $1.year }.suffix(2))
     }
+}
 
+extension Ledger {
     /// A month's categories for these kinds, the largest first, each with its records.
     public func categories(in month: Month, kinds: [TransactionKind]) -> [CategoryTotal] {
         let groups = Dictionary(grouping: transactions.filter { $0.month == month && kinds.contains($0.kind) }, by: \.category)
