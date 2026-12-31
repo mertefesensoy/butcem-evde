@@ -18,6 +18,7 @@ There is no Mac on this project ([CON-001](../srs/SRS.md#con-001)), so GitHub Ac
 | `ci.yml`, App | `xcode-27` | Builds without warnings with the iOS 27 SDK, checks text coverage, runs the core's tests on the Mac, then on iOS 27.2 the unit and interface tests, and after them the audits |
 | `ci.yml`, Pictures | `macos-26` | Opens the app of that same build on iOS 26.5 and takes the pictures |
 | `baseline.yml` | Linux and `xcode-27` | The unchanged demo, only when it or the workflow changes |
+| `testflight.yml` | `xcode-27` | Signs the app and sends it to TestFlight. By hand only, from `main`, after the owner approves ([record](../implementations/2027-01-01-testflight.md)) |
 
 - The App and Pictures jobs run on `night`, and on `agent/**` when the last commit message contains `[ios]`. Everything else runs in every push.
 - Pushes to `night` and `agent/**` run `ci.yml`; a newer push cancels the older run, including one that has just been given a machine. A commit that changes only documents gets `[skip ci]`.
@@ -90,6 +91,7 @@ A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApp
 - [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [The unchanged demo on the iOS SDK](../implementations/2026-12-30-demo-baseline.md)
 - [2026-12-31 — Speed with many records, and what of a website's checklist an iPhone app needs](../implementations/2026-12-31-speed.md)
+- [TestFlight without a Mac, and one name for the source of the rules](../implementations/2027-01-01-testflight.md)
 - [Night log, 2026-12-30](../status/NIGHT-LOG.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

@@ -24,7 +24,7 @@ From the owner's build brief:
 ## Consequences
 
 - The rules are tested on Linux and again on the iOS simulator.
-- `docs/BABAM-ICIN.md` maps the demo's Turkish names to the new ones, so its author can find his way.
+- The [record of MoneyCore](../../implementations/2026-12-30-moneycore.md#the-demos-names-and-ours) maps the demo's Turkish names to the new ones, so that either code can be read beside the other.
 
 ## Alternatives considered
 

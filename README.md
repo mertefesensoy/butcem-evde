@@ -15,6 +15,6 @@ Bütçem Evde records what you type: income, spending, investments, instalments 
 | `docs/` | Requirements, decisions and records: start at the [map](docs/README.md) |
 | `demo/` | The original app this one grew from, unchanged |
 
-The calculation rules, the original iOS and web app and the backup format are the work of the owner's father.
+The calculation rules and the backup format come from the original demo, an iOS and a web app.
 
 No licence has been chosen yet, so all rights are reserved for now.

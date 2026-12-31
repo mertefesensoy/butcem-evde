@@ -85,8 +85,6 @@ The Swift files without a folder are in `Packages/MoneyCore/Sources/MoneyCore`.
 
 ### The demo's names and ours
 
-For `docs/BABAM-ICIN.md`.
-
 | Demo | Here |
 |------|------|
 | `Veri` | `Ledger` |
@@ -111,6 +109,10 @@ For `docs/BABAM-ICIN.md`.
 | `sure(kalan:aylik:)` | `GoalProgress.timeLeft(saving:)` |
 | `Bicim.oku` | `NumberInput.read` |
 | `Bicim.tam`, `tl`, `kurus`, `adet`, `fiyat`, `yuzde` | `NumberFormat.whole`, `lira`, `twoPlaces`, `quantity`, `price`, `percent` |
+| `portfoy`, `portfoyGetirisi` | `portfolio`, `totalReturn` |
+| `hedefKalan`, `hedefOrani` | `GoalProgress.remaining`, `ratio` |
+| `kategoriOnerileri` | `suggestedCategories(for:)` |
+| `Veri.ornek(bugun:)` | `Ledger.sample(today:language:)` |
 | `Depo` | `LedgerStore` (the file) and `AppModel` (the screen's side) |
 | `degistir`, `ornegiAc`, `ornegiKapat` | `change`, `openSample`, `closeSample` |
 | `yedek`, `coz`, `birlestir` | `Backup.write`, `Backup.read`, `RestorePlan` |

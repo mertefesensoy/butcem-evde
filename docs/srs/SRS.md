@@ -10,7 +10,7 @@ related: [ARCHITECTURE, ROADMAP, TEST-STRATEGY]
 # Software Requirements Specification
 
 **Product:** Bütçem Evde, a personal budget, savings and instalment tracker for iPhone.
-**Source of the rules:** the original demo in `demo/`, written by the owner's father. Its calculation rules are the specification; this document writes them down so a test can point at them.
+**Source of the rules:** the original demo in `demo/`. Its calculation rules are the specification; this document writes them down so a test can point at them.
 
 ## 1. Introduction
 
@@ -312,6 +312,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Hedef, the lake and the signature moment](../implementations/2026-12-30-goal-lake.md)
 - [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
+- [TestFlight without a Mac, and one name for the source of the rules](../implementations/2027-01-01-testflight.md)
 - [Continuous integration](../process/CI.md)
 - [Reviews of the first version](../reviews/2026-12-30-reviews.md)
 - [Reviews of the new design](../reviews/2026-12-31-reviews.md)

@@ -2,7 +2,7 @@
 
 ## Users
 
-People in Turkey who keep their own household budget by hand: income, spending, a few investments, card instalments and one big thing they are saving for. The first of them is the owner's father, who worked out the rules in a spreadsheet and then wrote the demo. They open the app for a few seconds to write something down, and once in a while to see where they stand.
+People in Turkey who keep their own household budget by hand: income, spending, a few investments, card instalments and one big thing they are saving for. They open the app for a few seconds to write something down, and once in a while to see where they stand.
 
 *Inferred from the demo and the build brief; not yet confirmed by an interview with a user.*
 
@@ -20,7 +20,7 @@ Bütçem Evde records what a person types. It connects to no bank, moves no mone
 
 ## Capabilities and constraints
 
-- **The calculation rules are fixed.** They are the owner's father's, written down in the [requirements](docs/srs/SRS.md).
+- **The calculation rules are fixed.** They come from the original demo and are written down in the [requirements](docs/srs/SRS.md).
 - **Everything stays on the phone.** No account, network, analytics, ads or third-party code.
 - **The backup file is shared with the web version** and with the demo; its field names never change.
 - **Turkish only** ([ADR-0122](docs/architecture/adr/0122-turkish-only.md)), with "sen". The texts stay apart from the code and from the stored words, so another language can follow.
@@ -50,5 +50,5 @@ SwiftUI, Swift 6, a UI-free Swift package for the rules. Fixed by the build brie
 
 ## Open decisions
 
-- The licence, since part of the code is the owner's father's.
+- The licence. Part of the code comes from the original demo.
 - The organisation or person the App Store listing is published under.
