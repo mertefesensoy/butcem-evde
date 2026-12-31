@@ -170,6 +170,25 @@ A restart would only have hoped for a better place to stop.
 
 **Not done:** a third attempt with the same order, which would only be hoping for luck; and letting the job pass when a later try has looked at everything, which would lower a gate.
 
+### Plan, 05:45 on 31 December: Ayrıntılar doesn't open
+
+[Run 52880205005](https://github.com/mertefesensoy/sip/actions/runs/52880205005) is red for one reason. In the first half at the largest text the app hung twice while it opened Ayrıntılar: no idle app for 60 seconds, then "process main thread busy for 30.0s". The third try opened it in 15 seconds and found nothing. All other screens opened every time.
+
+| Try | Before it | What it is worth |
+|---|---|---|
+| 1 | Nine screens at the usual pace. The audit of `borc`, page 7, hadn't finished, five screens earlier | The real sign: no other screen has ever hung like this |
+| 2 | `borc-kaydi`, whose third page never finishes | Little: a new app after that one is known to fail. `audit.sh` put the hung screen behind `borc-kaydi`, which was my mistake |
+
+With three of 33 test runs on 30 December that is too often for one screen to call it a slow Mac. A restart would only hope. **Nobody has seen what the app was doing:** the recorder ran beside the interface tests only, not beside the audits. The one stack of a stall that exists, from 07:47 in run 52702595350, is of another screen and shows XCTest writing its log, which has been off since.
+
+| Step | What |
+|---|---|
+| 1 | `audit.sh` keeps `borc-kaydi` last in every try, with the screen that hung before it. A hang stays a failure |
+| 2 | `watch-stalls.sh` runs beside every try of the audits, and its records are uploaded with their logs |
+| 3 | A probe on a branch of its own, on two Macs, with the very build of this run: Ayrıntılar opened again and again at the largest text, with the recorder on. First it records a healthy app, because the recorder has only been tried with fakes |
+
+What follows from the probe: SwiftUI's layout, accessibility or our code on a busy main thread is a fault of the app, to be repaired with that stack as proof. A blocked or starved app is the machine, and then a restart is allowed. If it doesn't hang in 30 to 40 openings, the probe ends, one full run follows with steps 1 and 2, and MORNING.md says that the hang is unexplained.
+
 ## 7. Related Docs
 
 - [Continuous integration](../process/CI.md)

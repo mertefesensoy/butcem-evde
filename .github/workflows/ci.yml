@@ -272,7 +272,9 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: audits-largest-${{ matrix.part }}
-          path: audits-*.log
+          path: |
+            audits-*.log
+            stalls
           retention-days: 14
           overwrite: true
       - name: Pages
