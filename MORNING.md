@@ -1,6 +1,6 @@
 # Günaydın Mert
 
-> The whole app is on `night`, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Its last run isn't green, for one reason:** the page "Ayrıntılar" sometimes opens very slowly while it is tested, see [Not green](#not-green). Twelve of 16 screens are also up to a point below your design gate.
+> The whole app is on `night`, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Its last full run is green.** One thing isn't met: twelve of 16 screens are up to a point below your design gate.
 
 ## What works
 
@@ -10,29 +10,27 @@
 | His rules in `MoneyCore`, with every golden number unchanged | Swift 6.4 on Linux, [run](https://github.com/mertefesensoy/sip/actions/runs/52678660187) |
 | The six defects, each proven against his untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
 | Brand drawings, icon, wordmark, bowl and sound from one script, 110 colour pairs above the contrast limits | Checks in CI |
-| The app: builds without warnings, all its tests pass, and Apple's accessibility audit finds nothing unexplained on 25 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 174 core tests, 135 app tests, 29 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/52880205005) |
-| Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 244 pictures. I looked at all of them, and compared the last run's with them by machine | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52880205005) |
-| The same audit at the largest text size | *Not green.* It went through all 25 screens to their ends and found nothing unexplained, but needed three tries for "Ayrıntılar". iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52880205005) |
+| The app: builds without warnings, all its tests pass, and Apple's accessibility audit finds nothing unexplained on 25 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 174 core tests, 136 app tests, 31 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
+| Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 244 pictures. I looked at all of them, and compared the last run's with them by machine | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
+| The same audit at the largest text size | All 25 screens to their ends, nothing unexplained. iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
 | The design of the screens | *Below your gate.* Tonight two new AI reviewers, who built none of it, looked at the finished app. Nothing Critical. But in critique 12 of 16 screens got 15 to 15.7 points instead of 16, and in audit Para ekle and the widgets got 15. The morning's reviewer had given every screen at least 16. [Scores and findings](docs/reviews/2026-12-30-reviews.md) |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
 **After**, with his sample data ([dark](docs/pictures/after/bes-sekme-koyu.jpg)): ![The five tabs of Bütçem Evde](docs/pictures/after/bes-sekme-acik.jpg)
 
-## Not green
+## The fault that kept it red
 
-The last run tested commit `665a4e3` ([run](https://github.com/mertefesensoy/sip/actions/runs/52880205005)). One of its ten jobs is red, the first half of the audit at the largest text: twice the app didn't answer for a minute or more while it opened "Ayrıntılar" on Hedef.
+"Ayrıntılar" on Hedef sometimes needed up to a minute to open under the test tool. **It was a fault in the app, and it is repaired.** The page was opened in a way that can make iOS lay out the first screen again and again, if it happens while the app starts. A session with fresh eyes found it. Old and new, opened in turn on three Macs:
 
-**This is a fault in the app, not a slow Mac.** I opened the page again and again on several Macs with the same build:
-
-| | Openings | What happened |
+| | Old way | New way |
 |---|---|---|
-| With Apple's test tool attached | 106 | 21 took over 8 seconds, the slowest 48. The usual time is 3 to 4 |
-| Without it, 110 of them on a busy Mac | 190 | None hung. Once the app was still busy after 9 seconds |
+| Openings that took over 8 seconds | 20 of 206 | 2 of 205 |
+| Busy laying out the first screen for over 3 seconds | 36 of 207 | none of 205 |
 
-In every slow one that I could look into, the app itself was computing the whole time. Which code does it isn't known yet; a separate session with fresh eyes is looking for it on the branch `agent/ayrintilar-hang`. The test tool reads the screen the way VoiceOver does, so **VoiceOver users might meet it.** On your phone, open "Ayrıntılar" ten times, and then five times with VoiceOver on.
+In the two slow openings of the new way the app was mostly idle, so the simulator was slow and not the app. Nobody knows whether a person ever met the fault: a tap on "Ayrıntılar" was never timed, and nothing ran on an iPhone ([record](docs/implementations/2026-12-31-ayrintilar-opens-slowly.md)).
 
-A second thing happens only in the audits at the largest text on iOS 26.5. Apple's audit never finishes on the last page of Borç kaydı, and in three of four attempts the simulator could not end the app one or two screens later. I measured the contrast on that page another way, and that screen now comes last, so nothing starts after it. That avoids the problem; I don't know its cause ([record](docs/implementations/2026-12-30-ci-and-pictures.md)).
+One thing stays unexplained, only in the audits at the largest text on iOS 26.5. Apple's audit never finishes on the last page of Borç kaydı, and in three of four attempts the simulator could not end the app one or two screens later. I measured the contrast on that page another way, and that screen now comes last, so nothing starts after it. That avoids the problem; I don't know its cause ([record](docs/implementations/2026-12-30-ci-and-pictures.md)).
 
 ## Decided by you
 
@@ -114,7 +112,7 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
 - **GitHub's Macs are scarce this week**, the `xcode-27` ones ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)) and in the afternoon the `macos-26` ones too. A job that gets none within 15 minutes is dropped and shows as "cancelled"; restarting it is all it needs. The laptop was also in standby from 15:16 to 16:05 and from 18:24 to 20:03.
 
-macOS minutes used by 09:30 on 31 December: 3,380 in 132 jobs (free, because the repository is public).
+macOS minutes used by 14:54 on 31 December: 4,831 in 180 jobs (free, because the repository is public).
 
 ## Babana mesaj
 

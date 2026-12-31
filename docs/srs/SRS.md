@@ -228,7 +228,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** Every screen works with VoiceOver, and the water's level is spoken as a number. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### NFR-A11Y-003
-**Statement:** Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 points. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** T, S
+**Statement:** Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 points. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### NFR-A11Y-004
 **Statement:** With Reduce Motion on, the signature moment is a crossfade and nothing moves across the screen. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T

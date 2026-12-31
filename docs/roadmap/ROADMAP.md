@@ -17,7 +17,7 @@ related: [SRS]
 | `MoneyCore`: exact numbers, purchase rates, backups | Must | [done](../implementations/2026-12-30-moneycore.md) |
 | All tabs, forms and settings in the new design | Must | [done](../implementations/2026-12-30-list-screens.md) |
 | The lake, the bowl and the signature moment | Must | [done](../implementations/2026-12-30-goal-lake.md) |
-| Accessibility | Must | [built; Ayrıntılar sometimes opens very slowly under the test tool](../implementations/2026-12-30-review-fixes.md) |
+| Accessibility | Must | [done](../implementations/2026-12-30-review-fixes.md), and [Ayrıntılar opens quickly](../implementations/2026-12-31-ayrintilar-opens-slowly.md) |
 | Face ID lock and the app switcher cover | Must | [done](../implementations/2026-12-30-forms-settings-lock.md) |
 | Undo, restore preview, empty, error and full-disk states | Must | [done](../implementations/2026-12-30-forms-settings-lock.md) |
 | Scripted brand kit | Must | [done](../implementations/2026-12-30-brand-and-sound.md) |
