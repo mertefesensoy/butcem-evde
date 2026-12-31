@@ -34,6 +34,7 @@ Numbers are handed out in tens, so parallel work never collides: 0001 ground, 00
 | [0024](0024-portrait-only.md) | The first version is portrait only | proposed |
 | [0025](0025-ask-before-deleting.md) | The app asks before it deletes or replaces anything | proposed |
 | [0026](0026-what-is-copied-stays-and-expires.md) | A copied amount stays on this iPhone and is gone after ten minutes | proposed |
+| [0027](0027-search-on-aylar.md) | Aylar has a search over all records | proposed |
 | [0030](0030-the-drip.md) | The drip starts softer than the sketch, and is on by default | proposed |
 | [0040](0040-pictures-wait-for-the-app.md) | The app says which screen is up, and the pictures wait for it | proposed |
 | [0041](0041-pictures-on-ios-26.md) | Pictures on iOS 26, tests on iOS 27 | proposed |

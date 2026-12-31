@@ -90,6 +90,9 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 #### FR-TRX-006
 **Statement:** A new record starts with the amount, large, with the keypad up; frequent categories are chips, and saving takes at most three taps after the digits. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
+#### FR-TRX-007
+**Statement:** All records can be searched from Aylar by category, note, day, month, year and the beginning of the amount; capitals, accents and the two kinds of i make no difference. · **Pri:** Could · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
+
 ### 3.4 Assets
 
 #### FR-AST-001

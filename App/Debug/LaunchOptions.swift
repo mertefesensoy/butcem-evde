@@ -20,6 +20,7 @@ enum AppSheet: String, CaseIterable, Sendable {
     case editRecord = "kayit"
     case categories = "kategoriler"
     case month = "ay"
+    case search = "aylar-ara"
     case newAsset = "yeni-varlik"
     case editAsset = "varlik"
     case purchase = "alim"
@@ -51,7 +52,7 @@ enum AppSheet: String, CaseIterable, Sendable {
     var tab: AppTab {
         switch self {
         case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets, .emptySummary, .loading: .summary
-        case .editRecord, .month, .emptyMonths: .months
+        case .editRecord, .month, .search, .emptyMonths: .months
         case .newAsset, .editAsset, .purchase, .prices, .assetGoal, .emptyInvesting: .investing
         case .goalForm, .addMoney, .goalDetails, .emptyGoal: .goal
         case .newDebt, .editDebt, .emptyDebts: .debts
