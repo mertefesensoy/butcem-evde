@@ -1,6 +1,6 @@
 # Günaydın Mert
 
-> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Its last full run is green, and every screen reaches your design gate of 16.**
+> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** The new design's tests and pictures are green on its branch ([run](https://github.com/mertefesensoy/sip/actions/runs/53007219311)); the last full run on `night` was still going when I wrote this line.
 
 ## What works
 

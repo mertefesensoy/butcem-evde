@@ -105,6 +105,8 @@ Everything compiled, and 196 core, 164 app and 40 of 41 interface tests passed. 
 | The audit: "Kategori ara" may be clipped | True enough: at the largest text it ends at the very edge of the field on the SE | "Ara", on a page that is called "Kategori" |
 | `testThePadOfANewRecordCloses`: a tap 16 points beside "Tüm kategoriler" opened that page | So close to a chip the tap still counts as the chip. Beside the last row there are only about 36 points, so the place to tap is really the end of the first row | The test taps there. Choosing a category is the main way to close the pad, and dragging the page works as before |
 
+[Run 53007219311](https://github.com/mertefesensoy/sip/actions/runs/53007219311) has both repairs and is green: 196 core, 164 app and 41 of 41 interface tests, the audits of the changed pages, and the pictures of all three iPhones. "Ara" has room at the largest text, and the keyboard bar stands on each of them.
+
 "100 bin" takes more room beside the chart than "100b": at the largest text the bars have about half of the card's width. The words were judged more important than wide bars there.
 
 ## 7. Related Docs
