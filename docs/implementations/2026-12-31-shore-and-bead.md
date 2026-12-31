@@ -76,7 +76,7 @@ A review against Apple's guidelines found nothing critical and two serious thing
 | The number pad of Yeni kayıt couldn't be closed | A tap beside the chips closes it, and a category once the amount is written. With no amount yet the pad stays, because the amount comes next. In large text the categories are full rows with nothing beside them, so only the category closes it |
 | "Tablo olarak kaydet" looked switched on while it was off | `ButtonLabel`, and a footer that says why |
 | Three sentences appeared in silence | `Announcement.first`: the lock, the passcode, the reminders |
-| Smaller things | A found record is teal and the number found is announced; no widget text under 11 points; "Kategori ara"; errors that say what to do; an own element for the copy button on Özet; second lines in their column |
+| Smaller things | A found record is teal and the number found is announced; no widget text under 11 points; a prompt of our own for the category search; errors that say what to do; an own element for the copy button on Özet; second lines in their column |
 
 Left for the owner: a sheet over a sheet, and closing a changed form by a swipe, which would need a bridge into UIKit.
 
@@ -96,6 +96,16 @@ A second review scored every screen; these are its small repairs, and nothing el
 | "Yeni kategori" looked like a grey word | A plus, and the prompt in the colour of a button |
 
 The savings rate is (income − spending) ÷ income, as in MoneyCore, so an investment lowers nothing; the sentence says the same.
+
+### What run 52997585959 showed, 31 December
+Everything compiled, and 196 core, 164 app and 40 of 41 interface tests passed. The iOS 26.5 pictures of the SE show both serious repairs: "Hedef" has 6.3:1 in light mode, and the bar stands above the keyboard. Two things were red:
+
+| Red | What it was | Now |
+|---|---|---|
+| The audit: "Kategori ara" may be clipped | True enough: at the largest text it ends at the very edge of the field on the SE | "Ara", on a page that is called "Kategori" |
+| `testThePadOfANewRecordCloses`: a tap 16 points beside "Tüm kategoriler" opened that page | So close to a chip the tap still counts as the chip. Beside the last row there are only about 36 points, so the place to tap is really the end of the first row | The test taps there. Choosing a category is the main way to close the pad, and dragging the page works as before |
+
+"100 bin" takes more room beside the chart than "100b": at the largest text the bars have about half of the card's width. The words were judged more important than wide bars there.
 
 ## 7. Related Docs
 

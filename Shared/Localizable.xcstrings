@@ -595,6 +595,17 @@
         }
       }
     },
+    "Ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
+          }
+        }
+      }
+    },
     "Ay": {
       "extractionState": "manual",
       "localizations": {
@@ -2417,17 +2428,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kategori"
-          }
-        }
-      }
-    },
-    "Kategori ara": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kategori ara"
           }
         }
       }

@@ -120,7 +120,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Tutar |
 | Kategori |
 | Tüm kategoriler |
-| Kategori ara |
+| Ara |
 | Böyle bir kategori yok |
 | Önceki |
 | Sonraki |

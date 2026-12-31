@@ -129,8 +129,9 @@ final class FormsTests: XCTestCase {
         XCTAssertTrue(pad.waitForExistence(timeout: 60))
         app.buttons["Elektrik"].firstMatch.tap()
         XCTAssertFalse(pad.waitForNonExistence(timeout: 2), "the amount is still missing")
-        let last = app.buttons["Tüm kategoriler"].firstMatch
-        last.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: 16, dy: 0)).tap()
+        // At the end of the first row. 16 points beside a chip is still the chip: there "Tüm kategoriler" opened.
+        let row = app.buttons["Elektrik"].firstMatch.frame
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.maxX - 28, dy: row.midY)).tap()
         XCTAssertTrue(pad.waitForNonExistence(timeout: 5), "a tap beside the chips")
         amount.tap()
         XCTAssertTrue(pad.waitForExistence(timeout: 5))

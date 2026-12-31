@@ -43,7 +43,8 @@ struct CategoryPage: View {
                 }
             }
         }
-        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Kategori ara"))
+        // Short, because the field doesn't grow in width: "Kategori ara" touched its end at the largest text on an SE.
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Ara"))
         .navigationTitle("Kategori")
         .navigationBarTitleDisplayMode(.inline)
         .ready(.categories)
