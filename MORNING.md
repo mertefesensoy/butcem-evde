@@ -70,8 +70,6 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | iPad layout (Stretch) | Not started |
 | Small repairs in the forms | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Some are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
 | The design gate of 16 | Twelve screens have 15 to 15.7 in critique, Para ekle and the widgets 15 in audit. What each point is lost for is in the [reviews](docs/reviews/2026-12-30-reviews.md) |
-| Undo after removing the goal in Ayarlar | It exists, but its bar is hidden under the settings. Shaking the phone should bring the goal back; nobody has tried that on a phone |
-| "Taksitleri hatırlat" stays on when you turn notifications off in iOS | Written on `agent/forms-small` |
 | A damaged file can be shared from the page that reports it. After "Boş başla" or a restore it is still kept, but the app no longer offers it | Not started |
 | From your list of 31 December: code in chunks, minified JS and CSS, deferred scripts, a load balancer, N+1 queries, Lighthouse | They are for websites; this app has no web page, no server and no database. What does apply is built and [measured](docs/implementations/2026-12-31-speed.md): with 10,000 records a save takes 21 ms instead of 58 on a Mac runner |
 
