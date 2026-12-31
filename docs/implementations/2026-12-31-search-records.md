@@ -18,7 +18,7 @@ related: [SRS, SCREEN-AYLAR, ADR-0027]
 
 Whoever looks for one payment has to know its month, open it, and open its category. The [second review](../reviews/2026-12-30-reviews.md) gave Aylar 2 of 4 points for efficiency for that reason, and Aylar has one of the two lowest critique scores. The brief asks to keep improving the lowest-scoring screen (section 6, step 6).
 
-**Plan, 15:05**
+**Plan, 15:03**
 
 1. `Ledger.transactions(matching:language:label:)` in MoneyCore finds the records. No screen in it, so Linux can test it.
 2. iOS's own search field on Aylar. While there is something in it, the records that were found stand in place of the months.

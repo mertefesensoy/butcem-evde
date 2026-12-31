@@ -37,6 +37,9 @@ final class AppModel {
     var offeredAddition: Addition? { offersAddition ? addition : nil }
     /// Another number whenever there is something else to undo, and after an undo that couldn't be saved.
     private(set) var undoRound = 0
+    /// The tab that a widget or a reminder asks for. `RootView` goes there and sets it back to nil. It waits here,
+    /// because behind the lock there is no `RootView` yet.
+    var askedTab: AppTab?
     /// Lock, sound and reminders. They belong to this phone and are in no backup.
     let device: DeviceSettings
     /// The language of the texts, for `NumberFormat`, months and durations.
@@ -48,6 +51,11 @@ final class AppModel {
         let amount: Decimal
         /// All records as they were. Nothing else has changed since, or this would be gone.
         fileprivate let before: Ledger
+    }
+
+    /// Reads a widget's link. Any other link asks for nothing.
+    func follow(_ link: URL) {
+        if let asked = WidgetLink.tab(in: link).flatMap(AppTab.init(rawValue:)) { askedTab = asked }
     }
 
     struct SaveProblem: Identifiable, Hashable {

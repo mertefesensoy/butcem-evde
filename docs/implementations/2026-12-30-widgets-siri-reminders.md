@@ -74,6 +74,7 @@ See [ADR-0090](../architecture/adr/0090-what-a-locked-phone-shows.md), [ADR-0100
 ## Backlinks
 <!-- backlinks:start -->
 - [Fixes after the design review and the attack with extreme data](2026-12-30-review-fixes.md)
+- [2026-12-31 — A widget and a reminder open their tab, also through the lock](2026-12-31-open-the-asked-tab.md)
 - [Roadmap](../roadmap/ROADMAP.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

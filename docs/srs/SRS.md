@@ -221,7 +221,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** A record can be added from Shortcuts and Siri with an amount, a category and a kind, after the phone is unlocked. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-NTF-001
-**Statement:** Instalment reminders are off until switched on, arrive before the due day, and show no amounts on the Lock Screen. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
+**Statement:** Instalment reminders are off until switched on, arrive before the due day, show no amounts on the Lock Screen, and open Borç when they are tapped. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
 
 #### FR-SHP-001
 **Statement:** The store pack has Turkish text, a privacy policy and support drafts, review notes, and 6.9-inch pictures made from real captures. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** I

@@ -75,6 +75,29 @@ enum Reminders {
     }
 }
 
+/// What a reminder does once it is there. The app sends no other notification. Whoever makes one keeps it, because
+/// iOS only holds it weakly.
+final class ReminderDelegate: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    /// Without this iOS shows nothing while the app is in front.
+    static var whileOpen: UNNotificationPresentationOptions { [.banner, .list, .sound] }
+    let onTap: @MainActor @Sendable () -> Void
+
+    init(onTap: @escaping @MainActor @Sendable () -> Void) { self.onTap = onTap }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
+        Task { @MainActor in
+            onTap()
+            completionHandler()
+        }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
+        completionHandler(ReminderDelegate.whileOpen)
+    }
+}
+
 extension View {
     /// Keeps the waiting reminders the same as the ledger and the settings. Once, on the root view.
     func schedulesReminders(_ model: AppModel) -> some View { modifier(SchedulesReminders(model: model)) }

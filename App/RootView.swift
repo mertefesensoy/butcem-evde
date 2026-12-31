@@ -18,10 +18,12 @@ struct RootView: View {
 
     private var app: some View {
         Group { content }
-            // A tap on a widget opens its tab. Out here, because it may be what starts the app: then the records
-            // aren't there yet.
-            .onOpenURL { url in
-                if let asked = WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) { tab = asked }
+            // Where a widget or a reminder leads. Out here, because it may be what starts the app: then the records
+            // aren't there yet. `initial`, because the request can be older than this view.
+            .onChange(of: model.askedTab, initial: true) {
+                guard let asked = model.askedTab else { return }
+                model.askedTab = nil
+                tab = asked
             }
     }
 

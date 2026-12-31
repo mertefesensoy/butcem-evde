@@ -1,5 +1,7 @@
+import Foundation
 import MoneyCore
 import Testing
+import UserNotifications
 @testable import Sip
 
 /// Which days get a reminder. That iOS shows them needs an iPhone.
@@ -47,5 +49,32 @@ struct ReminderTests {
         #expect(Reminders.needsPermission(isOn: false, isBlocked: true, wasRefused: true))
         #expect(!Reminders.needsPermission(isOn: false, isBlocked: true, wasRefused: false), "nobody asked for reminders")
         #expect(!Reminders.needsPermission(isOn: true, isBlocked: false, wasRefused: true), "allowed again")
+    }
+}
+
+/// Where a reminder and a widget lead. That iOS calls the delegate needs an iPhone.
+@MainActor
+struct AskedTabTests {
+    /// iOS holds the delegate weakly, so it is gone if the app doesn't keep it.
+    // covers: FR-NTF-001
+    @Test func theAppAnswersToItsReminders() {
+        #expect(UNUserNotificationCenter.current().delegate is ReminderDelegate)
+        #expect(ReminderDelegate.whileOpen.contains(.banner))
+    }
+
+    /// The words that the widgets send are names of tabs, and nothing else moves the app.
+    // covers: FR-WID-001
+    @Test func aWidgetsLinkAsksForItsTab() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let model = AppModel(store: LedgerStore(folder: folder), defaults: UserDefaults(suiteName: UUID().uuidString)!,
+                             showsSample: true, publish: { _ in true })
+        for (word, tab) in [("hedef", AppTab.goal), ("ozet", .summary), ("borc", .debts)] {
+            model.askedTab = nil
+            model.follow(try #require(WidgetLink.url(word)))
+            #expect(model.askedTab == tab)
+        }
+        model.askedTab = nil
+        for other in ["sip:yok", "https://example.com/borc"] { model.follow(try #require(URL(string: other))) }
+        #expect(model.askedTab == nil)
     }
 }
