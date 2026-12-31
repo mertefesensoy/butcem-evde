@@ -34,10 +34,11 @@ struct AuditException {
             // Run 52697890007. Borç has the same "Kalan borç", and there the audit has nothing to say about it.
             // One line of this style (49 points at the largest text) is 58.5 points high. The log rounds a frame outwards
             // and so says 59 or 60, depending on where the text stands (run 52826399575); compare the real frame.
-            // The widths are what iOS gives the words when they have room: 219 and 235 in the log.
+            // The widths are what iOS gives the words when they have room: 219 and 235 in the log, and 195 for "Net varlık"
+            // in run 52946926683, whose pictures show it whole on the iPhone 17e and the 17 Pro Max.
             AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
                 guard finding.type == .textClipped, page.screen.name == "ozet", let text = finding.element else { return false }
-                let widths: [String: CGFloat] = ["Kalan borç": 218, "70.100 TL": 234]
+                let widths: [String: CGFloat] = ["Kalan borç": 218, "70.100 TL": 234, "Net varlık": 194]
                 return widths[text.label].map { text.frame.width > $0 && text.frame.height > 58 } == true
             },
             // Run 52901273227: twice in 91 audits of this page. The picture of iOS 26.5 at the largest text has every
@@ -45,6 +46,12 @@ struct AuditException {
             AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
                 guard finding.type == .textClipped, page.screen.name == "ayrintilar", page.number == 1, let text = finding.element else { return false }
                 return text.label == "Hedef hesabı" && text.frame.width > 297 && text.frame.height > 62
+            },
+            // Run 52946926683. On the iPhone 17e its lower half lies under the tab bar on page 1 and its upper half under
+            // the title on page 2. On the 17 Pro Max it stands in the open at the same size: every letter, 282 points wide.
+            AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
+                guard finding.type == .textClipped, page.screen.name == "yatirim", page.number == 1, let text = finding.element else { return false }
+                return text.label == "Toplam getiri" && text.frame.width > 286 && text.frame.height > 62
             },
             // The sheet is as high as its content needs. Look at it again when that changes: this can't measure it.
             AuditException(why: "the recording of run 52707617621 shows it whole at every text size, and the sheet grows with it") { finding, page in
@@ -77,16 +84,27 @@ struct AuditException {
             },
             // The audit goes through all text sizes at the top of a screen and doubts one text there without saying which.
             // The recording has every size on iOS 27.2; at the largest one, the pictures of iOS 26.5 were looked at too.
-            // The four are named by what stands on them, so look at them again when that changes.
+            // The three are named by what stands on them, so look at them again when that changes.
             AuditException(why: "the recording of run 52707617621 shows every text at the top of this screen whole at every text size") { finding, page in
                 let looked = [
-                    "yedek-yukle": ["Bütçem Evde yedek 2026-12-29.json", "139 kayıt", "Ne olacak?", "Eklenecek", "Değişecek"],
                     "yeni-kayit": ["Tutar", "TL", "Elektrik", "Diğer", "Kira", "Kredi kartı ödemesi"],
                     "kayit": ["Tutar", "TL", "Ulaşım ve araç", "Diğer", "Elektrik", "Kira"],
                     "ayrintilar": ["Örnek araç", "Fiyatı", "Elindeki katkı", "Hedef hesabı", "Kalan"],
                 ]
                 guard finding.type == .textClipped, finding.element == nil, page.number == 1 else { return false }
                 return looked[page.screen.name]?.allSatisfy { page.labels.contains($0) } == true
+            },
+            // The same finding, and it was there before the file name lost its ".json" (run 52947197388). No recording has the
+            // shorter name at the sizes between the normal and the largest one.
+            AuditException(why: "every text at the top of this screen is whole at the normal and the largest text on three iPhones (pictures of run 52946926683), and none has a limit of lines, so it gets more lines and isn't cut") { finding, page in
+                guard finding.type == .textClipped, finding.element == nil, page.number == 1, page.screen.name == "yedek-yukle" else { return false }
+                return ["Bütçem Evde yedek 2026-12-29", "139 kayıt", "Ne olacak?", "Eklenecek", "Değişecek"].allSatisfy { page.labels.contains($0) }
+            },
+            // Seen on iOS 27.2 only, on page 7 of Ayarlar (runs 52926076486 and 52946926683). The title is black. The darkest
+            // spot in a row above or below its letters gives 11 to 1. `contrast(of:)` can't say that: it wants to be alone.
+            AuditException(why: "iOS draws this title on its own glass, over a text that has scrolled behind it, and in the picture of run 52946926683 it has 11 to 1 against the darkest spot beside it") { finding, page in
+                guard finding.type == .contrast, page.screen.name == "ayarlar", let title = finding.element, title.type == .staticText else { return false }
+                return title.label == "Ayarlar" && page.isPartOfBar(title) && !page.textsUnderBars.isEmpty
             },
             // Run 52697890007: "Haziran" right above the tab bar with 20.9 to 1, "= 128 TL" right under the title with 6.0.
             AuditException(why: "it stands right beside a bar, where iOS fades what scrolls by, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in

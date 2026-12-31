@@ -79,7 +79,17 @@ Nothing here needs a physical device.
 - [x] Ayrıntılar, Yedek yükle, the locked phone and the app switcher's cover at the largest text (the same run; Ayrıntılar in the third try).
 - [x] The exception for "Kalan borç" and "70.100 TL" on Özet, in two steps. First it compared the real frame with rounded numbers and never applied. Then it compared the rounded frame, and "70.100 TL" failed again: rounding outwards gives 59 or 60 points, depending on where the text stands ([run 52826399575](https://github.com/mertefesensoy/sip/actions/runs/52826399575)). Now it compares the real frame with the height of a line, 49 points × 1.193 = 58.5. Both texts are whole in the pictures of all three iPhones.
 - [x] The same exception in a run (the same run).
-- **Known, not excepted:** on iOS 27.2, at the largest text, the audit doubts the contrast of the title "Ayarlar" while a text is blurred behind it (the same run, page 7). In the picture it has 13.8 to 1 against the darkest spot beside it. `night` audits the largest text on iOS 26.5, where this has never come up, so there is no exception for it; a branch that names `ayarlar` can fail for it.
+- **Known, not excepted:** on iOS 27.2, at the largest text, the audit doubts the contrast of the title "Ayarlar" while a text is blurred behind it (the same run, page 7). In the picture it has 13.8 to 1 against the darkest spot beside it. `night` audits the largest text on iOS 26.5, where this has never come up. Since 31 December there is an exception for this one title all the same, because branches that name `ayarlar` failed for it (below).
+- [ ] Three more exceptions and a changed one, from [run 52946926683](https://github.com/mertefesensoy/sip/actions/runs/52946926683) of the new design, in a run. Each was compared with the pictures first:
+
+| Finding, at the largest text on iOS 27.2 | What the pictures show |
+|---|---|
+| "Net varlık" cut off, Özet | Whole on the iPhone 17e and the 17 Pro Max, one line high, 195 points wide |
+| "Toplam getiri" cut off, Yatırım | Never in the open on the 17e: half under the tab bar, then half under the title. Whole on the 17 Pro Max, and as wide as the log says for the 17e |
+| A text at the top of Yedek yükle cut off, without saying which | Everything there is whole on three iPhones, at the normal and the largest text. The sizes between them are in no recording since the file name lost its ".json"; nothing there limits a text's lines |
+| Contrast of the title "Ayarlar", page 7 | Black on the bar's glass, 11 to 1 against the darkest row of pixels beside its letters |
+
+- [ ] The pictures without iOS's English tip about sliding across the keyboard, which stood in the keyboard's place on Yeni varlık (the same run). `screens.sh` tells iOS that the tip has been shown; [Chromium's scripts](https://github.com/chromium/chromium/blob/main/ios/build/bots/scripts/iossim_util.py) do the same.
 - [x] `measureContrast`, which judges a page in the picture when the audit for contrast doesn't finish. It ran twice, on Borç and on one debt's page; the lowest contrast was 5.3 to 1 ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805)).
 - [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
 - [x] Real pictures on iOS 27.2 ([run 52682546320](https://github.com/mertefesensoy/sip/actions/runs/52682546320), six screens) and on iOS 26.5 ([run 52682658358](https://github.com/mertefesensoy/sip/actions/runs/52682658358), five stand-ins). I looked at the overviews and, for iOS 27.2, at the sheet of every real screen: right screen, right look.
