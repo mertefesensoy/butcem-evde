@@ -219,7 +219,7 @@ What this doesn't cover: any other text, any other page, and "Hedef hesabı" its
 | "Kayıtlarda ara", clipped text, on Aylar and in a search, at both sizes | Whole, but at the largest text it touches the end of the field | A real weakness: the text is now "Kayıt ara" |
 | "Metni sil", 21 points, in a search | iOS's own button to clear its search field | Accepted by name, only there. An app can't change it |
 | "Varlıklarının toplamı 284.500 TL", contrast, Özet at the largest text, in one of the two runs | 12.5 to 1, white on the lake. It stands 24 points under the title, so the rule for texts beside a bar doesn't reach it | Accepted by name, and only when the same run's picture has 4.5 to 1. The 16 points under a title stay, because nobody has measured iOS's fade there |
-| Text without an element, on three forms | Being compared with what VoiceOver gets | Open: the design session looks for its cause |
+| Text without an element, on three forms | The names "Tür" and "Para birimi" can be seen, but VoiceOver had no element for them | A real fault, [repaired](2026-12-31-shore-and-bead.md) |
 
 ## 7. Related Docs
 

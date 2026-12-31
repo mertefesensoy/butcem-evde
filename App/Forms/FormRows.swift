@@ -107,7 +107,8 @@ struct TextRow: View {
 }
 
 /// One of a few choices, in iOS's own menu. iOS insets a menu's label by some 12 points, so under its name the choice
-/// stood right of every other text; the row takes the inset away again. It has the same parts at every text size, like
+/// stood right of every other text; there the row takes the inset away again. Beside its name the menu ends where the
+/// other values do. It has the same parts at every text size, like
 /// the other rows: with a layout of its own at the largest sizes, the audit doubted its texts (run 52946926683).
 struct ChoiceRow<Value: Hashable, Choices: View>: View {
     let name: LocalizedStringKey
@@ -120,13 +121,14 @@ struct ChoiceRow<Value: Hashable, Choices: View>: View {
         let isLarge = typeSize.isAccessibilitySize
         FieldLayout(alignment: .center) {
             if showsName {
-                // VoiceOver reads the name as the menu's label.
-                Text(name).accessibilityHidden(true).frame(maxWidth: isLarge ? nil : .infinity, alignment: .leading)
+                // Not hidden from VoiceOver, unlike the name of a text field: a field's element covers its whole row, a
+                // menu's only the choice, and then the name is a text that nothing speaks for (run 52962035795).
+                Text(name).frame(maxWidth: isLarge ? nil : .infinity, alignment: .leading)
             }
             Picker(name, selection: $selection) { choices }
                 .pickerStyle(.menu)
                 .labelsHidden()
-                .padding(isLarge ? .leading : .trailing, -Space.medium)
+                .padding(.leading, isLarge ? -Space.medium : 0)
         }
         .frame(minHeight: 44)
     }
