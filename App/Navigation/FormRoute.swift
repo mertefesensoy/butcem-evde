@@ -49,7 +49,7 @@ enum FormRoute: Hashable, Identifiable {
         case .settings: self = .settings
         case .restore: self = .restore
         case .month, .addMoney, .goalDetails, .lock, .cover, .damagedFile, .lockedPhone, .widgets,
-             .emptySummary, .emptyMonths, .emptyInvesting, .emptyDebts, .loading: return nil
+             .emptySummary, .emptyMonths, .emptyInvesting, .emptyGoal, .emptyDebts, .loading: return nil
         }
     }
 }

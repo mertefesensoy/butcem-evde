@@ -97,6 +97,7 @@ struct GoalScreen: View {
                 openForm(.goal(id: Goal.mainID))
             }
             .showsUndoBar()
+            .ready(.emptyGoal)
             .navigationTitle("Hedef")
         } else {
             details.navigationTitle("Hedef")
