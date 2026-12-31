@@ -44,4 +44,4 @@ then compared alternately in the same way, and episodes are counted as well as o
 
 ## 7. Related Docs
 
-- [Continuous integration](../process/CI.md)
+- `docs/process/CI.md`, sections "Audits" and "Pictures" (another session is editing it, so there is no link yet)
