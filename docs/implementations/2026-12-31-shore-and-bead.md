@@ -11,7 +11,19 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 
 ## 2. What Changed
 
-Filled in at the end.
+| Files | What |
+|-------|------|
+| `scripts/art/`, `Shared/Symbols.xcassets`, `Shared/Design/Drawing.swift` | 35 symbols and 9 scenes drawn as code, run through VectorCraft, checked for size; the largest has 4.2 KB |
+| `Shared/Design/OwnSymbol.swift`, `App/States/SceneImage.swift` | The two-layer symbol, a row with one, and the page with a scene, in place of `ContentUnavailableView` |
+| `Shared/Water/Lake.swift`, `ClearOfTheWaterline.swift` | The far bank and two depths; the layout that keeps the surface out of a text, now for the widget too |
+| `Shared/Widgets/`, `Widgets/` | Net worth as a lake that reaches the widget's edges; words where iOS draws in one colour |
+| `App/Summary`, `App/Months`, `App/Investing`, `App/Debts`, `App/Settings`, `App/Lock`, `App/States` | Symbols in the rows, scenes on empty, problem and lock pages, the sample's notice in one line |
+| `App/Navigation/TabParts.swift` and the forms | `DeleteQuestion` before everything that deletes or replaces; the undo bar stays |
+| `App/States/Clipboard.swift` | Copying on this iPhone only, for ten minutes; the button and its feedback |
+| `App/States/LoadingScreen.swift`, `Skeleton.swift` | A plain page, and from 200 ms on the skeleton |
+| `App/Forms/` | Arrows and "Bitti" above the keyboard, menus in line with the text, the value beside a price's date, an unknown category can be added from the search |
+| `App/Restore/` | All fields that differ are counted, the file's name without its ending |
+| `scripts/design/tokens.mjs`, `Shared/Colors.xcassets` | Stronger colours with Increase Contrast |
 
 ## 3. Implementation Approach
 
@@ -22,11 +34,13 @@ Filled in at the end.
 3. **Scenes and the lake.** The empty and problem pages, the cover, and the far bank and depth of Özet's lake. `App/Goal` isn't touched: the richer lake is switched on by the caller.
 4. **Pictures on all three phones, an independent review, corrections.**
 
-**The skeleton** needs `AppModel.isLoading`, which the lead session was asked for. Until it is there, only reading a backup can show one.
+**The skeleton** follows `AppModel.isLoading` (branch `agent/loading`). The page is plain at first, so that a quick start shows nothing that flashes; the skeleton comes after 200 ms and goes the moment the records are there. Nothing waits for it. With Reduce Motion it stands still.
 
 ## 4. Mathematical / Statistical Details
 
-Filled in at the end: the lake's far bank and depth lines are drawn from the surface, never the other way round.
+**The shore.** With height *H* and level *p* the surface is at *y = H (1 − p)*, as before. The bank rises from it by *min(32, y / 3)* points, so it stays in the lowest third of the sky, and it is gone when there is no sky. The two depths begin at 42% and 78% of the way from the surface to the bottom and swing by 16% and 18% of it. All follow from *y*; none has an influence on it.
+
+**A text clear of the surface.** For texts of heights *a* and *b*, with *e* to the edge, *g* between them and *c* to the surface, three cards are possible: one text on each side, *max((a + c + e) / (1 − p), (b + c + e) / p)*; both under water, *(a + g + b + c + e) / p*; both in the sky, the same over *1 − p*. The lowest is taken. In the small widget (141, 158 or 170 points) with *a* = 16, *b* = 54, *e* = 16, *g* = 8, *c* = 4 and the sample's *p* = 0.754, the second needs 130 points, so the debt fits on every iPhone. Where none fits, the debt is left out.
 
 ## 5. Design Decisions
 
@@ -40,7 +54,10 @@ Filled in at the end: the lake's far bank and depth lines are drawn from the sur
 
 ## 6. Verification
 
-Filled in at the end.
+- `node scripts/art/build.mjs` compares the drawings with the catalog; `node scripts/design/check-contrast.mjs` checks every pair of colours, with Increase Contrast too.
+- `AppTests`: `DrawingTests`, `LakeCardTests`, `WidgetEntryTests`, and the tests of the questions, the clipboard and the skeleton. `UITests`: deleting, copying, the arrows in a form, a long reading that shows the skeleton.
+- **What the pictures and the audit of run 52926076486 found, and what was done:** the surface ran through the debt in the small widget; the copy symbol ran off its card at the largest text; the amount in Yeni kayıt had a limit and no longer grew enough; a chip with a symbol was a text for VoiceOver, not a button; the bank stood behind "Kalan borç". All of these came with this change, and all are repaired.
+- Nothing has run on a real iPhone.
 
 ## 7. Related Docs
 
