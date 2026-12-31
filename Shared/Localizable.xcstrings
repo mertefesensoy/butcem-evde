@@ -2454,6 +2454,17 @@
         }
       }
     },
+    "Kayıtlarda ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarda ara"
+          }
+        }
+      }
+    },
     "Kayıtların açılıyor": {
       "extractionState": "manual",
       "localizations": {
@@ -4277,6 +4288,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi %@"
+          }
+        }
+      }
+    },
+    "“%@” ile eşleşen kayıt yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ile eşleşen kayıt yok."
           }
         }
       }
