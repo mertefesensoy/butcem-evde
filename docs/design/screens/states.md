@@ -18,18 +18,18 @@ related: [DESIGN-RULES, SRS]
 | Where | Shows |
 |---|---|
 | Özet | "Buradan başla" with three buttons, then the sample ([Özet](ozet.md#empty-ledger)) |
-| Aylar | `ContentUnavailableView`: the washing line, "Henüz kayıt yok", "Bir gelir ya da gider yazınca ayların burada görünür.", "Kayıt ekle" |
+| Aylar | `ScenePage`: the washing line, "Henüz kayıt yok", "Bir gelir ya da gider yazınca ayların burada görünür.", "Kayıt ekle" |
 | Yatırım, Borç | [Yatırım](yatirim.md#empty), [Borç](borc.md#empty) |
 | Hedef | [Hedef](hedef.md#no-goal-yet) |
 
-The drawings are [scenes](../README.md#symbols-and-scenes). Only Özet offers the sample. In a `ContentUnavailableView` the description is `.quiet()` and the button a `FilledButton`. The toolbar stays.
+The drawings are [scenes](../README.md#symbols-and-scenes). Only Özet offers the sample. In a `ScenePage` the description is `.quiet()` and the button a `FilledButton`. The toolbar stays.
 
 ## Sample
 First on Özet, Aylar, Yatırım and Borç: one quiet line without a card, "Örnek veriler, kaydedilmez" and the button "Kapat" (VoiceOver: "Örneği kapat"). On the goal lake it is one line, "Örnek veriler" with "Kapat" ([Hedef](hedef.md#states)). Everything can be tried; nothing is written, to the file or to the widgets. Closing it brings the person's own records back at once.
 
 ## Damaged file
 Replaces the whole app, tabs included.
-- `ContentUnavailableView`: the broken jetty, **"Kayıtların okunamadı"**, "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı."
+- `ScenePage`: the broken jetty, **"Kayıtların okunamadı"**, "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı."
 - `FilledButton` "Yeniden dene", then as text buttons "Yedek yükle", "Dosyayı paylaş" (`ShareLink` with the file as it is) and "Boş başla".
 - "Yedek yükle" and "Boş başla" first move the damaged file aside; they never delete it. "Boş başla" asks: "Yeni bir dosyayla başlansın mı?", "Okunamayan dosya silinmez, telefonunda kalır."
 
@@ -41,7 +41,7 @@ The file opened, but some fields couldn't be read (`Loaded.repairs`). An alert, 
 
 ## Phone locked
 iOS keeps the file closed while the phone is locked. It can only be seen for a moment.
-- `ContentUnavailableView`: the shut house, "Telefon kilitli", "Kilidi açınca kayıtların görünür." No button: it loads by itself when iOS says the file is available, and again when the app becomes active.
+- `ScenePage`: the shut house, "Telefon kilitli", "Kilidi açınca kayıtların görünür." No button: it loads by itself when iOS says the file is available, and again when the app becomes active.
 - Never the damaged-file screen, and no change can be made meanwhile.
 
 ## Disk full

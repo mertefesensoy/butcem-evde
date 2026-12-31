@@ -47,7 +47,7 @@ Its value in lira uses today's rate; the price, average cost and dividend stay i
 **No rate for today** (`Dolar kuru` empty): the asset's value is "kur bilgisi yok", the header is "Portföy, eksik" when it belongs to the portfolio, and the note and button of [Özet](ozet.md#2-what-is-missing-only-when-something-is) stand under the header.
 
 ## Empty
-`ContentUnavailableView`: symbol `chart.pie`, "Henüz varlık yok", "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", `FilledButton` "Varlık ekle".
+`ScenePage`: the plant, "Henüz varlık yok", "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", `FilledButton` "Varlık ekle".
 
 ## Largest text
 Rows become columns: name, value, note. "188.200 / 400.000 TL" may break at the slash.

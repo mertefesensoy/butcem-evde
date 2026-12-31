@@ -25,17 +25,11 @@ struct LoadProblemScreen: View {
         switch problem {
         case .locked:
             // Without a button: it goes away by itself when iOS gives the file back.
-            ContentUnavailableView {
-                Label { Text("Telefon kilitli") } icon: { SceneImage(.shutHouse) }
-            } description: {
-                Text("Kilidi açınca kayıtların görünür.").quiet()
-            }
+            ScenePage("Telefon kilitli", scene: .shutHouse,
+                      text: "Kilidi açınca kayıtların görünür.")
         case .damaged:
-            ContentUnavailableView {
-                Label { Text("Kayıtların okunamadı") } icon: { SceneImage(.brokenJetty) }
-            } description: {
-                Text("Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.").quiet()
-            } actions: {
+            ScenePage("Kayıtların okunamadı", scene: .brokenJetty,
+                      text: "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.") {
                 tryAgain
                 Button { isPicking = true } label: { Text("Yedek yükle").isTallEnoughToTap() }
                 share
@@ -48,20 +42,14 @@ struct LoadProblemScreen: View {
                     }
             }
         case .newerVersion:
-            ContentUnavailableView {
-                Label { Text("Uygulamayı güncelle") } icon: { SceneImage(.bottle) }
-            } description: {
-                Text("Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar.").quiet()
-            } actions: {
+            ScenePage("Uygulamayı güncelle", scene: .bottle,
+                      text: "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar.") {
                 tryAgain
                 share
             }
         case .full, .other:
-            ContentUnavailableView {
-                Label { Text("Kayıtların şu anda açılamıyor") } icon: { SceneImage(.brokenJetty) }
-            } description: {
-                Text("Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.").quiet()
-            } actions: {
+            ScenePage("Kayıtların şu anda açılamıyor", scene: .brokenJetty,
+                      text: "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.") {
                 tryAgain
                 share
             }

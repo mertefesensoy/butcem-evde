@@ -55,7 +55,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 | Sample | The sample line sits between the bar and the goal line, in `derin`: "Örnek veriler" and a "Kapat" button |
 
 ### No goal yet
-`ContentUnavailableView`, on the normal background: symbol `flag`, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
+`ScenePage`, on the normal background: the empty bowl, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
 
 ## Adding money
 "Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", one amount field with the keypad up and the value it understood, "Vazgeç" and "Ekle". Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."

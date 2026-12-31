@@ -29,3 +29,42 @@ struct SceneImage: View {
             .accessibilityHidden(true)
     }
 }
+
+/// A page with a drawing, one sentence that says what is the matter, one that says more, and what can be done.
+///
+/// Not iOS's `ContentUnavailableView`: that makes the drawing and the title one element, so the audit measured the
+/// title's contrast in the drawing (run 52918650806), and it sizes the drawing like a symbol.
+struct ScenePage<Actions: View>: View {
+    private let title: LocalizedStringKey
+    private let scene: SceneImage.Place
+    private let text: LocalizedStringKey
+    private let actions: Actions
+
+    init(_ title: LocalizedStringKey, scene: SceneImage.Place, text: LocalizedStringKey, @ViewBuilder actions: () -> Actions) {
+        self.title = title
+        self.scene = scene
+        self.text = text
+        self.actions = actions()
+    }
+
+    var body: some View {
+        VStack(spacing: Space.standard) {
+            SceneImage(scene)
+            VStack(spacing: Space.small) {
+                Text(title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                Text(text).quiet().font(.subheadline)
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            actions
+        }
+        .frame(maxWidth: 420)
+        .padding(.horizontal, Space.large)
+    }
+}
+
+extension ScenePage where Actions == EmptyView {
+    init(_ title: LocalizedStringKey, scene: SceneImage.Place, text: LocalizedStringKey) {
+        self.init(title, scene: scene, text: text) { EmptyView() }
+    }
+}

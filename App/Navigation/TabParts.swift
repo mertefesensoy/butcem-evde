@@ -62,11 +62,7 @@ struct EmptyPage: View {
         GeometryReader { space in
             ScrollView {
                 VStack(spacing: Space.standard) {
-                    ContentUnavailableView {
-                        Label { Text(title) } icon: { SceneImage(scene) }
-                    } description: {
-                        Text(text).quiet()
-                    } actions: {
+                    ScenePage(title, scene: scene, text: text) {
                         FilledButton(Text(button), action: action)
                     }
                     // Someone deleted everything in the sample: the way out must stay.

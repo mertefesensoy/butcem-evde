@@ -38,7 +38,7 @@ A `GaugeRow`: a bowl, the plan's name, a note, and what is left. Largest remaini
 - A swipe deletes with [undo](states.md#undo).
 
 ## Empty
-`ContentUnavailableView`: the empty jetty, "Borç yok", "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.", `FilledButton` "Borç ekle". Everything paid: the header says 0 TL and "Bitenler" stays.
+`ScenePage`: the empty jetty, "Borç yok", "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.", `FilledButton` "Borç ekle". Everything paid: the header says 0 TL and "Bitenler" stays.
 
 ## Largest text
 From the second-largest ordinary size on: bowl on top (it grows to at most 88 pt), then name, note, amount in one column. Bars keep the full width.

@@ -63,7 +63,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - `SymbolRow(.rent, bead: Palette.gider) { AmountRow(…) }` puts a symbol before a row. 26 pt, it grows with the text up to 44. At the accessibility sizes it goes, because the words need the whole width and it only repeats them.
 - `category.drawing` and `kind.drawing` give the right one; a category of the person's own is a label (`.own`).
 - The bead never says something new, and VoiceOver skips symbols and scenes.
-- `EmptyPage(…, scene: .emptyJetty, …)` for a tab without records; `SceneImage` elsewhere. 240 pt wide, 150 at the accessibility sizes.
+- `EmptyPage(…, scene: .emptyJetty, …)` for a tab without records; `ScenePage` and `SceneImage` elsewhere, not `ContentUnavailableView`, which makes the drawing and the title one element: the audit then measures the title in the drawing. 240 pt wide, 150 at the accessibility sizes.
 - **A new one:** draw it in `scripts/art/symbols.mjs` or `scenes.mjs`, run `node scripts/art/build.mjs --write` on a PC with VectorCraft, and look at it at 24 pt. No teardrop, coin, wallet, piggy bank or rising bars.
 
 ## 4. The largest text (AX1 to AX5)
