@@ -32,6 +32,9 @@ struct CategoryChips: View {
                 ForEach(CategoryChips.choices(categories), id: \.count) { flow($0) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            // Beside the chips: the number pad has no key that closes it, and a bar over it would cover them.
+            .contentShape(Rectangle())
+            .onTapGesture { Keyboard.close() }
         }
     }
 

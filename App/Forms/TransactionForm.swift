@@ -84,7 +84,7 @@ private struct CategorySection: View {
     var body: some View {
         let isLarge = typeSize.isAccessibilitySize
         Section {
-            CategoryChips(categories: draft.offered(in: model.ledger), chosen: draft.category, choose: { draft.choose($0) }, showAll: showAll)
+            CategoryChips(categories: draft.offered(in: model.ledger), chosen: draft.category, choose: choose, showAll: showAll)
                 .listRowBackground(isLarge ? nil : Color.clear)
                 .listRowInsets(isLarge ? nil : EdgeInsets())
             if let reason = focus.reason(for: .category) {
@@ -97,5 +97,12 @@ private struct CategorySection: View {
         .listRowSeparator(isLarge ? .automatic : .hidden)
         .onChange(of: draft.category) { focus.edited(.category) }
         .onChange(of: draft.kind) { focus.edited(.category) }
+    }
+
+    /// With the amount written and the category chosen, the number pad only hides the rest. Before the amount is there,
+    /// it is what comes next, so it stays.
+    private func choose(_ category: TransactionCategory) {
+        draft.choose(category)
+        if !draft.amount.isEmpty { Keyboard.close() }
     }
 }

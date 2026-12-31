@@ -39,7 +39,7 @@ struct FieldProblem: Error, Hashable {
 extension FieldProblem.Reason {
     func text(_ format: NumberFormat) -> String {
         switch self {
-        case .emptyName: String(localized: "Bu alan boş.")
+        case .emptyName: String(localized: "Bir ad yaz.")
         case .number(let problem): problem.text(format)
         case .noCategory: String(localized: "Bir kategori seç.")
         case .notACount: String(localized: "1 ile 600 arasında bir tam sayı yaz.")
@@ -50,11 +50,11 @@ extension FieldProblem.Reason {
 extension NumberInput.Problem {
     func text(_ format: NumberFormat) -> String {
         switch self {
-        case .empty: String(localized: "Bu alan boş.")
+        case .empty: String(localized: "Bir sayı yaz.")
         case .notANumber: String(localized: "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi.")
         case .ambiguous(let a, let b):
             String(localized: "İki türlü okunabiliyor: \(format.quantity(a)) ya da \(format.quantity(b)). Binleri ayırmadan yaz, 12345 gibi.")
-        case .tooLarge: String(localized: "Bu sayı çok büyük.")
+        case .tooLarge: String(localized: "Daha küçük bir sayı yaz.")
         case .zero: String(localized: "Sıfırdan büyük bir sayı yaz.")
         }
     }

@@ -28,10 +28,9 @@ struct GoalWidgetView: View {
             HStack(spacing: Space.small) {
                 Bowl(level: level.fraction)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Hedef").font(.headline)
-                    Text(verbatim: percentage).font(.title3.bold()).monospacedDigit().lineLimit(1)
+                    Text("Hedef").font(.headline).shrinksInWidget(.headline)
+                    Text(verbatim: percentage).font(.title3.bold()).shrinksInWidget(.title3).monospacedDigit().lineLimit(1)
                 }
-                .minimumScaleFactor(0.6)
                 Spacer(minLength: 0)
             }
             .accessibilityElement(children: .ignore)

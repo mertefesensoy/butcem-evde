@@ -7,6 +7,7 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @State private var tab = LaunchOptions.current.startTab
     @State private var form: FormRoute?
+    @State private var isWaterUnderBar = false
 
     var body: some View {
         #if DEBUG
@@ -52,9 +53,9 @@ struct RootView: View {
             MonthsScreen().tabItem { Label("Aylar", systemImage: "calendar") }.tag(AppTab.months)
             InvestingScreen().tabItem { Label("Yatırım", systemImage: "chart.pie") }.tag(AppTab.investing)
             // It shows the undo bar on its own pages, because the bar must not change the lake's height.
-            GoalScreen().tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
+            GoalScreen(isWaterUnderBar: $isWaterUnderBar).tabItem { Label("Hedef", systemImage: "flag") }.tag(AppTab.goal)
             DebtsScreen().tabItem { Label("Borç", systemImage: "creditcard") }.tag(AppTab.debts)
         }
-        .tint(tab.labelTint)
+        .tint(tab.labelTint(onDarkGlass: isWaterUnderBar && AppTab.glassTurnsDark))
     }
 }

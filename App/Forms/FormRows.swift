@@ -52,7 +52,8 @@ struct NumberRow: View {
                         .frame(minWidth: 110, minHeight: 44)
                         // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
                         .accessibilityLabel(name)
-                        .accessibilityValue(reading.spoken(after: number.text))
+                        // An empty text as the value would hide the hint from VoiceOver: "İsteğe bağlı".
+                        .accessibilityValue(number.text.isEmpty ? prompt : reading.spoken(after: number.text))
                     if isBesideNote { ReadingLine(reading: reading).padding(.top, 2 - strip(under: reading)) }
                 }
             }

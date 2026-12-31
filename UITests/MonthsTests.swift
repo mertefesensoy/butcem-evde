@@ -69,5 +69,7 @@ final class MonthsTests: XCTestCase {
         let app = open(tab: "ozet")
         let card = text("Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su seviyesi %75,4.", in: app)
         XCTAssertTrue(card.waitForExistence(timeout: 30))
+        // An element of its own, for Voice Control.
+        XCTAssertTrue(app.buttons["Kopyala, Net varlık"].firstMatch.isHittable)
     }
 }

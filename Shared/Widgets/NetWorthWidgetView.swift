@@ -35,14 +35,14 @@ struct NetWorthWidgetView: View {
     /// otherwise "Net varlık" stood larger over 12.214.400 TL than the amount itself.
     private static func named(_ name: some View, spacing: CGFloat, @ViewBuilder figure: () -> some View) -> some View {
         let amount = figure()
-        let title = name.lineLimit(1).minimumScaleFactor(0.6)
+        let title = name.lineLimit(1)
         return ViewThatFits(in: .horizontal) {
             VStack(alignment: .leading, spacing: spacing) {
-                title.font(.subheadline).dynamicTypeSize(...WidgetText.largestLine)
+                title.font(.subheadline).shrinksInWidget(.subheadline).dynamicTypeSize(...WidgetText.largestLine)
                 amount
             }
             VStack(alignment: .leading, spacing: spacing) {
-                title.font(.caption2).dynamicTypeSize(...DynamicTypeSize.xLarge)
+                title.font(.caption2).shrinksInWidget(.caption2).dynamicTypeSize(...DynamicTypeSize.xLarge)
                 amount
             }
         }
@@ -52,15 +52,23 @@ struct NetWorthWidgetView: View {
     /// cut through a text even so, the debt goes: Özet has it.
     private func lake(_ amount: Decimal, owed: Decimal, isPartial: Bool) -> some View {
         let format = NumberFormat(language: .ofApp), level = Self.level(amount, owed: owed).fraction
-        let debt = HStack(alignment: .firstTextBaseline, spacing: Space.tight) {
-            Text(owed > 0 ? "Kalan borç" : "Borç yok")
-            if owed > 0 {
-                Text(verbatim: format.lira(owed)).fontWeight(.semibold).monospacedDigit()
-                    .accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
-                    .isPrivate()
+        func line(_ name: LocalizedStringKey) -> some View {
+            HStack(alignment: .firstTextBaseline, spacing: Space.tight) {
+                Text(owed > 0 ? name : "Borç yok")
+                if owed > 0 {
+                    Text(verbatim: format.lira(owed)).fontWeight(.semibold).monospacedDigit()
+                        .accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
+                        .isPrivate()
+                }
             }
         }
-        .font(.caption)
+        // Smaller, then shorter, then not at all: nothing under 11 points, and no amount without its end.
+        let debt = ViewThatFits(in: .horizontal) {
+            line("Kalan borç").font(.caption)
+            line("Kalan borç").font(.caption2).dynamicTypeSize(...DynamicTypeSize.large)
+            line("Borç").font(.caption2).dynamicTypeSize(...DynamicTypeSize.large)
+            Color.clear.frame(width: 0, height: 0)
+        }
         let figure = Self.named(isPartial ? Text("Net varlık, eksik") : Text("Net varlık"), spacing: 0) {
             Text(verbatim: format.lira(amount)).asWidgetFigure()
                 .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
@@ -75,7 +83,6 @@ struct NetWorthWidgetView: View {
                 figure.padding(Self.margin).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.6)
             .dynamicTypeSize(...WidgetText.largestLine)
         }
         .accessibilityElement(children: .combine)
@@ -103,11 +110,10 @@ struct NetWorthWidgetView: View {
 
     private func hidden(_ why: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: Space.tight) {
-            Text("Net varlık").font(.headline)
-            Text(why).quiet().font(.subheadline)
+            Text("Net varlık").font(.headline).shrinksInWidget(.headline)
+            Text(why).quiet().font(.subheadline).shrinksInWidget(.subheadline)
             Spacer(minLength: 0)
         }
-        .minimumScaleFactor(0.6)
         .dynamicTypeSize(...WidgetText.largestSentence)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
@@ -131,7 +137,7 @@ struct NetWorthWidgetView: View {
                     }
                     .font(.footnote)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .shrinksInWidget(.footnote)
                     .foregroundStyle(Palette.ikincil)
                     .isPrivate()
                 }

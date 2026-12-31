@@ -89,6 +89,20 @@ struct WidgetTextTests {
         }
     }
 
+    /// Apple's smallest text in a widget is 11 points.
+    // covers: FR-WID-001, NFR-A11Y-003
+    @Test func noTextShrinksUnderElevenPoints() {
+        let styles: [UIFont.TextStyle] = [.title2, .title3, .headline, .subheadline, .footnote, .caption1, .caption2]
+        for size in Self.sizes {
+            guard let typeSize = DynamicTypeSize(size) else { Issue.record("no such size"); continue }
+            for style in styles {
+                let points = UIFont.preferredFont(forTextStyle: style, compatibleWith: UITraitCollection(preferredContentSizeCategory: size)).pointSize
+                let scale = WidgetText.smallestScale(of: style, at: typeSize)
+                #expect(scale <= 1 && points * scale >= min(points, 11) - 0.01, "\(style.rawValue) at \(typeSize)")
+            }
+        }
+    }
+
     /// The smallest form of the last line; below that the whole line goes.
     // covers: FR-LAK-003
     @Test func whatIsLeftFitsUpToTensOfMillions() {

@@ -31,6 +31,7 @@ Texts start 20 pt from the left. The sky block hangs 24 pt under the line; the w
 - **0 is the top edge of the tab bar, 100% is the dotted line,** and the water's height is exactly its share of that distance. No smallest height, no rounding.
 - The far bank and two depths lie around the water ([DESIGN.md](../../../DESIGN.md)), during the moment too. They follow the surface and say nothing.
 - Under the tab bar the scene goes on in the colour of its lowest point. Above the line there is only sky.
+- **The selected tab's label** has its neighbours' colour. On iOS 26 the glass turns dark over the water, so the label is white there (7.1:1, black had 2.6:1); in large text the lake scrolls under the bar, the glass stays light and the label black, as on iOS 27 and on the empty page.
 - Over 100% the water stops at the line and the number goes on: `%104,2`.
 
 ### The text and the water

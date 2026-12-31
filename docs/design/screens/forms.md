@@ -19,7 +19,8 @@ related: [DESIGN-RULES, SRS]
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
 - With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
 - An existing record has "Sil" as its last row, red. It [asks](states.md#deleting), then the sheet closes and the undo bar appears behind it.
-- **Above the keyboard** a form with several fields to type in has "Önceki", "Sonraki" (arrows) and "Bitti", because the number pad has no key that goes on. Not in Yeni kayıt: there the bar would cover the categories.
+- **Above the keyboard** a form with several fields to type in has "Önceki", "Sonraki" (arrows) and "Bitti", because the number pad has no key that goes on. The bar is the app's own (`KeyboardBar`), in the lower inset: iOS 26 drew nothing in the place iOS has for it when a sheet opened with the keyboard up. Its text stops growing at xxxLarge, or nothing of the form would be left above it. Not in Yeni kayıt: there the bar would cover the categories. A tap beside the chips closes the pad, and so does a category once the amount is written; before that the amount comes next.
+- **An empty number field** has its hint as VoiceOver's value: "Alış kuru (TL), İsteğe bağlı".
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
 - A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1. `ChoiceRow` stands it beside or under its name like every field, and takes away the 12 points by which iOS insets a menu's label.
 - A date stands on one line with its name, and under it only at accessibility sizes.
@@ -40,10 +41,10 @@ A field of money ends in TL or USD, a quantity in nothing. A message takes the p
 
 | What is wrong | Message |
 |---|---|
-| Empty | Bu alan boş. |
+| Empty | Bir sayı yaz. A name: Bir ad yaz. |
 | Not a number | Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Zero where an amount is needed | Sıfırdan büyük bir sayı yaz. |
-| 18 digits or more | Bu sayı çok büyük. |
+| 18 digits or more | Daha küçük bir sayı yaz. |
 
 **Needed:** the name, and above zero the amount of a record, an asset's quantity and price, a purchase's quantity and price, an instalment and its count, a goal's price. Everything else may stay empty.
 
@@ -105,16 +106,18 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | = %@ |
 | okunan %@ |
 | İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi. |
-| Bu alan boş. |
+| Bir ad yaz. |
+| Bir sayı yaz. |
 | Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Sıfırdan büyük bir sayı yaz. |
-| Bu sayı çok büyük. |
+| Daha küçük bir sayı yaz. |
 | Yeni kayıt |
 | Kayıt |
 | Tür |
 | Tutar |
 | Kategori |
 | Tüm kategoriler |
+| Kategori ara |
 | Böyle bir kategori yok |
 | Önceki |
 | Sonraki |

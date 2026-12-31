@@ -639,6 +639,17 @@
         }
       }
     },
+    "Aylar bölümünde henüz kayıt yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylar bölümünde henüz kayıt yok."
+          }
+        }
+      }
+    },
     "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez.": {
       "extractionState": "manual",
       "localizations": {
@@ -859,6 +870,17 @@
         }
       }
     },
+    "Bir ad yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir ad yaz."
+          }
+        }
+      }
+    },
     "Bir aya dokun, tutarlarını gör.": {
       "extractionState": "manual",
       "localizations": {
@@ -888,6 +910,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir kategori seç."
+          }
+        }
+      }
+    },
+    "Bir sayı yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sayı yaz."
           }
         }
       }
@@ -1068,17 +1101,6 @@
         }
       }
     },
-    "Bu alan boş.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu alan boş."
-          }
-        }
-      }
-    },
     "Bu ayda kayıt yok.": {
       "extractionState": "manual",
       "localizations": {
@@ -1119,17 +1141,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu geri alınamaz. Önce yedek alabilirsin."
-          }
-        }
-      }
-    },
-    "Bu sayı çok büyük.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu sayı çok büyük."
           }
         }
       }
@@ -1262,6 +1273,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bütün verilerin silinsin mi?"
+          }
+        }
+      }
+    },
+    "Daha küçük bir sayı yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha küçük bir sayı yaz."
           }
         }
       }
@@ -2362,6 +2384,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kategori"
+          }
+        }
+      }
+    },
+    "Kategori ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori ara"
           }
         }
       }
@@ -4200,6 +4233,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Önceki aydan devir"
+          }
+        }
+      }
+    },
+    "Örnek açıkken tablo kaydedilmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek açıkken tablo kaydedilmez."
           }
         }
       }
