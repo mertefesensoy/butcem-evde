@@ -149,11 +149,14 @@ struct AssetForm: View {
         Section {
             NumberRow(name: Text("Adet"), number: $draft.quantity, field: .quantity,
                       note: draft.purchases > 1 ? Text("\(draft.purchases) alım") : nil)
-            NumberRow(name: Text("Ort. birim maliyet"), number: $draft.cost, field: .cost, unit: draft.currency)
+            NumberRow(name: Text("Ortalama maliyet"), number: $draft.cost, field: .cost, unit: draft.currency)
             NumberRow(name: Text("Güncel birim fiyat"), number: $draft.price, field: .price, unit: draft.currency)
             NumberRow(name: Text("Alınan temettü"), number: $draft.dividends, field: .dividends, unit: draft.currency)
         } footer: {
-            if draft.joinsPurchases(today: model.today) { Text("Alımlar tek alım olarak birleşir.").quiet() }
+            VStack(alignment: .leading, spacing: Space.small) {
+                if draft.joinsPurchases(today: model.today) { Text("Alımlar tek alım olarak birleşir.").quiet() }
+                Text("Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır.").quiet()
+            }
         }
     }
 

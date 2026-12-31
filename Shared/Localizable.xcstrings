@@ -23,6 +23,17 @@
         }
       }
     },
+    "%@ bin": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bin"
+          }
+        }
+      }
+    },
     "%@ eklendi": {
       "extractionState": "manual",
       "localizations": {
@@ -1486,6 +1497,17 @@
         }
       }
     },
+    "Dosya hâlâ okunamıyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya hâlâ okunamıyor."
+          }
+        }
+      }
+    },
     "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.": {
       "extractionState": "manual",
       "localizations": {
@@ -1647,6 +1669,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elindeki katkı (TL)"
+          }
+        }
+      }
+    },
+    "En eski fiyat %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En eski fiyat %@"
           }
         }
       }
@@ -2399,6 +2432,17 @@
         }
       }
     },
+    "Kategori, not, gün, ay, yıl ya da tutarın başını yazabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori, not, gün, ay, yıl ya da tutarın başını yazabilirsin."
+          }
+        }
+      }
+    },
     "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır.": {
       "extractionState": "manual",
       "localizations": {
@@ -2663,6 +2707,17 @@
         }
       }
     },
+    "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan."
+          }
+        }
+      }
+    },
     "Kilit ayarını değiştirmek için.": {
       "extractionState": "manual",
       "localizations": {
@@ -2674,13 +2729,13 @@
         }
       }
     },
-    "Kilit açılmadı.": {
+    "Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kilit açılmadı."
+            "value": "Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan."
           }
         }
       }
@@ -3004,17 +3059,6 @@
         }
       }
     },
-    "Ort. birim maliyet": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ort. birim maliyet"
-          }
-        }
-      }
-    },
     "Ortalama maliyet": {
       "extractionState": "manual",
       "localizations": {
@@ -3022,6 +3066,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ortalama maliyet"
+          }
+        }
+      }
+    },
+    "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır."
           }
         }
       }
@@ -3176,17 +3231,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son 12 ayın geliri, gideri ve yatırımı"
-          }
-        }
-      }
-    },
-    "Son fiyat %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Son fiyat %@"
           }
         }
       }
@@ -3429,6 +3473,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tasarruf oranı"
+          }
+        }
+      }
+    },
+    "Tasarruf oranı, gelirinin harcamadığın payıdır; yatırımların harcama sayılmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarruf oranı, gelirinin harcamadığın payıdır; yatırımların harcama sayılmaz."
           }
         }
       }
@@ -3715,6 +3770,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varlığı sil"
+          }
+        }
+      }
+    },
+    "Varlığın kendisi Yatırım sekmesinde eklenir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlığın kendisi Yatırım sekmesinde eklenir."
           }
         }
       }

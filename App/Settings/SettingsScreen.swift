@@ -114,6 +114,7 @@ private struct SoundSection: View {
 private struct LockSection: View {
     @State private var biometry: String?
     @State private var needsPasscode = false
+    @State private var wasRefused = false
     @State private var isAsking = false
     @Environment(AppModel.self) private var model
 
@@ -124,6 +125,8 @@ private struct LockSection: View {
             }
             .disabled(isAsking)
             if needsPasscode { ProblemText(Text("Önce telefonuna bir parola koy.")) }
+            // The switch has jumped back by itself.
+            if wasRefused { ProblemText(Text("Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan.")) }
         } header: {
             Text("Kilit").quiet()
         } footer: {
@@ -138,13 +141,16 @@ private struct LockSection: View {
 
     private func change(to isOn: Bool) {
         needsPasscode = false
+        wasRefused = false
         isAsking = true
         Task {
             let answer = await DeviceOwner.confirm(String(localized: "Kilit ayarını değiştirmek için."))
             isAsking = false
             switch answer {
             case .confirmed: model.device.isLockOn = isOn
-            case .refused: break
+            case .refused:
+                wasRefused = true
+                Announcement.first(String(localized: "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan."))
             // Without a passcode there is nothing to lock with, and nothing that keeps the lock on.
             case .noPasscode:
                 if isOn {

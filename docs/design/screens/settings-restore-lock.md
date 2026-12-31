@@ -50,8 +50,8 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 ## The lock and the cover
 **Cover** (always, lock on or off): as soon as the scene isn't active, `systemBackground` with the shut house on the shore and under it the one-colour wordmark **bütçem evde** in `halka`, 200 pt wide, centred. No animation, and it covers open sheets too, so it is a window above everything.
 
-**Lock** (when on): the same cover with `FilledButton` "Kilidi aç" at the bottom. Asks once by itself on opening and when the app returns from the background, not after Control Centre. `deviceOwnerAuthentication`, so the passcode is the fallback. Refused or cancelled: stays, with "Kilit açılmadı." above the button; it doesn't ask again by itself.
-- Turning the lock on or off asks first. No passcode on the phone: the toggle stays off, with "Önce telefonuna bir parola koy."
+**Lock** (when on): the same cover with `FilledButton` "Kilidi aç" at the bottom. Asks once by itself on opening and when the app returns from the background, not after Control Centre. `deviceOwnerAuthentication`, so the passcode is the fallback. Refused or cancelled: stays, with "Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan." above the button, also announced (in large text the house makes room for it and the page scrolls); it doesn't ask again by itself.
+- Turning the lock on or off asks first. Refused: the switch jumps back, with "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan." No passcode on the phone: the toggle stays off, with "Önce telefonuna bir parola koy."
 - An alert or an error waits behind the lock and is shown after it opens.
 
 ## Largest text
@@ -132,7 +132,8 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene. |
 | Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol. |
 | Kilidi aç |
-| Kilit açılmadı. |
+| Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan. |
+| Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan. |
 | Önce telefonuna bir parola koy. |
 | Bütçem Evde kilitli |
 

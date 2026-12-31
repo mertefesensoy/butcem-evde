@@ -30,7 +30,7 @@ First on Özet, Aylar, Yatırım and Borç: one quiet line without a card, "Örn
 ## Damaged file
 Replaces the whole app, tabs included.
 - `ScenePage`: the broken jetty, **"Kayıtların okunamadı"**, "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı."
-- `FilledButton` "Yeniden dene", then as text buttons "Yedek yükle", "Dosyayı paylaş" (`ShareLink` with the file as it is) and "Boş başla".
+- `FilledButton` "Yeniden dene", then as text buttons "Yedek yükle", "Dosyayı paylaş" (`ShareLink` with the file as it is) and "Boş başla". When it fails again: "Dosya hâlâ okunamıyor." under the first button, also announced.
 - "Yedek yükle" and "Boş başla" first move the damaged file aside; they never delete it. "Boş başla" asks: "Yeni bir dosyayla başlansın mı?", "Okunamayan dosya silinmez, telefonunda kalır."
 
 ## A file from a newer version
@@ -111,6 +111,7 @@ No loading spinner, no "bir şeyler ters gitti", no e-mail address to write to, 
 | Geri alınamadı |
 | Yeni dosya açılamadı |
 | Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat. |
+| Dosya hâlâ okunamıyor. |
 | Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç. |
 | Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene. |
 | %@ kaydı |

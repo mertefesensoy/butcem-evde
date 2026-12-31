@@ -49,7 +49,7 @@ struct InvestingScreen: View {
             Section {
                 Button { openForm(.prices) } label: {
                     AmountRow(Text("Fiyatları güncelle").foregroundStyle(Palette.gol), "",
-                              note: ledger.assets.compactMap(\.priceDay).min().map { Text("Son fiyat \($0.longText(in: model.language))") })
+                              note: ledger.assets.compactMap(\.priceDay).min().map { Text("En eski fiyat \($0.longText(in: model.language))") })
                 }
                 Button { openForm(.assetGoal) } label: {
                     AmountRow(Text("Varlık başına hedef").foregroundStyle(Palette.gol),

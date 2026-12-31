@@ -57,7 +57,8 @@ struct NumberRow: View {
                     if isBesideNote { ReadingLine(reading: reading).padding(.top, 2 - strip(under: reading)) }
                 }
             }
-            if !isBesideNote {
+            // In large text an empty line is a hole, and with the first digit the page moves up anyway (`FormPage`).
+            if !isBesideNote, reading != .nothing || !isLarge {
                 ReadingLine(reading: reading, alignment: isLarge ? .leading : .trailing)
                     .padding(.top, note == nil ? -strip(under: reading) : 0)
             }
@@ -184,7 +185,7 @@ struct FieldMessage: View {
     }
 }
 
-/// The line under a number. It is there even when it is empty, so that nothing jumps.
+/// The line under a number. At the usual text sizes it is there even when it is empty, so that nothing jumps.
 struct ReadingLine: View {
     let reading: Reading
     var alignment: HorizontalAlignment = .trailing
