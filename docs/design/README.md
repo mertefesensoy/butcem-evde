@@ -97,4 +97,5 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../implementations/2026-12-30-list-screens.md)
 - [Fixes after the design review and the attack with extreme data](../implementations/2026-12-30-review-fixes.md)
+- [2026-12-31 — The shore and the bead, a question before deleting, copying, and a skeleton](../implementations/2026-12-31-shore-and-bead.md)
 <!-- backlinks:end -->
