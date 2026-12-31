@@ -29,6 +29,7 @@ Texts start 20 pt from the left. The sky block hangs 24 pt under the line; the w
 
 ### The scale
 - **0 is the top edge of the tab bar, 100% is the dotted line,** and the water's height is exactly its share of that distance. No smallest height, no rounding.
+- The far bank and two depths lie around the water ([DESIGN.md](../../../DESIGN.md)), during the moment too. They follow the surface and say nothing.
 - Under the tab bar the scene goes on in the colour of its lowest point. Above the line there is only sky.
 - Over 100% the water stops at the line and the number goes on: `%104,2`.
 
@@ -50,7 +51,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 | No price yet | No number, so no lake: [below](#no-goal-yet) |
 | No monthly saving | The date and duration become "Aylık birikim yazılmamış" |
 | More than 99 years, or `timeLeft` is nil although something is saved monthly | "99 yıldan uzun sürer", no duration line |
-| 100% or more | The date becomes "Göl doldu"; the duration line goes; Kalan is 0 TL; the button stays |
+| 100% or more | The date becomes "Göl doldu"; the duration line goes; Kalan is 0 TL; the button stays. Ayrıntılar shows the drawing of a full lake and the same two words where it otherwise asks how long it takes |
 | A dollar asset in the goal account, no rate today | "Biriken, eksik" and the partial line under the two columns |
 | Sample | The sample line sits between the bar and the goal line, in `derin`: "Örnek veriler" and a "Kapat" button |
 

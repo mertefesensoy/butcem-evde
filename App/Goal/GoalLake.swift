@@ -23,8 +23,8 @@ struct GoalLake: View {
     /// One type for every state, so that VoiceOver's place on the lake survives the moment.
     private func scene(_ progress: GoalProgress, drop: Moment.Frame?) -> Lake<EquatableView<GoalFigures>> {
         let figures = GoalFigures(progress: progress, addMoney: addMoney).equatable()
-        guard let drop else { return Lake(level: progress.level.fraction, minHeight: height) { figures } }
-        return Lake(drop, minHeight: height) { figures }
+        guard let drop else { return Lake(level: progress.level.fraction, minHeight: height, hasShore: true) { figures } }
+        return Lake(drop, minHeight: height, hasShore: true) { figures }
     }
 }
 

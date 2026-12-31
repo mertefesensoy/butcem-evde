@@ -39,6 +39,24 @@ final class GoalTests: XCTestCase {
         XCTAssertTrue(element(app, saying: "400.300").exists)
     }
 
+    /// 504.700 TL are missing in the sample.
+    // covers: FR-GOL-002, FR-LAK-001
+    @MainActor
+    func testAFullLakeSaysSoOnBothPages() {
+        let app = open(lake), amount = app.textFields.firstMatch
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("504700")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(element(app, saying: "Göl doldu").waitForExistence(timeout: 30), "the lake isn't full")
+        keep(app, "hedef-doldu")
+        app.buttons["Ayrıntılar"].tap()
+        XCTAssertTrue(app.navigationBars["Ayrıntılar"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["Göl doldu"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.sliders.firstMatch.exists, "it still asks how long it takes")
+        keep(app, "ayrintilar-doldu")
+    }
+
     // covers: FR-GOL-003
     @MainActor
     func testAnEmptyAmountIsNotAdded() {
@@ -168,8 +186,8 @@ final class GoalTests: XCTestCase {
         for _ in 0..<6 where !(goal.exists && goal.isHittable) { app.swipeUp() }
         goal.swipeLeft()
         app.buttons["Sil"].firstMatch.tap()
-        // The rows of Ayrıntılar don't say yet what they are (App/Goal), so the question is the general one.
-        app.answer("Evet, sil")
+        XCTAssertTrue(element(app, saying: "Örnek tatil silinsin mi?").waitForExistence(timeout: 5), "the question doesn't name the goal")
+        app.answer("Hedefi sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(button.waitForExistence(timeout: 5))

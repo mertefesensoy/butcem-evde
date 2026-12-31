@@ -36,15 +36,6 @@ struct DeleteQuestion {
         button = String(localized: "Hedefi sil")
     }
 
-    /// For a caller that doesn't say what it deletes.
-    private init() {
-        title = String(localized: "Bu silinsin mi?")
-        message = Self.wayBack
-        button = String(localized: "Evet, sil")
-    }
-
-    static let unnamed = DeleteQuestion()
-
     /// No case ending on the name, so that it is right for every name.
     private static func title(_ name: String) -> String { String(localized: "\(name) silinsin mi?") }
     private static var wayBack: String { String(localized: "Sildikten hemen sonra geri alabilirsin.") }

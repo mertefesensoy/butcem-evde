@@ -52,12 +52,6 @@ struct EmptyPage: View {
         self.action = action
     }
 
-    /// Hedef still asks for a symbol (App/Goal). It gets its scene here until it asks for one itself.
-    init(_ title: LocalizedStringKey, systemImage _: String, text: LocalizedStringKey,
-         button: LocalizedStringKey, action: @escaping @MainActor () -> Void) {
-        self.init(title, scene: .bowl, text: text, button: button, action: action)
-    }
-
     var body: some View {
         GeometryReader { space in
             ScrollView {
@@ -89,7 +83,7 @@ struct DeleteAndEdit: ViewModifier {
     @State private var asks = false
     @State private var copies = 0
 
-    init(edit: @escaping @MainActor () -> Void, question: DeleteQuestion = .unnamed, copy: String? = nil,
+    init(edit: @escaping @MainActor () -> Void, question: DeleteQuestion, copy: String? = nil,
          delete: @escaping @MainActor () -> Void) {
         self.edit = edit
         self.question = question

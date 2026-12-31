@@ -29,7 +29,6 @@ ADR-0023 let a deletion happen at once, because it can be undone. On 31 December
 - One tap more for every deletion. A wrong swipe no longer deletes.
 - The demo asked "Bu kayıt silinsin mi?" as well, so this is closer to it than ADR-0023 was.
 - The swipe's button has no destructive role: with it iOS takes the row out of the list before the question is answered.
-- The rows on Ayrıntılar ask "Bu silinsin mi?" until `App/Goal` passes them their names.
 
 ## Alternatives considered
 

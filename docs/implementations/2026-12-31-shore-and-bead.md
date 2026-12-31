@@ -22,6 +22,7 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 | `App/States/Clipboard.swift` | Copying on this iPhone only, for ten minutes; the button and its feedback |
 | `App/States/LoadingScreen.swift`, `Skeleton.swift` | A plain page, and from 200 ms on the skeleton |
 | `App/Forms/` | Arrows and "Bitti" above the keyboard, menus in line with the text, the value beside a price's date, an unknown category can be added from the search |
+| `App/Goal/` | The shore on the goal's lake, during the moment too; named questions, copying, symbols, and the drawing of a full lake on Ayrıntılar |
 | `App/Restore/` | All fields that differ are counted, the file's name without its ending |
 | `scripts/design/tokens.mjs`, `Shared/Colors.xcassets` | Stronger colours with Increase Contrast |
 
@@ -31,14 +32,14 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 
 1. **Questions, copying, their pictures and tests.** `DeleteQuestion` names what goes; the swipe, the long press and the button in a form all ask it with iOS's confirmation dialog, and the undo bar stays. Restoring asks when it replaces something, and so does saving an asset when several purchases become one. `Clipboard.copy` puts a text on this iPhone's clipboard for ten minutes. New states for the pictures: the question, an empty tab, the skeleton.
 2. **Symbols.** `scripts/art/symbols.mjs` holds the drawings, `scripts/art/build.mjs` runs them through VectorCraft and writes `Shared/Symbols.xcassets` in two layers, line and bead, so that the bead can take the colour of its kind. They grow with the text.
-3. **Scenes and the lake.** The empty and problem pages, the cover, and the far bank and depth of Özet's lake. `App/Goal` isn't touched: the richer lake is switched on by the caller.
+3. **Scenes and the lake.** The empty and problem pages, the cover, and the far bank and depth of Özet's lake. The richer lake is switched on by the caller. `App/Goal` came last, after the repair of Ayrıntılar was merged: the shore on the goal's lake, names in its questions, symbols in its rows, and the full lake.
 4. **Pictures on all three phones, an independent review, corrections.**
 
 **The skeleton** follows `AppModel.isLoading` (branch `agent/loading`). The page is plain at first, so that a quick start shows nothing that flashes; the skeleton comes after 200 ms and goes the moment the records are there. Nothing waits for it. With Reduce Motion it stands still.
 
 ## 4. Mathematical / Statistical Details
 
-**The shore.** With height *H* and level *p* the surface is at *y = H (1 − p)*, as before. The bank rises from it by *min(32, y / 3)* points, so it stays in the lowest third of the sky, and it is gone when there is no sky. The two depths begin at 42% and 78% of the way from the surface to the bottom and swing by 16% and 18% of it. All follow from *y*; none has an influence on it.
+**The shore.** With height *H* and level *p* the surface is at *y = H (1 − p)*, as before. The bank rises from it by *min(y / 3, max(32, min(64, y / 5)))* points: at most 32 on a card and 64 on Hedef, and always in the lowest third of the sky, and it is gone when there is no sky. The two depths begin at 42% and 78% of the way from the surface to the bottom and swing by 16% and 18% of it. All follow from *y*; none has an influence on it.
 
 **A text clear of the surface.** For texts of heights *a* and *b*, with *e* to the edge, *g* between them and *c* to the surface, three cards are possible: one text on each side, *max((a + c + e) / (1 − p), (b + c + e) / p)*; both under water, *(a + g + b + c + e) / p*; both in the sky, the same over *1 − p*. The lowest is taken. In the small widget (141, 158 or 170 points) with *a* = 16, *b* = 54, *e* = 16, *g* = 8, *c* = 4 and the sample's *p* = 0.754, the second needs 130 points, so the debt fits on every iPhone. Where none fits, the debt is left out.
 

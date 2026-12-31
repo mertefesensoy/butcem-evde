@@ -41,10 +41,10 @@ struct Lake<Content: View>: View {
     }
 
     /// One picture of the signature moment. A clock draws the next one, so nothing is animated here.
-    init(_ frame: Moment.Frame, minHeight: CGFloat = 0, @ViewBuilder content: () -> Content) {
+    init(_ frame: Moment.Frame, minHeight: CGFloat = 0, hasShore: Bool = false, @ViewBuilder content: () -> Content) {
         level = frame.level
         self.minHeight = minHeight
-        hasShore = false
+        self.hasShore = hasShore
         drop = frame
         self.content = content()
     }
@@ -71,11 +71,11 @@ struct Lake<Content: View>: View {
                     ZStack {
                         Palette.sig
                         let top = line.map { space[$0].y } ?? 0
-                        if hasShore { Shore(part: .bank, level: level, line: top).moving(Palette.uzak) }
+                        if hasShore { Shore(part: .bank, level: level, line: top).drawn(Palette.uzak, isMoving: drop == nil) }
                         water(upTo: line, in: space).foregroundStyle(Palette.derin)
                         if hasShore {
-                            Shore(part: .depth, level: level, line: top).moving(Palette.dip)
-                            Shore(part: .bottom, level: level, line: top).moving(Palette.enDip)
+                            Shore(part: .depth, level: level, line: top).drawn(Palette.dip, isMoving: drop == nil)
+                            Shore(part: .bottom, level: level, line: top).drawn(Palette.enDip, isMoving: drop == nil)
                         }
                     }
                 }
@@ -221,8 +221,9 @@ struct Shore: Shape {
         return Path { p in
             switch part {
             case .bank:
-                // In the lowest third of the sky, so that it stays under a line of text there, and gone when there is none.
-                let tall = min(32, y / 3)
+                // In the lowest third of the sky, so that it stays under a line of text there, and gone when there is
+                // none. A lake as high as the screen has a higher one.
+                let tall = min(y / 3, max(32, min(64, y / 5)))
                 guard tall > 0 else { return }
                 p.move(to: at(0, y))
                 p.addLine(to: at(0, y - tall * 0.45))
@@ -249,17 +250,18 @@ struct Shore: Shape {
 }
 
 extension Shore {
-    /// It moves with the water, in the same time.
-    @MainActor fileprivate func moving(_ color: Color) -> some View { MovingShore(shore: self, color: color) }
+    /// It moves with the water, in the same time; during the moment a clock draws every picture instead.
+    @MainActor fileprivate func drawn(_ color: Color, isMoving: Bool) -> some View { DrawnShore(shore: self, color: color, isMoving: isMoving) }
 }
 
-private struct MovingShore: View {
+private struct DrawnShore: View {
     let shore: Shore
     let color: Color
+    let isMoving: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        shore.fill(color).animation(reduceMotion ? nil : .easeInOut(duration: 0.4), value: shore.level)
+        shore.fill(color).animation(isMoving && !reduceMotion ? .easeInOut(duration: 0.4) : nil, value: shore.level)
     }
 }
 

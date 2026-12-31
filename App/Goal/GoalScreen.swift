@@ -92,7 +92,7 @@ struct GoalScreen: View {
         if progress.isSet {
             lake
         } else if model.ledger.goalAccount.isEmpty, model.ledger.extraGoals.isEmpty {
-            EmptyPage("Henüz hedef yok", systemImage: "flag",
+            EmptyPage("Henüz hedef yok", scene: .bowl,
                       text: "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", button: "Hedef belirle") {
                 openForm(.goal(id: Goal.mainID))
             }
@@ -142,7 +142,7 @@ struct GoalScreen: View {
             // Seen behind the bars, and when a long lake bounces.
             VStack(spacing: 0) {
                 Palette.sig
-                hasWater ? Palette.derin : Palette.sig
+                hasWater ? Palette.enDip : Palette.sig
             }
             // The first money: the strip under the tab bar turns to water while the lake rises, not in one frame.
             .animation(.easeOut(duration: 0.25), value: hasWater)
