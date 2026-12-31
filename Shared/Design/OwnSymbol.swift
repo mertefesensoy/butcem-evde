@@ -8,7 +8,7 @@ struct OwnSymbol: View {
     let drawing: Drawing
     var bead = Palette.halka
     var ink = Palette.halka
-    @ScaledMetric(relativeTo: .body) private var size: CGFloat
+    @ScaledMetric private var size: CGFloat
 
     init(_ drawing: Drawing, bead: Color = Palette.halka, ink: Color = Palette.halka, size: CGFloat = 26) {
         self.drawing = drawing

@@ -42,13 +42,13 @@ struct CategoryPage: View {
 
     /// The search found nothing. Then the word itself is offered, so that nobody types it twice.
     private var isUnknown: Bool {
-        !search.withoutEdges.isEmpty && !(own + kind.builtInCategories.map { TransactionCategory($0) }).contains(where: matches)
+        !search.withoutEdges.isEmpty && !(own + kind.builtInCategories.map { TransactionCategory($0) }).contains { matches($0) }
     }
 
     private func matches(_ category: TransactionCategory) -> Bool { category.label.localizedStandardContains(search.withoutEdges) }
 
     @ViewBuilder private func rows(_ categories: [TransactionCategory]) -> some View {
-        let found = search.withoutEdges.isEmpty ? categories : categories.filter(matches)
+        let found = search.withoutEdges.isEmpty ? categories : categories.filter { matches($0) }
         if !found.isEmpty {
             Section {
                 ForEach(found) { category in
