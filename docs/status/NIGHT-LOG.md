@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** the whole app is on `night`. Its last run is red for one reason: "Ayrıntılar" sometimes opens very slowly under the test tool. A separate session looks for the cause; a full run follows its repair.
+**Now:** the whole app is on `night`, and its last full run is green ([52947197388](https://github.com/mertefesensoy/sip/actions/runs/52947197388)). Next: the speed work, then loading, the new design and taking money back, with a run and an independent review of their own.
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -86,6 +86,8 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 09:20 | **It is a fault in the app.** A probe opened the page 106 times with the test tool, and 21 openings took over 8 seconds, the slowest 48. In each one I could look into, the app itself was computing. Without the tool, none of 190 openings hung. No stack of a slow moment yet ([CI](../process/CI.md)) | [Probe](https://github.com/mertefesensoy/sip/actions/runs/52901273227) | |
 | 09:22 | The owner suggested giving a problem that is stuck to a session with fresh eyes. Started, on `agent/ayrintilar-hang` | | Its result, then one full run on `night` |
 | 09:25 | Two false alarms of the audit on that page, both measured in the pictures and now accepted by name ([record](../implementations/2026-12-30-ci-and-pictures.md)) | | |
+| 13:21 | **The repair of Ayrıntılar is on `night`** (7e314d8). Old and new were opened in turn on three Macs: over 8 seconds in 20 of 206 and 2 of 205 openings ([record](../implementations/2026-12-31-ayrintilar-opens-slowly.md)) | [compared](https://github.com/mertefesensoy/sip/actions/runs/52937957408) | The full run |
+| 14:54 | **`night` is green**: 174 core tests with the golden numbers, 136 app tests, 31 interface tests, none skipped, the audits at both text sizes, all pictures | [green](https://github.com/mertefesensoy/sip/actions/runs/52947197388) | Speed, then loading and design |
 
 ## Deviations
 
