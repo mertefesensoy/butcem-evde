@@ -1,5 +1,7 @@
-# Throwaway: Ayrıntılar needs 10 to 61 seconds at 100% CPU in one opening of ten (run 52888247117). Where is it then?
-# Load on the Mac makes it likelier, so this adds some. The build is the one that hung in run 52880205005.
+# Throwaway: Ayrıntılar needs 10 to 61 seconds at 100% CPU in one opening of ten (run 52888247117), and two to three
+# times the CPU time as soon as accessibility is on (run 52895611317). Which part of it computes?
+#   profile  CPU time per screen with and without accessibility, and a profile of Ayrıntılar's first seconds
+#   catch    opens it under XCTest for an hour, without added load, and takes stacks when it hangs
 name: Probe
 on:
   push:
@@ -9,15 +11,16 @@ permissions:
   actions: read
 env:
   BID: com.mertefesensoy.butcemevde
+  XXL: -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
 jobs:
   probe:
-    name: Stack of Ayrıntılar, ${{ matrix.how }}
+    name: Ayrıntılar, ${{ matrix.how }}
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
-        how: [xctest, plain]
+        how: [profile, catch-1, catch-2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
@@ -35,76 +38,70 @@ jobs:
       - name: Wait until the Mac is quiet
         timeout-minutes: 12
         run: bash scripts/ci/settle.sh
-      - name: The tools, on a healthy app
-        timeout-minutes: 8
+      - name: Profile
+        if: ${{ matrix.how == 'profile' }}
+        timeout-minutes: 60
+        shell: bash
+        run: |
+          mkdir -p out; xcrun simctl install "$SIM" "$(find Products -maxdepth 2 -name Sip.app | head -1)"
+          start() { xcrun simctl launch --terminate-running-process "$SIM" $BID -sample 1 -today 2026-12-29 "$@" | awk '{print $NF}'; }
+          cpu() { ps -o time= -p "$1" | tr -d ' ' | awk -F: '{print $1 * 60 + $2}'; }
+          measure() { # <label> <times> <arguments>...
+            label=$1 times=$2 all=""; shift 2
+            for _ in $(seq "$times"); do pid=$(start "$@"); sleep 8; all="$all $(cpu "$pid")"; done
+            echo "CPU $label:$all"
+          }
+          start -tab ozet; sleep 20
+          for ax in off on; do
+            if [ $ax = on ]; then
+              for key in AccessibilityEnabled ApplicationAccessibilityEnabled AutomationEnabled; do
+                xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility $key -bool true
+              done
+            fi
+            while read -r name option <&3; do measure "ax=$ax xxl $name" 3 -still 1 "$option" "$name" $XXL; done 3< <(node scripts/ci/screens.mjs --audits)
+            measure "ax=$ax normal text ayrintilar" 6 -still 1 -sheet ayrintilar
+            measure "ax=$ax normal text hedef" 6 -still 1 -tab hedef
+            measure "ax=$ax normal text, moving, ayrintilar" 6 -sheet ayrintilar
+            uptime
+          done
+          for n in 1 2 3; do
+            pid=$(start -still 1 -sheet ayrintilar $XXL); sudo -n sample "$pid" 9 2 -mayDie -file out/ayrintilar-ax-$n.txt > /dev/null 2>&1
+            pid=$(start -still 1 -tab hedef $XXL); sudo -n sample "$pid" 9 2 -mayDie -file out/hedef-ax-$n.txt > /dev/null 2>&1
+          done
+          pid=$(start -still 1 -sheet ay $XXL); sudo -n sample "$pid" 9 2 -mayDie -file out/ay-ax-1.txt > /dev/null 2>&1
+          sudo -n chmod a+r out/*
+      - name: Catch
+        if: ${{ matrix.how != 'profile' }}
+        timeout-minutes: 72
         shell: bash
         run: |
           mkdir -p out
           cat > stack.sh <<'E'
-          # stack.sh <pid> <file>: what the main thread does, with three tools, because one came up empty under load.
-          ps -o pid,%cpu,time,etime -p "$1" > "$2-ps.txt"; uptime >> "$2-ps.txt"
-          for n in 1 2 3; do
-            sudo -n perl -e 'alarm 40; exec @ARGV' xcrun lldb --batch -p "$1" -o "thread backtrace -c 160" -o detach > "$2-lldb-$n.txt" 2>&1
+          ps -Ao pid,%cpu,time,etime,comm -r | head -12 > "$2-ps.txt"; uptime >> "$2-ps.txt"
+          for n in 1 2 3 4; do
+            sudo -n perl -e 'alarm 40; exec @ARGV' xcrun lldb --batch -p "$1" -o "thread backtrace -c 400" -o detach > "$2-lldb-$n.txt" 2>&1
           done
-          sudo -n perl -e 'alarm 60; exec @ARGV' sample "$1" 2 10 -mayDie -file "$2-sample.txt" > /dev/null 2>&1
-          sudo -n perl -e 'alarm 60; exec @ARGV' spindump "$1" 2 10 -onlyTarget -file "$2-spindump.txt" > /dev/null 2>&1
-          sudo -n chmod a+r "$2"-* 2>/dev/null; ps -o pid,%cpu,time,etime -p "$1" >> "$2-ps.txt"; wc -l "$2"-*
+          sudo -n perl -e 'alarm 60; exec @ARGV' sample "$1" 2 5 -mayDie -file "$2-sample.txt" > /dev/null 2>&1
+          sudo -n chmod a+r "$2"-* 2>/dev/null; ps -o pid,%cpu,time,etime -p "$1" >> "$2-ps.txt"
           E
-          xcrun simctl install "$SIM" "$(find Products -maxdepth 2 -name Sip.app | head -1)"
-          xcrun simctl launch "$SIM" $BID -sample 1 -today 2026-12-29 -still 1 -sheet ayrintilar \
-            -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
-          sleep 15; time bash stack.sh "$(pgrep -x Sip | tail -1)" out/healthy
-          head -45 out/healthy-lldb-1.txt | cut -c1-220; sed -n 1,20p out/healthy-ps.txt
-          xcrun simctl terminate "$SIM" $BID || true
-      - name: In the audit, with load
-        if: ${{ !cancelled() && matrix.how == 'xctest' }}
-        timeout-minutes: 32
-        shell: bash
-        run: |
-          yes > /dev/null & yes > /dev/null &
-          list=$(for _ in $(seq 25); do printf 'ayrintilar -sheet,'; done); list=${list%,}
-          # When the last line has said "to idle" for eight seconds, the app is busy.
+          list=$(for _ in $(seq 100); do printf 'ayrintilar -sheet,'; done); list=${list%,}
           ( last="" since=$SECONDS n=0
             while [ $n -lt 6 ]; do
               sleep 1; now=$(wc -c < x.log 2>/dev/null || echo 0)
               if [ "$now" != "$last" ]; then last=$now since=$SECONDS; continue; fi
               [ $((SECONDS - since)) -ge 8 ] && tail -1 x.log | grep -q "to idle" || continue
-              n=$((n + 1)); echo "$(date -u +%T) busy: $(tail -1 x.log)"; bash stack.sh "$(pgrep -x Sip | tail -1)" out/xctest-$n
+              n=$((n + 1)); echo "$(date -u +%T) busy: $(tail -1 x.log)"; bash stack.sh "$(pgrep -x Sip | tail -1)" out/busy-$n
               since=$SECONDS
             done ) & watcher=$!
-          TEST_RUNNER_SCREENS=$list perl -e 'alarm shift; exec @ARGV' 1700 \
+          TEST_RUNNER_SCREENS=$list perl -e 'alarm shift; exec @ARGV' 4000 \
             xcodebuild test-without-building -xctestrun Products/*.xctestrun -destination "id=$SIM" -collect-test-diagnostics never \
             -only-testing:SipUITests/AccessibilityTests/testEveryScreenPassesTheAuditAtTheLargestText \
             -resultBundlePath x.xcresult 2>&1 | tee x.log | grep --line-buffered -E "error:|AUDITED|idle notification|\*\* " || true
-          kill $watcher 2>/dev/null || true; killall yes || true
-      - name: Without XCTest, with load, then with accessibility on as well
-        if: ${{ !cancelled() && matrix.how == 'plain' }}
-        timeout-minutes: 32
-        shell: bash
-        run: |
-          yes > /dev/null & yes > /dev/null &
-          open_many() { # <label> <times>
-            stacks=0
-            for n in $(seq "$2"); do
-              pid=$(xcrun simctl launch --terminate-running-process "$SIM" $BID -sample 1 -today 2026-12-29 -still 1 -sheet ayrintilar \
-                -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL | awk '{print $NF}')
-              sleep 9; a=$(ps -o time= -p "$pid" | tr -d ' '); cpu=$(ps -o %cpu= -p "$pid" | tr -d ' ')
-              echo "$1 $n: CPU time after 9 s: $a, now $cpu%"
-              if [ "${cpu%%.*}" -ge 60 ] && [ $stacks -lt 4 ]; then
-                stacks=$((stacks + 1)); echo "::warning::busy"; bash stack.sh "$pid" "out/$1-$n"
-              fi
-            done
-          }
-          open_many plain 40
-          for key in AccessibilityEnabled ApplicationAccessibilityEnabled AutomationEnabled; do
-            xcrun simctl spawn "$SIM" defaults write com.apple.Accessibility $key -bool true
-          done
-          open_many accessible 70
-          killall yes || true
+          kill $watcher 2>/dev/null || true
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: stack-${{ matrix.how }}
+          name: third-${{ matrix.how }}
           path: |
             out
             x.log
