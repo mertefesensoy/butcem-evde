@@ -25,6 +25,7 @@ There is no Mac on this project ([CON-001](../srs/SRS.md#con-001)), so GitHub Ac
 - **Compile first, boot later.** On image `20261216.0451.1` a booted iOS 27 simulator keeps the 3-core machine overloaded, compiles run about ten times slower, and the iOS 27.0 runtime can hang ([runner-images 15609](https://github.com/actions/runner-images/issues/15609), [15553](https://github.com/actions/runner-images/issues/15553)). So jobs build without a simulator, use Xcode 27.2 with the iOS 27.2 runtime as GitHub's maintainers suggest, boot one simulator at a time, and upload the build before they boot it.
 - The image has only iOS 27 simulators. Support for iOS 17 is checked by the compiler and nothing else.
 - A job that gets no machine is cancelled after 15 minutes with "The job was not acquired by Runner". Ask again with `gh run rerun <id> --failed`, not with a push.
+- **Several branches share the five Macs.** On 31 December two runs held all of them, "App (iOS)" of a third queued for over 48 minutes, and its picture job had given up waiting after 25. That job waits on Linux, so it may now wait for three hours.
 
 ## Pictures
 
