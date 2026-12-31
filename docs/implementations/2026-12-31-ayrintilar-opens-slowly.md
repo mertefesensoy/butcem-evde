@@ -42,6 +42,67 @@ CPU itself is slow. One test opens these in turn, in the same minutes on the sam
 The app is changed only when a variant stays quick while `a` is slow, or a stack names the code. Old and new are
 then compared alternately in the same way, and episodes are counted as well as openings.
 
+### What the variants showed
+
+Run 52917817024, 701 openings on three Macs. Waits over 8 s: `a` 8, `s` 10, `t` 7, `e` 9, `l` 5, about 100 openings
+each; `ay` and `varlik-hedefi` 0 of 100 each. So it isn't the slider, the clock, the page's type or the lake.
+
+Run 52925996120, 432 openings, with the recorder on. "First commit" is how long the main thread was busy after 1.5 s
+in the app's first Core Animation commit, from the app's own stacks:
+
+| Name | What it opens | Wait over 8 s | First commit busy over 3 s |
+|------|---------------|---------------|----------------------------|
+| `a` | Ayrıntılar as it is | 2 of 62 | 8 of 62 |
+| `g` | without the tap gesture | 3 of 63 | 5 of 63 |
+| `d` | without swipe and long press | 3 of 61 | 7 of 62 |
+| `r` | 20 plain rows instead of the page | 4 of 60 | 6 of 62 |
+| `p` | Ayrıntılar as it is, pushed by a path | **0 of 64** | **0 of 64** |
+| `ay` | a month, which is pushed by a path | 0 of 62 | 0 of 62 |
+| `hedef` | the lake, nothing pushed | 0 of 60 | 0 of 60 |
+
+### The cause
+
+**`navigationDestination(isPresented:)`, set while the app starts.** Not the page: 20 plain rows are as slow.
+
+- In a slow opening the main thread uses a whole core in user code, for 77 s in the longest, while the other threads
+  rest and the fixed piece of work costs what it always does. So it is a loop in the app's process and not a slow Mac.
+- Nearly every stack of it is inside one `_firstCommitBlock`, `CA::Transaction::commit`, layout, `_UIHostingView`,
+  `GraphHost.flushTransactions`: the first commit lays out again and again and doesn't end.
+- What asks for the next round is in the stacks too. After a render, `NavigationAuthority.flushRequestQueue` writes the
+  stack's observed state, and that invalidates the rule that reads it (`EnsureSeeds`), in the same commit. The
+  resulting `ObservationGraphMutation` runs all through the loop: 215 stacks in the four variants with `isPresented`,
+  none in `p`, `ay` and `hedef`. The parts that make those requests, `UpdateViewDestinationModifier.RequestWriter` and
+  its `PreferenceDebouncer`, appear only with `isPresented` as well. All of these names are SwiftUI's; none is ours.
+
+What is inferred and not seen: that each round's request is what causes the next one. SwiftUI's source is closed, and
+why the loop ends sooner or later, or why a simulator that has just started makes it longer, isn't known.
+
+### Plan for the change
+
+`GoalScreen` gets a path, like `MonthsScreen`: `NavigationStack(path:)` with `navigationDestination(for:)` on the same
+view as before. `showsDetails` becomes `path`, a list that is empty or holds `.details`. The button and
+`-sheet ayrintilar` assign the whole list, so two quick taps can't push the page twice. The drop settles when the list
+becomes empty. The page, its title, its bar and its marker stay as they are.
+
+### Plan for the comparison, written before it ran
+
+One build holds the old and the new `GoalScreen`, word for word, and a launch argument picks one. Three Macs open
+old, new, new, old and so on, with a simulator restart every four minutes, both with the recorder.
+
+- **Counts:** XCTest's wait over 8 s. **Counts as well:** the first commit busy over 3 s. That limit was chosen after
+  seeing run 52925996120, so its result there only suggested the cause; this run tests it.
+- An opening of the new one with a long first commit means the change failed. One with an idle main thread, or with
+  a slow fixed piece of work, is the Mac's.
+- If the old one is never slow in this run, the run proves nothing.
+
+## 4. Mathematical / Statistical Details
+
+Fisher's exact test, one-sided. With *K* slow ones among all *N* openings and *n* openings of the new kind, the chance
+that at most *k* of the slow ones fall on the new kind, if the kind makes no difference, is
+Σ(i = 0..k) C(K, i) · C(N − K, n − i) / C(N, n). For run 52925996120, "first commit busy over 3 s": *N* = 313, *K* = 26,
+*n* = 64, *k* = 0 gives 0.002. Slow openings come in groups, so the openings aren't independent and the true
+chance is higher; that is why episodes are counted too.
+
 ## 7. Related Docs
 
 - `docs/process/CI.md`, sections "Audits" and "Pictures" (another session is editing it, so there is no link yet)
