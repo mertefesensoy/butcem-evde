@@ -5,7 +5,7 @@ import SwiftUI
 
 enum Skeleton {
     /// Shorter than this nobody sees a wait, and a skeleton would only flash.
-    static let delay = Duration.milliseconds(300)
+    static let delay = Duration.milliseconds(200)
 }
 
 /// Rows of the app's lists without their words: a symbol, a name and an amount.

@@ -70,7 +70,7 @@ All of them end with "Sildikten hemen sonra geri alabilirsin." and then the undo
 A small `doc.on.doc` in `gol` beside the main figure of Özet, a month, Yatırım and Borç; on the lake it has the lake's two inks. It becomes a checkmark for two seconds, the phone taps back, and VoiceOver hears "Kopyalandı". In the long-press menu of a row "Kopyala" takes the row as one line, "15 Aralık 2026, Market, 11.700,00 TL"; there "Kopyalandı" stands where the undo bar would be, unless that is there. It stays on the iPhone for ten minutes ([ADR-0026](../../architecture/adr/0026-what-is-copied-stays-and-expires.md)).
 
 ## Waiting
-The records are one file on the phone, so nearly always nobody waits. After 300 ms without them the page shows its own layout in `systemFill`: the card, then rows of a circle and two bars. It goes the moment the records are there; there is no shortest time. It breathes between 100% and 50% in 900 ms each way, not at all with Reduce Motion, and VoiceOver hears "Kayıtların açılıyor" or "Yedek okunuyor". No water in it: a height would say an amount.
+The records are one file on the phone, so nearly always nobody waits. After 200 ms without them the page shows its own layout in `systemFill`: the card, then rows of a circle and two bars. It goes the moment the records are there; there is no shortest time. It breathes between 100% and 50% in 900 ms each way, not at all with Reduce Motion, and VoiceOver hears "Kayıtların açılıyor" or "Yedek okunuyor". No water in it: a height would say an amount.
 
 ## Undo
 After any deletion, on every tab: a bar above the tab bar.

@@ -114,6 +114,8 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Tutar |
 | Kategori |
 | Tüm kategoriler |
+| Böyle bir kategori yok |
+| “%@” kategorisini ekle |
 | Yeni kategori |
 | Bir kategori seç. |
 | Açıklama |

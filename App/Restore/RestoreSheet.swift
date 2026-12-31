@@ -25,7 +25,8 @@ struct RestoreSheet: View {
             List {
                 Section {
                     VStack(alignment: .leading, spacing: Space.tight) {
-                        Text(verbatim: fileName)
+                        // Without ".json": it says nothing, and in large text it broke in the middle.
+                        Text(verbatim: (fileName as NSString).deletingPathExtension)
                         Text("\(summary.total) kayıt").quiet().font(.subheadline)
                     }
                     if summary.isEmpty { Text("Bu yedekteki her şey sende zaten var.") }
@@ -157,6 +158,7 @@ private struct ChangeRow: View {
             }
             .font(.subheadline)
             .monospacedDigit()
+            if line.moreFields > 0 { Text("ve \(line.moreFields) alan daha").quiet().font(.footnote) }
         }
         .foregroundStyle(isLeftOut ? Palette.ikincil : Color.primary)
         .accessibilityElement(children: .combine)

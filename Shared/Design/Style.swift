@@ -65,12 +65,11 @@ struct AmountRow: View {
     var body: some View {
         Group {
             if typeSize.stacksRows {
-                VStack(alignment: .leading, spacing: Space.tight) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        title
-                        noteLine
-                    }
+                // The amount right under its name: a note can be three lines here, and would push it off the screen.
+                VStack(alignment: .leading, spacing: 2) {
+                    title
                     figure
+                    noteLine
                 }
             } else {
                 // The note has the whole width, under the amount as well.

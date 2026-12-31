@@ -26,6 +26,13 @@ struct CategoryPage: View {
             }
             rows(own)
             rows(kind.builtInCategories.map { TransactionCategory($0) })
+            if isUnknown {
+                Section {
+                    Button("“\(search.withoutEdges)” kategorisini ekle") { choose(TransactionCategory(typed: search, for: kind, label: \.label)) }
+                } header: {
+                    Text("Böyle bir kategori yok").quiet()
+                }
+            }
         }
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always))
         .navigationTitle("Kategori")
@@ -33,8 +40,15 @@ struct CategoryPage: View {
         .ready(.categories)
     }
 
+    /// The search found nothing. Then the word itself is offered, so that nobody types it twice.
+    private var isUnknown: Bool {
+        !search.withoutEdges.isEmpty && !(own + kind.builtInCategories.map { TransactionCategory($0) }).contains(where: matches)
+    }
+
+    private func matches(_ category: TransactionCategory) -> Bool { category.label.localizedStandardContains(search.withoutEdges) }
+
     @ViewBuilder private func rows(_ categories: [TransactionCategory]) -> some View {
-        let found = search.isEmpty ? categories : categories.filter { $0.label.localizedStandardContains(search) }
+        let found = search.withoutEdges.isEmpty ? categories : categories.filter(matches)
         if !found.isEmpty {
             Section {
                 ForEach(found) { category in

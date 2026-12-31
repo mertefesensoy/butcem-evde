@@ -1211,6 +1211,17 @@
         }
       }
     },
+    "Böyle bir kategori yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Böyle bir kategori yok"
+          }
+        }
+      }
+    },
     "Bütçem Evde kilitli": {
       "extractionState": "manual",
       "localizations": {
@@ -4050,6 +4061,17 @@
         }
       }
     },
+    "ve %lld alan daha": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld alan daha"
+          }
+        }
+      }
+    },
     "ve %lld kayıt daha": {
       "extractionState": "manual",
       "localizations": {
@@ -4233,6 +4255,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi %@"
+          }
+        }
+      }
+    },
+    "“%@” kategorisini ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” kategorisini ekle"
           }
         }
       }
