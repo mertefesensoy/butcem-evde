@@ -3158,6 +3158,17 @@
         }
       }
     },
+    "Sonraki": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki"
+          }
+        }
+      }
+    },
     "Sonraki ödeme": {
       "extractionState": "manual",
       "localizations": {
@@ -4101,6 +4112,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Önce telefonuna bir parola koy."
+          }
+        }
+      }
+    },
+    "Önceki": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki"
           }
         }
       }

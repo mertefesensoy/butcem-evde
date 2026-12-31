@@ -93,7 +93,8 @@ struct DebtForm: View {
                 }
             }
             .formPage(draft.original == nil ? "Yeni borç" : "Borç", hasChanges: draft != start,
-                      startsAt: draft.original == nil ? .name : nil, edit: draft.change)
+                      startsAt: draft.original == nil ? .name : nil,
+                      fields: [.name, .monthly, .count], edit: draft.change)
         }
     }
 }

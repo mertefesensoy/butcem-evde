@@ -71,6 +71,7 @@ Income, spending, investing and loss keep the demo's colour sets. Everything els
 - Text on a filled göl control is `golUstu`; white on dark göl is 2:1.
 - On a lake there are two inks: `derin` on the sky, white on the water.
 - Orange never lies on a grey track.
+- With Increase Contrast, `gol`, `ikincil`, income, spending, investing and loss get stronger values (`high` in `scripts/design/tokens.mjs`).
 - **Colour is never the only signal.**
 
 ## Water

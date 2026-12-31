@@ -30,6 +30,10 @@ final class InvestingTests: XCTestCase {
         let cost = text("Ortalama maliyet", in: app)
         for _ in 0..<3 where !cost.waitForExistence(timeout: 3) { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(cost.exists, "the asset opened, but its figures never came")
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = "varlik-acik"
+        picture.lifetime = .keepAlways
+        add(picture)
     }
 
     @MainActor

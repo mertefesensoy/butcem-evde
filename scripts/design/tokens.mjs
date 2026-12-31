@@ -31,17 +31,17 @@ export const TOKENS = {
     dip: { light: '#094450', dark: '#094450', use: "The lake's depth, under derin. Never a second level." },
     enDip: { light: '#073944', dark: '#073944', use: "The lake's deepest part." },
     halka: { light: '#0B4F5C', dark: '#DDF4F1', use: "The bowl's ring." },
-    gol: { light: '#0B6E75', dark: '#5CC8CF', use: 'Controls: the tint of the whole app, except on a lake.' },
+    gol: { light: '#0B6E75', dark: '#5CC8CF', high: { light: '#08545A', dark: '#8ADFE4' }, use: 'Controls: the tint of the whole app, except on a lake.' },
     golUstu: { light: '#FFFFFF', dark: '#071F26', use: 'Text on a control filled with gol.' },
     su: { light: '#1C8F92', dark: '#35B5B3', use: 'Decoration under water. Never text or meaning.' },
     ikincil: {
         light: '#636369', dark: '#EBEBF5@0.6', high: { light: '#48484C', dark: '#EBEBF5@0.75' },
         use: "Secondary text. iOS's own is 3.4:1 on white; this one passes 4.5:1.",
     },
-    gelir: { light: '#1F7F42', dark: '#32D15B', use: 'Income and gains.', demo: 'Gelir' },
-    gider: { light: '#D96B00', dark: '#FF9F0A', use: 'Spending: dots and bars only, never text.', demo: 'Gider' },
-    yatirim: { light: '#0062CC', dark: '#409CFF', use: 'Investments.', demo: 'Yatirim' },
-    kotu: { light: '#C9241A', dark: '#FF6961', use: 'A loss, or what is owed.', demo: 'Kotu' },
+    gelir: { light: '#1F7F42', dark: '#32D15B', high: { light: '#14602F', dark: '#6BE58A' }, use: 'Income and gains.', demo: 'Gelir' },
+    gider: { light: '#D96B00', dark: '#FF9F0A', high: { light: '#A85200', dark: '#FFB84D' }, use: 'Spending: dots and bars only, never text.', demo: 'Gider' },
+    yatirim: { light: '#0062CC', dark: '#409CFF', high: { light: '#004A9E', dark: '#74B9FF' }, use: 'Investments.', demo: 'Yatirim' },
+    kotu: { light: '#C9241A', dark: '#FF6961', high: { light: '#9E1912', dark: '#FF9A94' }, use: 'A loss, or what is owed.', demo: 'Kotu' },
 };
 
 export function parse(value) {

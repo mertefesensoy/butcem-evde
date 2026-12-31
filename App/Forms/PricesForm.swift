@@ -66,7 +66,7 @@ struct PricesForm: View {
                     }
                 }
             }
-            .formPage("Fiyatlar", hasChanges: draft != start,
+            .formPage("Fiyatlar", hasChanges: draft != start, fields: [.rate] + draft.rows.map { .priceOf($0.id) },
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }

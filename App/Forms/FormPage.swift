@@ -7,6 +7,8 @@ final class FormFocus {
     private(set) var problem: FieldProblem?
     /// The field that should take the keyboard. It answers with `take(_:)` as soon as it is on screen.
     private(set) var wanted: FormField?
+    /// The field that has the keyboard.
+    private(set) var current: FormField?
     /// The field that was typed in last.
     private(set) var typed: FormField?
     /// The form did its work and is closing. A second tap while it does would write a deleted record back.
@@ -23,6 +25,12 @@ final class FormFocus {
     func edited(_ field: FormField) {
         if problem?.field == field { problem = nil }
         typed = field
+    }
+
+    func move(to field: FormField) { wanted = field }
+
+    func keyboard(isAt field: FormField, _ isThere: Bool) {
+        if isThere { current = field } else if current == field { current = nil }
     }
 
     func take(_ field: FormField) -> Bool {
@@ -43,11 +51,13 @@ extension View {
     /// - Parameters:
     ///   - hasChanges: something would be lost. Then a swipe doesn't close the form and "Vazgeç" asks.
     ///   - startsAt: the field that has the keyboard when the form opens.
+    ///   - fields: what can be typed in, from top to bottom. With more than one, arrows and "Bitti" stand above the
+    ///     keyboard, because the number pad has no key that goes on.
     ///   - edit: reads the form. Returns the change to the ledger, or throws the first problem.
     ///   - warning: what saving would throw away. Then "Kaydet" asks first (ADR-0025).
     func formPage(_ title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField? = nil, warning: SaveWarning? = nil,
-                  edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) -> some View {
-        modifier(FormPage(title: title, button: "Kaydet", hasChanges: hasChanges, startsAt: field, warning: warning) { model throws(FieldProblem) in
+                  fields: [FormField] = [], edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) -> some View {
+        modifier(FormPage(title: title, button: "Kaydet", hasChanges: hasChanges, startsAt: field, warning: warning, fields: fields) { model throws(FieldProblem) in
             model.change(try edit())
         })
     }
@@ -57,7 +67,7 @@ extension View {
     /// - Parameter save: reads the form and saves. Returns whether that worked, or throws the first problem.
     func formPage(_ title: LocalizedStringKey, button: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField? = nil,
                   save: @escaping @MainActor (AppModel) throws(FieldProblem) -> Bool) -> some View {
-        modifier(FormPage(title: title, button: button, hasChanges: hasChanges, startsAt: field, warning: nil, save: save))
+        modifier(FormPage(title: title, button: button, hasChanges: hasChanges, startsAt: field, warning: nil, fields: [], save: save))
     }
 }
 
@@ -73,6 +83,7 @@ private struct FormPage: ViewModifier {
     let button: LocalizedStringKey
     let hasChanges: Bool
     let warning: SaveWarning?
+    let fields: [FormField]
     let write: @MainActor (AppModel) throws(FieldProblem) -> Bool
     @State private var focus: FormFocus
     @State private var failure: AppModel.SaveProblem?
@@ -83,11 +94,12 @@ private struct FormPage: ViewModifier {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     init(title: LocalizedStringKey, button: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?, warning: SaveWarning?,
-         save: @escaping @MainActor (AppModel) throws(FieldProblem) -> Bool) {
+         fields: [FormField], save: @escaping @MainActor (AppModel) throws(FieldProblem) -> Bool) {
         self.title = title
         self.button = button
         self.hasChanges = hasChanges
         self.warning = warning
+        self.fields = fields
         write = save
         _focus = State(initialValue: FormFocus(startsAt: field))
     }
@@ -99,6 +111,9 @@ private struct FormPage: ViewModifier {
                 // A row that is off the screen doesn't exist yet, so it can't take the keyboard before this.
                 .onChange(of: focus.problem) {
                     if let field = focus.problem?.field { scroll.scrollTo(field, anchor: .center) }
+                }
+                .onChange(of: focus.wanted) {
+                    if focus.problem == nil, let field = focus.wanted { scroll.scrollTo(field) }
                 }
                 // iOS keeps only the digits above the keyboard. In large text the line under them, how the number was
                 // read (FR-NUM-003), stays behind it, so the row goes to the upper part of the page.
@@ -127,9 +142,26 @@ private struct FormPage: ViewModifier {
                         Text(verbatim: $0.message)
                     }
             }
+            if fields.count > 1 {
+                ToolbarItemGroup(placement: .keyboard) {
+                    arrow("Önceki", systemImage: "chevron.up", by: -1)
+                    arrow("Sonraki", systemImage: "chevron.down", by: 1)
+                    Spacer()
+                    Button("Bitti") {
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                    }
+                }
+            }
         }
         .interactiveDismissDisabled(hasChanges)
         .saveProblemAlert($failure)
+    }
+
+    private func arrow(_ title: LocalizedStringKey, systemImage: String, by step: Int) -> some View {
+        let next = FormField.neighbour(of: focus.current, by: step, in: fields)
+        return Button(title, systemImage: systemImage) { if let next { focus.move(to: next) } }
+            .labelStyle(.iconOnly)
+            .disabled(next == nil)
     }
 
     private func save() {

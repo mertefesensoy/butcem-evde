@@ -131,8 +131,15 @@ struct AssetForm: View {
                 }
             }
             .formPage(start.isNew ? "Yeni varlık" : "Varlık", hasChanges: draft != start, startsAt: field, warning: draft.joinsPurchases(today: model.today) ? Self.joining : nil,
+                      fields: fields,
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
+    }
+
+    /// What can be typed in now, from top to bottom.
+    private var fields: [FormField] {
+        if draft.kind == .cash { return [.name, .quantity] }
+        return [.name, .quantity, .cost, .price, .dividends] + (draft.currency == .dollar ? [.rate] : [])
     }
 
     /// The purchases can't be brought back once they are one: only a deletion can be undone.

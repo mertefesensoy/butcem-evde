@@ -19,6 +19,7 @@ related: [DESIGN-RULES, SRS]
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
 - With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
 - An existing record has "Sil" as its last row, red. It [asks](states.md#deleting), then the sheet closes and the undo bar appears behind it.
+- **Above the keyboard** a form with several fields to type in has "Önceki", "Sonraki" (arrows) and "Bitti", because the number pad has no key that goes on. Not in Yeni kayıt: there the bar would cover the categories.
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
 - A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
 - A date stands on one line with its name, and under it only at accessibility sizes.
@@ -115,6 +116,8 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Kategori |
 | Tüm kategoriler |
 | Böyle bir kategori yok |
+| Önceki |
+| Sonraki |
 | “%@” kategorisini ekle |
 | Yeni kategori |
 | Bir kategori seç. |

@@ -57,6 +57,7 @@ struct NumberRow: View {
         .contentShape(Rectangle())
         .onTapGesture { isFocused = true }
         .onChange(of: number.text) { focus.edited(field) }
+        .onChange(of: isFocused) { focus.keyboard(isAt: field, isFocused) }
         .id(field)
     }
 }
@@ -93,6 +94,7 @@ struct TextRow: View {
         .contentShape(Rectangle())
         .onTapGesture { isFocused = true }
         .onChange(of: text) { focus.edited(field) }
+        .onChange(of: isFocused) { focus.keyboard(isAt: field, isFocused) }
         .id(field)
     }
 }

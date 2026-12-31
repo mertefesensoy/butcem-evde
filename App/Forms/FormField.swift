@@ -9,6 +9,14 @@ enum FormField: Hashable {
     case priceOf(Asset.ID)
 }
 
+extension FormField {
+    /// The field above or below this one. Nil at the ends, and when no field has the keyboard.
+    static func neighbour(of field: FormField?, by step: Int, in fields: [FormField]) -> FormField? {
+        guard let field, let place = fields.firstIndex(of: field), fields.indices.contains(place + step) else { return nil }
+        return fields[place + step]
+    }
+}
+
 /// The first thing in a form that keeps it from being saved.
 struct FieldProblem: Error, Hashable {
     enum Reason: Hashable {
