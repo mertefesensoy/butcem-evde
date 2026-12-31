@@ -68,6 +68,15 @@ in the app's first Core Animation commit, from the app's own stacks:
 | `ay` | a month, which is pushed by a path | 0 of 62 | 0 of 62 |
 | `hedef` | the lake, nothing pushed | 0 of 60 | 0 of 60 |
 
+"Wait" is XCTest's "Wait for … to idle". The "ready" times that the probe prints as well start only after it, so they
+don't show the slowness. Three openings that a reader of the logs will find:
+
+- Two launches of `p` took 68 and 63 s (Macs 3 and 2, the second start after the first boot). The time lies between
+  "Terminate" and "Setting up automation session", and the app's process began only 64 and 55 s after the launch was
+  asked for; the waits were then 3.5 and 2.9 s. That was the simulator, before any code of the app ran.
+- The longest wait of `p` was 7.1 s (Mac 1, `probe-1798704298-p-14448`). Its main thread used about 3 s of CPU time in
+  the first 12 s, spread thinly, and mostly waited. That isn't the loop.
+
 ### The cause
 
 **`navigationDestination(isPresented:)`, set while the app starts.** Not the page: 20 plain rows are as slow.
