@@ -16,6 +16,7 @@ struct SettingsScreen: View {
                 LockSection()
                 ReminderSection()
                 BackupSection()
+                TableSection()
                 sample
                 Section {
                     Text("Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir.")

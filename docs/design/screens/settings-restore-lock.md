@@ -19,6 +19,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 3. **"Kilit":** toggle "Face ID ile aç", off. Footer "Açılışta Face ID sorulur; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez." On a phone with Touch ID the word is Touch ID, without either it is "Parola ile aç".
 4. **"Hatırlatmalar"** (wave 4): toggle "Taksitleri hatırlat", off; when on, a `Picker` "Ne zaman": "Aynı gün", "1 gün önce", "3 gün önce". Footer "Bildirimde tutar yazmaz." Permission is asked when the toggle is turned on. Refused in iOS: the toggle goes back off, with "Bildirimlere iOS ayarlarından izin ver." (also when they were turned off in iOS later; the toggle then stays on) and the button "iOS ayarlarını aç".
 5. **"Yedek":** "Yedek al" (`square.and.arrow.up`) and "Yedek yükle" (`square.and.arrow.down`). Footer "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır."
+   **"Tablo"** under it: "Tablo olarak kaydet" (`tablecells`) saves the transactions as a CSV file for Numbers or Excel. Footer "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez." Off without records and with the sample.
 6. **"Örnek veriler":** "Örnek verilerle gez" or "Örneği kapat". Footer as in [texts](../texts.md#sample-ledger).
 7. **"Gizlilik":** "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir." Under it the row "Gizlilik politikası", which opens the whole policy from the [store pack](../../../store/README.md) as a page inside the app. Apple asks for it there, and this way it needs no network and no address. A sentence with a gap that the owner has to fill in is left out until then.
 8. **"Bütün verilerimi sil",** red. Not shown with the sample.
@@ -137,6 +138,7 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
 - [Empty, sample, problems and undo](states.md)
+- [The transactions as a table for a spreadsheet](../../implementations/2026-12-30-csv-table.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
 - [Widgets, Siri and reminders](../../implementations/2026-12-30-widgets-siri-reminders.md)

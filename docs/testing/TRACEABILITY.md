@@ -13,9 +13,9 @@ related: [SRS, TEST-STRATEGY]
 
 ## Summary
 
-- Requirements: **71** (status: constraint 4 · deferred 3 · implemented 63 · planned 1)
+- Requirements: **71** (status: constraint 4 · deferred 2 · implemented 64 · planned 1)
 - Implemented **Must** requirements with an automated test: **50 / 53** (94 %; target 100 %)
-- Implemented requirements with any verification (test, reviewed picture or inspection): **62 / 63**
+- Implemented requirements with any verification (test, reviewed picture or inspection): **63 / 64**
 
 ## Implemented Must requirements without an automated test
 
@@ -84,7 +84,7 @@ related: [SRS, TEST-STRATEGY]
 | [FR-INT-001](../srs/SRS.md#fr-int-001) | A record can be added from Shortcuts and Siri with an amount, a category and a kind, after the phone is unlock… | Should | 1.0 | implemented | [IntentTests.swift](../../AppTests/IntentTests.swift)<br>[LoadingTests.swift](../../AppTests/LoadingTests.swift) | [ADR-0100](../architecture/adr/0100-siri-uses-the-apps-model.md), [IMPL-2026-12-30-extensions](../implementations/2026-12-30-widgets-siri-reminders.md) |
 | [FR-NTF-001](../srs/SRS.md#fr-ntf-001) | Instalment reminders are off until switched on, arrive before the due day, show no amounts on the Lock Screen,… | Should | 1.0 | implemented | [LoadingTests.swift](../../AppTests/LoadingTests.swift)<br>[ReminderTests.swift](../../AppTests/ReminderTests.swift) | [ADR-0101](../architecture/adr/0101-reminders-without-names.md), [SCREEN-SETTINGS](../design/screens/settings-restore-lock.md), [IMPL-2026-12-30-extensions](../implementations/2026-12-30-widgets-siri-reminders.md) |
 | [FR-SHP-001](../srs/SRS.md#fr-shp-001) | The store pack has Turkish text, a privacy policy and support drafts, review notes, and 6.9-inch pictures made… | Should | 1.0 | implemented | [SettingsTests.swift](../../AppTests/SettingsTests.swift)<br>[SettingsTests.swift](../../UITests/SettingsTests.swift) | — |
-| [FR-EXP-001](../srs/SRS.md#fr-exp-001) | Transactions can be exported as CSV that opens correctly in a Turkish or an English spreadsheet and can't carr… | Could | 1.0 | deferred | — | — |
+| [FR-EXP-001](../srs/SRS.md#fr-exp-001) | Transactions can be exported as CSV that opens correctly in a spreadsheet set to Turkish and can't carry a for… | Could | 1.0 | implemented | [TableTests.swift](../../Packages/MoneyCore/Tests/MoneyCoreTests/TableTests.swift) | [IMPL-2026-12-30-csv-table](../implementations/2026-12-30-csv-table.md) |
 | [FR-INF-001](../srs/SRS.md#fr-inf-001) | The return can be shown after inflation, from a yearly figure the person types; the app never supplies one. | Could | 1.0 | deferred | — | — |
 | [FR-PAD-001](../srs/SRS.md#fr-pad-001) | The app has a layout made for iPad. | Could | 1.0 | deferred | — | [ADR-0024](../architecture/adr/0024-portrait-only.md) |
 | [NFR-A11Y-001](../srs/SRS.md#nfr-a11y-001) | Every pair of text and background the app draws passes 4.5:1, and every mark that carries meaning passes 3:1, … | Must | 1.0 | implemented | [GoalTests.swift](../../AppTests/GoalTests.swift)<br>[GoalTests.swift](../../UITests/GoalTests.swift)<br>[check-contrast.mjs](../../scripts/design/check-contrast.mjs) | [PRODUCT](../../PRODUCT.md), [ADR-0020](../architecture/adr/0020-two-more-colour-tokens.md), [IMPL-2026-12-30-design-foundations](../implementations/2026-12-30-design-foundations.md) |

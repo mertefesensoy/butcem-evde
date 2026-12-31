@@ -639,6 +639,17 @@
         }
       }
     },
+    "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez."
+          }
+        }
+      }
+    },
     "Aylık birikim": {
       "extractionState": "manual",
       "localizations": {
@@ -3264,6 +3275,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "TL"
+          }
+        }
+      }
+    },
+    "Tablo": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo"
+          }
+        }
+      }
+    },
+    "Tablo kaydedildi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo kaydedildi."
+          }
+        }
+      }
+    },
+    "Tablo kaydedilemedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo kaydedilemedi"
+          }
+        }
+      }
+    },
+    "Tablo olarak kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo olarak kaydet"
           }
         }
       }

@@ -24,7 +24,7 @@ related: [SRS]
 | Widgets | Should | [done](../implementations/2026-12-30-widgets-siri-reminders.md) |
 | App Intents, instalment reminders | Should | [done](../implementations/2026-12-30-widgets-siri-reminders.md) |
 | Store pack | Should | [drafts done](../implementations/2026-12-30-store-pack.md) |
-| CSV export | Stretch | Core green and the settings row written on `agent/stretch`; waits until every Must is reviewed |
+| CSV export | Stretch | Built, "Tablo olarak kaydet" in Ayarlar; saving the file on a device is untested |
 | Return after inflation | Stretch | Needs a decision: it needs the day of every purchase, and neither old backups nor the asset form have it, so today it would say "unknown" for every asset |
 | iPad layout | Stretch | Not started |
 

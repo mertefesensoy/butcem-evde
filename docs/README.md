@@ -30,6 +30,7 @@ owner: Mert Efe Şensoy
 - [Attacking the core, and nine repairs](implementations/2026-12-30-attack-core.md)
 - [Brand drawings, the bowl and the drip](implementations/2026-12-30-brand-and-sound.md)
 - [The name Bütçem Evde, the wallet icon, and Turkish only](implementations/2026-12-30-butcem-evde.md)
+- [The transactions as a table for a spreadsheet](implementations/2026-12-30-csv-table.md)
 - [The unchanged demo on the iOS SDK](implementations/2026-12-30-demo-baseline.md)
 - [Colours, the contrast check, shared parts and the screen briefs](implementations/2026-12-30-design-foundations.md)
 - [MoneyCore, the rules without an interface](implementations/2026-12-30-moneycore.md)

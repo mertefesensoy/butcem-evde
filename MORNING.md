@@ -66,7 +66,6 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 
 | | Why |
 |---|---|
-| CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
 | Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
 | iPad layout (Stretch) | Not started |
 | Small repairs in the forms | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Some are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
