@@ -4,3 +4,5 @@ demo/** -text
 *.png binary
 *.wav binary
 *.caf binary
+# Tools of the coding agent, not code of the app: GitHub leaves them out of its language bar.
+.claude/** linguist-vendored
