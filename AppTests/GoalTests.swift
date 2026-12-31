@@ -252,17 +252,17 @@ struct GoalTextTests {
 
 /// A destination that a Boolean presents can keep the app busy for a minute while it starts
 /// (docs/implementations/2026-12-31-ayrintilar-opens-slowly.md). It comes too rarely for a test that waits for it.
-struct GoalNavigationTests {
+struct NavigationTests {
     // covers: NFR-A11Y-003
-    @Test func hedefPushesItsPagesThroughAPath() throws {
+    @Test func pagesArePushedThroughAPath() throws {
         let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let folder = repository.appendingPathComponent("App/Goal")
-        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-            .filter { $0.pathExtension == "swift" }
-        #expect(files.contains { $0.lastPathComponent == "GoalScreen.swift" })
+        let all = try #require(FileManager.default.enumerator(at: repository.appendingPathComponent("App"), includingPropertiesForKeys: nil))
+        let files = all.compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" }
+        for name in ["GoalScreen.swift", "TransactionForm.swift"] { #expect(files.contains { $0.lastPathComponent == name }) }
         for file in files {
             let code = try String(contentsOf: file, encoding: .utf8)
-            for old in ["navigationDestination(isPresented:", "navigationDestination(item:", "NavigationLink("] {
+            let isGoal = file.deletingLastPathComponent().lastPathComponent == "Goal"
+            for old in ["navigationDestination(isPresented:", "navigationDestination(item:"] + (isGoal ? ["NavigationLink("] : []) {
                 #expect(!code.contains(old), "\(file.lastPathComponent) uses \(old)")
             }
         }
