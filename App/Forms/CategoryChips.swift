@@ -38,7 +38,7 @@ struct CategoryChips: View {
     private func flow(_ categories: [TransactionCategory]) -> some View {
         ChipFlow(rows: 3) {
             ForEach(categories) { category in
-                Chip(title: Text(verbatim: category.label), isChosen: category == chosen) { choose(category) }
+                Chip(title: Text(verbatim: category.label), drawing: category.drawing, isChosen: category == chosen) { choose(category) }
             }
             Chip(title: Text("Tüm kategoriler"), isChosen: false, action: showAll)
         }
@@ -63,23 +63,28 @@ struct CategoryChips: View {
     }
 }
 
-/// A capsule to tap. It is as wide with its checkmark as without, so choosing one moves nothing.
+/// A capsule to tap. The checkmark takes the symbol's place, so choosing one moves nothing.
 private struct Chip: View {
     let title: Text
+    var drawing: Drawing?
     let isChosen: Bool
     let action: @MainActor () -> Void
     @ScaledMetric(relativeTo: .body) private var mark: CGFloat = 14
+    @ScaledMetric(relativeTo: .body) private var symbol: CGFloat = 20
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: Space.tight) {
                 if isChosen {
                     Image(systemName: "checkmark").resizable().scaledToFit().fontWeight(.bold).frame(width: mark)
+                        .frame(width: symbol, height: symbol)
                         .accessibilityHidden(true)
+                } else if let drawing {
+                    OwnSymbol(drawing, ink: .primary, size: 20)
                 }
                 title
             }
-            .padding(.horizontal, isChosen ? Space.medium : Space.medium + (mark + Space.tight) / 2)
+            .padding(.horizontal, Space.medium)
             .padding(.vertical, Space.small)
             .frame(minHeight: 44)
             .foregroundStyle(isChosen ? Palette.golUstu : Color.primary)

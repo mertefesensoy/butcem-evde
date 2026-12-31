@@ -13,7 +13,7 @@ related: [DESIGN-RULES, SRS]
 
 **What the person wants:** what is it worth, what did it bring, and let me put in today's prices.
 
-Large title "Yatırım", "Ayarlar" leading, "Varlık ekle" trailing. A native list, no lake, no chart.
+Large title "Yatırım", "Ayarlar" leading, "Varlık ekle" trailing. A native list, no lake, no chart. Every asset has the [symbol](../README.md#symbols-and-scenes) of its kind.
 
 1. **`FigureHeader`:** Portföy, **188.200 TL**, "Kripto, nakit ve hedef hesabı hariç".
    Then an `AmountRow`: Toplam getiri **+25.100 TL**, note "Temettü dahil", in `gelir` or `kotu` with its sign.

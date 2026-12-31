@@ -105,4 +105,16 @@ struct WidgetTextTests {
         #expect(NetWorthWidgetView.whyHidden(byApp: snapshot.hidesAmounts) == "Uygulama kilidi gizliyor")
         #expect(NetWorthWidgetView.whyHidden(byApp: false) == "Kilidi açınca görünür")
     }
+
+    /// The widget's lake stands where the one on Özet does.
+    // covers: FR-LAK-002
+    @Test func theNetWorthWidgetHasTheLevelOfOzet() throws {
+        let day = Day("2026-12-29")!, ledger = Ledger.sample(today: day), net = ledger.netWorth(today: day)
+        guard case .water(let level) = net.lake else { throw Expected() }
+        #expect(NetWorthWidgetView.level(net.amount, owed: net.owed) == level)
+        #expect(NetWorthWidgetView.level(-5, owed: 10) == WaterLevel(ratio: 0))
+        #expect(NetWorthWidgetView.level(10, owed: 0) == WaterLevel(ratio: 1))
+    }
+
+    private struct Expected: Error {}
 }

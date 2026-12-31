@@ -27,7 +27,7 @@ The tab opens on this list and remembers the open month while the app runs. No c
 
 1. **`FigureHeader`:** Ay sonucu, **+30.940 TL**, "Gelirden gider çıkınca kalan", and a [copy button](states.md#copying). In the primary colour: the sign says it.
 2. **The month's figures:** bowl and Tasarruf oranı **%36,6** · ● Gelir 84.500 TL · ● Gider 53.560 TL · ● Yatırım 15.600 TL. No income or a negative rate: as on [Özet](ozet.md#4-aralık-2026).
-3. **"Giderler",** largest first, each a `DisclosureGroup` with an `AmountRow` and a `CompareBar` in `gider` under it (1 is the largest category). This is the screen's one chart.
+3. **"Giderler",** largest first, each a `DisclosureGroup` with an `AmountRow` and a `CompareBar` in `gider` under it (1 is the largest category). This is the screen's one chart. Each category in 3 to 6 has its [symbol](../README.md#symbols-and-scenes), with the bead in the colour of its kind.
    Kira 23.400 TL · Kredi kartı ödemesi 14.300 TL · Market 11.700 TL · Ulaşım ve araç 3.250 TL · Elektrik 910 TL
 4. **"Gelirler":** Maaş 78.000 TL · Ek gelir 6.500 TL. No bars.
 5. **"Yatırımlar":** Hisse alımı 15.600 TL. No bars.

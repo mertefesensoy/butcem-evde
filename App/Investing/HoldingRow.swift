@@ -24,8 +24,10 @@ struct HoldingRow: View {
     private func edit() { openForm(.editAsset(id: asset.id)) }
 
     private var title: some View {
-        AmountRow(name, holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
-                  note: asset.kind == .cash ? nil : note)
+        SymbolRow(asset.kind.drawing, bead: asset.kind.bead) {
+            AmountRow(name, holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
+                      note: asset.kind == .cash ? nil : note)
+        }
     }
 
     /// Cash opens its form at a tap, so its name has the colour of a button.

@@ -1,12 +1,70 @@
 import MoneyCore
 import SwiftUI
+import WidgetKit
 
-/// Net worth on the day of the entry. No bowl: nothing here is ever "done".
+/// Net worth on the day of the entry, as the lake card of Özet: water is what is owned free of debt, sky is debt. No
+/// bowl: nothing here is ever "done". It reaches the widget's edges, so its configuration turns iOS's margins off.
+///
+/// iOS draws a widget in one colour on a tinted Home Screen and without its background in StandBy. There it is text.
 struct NetWorthWidgetView: View {
     let entry: SnapshotEntry
     @Environment(\.redactionReasons) private var redaction
+    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.showsWidgetContainerBackground) private var hasBackground
+
+    /// iOS's own margin of a small widget.
+    private static let margin: CGFloat = 16
 
     var body: some View {
+        if renderingMode == .fullColor, hasBackground, let snapshot = entry.snapshot, !snapshot.isEmpty,
+           !redaction.contains(.privacy), let amount = snapshot.netWorth(on: entry.day),
+           let owed = snapshot.remainingDebt(on: entry.day) {
+            lake(amount, owed: owed, isPartial: snapshot.isDollarRateMissing)
+        } else {
+            words.padding(Self.margin)
+        }
+    }
+
+    /// The same level as on Özet: what is left of everything owned once the debt is taken off.
+    static func level(_ amount: Decimal, owed: Decimal) -> WaterLevel {
+        amount > 0 ? WaterLevel(ratio: amount / (amount + max(0, owed))) : WaterLevel(ratio: 0)
+    }
+
+    private func lake(_ amount: Decimal, owed: Decimal, isPartial: Bool) -> some View {
+        let format = NumberFormat(language: .ofApp)
+        func page(debt: Bool) -> some View {
+            VStack(alignment: .leading, spacing: 0) {
+                if debt {
+                    Text(owed > 0 ? "Kalan borç" : "Borç yok").font(.caption)
+                    if owed > 0 {
+                        Text(verbatim: format.lira(owed)).font(.footnote.weight(.semibold)).monospacedDigit()
+                            .accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
+                            .isPrivate()
+                    }
+                }
+                Spacer(minLength: Space.tight)
+                (isPartial ? Text("Net varlık, eksik") : Text("Net varlık")).font(.subheadline)
+                Text(verbatim: format.lira(amount)).asWidgetFigure()
+                    .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
+                    .isPrivate()
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .dynamicTypeSize(...WidgetText.largestLine)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        return Lake(level: Self.level(amount, owed: owed).fraction, hasShore: true) {
+            ViewThatFits(in: .vertical) {
+                page(debt: true)
+                page(debt: false)
+            }
+            .padding(Self.margin)
+            .frame(maxHeight: .infinity)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var words: some View {
         if let snapshot = entry.snapshot {
             if snapshot.isEmpty {
                 WidgetMessage("Henüz kayıt yok")

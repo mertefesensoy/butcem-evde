@@ -40,10 +40,12 @@ struct CategoryPage: View {
                 ForEach(found) { category in
                     let isChosen = category == chosen
                     Button { choose(category) } label: {
-                        HStack {
-                            Text(verbatim: category.label).foregroundStyle(Color.primary)
-                            Spacer()
-                            if isChosen { Image(systemName: "checkmark").foregroundStyle(Palette.gol).fontWeight(.semibold) }
+                        SymbolRow(category.drawing, bead: kind.bead) {
+                            HStack {
+                                Text(verbatim: category.label).foregroundStyle(Color.primary)
+                                Spacer()
+                                if isChosen { Image(systemName: "checkmark").foregroundStyle(Palette.gol).fontWeight(.semibold) }
+                            }
                         }
                         .contentShape(Rectangle())
                     }

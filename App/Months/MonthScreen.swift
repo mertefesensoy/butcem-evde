@@ -85,9 +85,11 @@ private struct CategorySection: View {
                     DisclosureGroup {
                         ForEach(total.transactions) { RecordRow(record: $0) }
                     } label: {
-                        VStack(alignment: .leading, spacing: Space.small) {
-                            AmountRow(Text(verbatim: total.category.label), NumberFormat(language: model.language).lira(total.total))
-                            if hasBars { CompareBar(share: total.shareOfLargest, color: Palette.gider) }
+                        SymbolRow(total.category.drawing, bead: total.transactions.first?.kind.bead ?? Palette.halka) {
+                            VStack(alignment: .leading, spacing: Space.small) {
+                                AmountRow(Text(verbatim: total.category.label), NumberFormat(language: model.language).lira(total.total))
+                                if hasBars { CompareBar(share: total.shareOfLargest, color: Palette.gider) }
+                            }
                         }
                     }
                 }

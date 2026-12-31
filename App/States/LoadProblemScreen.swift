@@ -26,13 +26,13 @@ struct LoadProblemScreen: View {
         case .locked:
             // Without a button: it goes away by itself when iOS gives the file back.
             ContentUnavailableView {
-                Label("Telefon kilitli", systemImage: "lock")
+                Label { Text("Telefon kilitli") } icon: { SceneImage(.shutHouse) }
             } description: {
                 Text("Kilidi açınca kayıtların görünür.").quiet()
             }
         case .damaged:
             ContentUnavailableView {
-                Label("Kayıtların okunamadı", systemImage: "doc.badge.ellipsis")
+                Label { Text("Kayıtların okunamadı") } icon: { SceneImage(.brokenJetty) }
             } description: {
                 Text("Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.").quiet()
             } actions: {
@@ -49,7 +49,7 @@ struct LoadProblemScreen: View {
             }
         case .newerVersion:
             ContentUnavailableView {
-                Label("Uygulamayı güncelle", systemImage: "arrow.down.app")
+                Label { Text("Uygulamayı güncelle") } icon: { SceneImage(.bottle) }
             } description: {
                 Text("Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar.").quiet()
             } actions: {
@@ -58,7 +58,7 @@ struct LoadProblemScreen: View {
             }
         case .full, .other:
             ContentUnavailableView {
-                Label("Kayıtların şu anda açılamıyor", systemImage: "doc")
+                Label { Text("Kayıtların şu anda açılamıyor") } icon: { SceneImage(.brokenJetty) }
             } description: {
                 Text("Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.").quiet()
             } actions: {

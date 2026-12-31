@@ -112,7 +112,7 @@ private struct LiveCover: View {
     }
 }
 
-/// The wordmark on an empty page, with "Kilidi aç" when the app is locked.
+/// The house with its shutters closed over the wordmark, and "Kilidi aç" when the app is locked.
 struct CoverPage: View {
     let isLocked: Bool
     var hasFailed = false
@@ -121,13 +121,17 @@ struct CoverPage: View {
     var body: some View {
         ZStack {
             Color(.systemBackground).ignoresSafeArea()
-            BrandWordmark()
-                .fill(Palette.halka)
-                .aspectRatio(Brand.wordmarkFrame.width / Brand.wordmarkFrame.height, contentMode: .fit)
-                // It doesn't grow with the text: it is a sign, not something to read.
-                .frame(maxWidth: 200)
-                .accessibilityElement()
-                .accessibilityLabel(Text("Bütçem Evde kilitli"))
+            VStack(spacing: Space.large) {
+                Image("sahne-kilitli").resizable().scaledToFit().frame(maxWidth: 240)
+                BrandWordmark()
+                    .fill(Palette.halka)
+                    .aspectRatio(Brand.wordmarkFrame.width / Brand.wordmarkFrame.height, contentMode: .fit)
+                    // It doesn't grow with the text: it is a sign, not something to read.
+                    .frame(maxWidth: 200)
+            }
+            .accessibilityElement(children: .ignore)
+            // In the app switcher nothing is locked.
+            .accessibilityLabel(isLocked ? Text("Bütçem Evde kilitli") : Text(verbatim: "Bütçem Evde"))
         }
         // Over the page, so that the word stays where it is when the button goes.
         .overlay(alignment: .bottom) {

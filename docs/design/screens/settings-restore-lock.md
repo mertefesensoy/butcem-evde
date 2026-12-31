@@ -47,7 +47,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 | It can't be written after "Yükle" | "Kaydedilmedi", "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene." The preview stays open |
 
 ## The lock and the cover
-**Cover** (always, lock on or off): as soon as the scene isn't active, `systemBackground` with the one-colour wordmark **bütçem evde** in `halka`, 200 pt wide, centred. No animation, and it covers open sheets too, so it is a window above everything.
+**Cover** (always, lock on or off): as soon as the scene isn't active, `systemBackground` with the shut house on the shore and under it the one-colour wordmark **bütçem evde** in `halka`, 200 pt wide, centred. No animation, and it covers open sheets too, so it is a window above everything.
 
 **Lock** (when on): the same cover with `FilledButton` "Kilidi aç" at the bottom. Asks once by itself on opening and when the app returns from the background, not after Control Centre. `deviceOwnerAuthentication`, so the passcode is the fallback. Refused or cancelled: stays, with "Kilit açılmadı." above the button; it doesn't ask again by itself.
 - Turning the lock on or off asks first. No passcode on the phone: the toggle stays off, with "Önce telefonuna bir parola koy."
@@ -57,7 +57,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 A toggle's words wrap above the switch. In the preview "Şimdi" and "Yedekte" are two lines. On the lock the wordmark doesn't grow, the button does.
 
 ## VoiceOver
-The covered content is hidden (`accessibilityHidden`), the cover says "Bütçem Evde kilitli". "Değişecek, 3 kayıt". A change reads "Market, şimdi 11.700 lira, yedekte 12.100 lira".
+The covered content is hidden (`accessibilityHidden`), the lock says "Bütçem Evde kilitli" and the cover only "Bütçem Evde". "Değişecek, 3 kayıt". A change reads "Market, şimdi 11.700 lira, yedekte 12.100 lira".
 
 ## Not here
 No account, no appearance or language setting (iOS has them), no app rating, no merge choices per record, no PIN of our own.

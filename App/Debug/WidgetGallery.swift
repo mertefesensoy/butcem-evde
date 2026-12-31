@@ -46,12 +46,12 @@ struct WidgetGallery: View {
         HStack(alignment: .top, spacing: 16) {
             VStack(alignment: .leading, spacing: 16) {
                 pair { GoalWidgetView(entry: entry, family: .systemSmall) }
-                pair { NetWorthWidgetView(entry: entry) }
+                pair(margin: 0) { NetWorthWidgetView(entry: entry) }
                 pair { PaymentsWidgetView(entry: entry, family: .systemSmall) }
                 card(338, 158) { PaymentsWidgetView(entry: entry, family: .systemMedium) }
                 largest(width: 321) { PaymentsWidgetView(entry: millions, family: .systemMedium) }
                 HStack(alignment: .top, spacing: 16) {
-                    card(158, 158) { NetWorthWidgetView(entry: hiddenByApp) }
+                    card(158, 158, margin: 0) { NetWorthWidgetView(entry: hiddenByApp) }
                     largest { GoalWidgetView(entry: missing, family: .systemSmall) }
                 }
             }
@@ -59,33 +59,34 @@ struct WidgetGallery: View {
                 GoalWidgetView(entry: entry, family: .accessoryCircular).frame(width: 76, height: 76)
                 GoalWidgetView(entry: entry, family: .accessoryRectangular).frame(width: 172, height: 76)
                 PaymentsWidgetView(entry: entry, family: .accessoryRectangular).frame(width: 172, height: 76)
-                largest { NetWorthWidgetView(entry: millions) }
+                largest(margin: 0) { NetWorthWidgetView(entry: millions) }
                 largest { GoalWidgetView(entry: millions, family: .systemSmall) }
                 largest { PaymentsWidgetView(entry: millions, family: .systemSmall) }
-                largest { NetWorthWidgetView(entry: hiddenByApp) }
+                largest(margin: 0) { NetWorthWidgetView(entry: hiddenByApp) }
             }
         }
     }
 
-    private func pair(@ViewBuilder _ widget: () -> some View) -> some View {
+    private func pair(margin: CGFloat = 16, @ViewBuilder _ widget: () -> some View) -> some View {
         let content = widget()
         return HStack(spacing: 16) {
-            card(158, 158) { content }
-            card(158, 158) { content.environment(\.redactionReasons, .privacy) }
+            card(158, 158, margin: margin) { content }
+            card(158, 158, margin: margin) { content.environment(\.redactionReasons, .privacy) }
         }
     }
 
     /// The largest text that iOS gives a widget, at the size widgets have on an iPhone SE.
-    private func largest(width: CGFloat = 148, @ViewBuilder _ widget: () -> some View) -> some View {
+    private func largest(width: CGFloat = 148, margin: CGFloat = 16, @ViewBuilder _ widget: () -> some View) -> some View {
         let content = widget()
-        return card(width, 148) { content.dynamicTypeSize(.accessibility5) }
+        return card(width, 148, margin: margin) { content.dynamicTypeSize(.accessibility5) }
     }
 
-    private func card(_ width: CGFloat, _ height: CGFloat, @ViewBuilder _ widget: () -> some View) -> some View {
+    private func card(_ width: CGFloat, _ height: CGFloat, margin: CGFloat = 16, @ViewBuilder _ widget: () -> some View) -> some View {
         widget()
-            .padding(16)
+            .padding(margin)
             .frame(width: width, height: height)
-            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22))
+            .background(Color(.secondarySystemGroupedBackground))
+            .clipShape(.rect(cornerRadius: 22))
     }
 }
 #endif

@@ -46,6 +46,8 @@ struct NetWorthWidget: Widget {
         .configurationDisplayName("Net varlık")
         .description("Net varlığını gör.")
         .supportedFamilies([.systemSmall])
+        // The lake reaches the edges.
+        .contentMarginsDisabled()
     }
 }
 

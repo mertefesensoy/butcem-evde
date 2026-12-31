@@ -52,7 +52,13 @@ struct PaymentsWidgetView: View {
                 Text("Sıradaki taksit").quiet().font(.subheadline)
                 Text(verbatim: day.shortText(in: .ofApp)).font(.title2.bold()).widgetAccentable()
                 Spacer(minLength: 0)
-                if count { Text("\(payments.count) taksit").font(.subheadline) }
+                if count {
+                    HStack(spacing: Space.tight) {
+                        Text("\(payments.count) taksit").font(.subheadline)
+                        Spacer(minLength: 0)
+                        OwnSymbol(.cardPayment, bead: Palette.gider, size: 20)
+                    }
+                }
                 if !isLocked {
                     Text(verbatim: format.price(payments.total, in: .lira))
                         .font(.subheadline.weight(.semibold))

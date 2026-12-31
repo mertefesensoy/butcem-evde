@@ -92,7 +92,7 @@ The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the a
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
 
 ## Not here
-No calculator, no camera, no currency symbol, no suggestion of an amount or a price, no "are you sure", no progress dots, no praise after saving.
+No calculator, no camera, no currency symbol, no suggestion of an amount or a price, no progress dots, no praise after saving.
 
 ## Texts
 

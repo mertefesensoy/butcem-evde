@@ -13,7 +13,7 @@ related: [DESIGN-RULES, SRS]
 
 **What the person wants:** one number at a glance, without showing it to everyone else.
 
-Three widgets, read from the snapshot only. `containerBackground` is the system background; no lake, because the lake is a scene of two screens. Margins are the system's. Each opens its tab.
+Three widgets, read from the snapshot only. `containerBackground` is the system background and the margins are the system's, except for Net varlık: in full colour it is the lake card of Özet from edge to edge, with the same level. Tinted, in StandBy and hidden it is plain text. Each opens its tab.
 
 ## Hedef (small, circular, rectangular, inline)
 

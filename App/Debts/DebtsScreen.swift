@@ -10,7 +10,7 @@ struct DebtsScreen: View {
         NavigationStack {
             Group {
                 if model.ledger.debts.isEmpty {
-                    EmptyPage("Borç yok", systemImage: "creditcard",
+                    EmptyPage("Borç yok", scene: .emptyJetty,
                               text: "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.", button: "Borç ekle") {
                         openForm(.newDebt)
                     }

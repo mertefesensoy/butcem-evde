@@ -18,30 +18,30 @@ related: [DESIGN-RULES, SRS]
 | Where | Shows |
 |---|---|
 | Özet | "Buradan başla" with three buttons, then the sample ([Özet](ozet.md#empty-ledger)) |
-| Aylar | `ContentUnavailableView`: `calendar`, "Henüz kayıt yok", "Bir gelir ya da gider yazınca ayların burada görünür.", "Kayıt ekle" |
+| Aylar | `ContentUnavailableView`: the washing line, "Henüz kayıt yok", "Bir gelir ya da gider yazınca ayların burada görünür.", "Kayıt ekle" |
 | Yatırım, Borç | [Yatırım](yatirim.md#empty), [Borç](borc.md#empty) |
 | Hedef | [Hedef](hedef.md#no-goal-yet) |
 
-Only Özet offers the sample. In a `ContentUnavailableView` the description is `.quiet()` and the button a `FilledButton`. The toolbar stays.
+The drawings are [scenes](../README.md#symbols-and-scenes). Only Özet offers the sample. In a `ContentUnavailableView` the description is `.quiet()` and the button a `FilledButton`. The toolbar stays.
 
 ## Sample
 First section on Özet, Aylar, Yatırım and Borç: one row, "Örnek veriler" with "Değişiklikler kaydedilmez." below it and the button "Örneği kapat". On the goal lake it is one line, "Örnek veriler" with "Kapat" ([Hedef](hedef.md#states)). Everything can be tried; nothing is written, to the file or to the widgets. Closing it brings the person's own records back at once.
 
 ## Damaged file
 Replaces the whole app, tabs included.
-- `ContentUnavailableView`: symbol `doc.badge.ellipsis`, **"Kayıtların okunamadı"**, "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı."
+- `ContentUnavailableView`: the broken jetty, **"Kayıtların okunamadı"**, "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı."
 - `FilledButton` "Yeniden dene", then as text buttons "Yedek yükle", "Dosyayı paylaş" (`ShareLink` with the file as it is) and "Boş başla".
 - "Yedek yükle" and "Boş başla" first move the damaged file aside; they never delete it. "Boş başla" asks: "Yeni bir dosyayla başlansın mı?", "Okunamayan dosya silinmez, telefonunda kalır."
 
 ## A file from a newer version
-The same screen without "Boş başla" and "Yedek yükle" (`StorageProblem.newerVersion`): symbol `arrow.down.app`, **"Uygulamayı güncelle"**, "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar." Buttons "Yeniden dene" and "Dosyayı paylaş".
+The same screen without "Boş başla" and "Yedek yükle" (`StorageProblem.newerVersion`): the bottle with a letter, **"Uygulamayı güncelle"**, "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar." Buttons "Yeniden dene" and "Dosyayı paylaş".
 
 ## Repaired fields
 The file opened, but some fields couldn't be read (`Loaded.repairs`). An alert, once: **"Bazı alanlar okunamadı"**, "2 alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor.", "Tamam".
 
 ## Phone locked
 iOS keeps the file closed while the phone is locked. It can only be seen for a moment.
-- `ContentUnavailableView`: `lock`, "Telefon kilitli", "Kilidi açınca kayıtların görünür." No button: it loads by itself when iOS says the file is available, and again when the app becomes active.
+- `ContentUnavailableView`: the shut house, "Telefon kilitli", "Kilidi açınca kayıtların görünür." No button: it loads by itself when iOS says the file is available, and again when the app becomes active.
 - Never the damaged-file screen, and no change can be made meanwhile.
 
 ## Disk full
@@ -126,6 +126,7 @@ No loading spinner, no "bir şeyler ters gitti", no e-mail address to write to, 
 - [Borç, instalments and loans](borc.md)
 - [Forms, new record to goal](forms.md)
 - [Hedef, the goal lake](hedef.md)
+- [Özet, the summary](ozet.md)
 - [Settings, backup, restore and the lock](settings-restore-lock.md)
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)

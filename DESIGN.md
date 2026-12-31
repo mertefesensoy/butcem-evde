@@ -7,6 +7,10 @@ colors:
   gol: "#0B6E75"
   su: "#1C8F92"
   halka: "#0B4F5C"
+  uzak: "#6CC5C1"
+  kum: "#DDF4F1"
+  dip: "#094450"
+  enDip: "#073944"
   gelir: "#1F7F42"
   gider: "#D96B00"
   yatirim: "#0062CC"
@@ -19,6 +23,10 @@ colors-dark:
   gol: "#5CC8CF"
   su: "#35B5B3"
   halka: "#DDF4F1"
+  uzak: "#6CC5C1"
+  kum: "#DDF4F1"
+  dip: "#094450"
+  enDip: "#073944"
   gelir: "#32D15B"
   gider: "#FF9F0A"
   yatirim: "#409CFF"
@@ -45,6 +53,9 @@ Everything else is a quiet iPhone app: system navigation, lists, sheets and cont
 | The lake (*Derin*) | `derin` | `#0B4F5C` | `#0B4F5C` |
 | The gauge's ring | `halka` | `#0B4F5C` | `#DDF4F1` |
 | Controls (*Göl*) | `gol` | `#0B6E75` | `#5CC8CF` |
+| The far bank of a lake (proposed) | `uzak` | `#6CC5C1` | `#6CC5C1` |
+| The lake's two depths (proposed) | `dip`, `enDip` | `#094450`, `#073944` | the same |
+| Land in a scene (proposed) | `kum` | `#DDF4F1` | `#DDF4F1` |
 | Submerged details (*Su*) | `su` | `#1C8F92` | `#35B5B3` |
 | Secondary text (proposed) | `ikincil` | `#636369` | `#EBEBF5` at 60% |
 | Text on a filled *Göl* control (proposed) | `golUstu` | `#FFFFFF` | `#071F26` |
@@ -69,7 +80,8 @@ The level is always a true number. There are two ways to show it.
 ### The lake, a scene used twice
 
 - **Hedef** is a full-screen lake. The bottom is 0, a dotted line near the top is the goal price, and the water stands at the real percentage (sample: 43,9%). The percentage is large in the sky, with "2030 Temmuz'da olur" under it. Saved, remaining and the add button sit in the water. Text turns white where water covers it. At 100% it says "Göl doldu".
-- **Özet** has one lake card. Its full height is everything owned, the water is net worth, the sky is debt (sample: 284.500 owned, 70.100 owed, 75,4% water). If debt exceeds assets it is empty, and the text says so.
+- **Özet** has one lake card. Its full height is everything owned, the water is net worth, the sky is debt (sample: 284.500 owned, 70.100 owed, 75,4% water). If debt exceeds assets it is empty, and the text says so. The small net worth widget is the same card (proposed).
+- **The shore (proposed):** a far bank stands behind the water and two steps of depth lie under it. All of them are measured from the surface and none has a straight edge, so the one straight line is always the level.
 
 ### The bowl, a small round gauge
 
@@ -81,6 +93,15 @@ A dark ring holding water. The level is the percentage of the inside height.
 - On the Lock Screen: one colour, no amounts.
 
 Aylar, Yatırım and Borç are native lists with at most one chart, and no lake. The logo itself never fills or changes.
+
+## The bead, on pages without water (proposed)
+
+Aylar, Yatırım, Borç and the forms have no lake, because water is always a number. What makes them ours is the bead: the solid dot that falls into the lake, and the wallet's clasp in the icon. [How it was chosen](docs/design/directions/README.md).
+
+- **Symbols of our own** for every category and kind of asset: one line, 1.8 on a grid of 24, and **exactly one solid bead**, on the part that does the work: the lamp's light, the key's hole, the signal's source. The line is `halka`; the bead has the colour the row means already, income, spending, investing or debt, and otherwise `halka`. A dot alone, as in front of "Gelir", is the same bead.
+- **iOS's own symbols stay** in bars, menus and buttons.
+- **Scenes** on pages with nothing to show, or that can't show it: one place, the shore, seen in a pebble of `sig`. The house for the first start, a washing line with blank pages for Aylar, a plant for Yatırım, a jetty with nothing tied to it for Borç, the empty bowl for Hedef; the shut house for the lock, the broken jetty for a damaged file, a bottle with a letter for a file from a newer version. The lake in them lies flat and far away and never has a height.
+- They are drawn with VectorCraft by `scripts/art/build.mjs`; the largest is 4 KB.
 
 ## The signature moment
 

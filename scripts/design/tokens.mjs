@@ -26,6 +26,10 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const TOKENS = {
     sig: { light: '#7FD6D0', dark: '#7FD6D0', use: 'Sky of a lake scene. Water inside a bowl. Never text.' },
     derin: { light: '#0B4F5C', dark: '#0B4F5C', use: 'The lake, and everything written on its sky.' },
+    uzak: { light: '#6CC5C1', dark: '#6CC5C1', use: 'The far bank of a lake, on its sky. Never text or meaning.' },
+    kum: { light: '#DDF4F1', dark: '#DDF4F1', use: 'Land in a scene.' },
+    dip: { light: '#094450', dark: '#094450', use: "The lake's depth, under derin. Never a second level." },
+    enDip: { light: '#073944', dark: '#073944', use: "The lake's deepest part." },
     halka: { light: '#0B4F5C', dark: '#DDF4F1', use: "The bowl's ring." },
     gol: { light: '#0B6E75', dark: '#5CC8CF', use: 'Controls: the tint of the whole app, except on a lake.' },
     golUstu: { light: '#FFFFFF', dark: '#071F26', use: 'Text on a control filled with gol.' },

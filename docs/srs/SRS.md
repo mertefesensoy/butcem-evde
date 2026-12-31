@@ -260,6 +260,9 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 #### NFR-BRD-001
 **Statement:** The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and CI fails if they differ. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
+#### NFR-BRD-002
+**Statement:** The symbols and scenes in the app are generated from the shapes in `scripts/art`; each is there for every category, kind of asset and empty page, none is larger than 30 KB, and none shows a water level. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, I
+
 #### NFR-CI-001
 **Statement:** The app builds in Swift 6 mode with no warnings, and every push to `night` runs the core, docs, contrast, text and brand checks on Linux and the build and tests on iOS. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 

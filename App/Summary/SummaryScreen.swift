@@ -26,6 +26,11 @@ struct SummaryScreen: View {
 
     @ViewBuilder private var start: some View {
         Section {
+            SceneImage(.house).frame(maxWidth: .infinity)
+        }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets())
+        Section {
             Button("İlk kaydı ekle") { openForm(.newRecord(.spending)) }
             Button("Varlık ekle") { openForm(.newAsset(.stock)) }
             Button("Borç ekle") { openForm(.newDebt) }
@@ -112,13 +117,13 @@ private struct NetWorthParts: View {
     var body: some View {
         let format = NumberFormat(language: language)
         ForEach(net.parts) { part in
-            AmountRow(Text(verbatim: part.kind.label), format.lira(part.value))
+            SymbolRow(part.kind.drawing, bead: part.kind.bead) { AmountRow(Text(verbatim: part.kind.label), format.lira(part.value)) }
         }
         if let goalAccount = net.goalAccount {
-            AmountRow(goalName.isEmpty ? Text("Hedef hesabı") : Text("\(goalName) hesabı"), format.lira(goalAccount))
+            SymbolRow(.goal) { AmountRow(goalName.isEmpty ? Text("Hedef hesabı") : Text("\(goalName) hesabı"), format.lira(goalAccount)) }
         }
         if net.owed > 0 {
-            AmountRow(Text("Kalan borç"), format.lira(-net.owed), tone: Palette.kotu)
+            SymbolRow(.cardPayment, bead: Palette.kotu) { AmountRow(Text("Kalan borç"), format.lira(-net.owed), tone: Palette.kotu) }
         }
     }
 }

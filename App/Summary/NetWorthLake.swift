@@ -15,7 +15,7 @@ struct NetWorthLake: View {
 
     var body: some View {
         let format = NumberFormat(language: language)
-        Lake(level: level.fraction, minHeight: 220) {
+        Lake(level: level.fraction, minHeight: 220, hasShore: true) {
             if typeSize.isAccessibilitySize {
                 ClearOfTheWaterline(level: level.fraction) {
                     debt(format)

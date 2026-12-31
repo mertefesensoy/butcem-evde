@@ -36,19 +36,25 @@ struct SampleNotice: View {
 /// text makes it taller than the screen.
 struct EmptyPage: View {
     private let title: LocalizedStringKey
-    private let symbol: String
+    private let scene: SceneImage.Place
     private let text: LocalizedStringKey
     private let button: LocalizedStringKey
     private let action: @MainActor () -> Void
     @Environment(AppModel.self) private var model
 
-    init(_ title: LocalizedStringKey, systemImage symbol: String, text: LocalizedStringKey,
+    init(_ title: LocalizedStringKey, scene: SceneImage.Place, text: LocalizedStringKey,
          button: LocalizedStringKey, action: @escaping @MainActor () -> Void) {
         self.title = title
-        self.symbol = symbol
+        self.scene = scene
         self.text = text
         self.button = button
         self.action = action
+    }
+
+    /// Hedef still asks for a symbol (App/Goal). It gets its scene here until it asks for one itself.
+    init(_ title: LocalizedStringKey, systemImage _: String, text: LocalizedStringKey,
+         button: LocalizedStringKey, action: @escaping @MainActor () -> Void) {
+        self.init(title, scene: .bowl, text: text, button: button, action: action)
     }
 
     var body: some View {
@@ -56,7 +62,7 @@ struct EmptyPage: View {
             ScrollView {
                 VStack(spacing: Space.standard) {
                     ContentUnavailableView {
-                        Label(title, systemImage: symbol)
+                        Label { Text(title) } icon: { SceneImage(scene) }
                     } description: {
                         Text(text).quiet()
                     } actions: {

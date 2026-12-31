@@ -12,7 +12,7 @@ struct MonthsScreen: View {
         NavigationStack(path: $path) {
             Group {
                 if model.ledger.transactions.isEmpty {
-                    EmptyPage("Henüz kayıt yok", systemImage: "calendar",
+                    EmptyPage("Henüz kayıt yok", scene: .washingLine,
                               text: "Bir gelir ya da gider yazınca ayların burada görünür.", button: "Kayıt ekle") {
                         openForm(.newRecord(.spending))
                     }

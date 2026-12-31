@@ -8,6 +8,14 @@ enum Palette {
     static let sig = Color("sig")
     /// The lake, and everything written on its sky.
     static let derin = Color("derin")
+    /// The far bank of a lake, on its sky. Never text or meaning.
+    static let uzak = Color("uzak")
+    /// Land in a scene.
+    static let kum = Color("kum")
+    /// The lake's depth, under derin. Never a second level.
+    static let dip = Color("dip")
+    /// The lake's deepest part.
+    static let enDip = Color("enDip")
     /// The bowl's ring.
     static let halka = Color("halka")
     /// Controls: the tint of the whole app, except on a lake.

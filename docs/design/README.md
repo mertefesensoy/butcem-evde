@@ -58,6 +58,14 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - Bars that compare amounts with each other are `CompareBar`: no track, because a track says "of a limit".
 - A bowl in a row is 44 pt and grows with the text up to 88; `GaugeRow` does it. The number is always written beside it, so the `Bowl` gets no label and VoiceOver skips it.
 
+## Symbols and scenes
+
+- `SymbolRow(.rent, bead: Palette.gider) { AmountRow(…) }` puts a symbol before a row. 26 pt, it grows with the text up to 44. At the accessibility sizes it goes, because the words need the whole width and it only repeats them.
+- `category.drawing` and `kind.drawing` give the right one; a category of the person's own is a label (`.own`).
+- The bead never says something new, and VoiceOver skips symbols and scenes.
+- `EmptyPage(…, scene: .emptyJetty, …)` for a tab without records; `SceneImage` elsewhere. 240 pt wide, 150 at the accessibility sizes.
+- **A new one:** draw it in `scripts/art/symbols.mjs` or `scenes.mjs`, run `node scripts/art/build.mjs --write` on a PC with VectorCraft, and look at it at 24 pt. No teardrop, coin, wallet, piggy bank or rising bars.
+
 ## 4. The largest text (AX1 to AX5)
 
 - A row becomes a column: name, then amount, both leading. `AmountRow` and `GaugeRow` do it, and two steps earlier, from xxLarge on (`dynamicTypeSize.stacksRows`): a long amount leaves so little beside it that names would break inside a word. Do the same with any other `HStack` of text.

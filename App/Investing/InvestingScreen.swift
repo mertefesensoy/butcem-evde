@@ -10,7 +10,7 @@ struct InvestingScreen: View {
         NavigationStack {
             Group {
                 if model.ledger.assets.isEmpty {
-                    EmptyPage("Henüz varlık yok", systemImage: "chart.pie",
+                    EmptyPage("Henüz varlık yok", scene: .plant,
                               text: "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", button: "Varlık ekle", action: add)
                         .ready(.emptyInvesting)
                 } else {
