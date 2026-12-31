@@ -96,7 +96,7 @@ struct AuditException {
             },
             // The same finding, and it was there before the file name lost its ".json" (run 52947197388). No recording has the
             // shorter name at the sizes between the normal and the largest one.
-            AuditException(why: "every text at the top of this screen is whole at the normal and the largest text on three iPhones (pictures of run 52946926683), and none has a limit of lines, so it gets more lines and isn't cut") { finding, page in
+            AuditException(why: "every text at the top of this screen is whole at the normal and the largest text on three iPhones (pictures of run 52946926683), and only the counts of one or two digits are held to one line; the others get more lines") { finding, page in
                 guard finding.type == .textClipped, finding.element == nil, page.number == 1, page.screen.name == "yedek-yukle" else { return false }
                 return ["Bütçem Evde yedek 2026-12-29", "139 kayıt", "Ne olacak?", "Eklenecek", "Değişecek"].allSatisfy { page.labels.contains($0) }
             },

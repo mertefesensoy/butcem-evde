@@ -86,7 +86,7 @@ Nothing here needs a physical device.
 |---|---|
 | "Net varlık" cut off, Özet | Whole on the iPhone 17e and the 17 Pro Max, one line high, 195 points wide |
 | "Toplam getiri" cut off, Yatırım | Never in the open on the 17e: half under the tab bar, then half under the title. Whole on the 17 Pro Max, and as wide as the log says for the 17e |
-| A text at the top of Yedek yükle cut off, without saying which | Everything there is whole on three iPhones, at the normal and the largest text. The sizes between them are in no recording since the file name lost its ".json"; nothing there limits a text's lines |
+| A text at the top of Yedek yükle cut off, without saying which | Everything there is whole on three iPhones, at the normal and the largest text. The sizes between them are in no recording since the file name lost its ".json"; only the counts, one or two digits, are held to one line |
 | Contrast of the title "Ayarlar", page 7 | Black on the bar's glass, 11 to 1 against the darkest row of pixels beside its letters |
 
 - [ ] The pictures without iOS's English tip about sliding across the keyboard, which stood in the keyboard's place on Yeni varlık (the same run). `screens.sh` tells iOS that the tip has been shown; [Chromium's scripts](https://github.com/chromium/chromium/blob/main/ios/build/bots/scripts/iossim_util.py) do the same.
