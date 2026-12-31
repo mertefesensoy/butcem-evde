@@ -1,6 +1,6 @@
 # 2026-12-31 — Ayrıntılar sometimes needs up to a minute to open under XCTest
 
-**Status:** In progress
+**Status:** Done
 **Branch:** `agent/ayrintilar-hang`
 
 ---
@@ -165,7 +165,16 @@ chance is higher; that is why episodes are counted too.
 - [x] The app's tests and the new ones, commit `3a70bf5`: run 52937911694, job "App (iOS)". `hedefPushesItsPagesThroughAPath`,
       `testTheDetailsOpenOnceAndAgain` and `testGoingBackEndsTheMoment` passed.
 - [x] The audits at the largest text: both jobs of the same run.
-- [ ] The new tests notice a broken app: job "Do the new tests notice" of run 52937957408.
+- [x] The new tests notice a broken app: job "Do the new tests notice" of run 52937957408. It ran the three on Xcode 27:
+
+| The app | Guard test | Opens once and again | Going back ends the moment |
+|---|---|---|---|
+| as it is | passed | passed | passed |
+| with the old `GoalScreen` | **failed** | passed | passed |
+| without `settle` when the path is empty | passed | passed | **failed** |
+| appending to the path instead of assigning it | passed | **failed** | passed |
+
+The commit of the throwaway branch, `245ebc4`, is gone with the branch; the recordings stay with the runs for seven days.
 
 **What stays unknown**
 
