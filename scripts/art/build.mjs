@@ -80,6 +80,12 @@ ${builtIn.join('\n')}
 `;
 }
 
+/** The PDF inside a document, with its dates and the ID made from them set to 0. The length stays, so its table of
+ *  offsets holds. */
+const timeless = (data) => Buffer.from(Buffer.from(data, 'base64').toString('latin1')
+    .replace(/\(D:[^)]*\)|<xmp:(?:Modify|Create)Date>[^<]*/g, (date) => date.replace(/\d/g, '0'))
+    .replace(/(?<=<xmpMM:(?:Instance|Document)ID>)[^<]*|(?<=\/ID\[)[^\]]*/g, (id) => id.replace(/[\w+/=]/g, '0')), 'latin1').toString('base64');
+
 /** Runs one document through VectorCraft. Returns the exported SVG and the document. */
 function draw(name, source) {
     const at = (ext) => `${WORK}/${name}.${ext}`;
@@ -102,7 +108,8 @@ function draw(name, source) {
     ]);
     return {
         svg: fs.readFileSync(at('svg'), 'utf8'),
-        document: fs.readFileSync(at('vectorcraft'), 'utf8').replace(/"(created|modified)":(\s*)\d+/g, (_, key, space) => `"${key}":${space}0`),
+        document: fs.readFileSync(at('vectorcraft'), 'utf8').replace(/"(created|modified)":(\s*)\d+/g, (_, key, space) => `"${key}":${space}0`)
+            .replace(/"data":(\s*)"([^"]+)"/, (_, space, data) => `"data":${space}"${timeless(data)}"`),
     };
 }
 
