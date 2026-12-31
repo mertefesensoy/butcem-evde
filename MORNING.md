@@ -1,16 +1,16 @@
 # Günaydın Mert
 
-> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** **The last full run on `night` is green** ([run](https://github.com/mertefesensoy/sip/actions/runs/53030831375), commit `f69ecc0`); later commits change only documents.
+> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** **The last full run on `night` is green** ([run](https://github.com/mertefesensoy/sip/actions/runs/53030831375), commit `f69ecc0`); later commits change no code of the app.
 
 ## What works
 
 | | Evidence |
 |---|---|
-| Your father's demo, unchanged, builds and runs on iOS | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 10 tests passed, 1 skipped (it needs a web backup file), [run](https://github.com/mertefesensoy/sip/actions/runs/52649346059). Also Xcode 26.6 with iOS 26 |
-| His rules in `MoneyCore`, with every golden number unchanged | Swift 6.4 on Linux, [run](https://github.com/mertefesensoy/sip/actions/runs/52678660187) |
-| The six defects, each proven against his untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
+| The original demo, unchanged, builds and runs on iOS | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 10 tests passed, 1 skipped (it needs a web backup file), [run](https://github.com/mertefesensoy/sip/actions/runs/52649346059). Also Xcode 26.6 with iOS 26 |
+| The demo's rules in `MoneyCore`, with every golden number unchanged | Swift 6.4 on Linux, [run](https://github.com/mertefesensoy/sip/actions/runs/52678660187) |
+| The six defects, each proven against the demo's untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
 | Brand drawings, icon, wordmark, bowl and sound from one script, 110 colour pairs above the contrast limits | Checks in CI |
-| The app: builds without warnings, all its tests pass, and Apple's accessibility audit finds nothing unexplained on 32 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 196 core tests, among them both with your father's golden numbers, 165 app tests, 41 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
+| The app: builds without warnings, all its tests pass, and Apple's accessibility audit finds nothing unexplained on 32 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 196 core tests, among them both with the demo's golden numbers, 165 app tests, 41 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
 | Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 307 pictures. I looked through those of the [run before](https://github.com/mertefesensoy/sip/actions/runs/53007219311) and compared the last run's with them by machine: only cursors, the shade of a key and one late keypad differ | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
 | The same audit at the largest text size | All 32 screens to their ends, nothing unexplained. iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
 | What you asked for on 31 December: a new design, a loading skeleton, a question before anything is deleted, buttons that copy, and a faster core. Also three things you didn't ask for on that day: a search on Aylar, taking back money you just added, and the records as a table for a spreadsheet (your Stretch item "CSV export") | iOS 27.2 and 26.5 simulators, [run](https://github.com/mertefesensoy/sip/actions/runs/53007219311) |
@@ -19,7 +19,7 @@
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
-**After**, with his sample data ([dark](docs/pictures/after/bes-sekme-koyu.jpg)): ![The five tabs of Bütçem Evde](docs/pictures/after/bes-sekme-acik.jpg)
+**After**, with the demo's sample data ([dark](docs/pictures/after/bes-sekme-koyu.jpg)): ![The five tabs of Bütçem Evde](docs/pictures/after/bes-sekme-acik.jpg)
 
 ## The fault that kept it red
 
@@ -44,7 +44,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 
 | Question | My recommendation |
 |---|---|
-| Licence. Part of the code and all the rules are your father's, and the repository is public without a licence | Ask him first. Until then "all rights reserved" stays, which is what no licence means |
+| Licence. The repository is public without one, and part of the code and all the rules come from the original demo | Settle the rights to the original demo first. Until then "all rights reserved" stays, which is what no licence means |
 | **Where to sell it.** The app is in Turkish only, but that doesn't require a Turkey-only store | All storefronts, so that Turks abroad can download it. The page says that the app is in Turkish |
 | **Is the name free?** Several "Bütçem" apps and an "Ev Bütçem" already exist | Before the first upload, search the App Store and the trademark registers (TÜRKPATENT, and EUIPO if you sell in Europe) for "Bütçem Evde", and reserve the name in App Store Connect. I haven't searched the registers, and I'm no lawyer |
 | Who publishes the app (see App Review below) | You, as an individual, with the notes below; a company account if Apple refuses |
@@ -60,8 +60,8 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
 | Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview protects you, and a second question before anything of yours is replaced | Keep |
 | One purchase without a rate makes that asset's whole lira cost unknown ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)) | Keep: a part of a cost would look like the whole |
-| A new debt starts today, and by his rule today counts as paid, so it begins with one instalment paid | Start new debts one month later. I left it as it is |
-| One of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date | Ask him about "Son taksit" |
+| A new debt starts today, and by the demo's rule today counts as paid, so it begins with one instalment paid | Start new debts one month later. I left it as it is |
+| One of the demo's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date | "Son taksit". I left the demo's word as it is |
 | Portrait only, as in the demo ([ADR-0024](docs/architecture/adr/0024-portrait-only.md)) | Keep for 1.0 |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
 
@@ -91,7 +91,7 @@ Two things were only read in the code, because no test and no picture shows them
 3. **Widgets (3 min).** Add all three to the Home Screen and "Hedef" to the Lock Screen. Lock the phone and swipe to Today View: are amounts hidden? They stay visible if access is allowed in iOS and the app's lock is off ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)).
 4. **Reminder (1 min to set up).** Enter a debt with an instalment tomorrow, turn on reminders with "1 gün önce" before ten in the morning. It should come at ten, without an amount.
 5. **Siri (1 min).** "Bütçem Evde ile kayıt ekle." Does Siri understand the name?
-6. **Your father's backup (1 min).** Restore a real one from his app. Do the preview and the totals match his? Keep that file out of the repository.
+6. **A backup from the original demo (1 min).** Restore a real one. Do the preview and the totals match the demo's? Keep that file out of the repository.
 
 ## To TestFlight
 
@@ -103,8 +103,8 @@ No Mac needed: GitHub builds, signs and uploads ([testflight.yml](.github/workfl
    - App ID (explicit) `com.mertefesensoy.butcemevde`, with the capability App Groups, set to that group
    - App ID (explicit) `com.mertefesensoy.butcemevde.widgets`, with the same capability and group
 3. **The app.** In App Store Connect, "Apps", "+", "New App": iOS, name `Bütçem Evde`, language Turkish, bundle id `com.mertefesensoy.butcemevde`, SKU `butcemevde-ios`. If the name is taken, it says so there. After the first upload the bundle id can't change.
-4. **The key.** App Store Connect, "Users and Access", "Integrations", "App Store Connect API", "Team Keys", "+", role Admin. A lesser role or an individual key can't sign. The `.p8` file can be downloaded once.
-5. **GitHub.** Merge the pull request first: the workflow can only be started once it is on `main`. Then "Settings", "Environments", new environment `testflight`: yourself as required reviewer, only the branch `main`, and these environment secrets:
+4. **The key.** App Store Connect, "Users and Access", "Integrations", "App Store Connect API", "Team Keys", "+", role Admin. The first time, "Request Access" stands there instead; only the Account Holder can click it. An individual key can't sign, and people report that a lesser role can't either. The `.p8` file can be downloaded once.
+5. **GitHub.** Merge the pull request first: the workflow can only be started once it is on `main`. Then "Settings", "Environments", new environment `testflight`: yourself as required reviewer, "Prevent self-review" off (otherwise nobody can approve a run that you started), only the branch `main`, and these environment secrets:
 
    | Secret | Value |
    |---|---|
@@ -137,7 +137,3 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **GitHub's Macs are scarce this week**, the `xcode-27` ones ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)) and in the afternoon the `macos-26` ones too. A job that gets none within 15 minutes is dropped and shows as "cancelled"; restarting it is all it needs. The laptop was also in standby on 30 December from 15:16 to 16:05 and from 18:24 to 20:03, and on 31 December from 16:38 to 18:54.
 
 macOS minutes used by 00:37 on 1 January: 4,502 in 157 jobs (free, because the repository is public). Earlier versions of this page said 4,831 by 14:54 on 31 December. That was too high: I had counted some jobs twice, and 3,682 is right for that time.
-
-## Babana mesaj
-
-> Baba, bütçe uygulamanı gerçek bir iPhone uygulamasına çeviriyorum, adı Bütçem Evde. Hesap kuralların aynen duruyor, örnek verilerdeki sonuçlar seninkilerle aynı. Altı yerde küçük hatalar bulup düzelttim; en önemlisi, dolarla aldığın varlıklarda kur kazancı görünmüyordu. Neyin neden değiştiğini yazdım: docs/BABAM-ICIN.md. Senden üç şey rica ediyorum: kendi yedeğini yükleyip toplamlar tutuyor mu bakar mısın, dolar varlıklarının alış günündeki kurlarını bulabilir misin, bir de kodun internette herkese açık durması senin için uygun mu?

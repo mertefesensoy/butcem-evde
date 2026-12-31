@@ -28,7 +28,7 @@ related: [SRS, TEST-STRATEGY]
 
 | ID | Requirement | Pri | Target | Status | Tests | Cited in |
 |----|-------------|-----|--------|--------|-------|----------|
-| [CON-001](../srs/SRS.md#con-001) | No Mac. Every iOS build, test and picture comes from a GitHub macOS runner. Face ID, haptics, sound, notificat… | — | — | constraint | — | [CI](../process/CI.md) |
+| [CON-001](../srs/SRS.md#con-001) | No Mac. Every iOS build, test and picture comes from a GitHub macOS runner. Face ID, haptics, sound, notificat… | — | — | constraint | — | [IMPL-2027-01-01-testflight](../implementations/2027-01-01-testflight.md), [CI](../process/CI.md) |
 | [CON-002](../srs/SRS.md#con-002) | Nothing leaves the phone. No network calls, analytics, ads or third-party packages. | — | — | constraint | — | [ROADMAP](../roadmap/ROADMAP.md) |
 | [CON-003](../srs/SRS.md#con-003) | The backup format is shared. Field names, their meaning and `surum` 1 stay readable by the web version, which … | — | — | constraint | — | — |
 | [CON-004](../srs/SRS.md#con-004) | iOS 17 is the minimum, built with the iOS 27 SDK, Swift 6 language mode and no warnings. | — | — | constraint | — | — |

@@ -23,7 +23,7 @@ The owner's answers on 2026-12-30 at about 03:34:
 ## Consequences
 
 - Builds are free, so every wave can be compiled, tested and photographed.
-- The owner's father's code is visible to anyone, and making the repository private later doesn't take back copies.
+- The original demo's code is visible to anyone, and making the repository private later doesn't take back copies.
 - No licence is chosen, so nobody has permission to reuse the code. That question waits for the owner.
 - Commits use the owner's GitHub noreply address, as his other repositories do, so no private address is published.
 
