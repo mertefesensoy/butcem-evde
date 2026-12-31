@@ -17,7 +17,7 @@ Large title "Yatırım", "Ayarlar" leading, "Varlık ekle" trailing. A native li
 
 1. **`FigureHeader`:** Portföy, **188.200 TL**, "Kripto, nakit ve hedef hesabı hariç".
    Then an `AmountRow`: Toplam getiri **+25.100 TL**, note "Temettü dahil", in `gelir` or `kotu` with its sign.
-2. **Two buttons as rows:** "Fiyatları güncelle", note "Son fiyat 29 Aralık 2026" (the oldest price day among the assets) · "Varlık başına hedef", trailing "100.000 TL" or "Yok".
+2. **Two buttons as rows:** "Fiyatları güncelle", note "En eski fiyat 29 Aralık 2026" (the oldest price day among the assets) · "Varlık başına hedef", trailing "100.000 TL" or "Yok".
 3. **"Varlık hedeflerine ilerleme"** (only with a target; it stands under 4, because people come for their assets): "188.200 / 400.000 TL" and **%47,1**, a `ProgressView` tinted `yatirim` under it. Footer "4 varlık, varlık başına 100.000 TL".
 4. **"Varlıklar",** largest first, each a `DisclosureGroup`:
 
@@ -68,7 +68,7 @@ No live prices, no price chart, no ranking of best and worst, no "al" or "sat", 
 | Toplam getiri |
 | Toplam getiri, eksik |
 | Temettü dahil |
-| Son fiyat %@ |
+| En eski fiyat %@ |
 | Yok |
 | Varlık hedeflerine ilerleme |
 | %lld varlık, varlık başına %@ |

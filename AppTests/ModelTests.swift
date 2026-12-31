@@ -102,6 +102,7 @@ struct ModelTests {
         try damaged.write(to: file)
         let model = await phone.open()
         #expect(model.loadProblem == .damaged)
+        #expect(!model.loadsNow(), "the page says that it still can't be read")
         #expect(!model.change { $0.put(record(5)) })
         #expect(try Data(contentsOf: file) == damaged)
         #expect(model.file.lastPathComponent == file.lastPathComponent)

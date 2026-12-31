@@ -50,11 +50,13 @@ At least 220 pt tall, the width of the section. **Its full height is everything 
 3. ● Gider 53.560 TL (dot `gider`)
 4. ● Yatırım 15.600 TL (dot `yatirim`)
 
+Footer: the sentence about the rate from [Aylar](aylar.md).
+
 No income: no bowl, "Tasarruf oranı" with "Gelir yazılmamış". Spent more than earned: an empty bowl and the real number, "-%12,0". No records this month: one row, "Bu ayda kayıt yok."
 
 ## 5. "Son 12 ay (TL)"
-Swift Charts, grouped `BarMark`s, always in the order Gelir, Gider, Yatırım, so the place says it as well as the colour. Legend above, leading. Height 210 pt, every second month named; at accessibility sizes 280, with one line under it, "Ocak 2026 – Aralık 2026", because names under the bars would print over each other. The axis is short, `compact(_:)`: "80b"; from a million "1,2 mn".
-`chartXSelection` on a month writes under the chart: "**Kasım 2026**", then "Gelir 84.736 TL, Gider 55.808 TL, Yatırım 10.240 TL". Before that: "Bir aya dokun, tutarlarını gör." The place under the chart keeps the height of its longest month, so nothing moves at a tap.
+Swift Charts, grouped `BarMark`s, always in the order Gelir, Gider, Yatırım, so the place says it as well as the colour. Legend above, leading. Height 210 pt, every second month named; at accessibility sizes 280, with one line under it, "Ocak 2026 – Aralık 2026", because names under the bars would print over each other. The legend's dots grow with the text. The axis is short: "80 bin"; from a million "1,2 mn".
+`chartXSelection` on a month writes under the chart: "**Kasım 2026**", then "Gelir 84.736 TL, Gider 55.808 TL, Yatırım 10.240 TL". Before that: "Bir aya dokun, tutarlarını gör." The place under the chart keeps the height of its longest month, so nothing moves at a tap; at accessibility sizes it keeps none, because that was half an empty screen.
 Chart's label: "Son 12 ayın geliri, gideri ve yatırımı". Fewer than 12 months: the empty ones stay, at zero.
 
 ## 6. "Yıllık karşılaştırma"
@@ -93,6 +95,7 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 | Son 12 ay (TL) |
 | Son 12 ayın geliri, gideri ve yatırımı |
 | Bir aya dokun, tutarlarını gör. |
+| %@ bin |
 | Gelir %@, gider %@, yatırım %@ |
 | Yıllık karşılaştırma |
 | %@ yılı |

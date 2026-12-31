@@ -42,7 +42,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 - `MoneyCore`'s `NumberFormat` writes every figure. Lira is `214.400 TL`, a percentage is `%43,9`. Never put a literal `%` in a text: pass the finished percentage as `%@`.
 - **Rows and headings show whole lira,** `lira(_:)`, with `signedLira(_:)` for a result or a gain. **A single record, a price and an instalment show kuruş,** `price(_:in:)`: `2.400,00 TL`, `7,50 USD`. A lake's or a bowl's percentage is `progress(_:)`, which never says 100 before it is done.
-- Every amount says `TL` or `USD`, except on a chart's axis, `compact(_:)`: `80b`, `80K`.
+- Every amount says `TL` or `USD`, except on a chart's axis: `80 bin`, `1,2 mn`.
 - **Dates and durations are the core's too,** in the app's language and never the phone's region: `Day.shortText` "15 Aralık" / "15 December", `Day.longText` "29 Aralık 2026" / "29 December 2026", `Month.name` "Aralık 2026", `Month.shortName` "Ara" / "Dec", `Month.whenText` "2030 Temmuz'da" / "in July 2030", `MonthSpan.text` "3 yıl 7 ay" / "3 years 7 months".
 - Text styles: `.figure` for the one number a screen is about, `.figureSmall` for a pair of numbers, otherwise the row's own style with `.monospacedDigit()`.
 - An amount never breaks or ends in "…": one line, `minimumScaleFactor(0.5)`.

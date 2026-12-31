@@ -60,17 +60,20 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 **Taps after the digits:** chip, Kaydet: 2. Another kind: 3. From the full list: "Tüm kategoriler", the category, Kaydet: 3. A kind with only one built-in category (Yatırım satışı, Devir) has it chosen already.
 **More than three:** another kind and the full list, 4. Diğer with another type than Transfer, 4. Another kind at the largest text, where the menu is a tap of its own, 4.
 
-- **"Tüm kategoriler"** pushes a list: "Yeni kategori" as a text field on top, then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
+- **"Tüm kategoriler"** pushes a list: "Yeni kategori" on top, a text field with a plus and its prompt in `gol`, so that it looks like a way to add one (no plus in large text), then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
 - **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
+- **Yatırım** (kind) has a footer under the chips: "Varlığın kendisi Yatırım sekmesinde eklenir." The record is only the money that moved.
 - Each kind remembers its own chosen category while the form is open.
+- Every refused "Kaydet" brings the wrong field back into view, not only the first.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
 - A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
 - **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so they are the first ones seen; on iPhone 17e both are above the keypad, on the SE the first one. For that the digits stop at 75 pt, and the line for the understood value takes no room until there is one. A swipe puts the keypad away; then the rest.
 - "Kayıt" is the same form with the values filled in and the keypad down.
 
 ## Varlık
-"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ort. birim maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
+"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ortalama maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
 
+- **Footer of the numbers:** "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır." The dividend is asked for Kripto too, because an old record may hold one.
 - Alış kuru, footer: "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir." It may stay empty, and never holds today's rate as a suggestion.
 - An old dollar asset opens with it empty and "kur bilgisi yok" as the prompt.
 - An asset with several purchases shows "3 alım" and its averages. Making only the quantity smaller keeps the purchases. Any other change to quantity, cost, currency or rate makes them one, and the footer then says "Alımlar tek alım olarak birleşir."
@@ -132,7 +135,9 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Varlık |
 | Ad veya kod |
 | Para birimi |
-| Ort. birim maliyet |
+| Ortalama maliyet |
+| Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır. |
+| Varlığın kendisi Yatırım sekmesinde eklenir. |
 | Güncel birim fiyat |
 | Alış kuru (TL) |
 | Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir. |

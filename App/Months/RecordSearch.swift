@@ -44,6 +44,8 @@ struct FoundRecords: View {
             }
         } header: {
             if !search.records.isEmpty { Text("\(search.records.count) kayıt").quiet() }
+        } footer: {
+            if search.records.isEmpty { Text("Kategori, not, gün, ay, yıl ya da tutarın başını yazabilirsin.").quiet() }
         }
     }
 }

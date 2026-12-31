@@ -91,6 +91,8 @@ struct SummaryScreen: View {
             }
         } header: {
             Text(verbatim: month.month.name(in: model.language)).quiet()
+        } footer: {
+            SavingsNote(summary: month)
         }
         if !ledger.transactions.isEmpty {
             Section {

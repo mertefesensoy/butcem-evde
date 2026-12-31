@@ -18,7 +18,7 @@ struct MonthScreen: View {
                         CopyButton(text: format.signedLira(summary.left), name: Text("Ay sonucu"))
                     }
                 }
-                Section { MonthFigures(summary: summary, language: model.language) }
+                Section { MonthFigures(summary: summary, language: model.language) } footer: { SavingsNote(summary: summary) }
                 CategorySection(title: "Giderler", totals: totals([.spending]), hasBars: true)
                 CategorySection(title: "Gelirler", totals: totals([.income]))
                 CategorySection(title: "Yatırımlar", totals: totals([.investment]))
@@ -68,6 +68,17 @@ struct MonthFigures: View {
         AmountRow(Text("Gelir"), format.lira(summary.income), dot: Palette.gelir)
         AmountRow(Text("Gider"), format.lira(summary.spending), dot: Palette.gider)
         AmountRow(Text("Yatırım"), format.lira(summary.investment), dot: Palette.yatirim)
+    }
+}
+
+/// What the savings rate is, under the figures that show one. Investing isn't spending (FR-TRX-003).
+struct SavingsNote: View {
+    let summary: MonthSummary
+
+    var body: some View {
+        if summary.savingsRate != nil {
+            Text("Tasarruf oranı, gelirinin harcamadığın payıdır; yatırımların harcama sayılmaz.").quiet()
+        }
     }
 }
 

@@ -6,6 +6,7 @@ struct LoadProblemScreen: View {
     let problem: StorageProblem
     @State private var isPicking = false
     @State private var asksToStartOver = false
+    @State private var failedAgain = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -56,9 +57,24 @@ struct LoadProblemScreen: View {
         }
     }
 
-    private var tryAgain: some View { FilledButton(Text("Yeniden dene")) { model.load() } }
+    /// The page stays the same when the file still can't be read, so it says that something was tried.
+    @ViewBuilder private var tryAgain: some View {
+        FilledButton(Text("Yeniden dene")) {
+            failedAgain = !model.loadsNow()
+            if failedAgain { Announcement.first(String(localized: "Dosya hâlâ okunamıyor.")) }
+        }
+        if failedAgain { Text("Dosya hâlâ okunamıyor.").quiet().font(.subheadline).multilineTextAlignment(.center) }
+    }
 
     private var share: some View {
         ShareLink(item: model.file) { Text("Dosyayı paylaş").isTallEnoughToTap() }
+    }
+}
+
+extension AppModel {
+    /// Reads the file again and says whether that worked.
+    func loadsNow() -> Bool {
+        load()
+        return loadProblem == nil
     }
 }

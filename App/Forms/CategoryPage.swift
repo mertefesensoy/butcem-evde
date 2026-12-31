@@ -9,12 +9,19 @@ struct CategoryPage: View {
     let choose: @MainActor (TransactionCategory) -> Void
     @State private var search = ""
     @State private var typed = ""
+    @FocusState private var isTyping: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         List {
             Section {
+                // A plus and the colour of a button, like the rows that add something elsewhere.
                 HStack(spacing: Space.medium) {
-                    TextField(text: $typed, prompt: Text("Yeni kategori").quiet()) { Text("Yeni kategori") }
+                    if !typeSize.isAccessibilitySize {
+                        Image(systemName: "plus").foregroundStyle(Palette.gol).fontWeight(.semibold).accessibilityHidden(true)
+                    }
+                    TextField(text: $typed, prompt: Text("Yeni kategori").foregroundStyle(Palette.gol)) { Text("Yeni kategori") }
+                        .focused($isTyping)
                         .submitLabel(.done)
                         .onSubmit(add)
                         .frame(minHeight: 44)
@@ -23,6 +30,8 @@ struct CategoryPage: View {
                         Button(action: add) { Text("Ekle").isTallEnoughToTap() }.buttonStyle(.borderless)
                     }
                 }
+                .contentShape(Rectangle())
+                .onTapGesture { isTyping = true }
             }
             rows(own)
             rows(kind.builtInCategories.map { TransactionCategory($0) })

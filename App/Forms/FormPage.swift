@@ -5,6 +5,8 @@ import SwiftUI
 @MainActor @Observable
 final class FormFocus {
     private(set) var problem: FieldProblem?
+    /// How often "Kaydet" was refused. The same mistake twice is the same problem, and the page has to go there again.
+    private(set) var refusals = 0
     /// The field that should take the keyboard. It answers with `take(_:)` as soon as it is on screen.
     private(set) var wanted: FormField?
     /// The field that has the keyboard.
@@ -18,6 +20,7 @@ final class FormFocus {
 
     func point(at problem: FieldProblem) {
         self.problem = problem
+        refusals += 1
         wanted = problem.field
     }
 
@@ -110,7 +113,7 @@ private struct FormPage: ViewModifier {
                 .safeAreaInset(edge: .bottom, spacing: 0) { KeyboardBar(fields: fields) }
                 .scrollDismissesKeyboard(.interactively)
                 // A row that is off the screen doesn't exist yet, so it can't take the keyboard before this.
-                .onChange(of: focus.problem) {
+                .onChange(of: focus.refusals) {
                     if let field = focus.problem?.field { scroll.scrollTo(field, anchor: .center) }
                 }
                 .onChange(of: focus.wanted) {

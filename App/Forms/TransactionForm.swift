@@ -93,6 +93,8 @@ private struct CategorySection: View {
                     .listRowInsets(isLarge ? nil : EdgeInsets())
                     .id(FormField.category)
             }
+        } footer: {
+            if draft.isNew, draft.group == .investment { Text("Varlığın kendisi Yatırım sekmesinde eklenir.").quiet() }
         }
         .listRowSeparator(isLarge ? .automatic : .hidden)
         .onChange(of: draft.category) { focus.edited(.category) }

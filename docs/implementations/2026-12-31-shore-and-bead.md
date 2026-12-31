@@ -80,6 +80,23 @@ A review against Apple's guidelines found nothing critical and two serious thing
 
 Left for the owner: a sheet over a sheet, and closing a changed form by a swipe, which would need a bridge into UIKit.
 
+### The critique and audit, 31 December
+A second review scored every screen; these are its small repairs, and nothing else was changed, because the scores belong to this design.
+
+| Found | Repaired by |
+|---|---|
+| The privacy text didn't name every way out | The table, "Dosyayı paylaş" and "Kopyala" are in it, read from every place in the code that hands something over. Links and notifications carry no records |
+| "Yeniden dene" was silent when it failed again | A line under the button and an announcement |
+| A second "Kaydet" with the same mistake didn't scroll | `FormFocus` counts the refusals; the page follows the count, not the problem |
+| "100b", small key dots, half an empty screen in large text | "100 bin", written by the chart: `compact` in MoneyCore stays as it is. The dots scale, and no room is kept in large text |
+| Words nobody explained | One sentence each for the savings rate, what can be searched, the average cost and dividend, and the kind "Yatırım" |
+| "Son fiyat" was the oldest one | "En eski fiyat" |
+| A failed unlock named no next step | One sentence on the lock and one in Ayarlar. In large text the sentence takes the house's place, or it would lie over it |
+| A hole under empty number rows in large text | No line is kept there |
+| "Yeni kategori" looked like a grey word | A plus, and the prompt in the colour of a button |
+
+The savings rate is (income − spending) ÷ income, as in MoneyCore, so an investment lowers nothing; the sentence says the same.
+
 ## 7. Related Docs
 
 - [The brief for the design rules](../design/README.md), [DESIGN.md](../../DESIGN.md)
