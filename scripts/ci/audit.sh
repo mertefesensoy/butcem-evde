@@ -8,6 +8,9 @@
 # the screens that are left, the one that hung last. At most three times in all. Before each new try it restarts
 # the simulator: a dead one took the next try with it (run 52771219805). A try has 25 minutes; 25 screens took 14.
 #
+# At the largest text borc-kaydi comes last: the audit of its third page never finishes there, and in three of
+# four attempts the simulator couldn't start another app one or two screens later (runs 52771219805, 52839254408).
+#
 # Writes audits-<size>-<try>.xcresult and audits-<size>-<try>.log. Exit 1 when the audit found something, when
 # a screen hung, or when nobody looked at a screen.
 set -o pipefail # no -u: macOS's bash 3.2 takes an empty list for an unset one
@@ -17,6 +20,19 @@ case $SIZE in
   largest) TEST=testEveryScreenPassesTheAuditAtTheLargestText LARGEST=true ;;
   *) echo "::error::normal or largest, not $SIZE"; exit 2 ;;
 esac
+
+if [ "$SIZE" = largest ]; then
+  IFS=, read -ra asked <<< "$LEFT"
+  LEFT="" END=""
+  for screen in "${asked[@]}"; do
+    case $screen in
+      "borc-kaydi "*) END="$END,$screen" ;;
+      *) LEFT="$LEFT,$screen" ;;
+    esac
+  done
+  LEFT="$LEFT$END"
+  LEFT="${LEFT#,}"
+fi
 
 # within <seconds> <command>...: ends the command and what it started when the time is over, and is then a failure.
 # macOS has no `timeout`.

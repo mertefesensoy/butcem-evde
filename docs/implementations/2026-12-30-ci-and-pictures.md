@@ -91,7 +91,8 @@ Nothing here needs a physical device.
 - [x] `audit.sh` against fakes, again with the time limit and the restart: it fails after a finding, after a hang and after a try that froze, and in the last two it restarts the simulator and looks at the rest.
 - [x] `watch-stalls.sh` against fakes: it records a silent test, and a failed test step stays failed, a passed one passed.
 - [x] `settle.sh`, `watch-stalls.sh` and the second swipe on a Mac ([run 52820131827](https://github.com/mertefesensoy/sip/actions/runs/52820131827) and [run 52826399575](https://github.com/mertefesensoy/sip/actions/runs/52826399575)): all 29 interface tests passed both times, no test was silent for 25 seconds, and Özet was audited to its end, 3 pages at the normal size and 9 at the largest. The Mac never got quiet: after ten minutes its load was still 98 and 349, so the waiting helps less than hoped.
-- [ ] `audit.sh` on a Mac, going on after a real hang.
+- [x] `audit.sh` on a Mac, going on after a real hang (run 52839254408, attempts 3 and 4): it restarted the simulator, looked at the five screens that were left, and the job stayed red.
+- [x] `audit.sh` against a fake `xcodebuild` with the real list of screens: both halves together name each of the 25 screens once, `borc-kaydi` comes last in its half, and the order at the normal text is unchanged.
 - [ ] The audits with every screen in one run, without findings.
 - [ ] The dark and the tinted icon on the Home Screen. The dark picture has a dark wallpaper but light icons.
 - [x] `check-release.sh` on a real release build ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603)).
@@ -138,6 +139,22 @@ The owner's end instruction is to leave `night` green, and it is red for two rea
 | After a breakdown the next try meets the same dead simulator, and `xcodebuild` waits ten minutes for diagnostics | `audit.sh` gives each try a time limit, restarts the simulator before the next one, and asks for no diagnostics. This only gets more screens looked at; the job stays red. |
 | The app stalled five times, and nobody knows what it was doing | `watch-stalls.sh` records the app's stack and the busiest processes whenever the test log is silent for 25 seconds. If the main thread stands in our code, that is a bug to fix. |
 | Three stalls fell into minutes in which iOS started dozens of its own processes, about five minutes after the boot | `settle.sh` waits after the boot until the Mac has been quiet for a minute. It never fails. |
+
+### Plan, 03:20 on 31 December: the audit that broke down twice in the same place
+
+[Run 52839254408](https://github.com/mertefesensoy/sip/actions/runs/52839254408) is green except for the first half of the audits at the largest text. That job broke down in attempts 3 and 4 with the same steps: the audit of Borç kaydı (`borc-kaydi`), page 3, doesn't finish; our own measurement takes over and the screen is done; then the simulator can't end the app to start the next screen ("Failed to terminate"), and the test is over. The second try, in a restarted simulator, looked at the five screens that were left and found nothing. All 13 screens were looked at, but a breakdown is a failure.
+
+| Breakdown at the largest text | An audit that didn't finish shortly before |
+|---|---|
+| 52687650605, all 25 screens | Yes: `varlik`, pages 4 and 8, one screen before |
+| 52771219805, first half | Yes: `borc-kaydi`, page 3; the next screen took 104 seconds instead of 19, then the end |
+| 52839254408, attempts 3 and 4 | Yes: `borc-kaydi`, page 3, directly before |
+
+It isn't certain to happen: run 52697890007 went on after the same page, and after `borc`, page 7, which doesn't finish either, every run went on. Why the audit doesn't finish there and why the simulator then fails is unknown.
+
+**Change:** at the largest text `audit.sh` looks at `borc-kaydi` last, so no app has to start after it. The screens, the questions and the rule that a breakdown is a failure stay the same. This avoids the cause; it doesn't remove it.
+
+**Not done:** a third attempt with the same order, which would only be hoping for luck; and letting the job pass when a later try has looked at everything, which would lower a gate.
 
 ## 7. Related Docs
 
