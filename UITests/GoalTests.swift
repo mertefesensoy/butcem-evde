@@ -48,6 +48,26 @@ final class GoalTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Bu alan boş."].waitForExistence(timeout: 10))
     }
 
+    /// Like in every other form. Without an amount there is nothing to ask.
+    // covers: FR-GOL-003, FR-STO-005
+    @MainActor
+    func testATypedAmountIsNotDroppedWithoutAsking() {
+        let app = open(lake), amount = app.textFields.firstMatch
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        app.buttons["Vazgeç"].tap()
+        XCTAssertTrue(amount.waitForNonExistence(timeout: 10), "an empty sheet didn't close at once")
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("5000")
+        app.buttons["Vazgeç"].tap()
+        XCTAssertTrue(element(app, saying: "Yazdıkların silinsin mi?").waitForExistence(timeout: 10), "it didn't ask")
+        XCTAssertTrue(amount.exists, "the amount is gone before the answer")
+        app.buttons["Sil"].tap()
+        XCTAssertTrue(amount.waitForNonExistence(timeout: 10), "the sheet stayed open")
+        XCTAssertTrue(element(app, saying: "395.300").exists, "the dropped amount was added")
+    }
+
     // covers: FR-GOL-004, FR-LAK-004
     @MainActor
     func testAddingMoneyToAFurtherGoalFillsItsBowl() {

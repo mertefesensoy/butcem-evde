@@ -47,7 +47,17 @@ extension View {
     ///   - warning: what saving would throw away. Then "Kaydet" asks first (ADR-0025).
     func formPage(_ title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField? = nil, warning: SaveWarning? = nil,
                   edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) -> some View {
-        modifier(FormPage(title: title, hasChanges: hasChanges, startsAt: field, warning: warning, edit: edit))
+        modifier(FormPage(title: title, button: "Kaydet", hasChanges: hasChanges, startsAt: field, warning: warning) { model throws(FieldProblem) in
+            model.change(try edit())
+        })
+    }
+
+    /// The same for a form that has another word than "Kaydet" or something to do around the saving.
+    ///
+    /// - Parameter save: reads the form and saves. Returns whether that worked, or throws the first problem.
+    func formPage(_ title: LocalizedStringKey, button: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField? = nil,
+                  save: @escaping @MainActor (AppModel) throws(FieldProblem) -> Bool) -> some View {
+        modifier(FormPage(title: title, button: button, hasChanges: hasChanges, startsAt: field, warning: nil, save: save))
     }
 }
 
@@ -60,9 +70,10 @@ struct SaveWarning {
 
 private struct FormPage: ViewModifier {
     let title: LocalizedStringKey
+    let button: LocalizedStringKey
     let hasChanges: Bool
     let warning: SaveWarning?
-    let edit: @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void
+    let write: @MainActor (AppModel) throws(FieldProblem) -> Bool
     @State private var focus: FormFocus
     @State private var failure: AppModel.SaveProblem?
     @State private var asksToDiscard = false
@@ -71,12 +82,13 @@ private struct FormPage: ViewModifier {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?, warning: SaveWarning?,
-         edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) {
+    init(title: LocalizedStringKey, button: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?, warning: SaveWarning?,
+         save: @escaping @MainActor (AppModel) throws(FieldProblem) -> Bool) {
         self.title = title
+        self.button = button
         self.hasChanges = hasChanges
         self.warning = warning
-        self.edit = edit
+        write = save
         _focus = State(initialValue: FormFocus(startsAt: field))
     }
 
@@ -107,7 +119,7 @@ private struct FormPage: ViewModifier {
                     }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Kaydet") { if warning == nil { save() } else { asksToSave = true } }
+                Button(button) { if warning == nil { save() } else { asksToSave = true } }
                     .confirmationDialog(warning?.title ?? "", isPresented: $asksToSave, titleVisibility: .visible, presenting: warning) { warning in
                         Button(warning.button, role: .destructive, action: save)
                         Button("Vazgeç", role: .cancel) {}
@@ -123,8 +135,7 @@ private struct FormPage: ViewModifier {
     private func save() {
         if focus.isDone { return }
         do throws(FieldProblem) {
-            let change = try edit()
-            if model.change(change) {
+            if try write(model) {
                 focus.isDone = true
                 dismiss()
             } else {

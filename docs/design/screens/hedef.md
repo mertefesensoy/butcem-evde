@@ -58,7 +58,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 `ScenePage`, on the normal background: the empty bowl, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
 
 ## Adding money
-"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", one amount field with the keypad up and the value it understood, "Vazgeç" and "Ekle". Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", the amount field of "Yeni kayıt" with the keypad up and the value it understood, "Vazgeç" and "Ekle", black like in every form. A typed amount isn't dropped without the question every form asks ([forms](forms.md)). Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
 It is saved first. Then the sheet closes, and when it is gone the moment starts: the old level and numbers stay until the drop lands at 380 ms.
 
 ### Where the drop falls
@@ -122,5 +122,6 @@ The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 - [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Hedef, the lake and the signature moment](../../implementations/2026-12-30-goal-lake.md)
+- [2026-12-31 — Para ekle is a form like the others](../../implementations/2026-12-31-para-ekle.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
