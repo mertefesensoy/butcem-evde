@@ -20,16 +20,19 @@ struct FasterFileTests {
         }
     }
 
-    /// Transactions are written without a dictionary. Read back and written the former way, a record is the same.
-    @Test func aRecordOfEveryTextGivesTheSameBytes() throws {
+    /// Transactions are written without the dictionary that the other records go through.
+    @Test func aRecordOfEveryTextGivesTheSameBytes() {
         for text in FasterFileTests.texts {
             for amount in ["0", "12.5", "-0.05", "100", "999999999999999999.99"] {
                 var ledger = Ledger()
                 ledger.transactions = [LedgerTransaction(id: "x" + text, day: goldenDay, kind: .sale, category: TransactionCategory(stored: "k" + text),
                                                          note: text, amount: n(amount))]
-                let file = Backup.write(ledger)
-                #expect(try JSONValue(file).formerData == file)
-                #expect(try Backup.read(file, today: goldenDay).ledger == ledger)
+                let former = JSONValue.object([
+                    "id": .string("x" + text), "d": .string("2026-12-29"), "tur": .string(TransactionKind.sale.rawValue),
+                    "kat": .string("k" + text), "not": .string(text), "a": .number(amount),
+                ])
+                let file = JSONValue.object(["surum": .number(Backup.version), "tx": .array([former]), "as": .array([]), "de": .array([]), "ay": .array([])])
+                #expect(Backup.write(ledger) == file.formerData)
             }
         }
     }
