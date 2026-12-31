@@ -54,7 +54,7 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 
 ## 6. Verification
 
-- `node scripts/art/build.mjs` compares the drawings with the catalog; `node scripts/design/check-contrast.mjs` checks every pair of colours, with Increase Contrast too.
+- `node scripts/art/build.mjs` compares the drawings with the catalog, and `--rebuild` draws all 44 again with VectorCraft and gets the same bytes; `node scripts/design/check-contrast.mjs` checks every pair of colours, with Increase Contrast too.
 - `AppTests`: `DrawingTests`, `LakeCardTests`, `WidgetEntryTests`, and the tests of the questions, the clipboard and the skeleton. `UITests`: deleting, copying, the arrows in a form, a long reading that shows the skeleton.
 - **What the pictures and the audit of run 52926076486 found, and what was done:** the surface ran through the debt in the small widget; the copy symbol ran off its card at the largest text; the amount in Yeni kayıt had a limit and no longer grew enough; a chip with a symbol was a text for VoiceOver, not a button; the bank stood behind "Kalan borç". All of these came with this change, and all are repaired.
 - Nothing has run on a real iPhone.
