@@ -12,11 +12,13 @@ enum Skeleton {
 struct SkeletonRows: View {
     let count: Int
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 13
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ForEach(0..<count, id: \.self) { row in
             HStack(spacing: Space.medium) {
-                Circle().frame(width: height * 1.7, height: height * 1.7)
+                // The rows' symbols go at these sizes too.
+                if !typeSize.isAccessibilitySize { Circle().frame(width: height * 1.7, height: height * 1.7) }
                 Capsule().frame(width: [92, 64, 116, 78][row % 4], height: height)
                 Spacer()
                 Capsule().frame(width: [84, 96, 72, 88][row % 4], height: height)

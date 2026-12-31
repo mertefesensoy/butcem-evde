@@ -61,6 +61,8 @@ struct CopyButton: View {
             copies += 1
         } label: {
             CopySymbol(isDone: isDone).foregroundStyle(Palette.gol).frame(width: 44, height: 44).contentShape(Rectangle())
+                // The symbol ends where the amounts under it end, and the area to tap reaches past it.
+                .padding(.trailing, -12)
         }
         // In a list a plain button would make the whole row one button.
         .buttonStyle(.borderless)
