@@ -41,6 +41,7 @@ struct AddRecordIntent: AppIntent {
             throw amount >= 1 ? $amount.needsValueError("Bu sayı çok büyük. Kaç lira?")
                 : $amount.needsValueError("Tutar sıfırdan büyük olmalı. Kaç lira?")
         }
+        await model.loaded()
         let record = try model.addRecord(exact, category: category, kind: kind?.stored)
         let written = NumberFormat(language: model.language).price(record.amount, in: .lira)
         return .result(dialog: "\(record.kind.label): \(record.category.label), \(written) eklendi.")
@@ -70,7 +71,7 @@ extension AppModel {
     func addRecord(_ amount: Decimal, category: CategoryEntity, kind said: TransactionKind? = nil) throws -> LedgerTransaction {
         refresh()
         if isSample { closeSample() }
-        if loadProblem != nil { throw IntentProblem.cannotRead }
+        if isLoading || loadProblem != nil { throw IntentProblem.cannotRead }
         let kind = said ?? self.kind(of: TransactionCategory(stored: category.id))
         let record = LedgerTransaction(day: today, kind: kind, category: category.category(for: kind), amount: amount)
         guard change({ $0.put(record) }) else {
@@ -144,7 +145,8 @@ struct CategoryQuery: EntityStringQuery {
 
     @MainActor
     func suggestedEntities() async throws -> [CategoryEntity] {
-        TransactionKind.counted.flatMap { model.ledger.suggestedCategories(for: $0) }.map(CategoryEntity.init)
+        await model.loaded()
+        return TransactionKind.counted.flatMap { model.ledger.suggestedCategories(for: $0) }.map(CategoryEntity.init)
     }
 }
 
@@ -167,9 +169,14 @@ extension View {
 private struct TellsSiriTheCategories: ViewModifier {
     let model: AppModel
 
+    /// Nil until they are known.
+    private var categories: [[TransactionCategory]]? {
+        model.isLoading ? nil : TransactionKind.counted.map { model.ledger.suggestedCategories(for: $0) }
+    }
+
     func body(content: Content) -> some View {
-        content.task(id: TransactionKind.counted.map { model.ledger.suggestedCategories(for: $0) }) {
-            RecordShortcuts.updateAppShortcutParameters()
+        content.task(id: categories) {
+            if categories != nil { RecordShortcuts.updateAppShortcutParameters() }
         }
     }
 }

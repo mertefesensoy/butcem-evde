@@ -36,12 +36,13 @@ enum AppSheet: String, CaseIterable, Sendable {
     case cover = "ortu"
     case damagedFile = "bozuk-dosya"
     case lockedPhone = "kilitli-telefon"
+    case loading = "yukleniyor"
     case widgets = "araclar"
 
     /// The tab behind it.
     var tab: AppTab {
         switch self {
-        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets: .summary
+        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .loading, .widgets: .summary
         case .editRecord, .month: .months
         case .newAsset, .editAsset, .purchase, .prices, .assetGoal: .investing
         case .goalForm, .addMoney, .goalDetails: .goal

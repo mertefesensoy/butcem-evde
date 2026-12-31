@@ -68,24 +68,28 @@ extension View {
 private struct SchedulesReminders: ViewModifier {
     let model: AppModel
 
-    private struct Wanted: Hashable {
-        let isOn: Bool
-        let plan: ReminderPlan?
-    }
-
     func body(content: Content) -> some View {
+        let wanted = Reminders.Wanted(model)
         content.task(id: wanted) {
             guard let wanted else { return }
-            Reminders.schedule(wanted.isOn ? wanted.plan : nil, language: model.language)
+            Reminders.schedule(wanted.plan, language: model.language)
         }
     }
+}
 
-    /// Nil while the sample is open or the records can't be read: then what is waiting stays.
-    private var wanted: Wanted? {
-        guard !model.isSample, model.loadProblem == nil else { return nil }
-        guard model.device.areRemindersOn else { return Wanted(isOn: false, plan: nil) }
-        let hour = Calendar.current.component(.hour, from: .now)
-        return Wanted(isOn: true, plan: ReminderPlan(model.ledger, today: model.today, lead: model.device.reminderLead,
-                                                     isPastHour: hour >= ReminderPlan.hour))
+extension Reminders {
+    /// What should be waiting now. Without a plan, nothing: they are switched off.
+    struct Wanted: Hashable {
+        let plan: ReminderPlan?
+
+        /// Nil while the sample is open and while the records aren't or can't be read. Then what is waiting has to
+        /// stay: `schedule` clears it first, and these moments know nothing about the person's instalments.
+        @MainActor
+        init?(_ model: AppModel) {
+            guard !model.isSample, !model.isLoading, model.loadProblem == nil else { return nil }
+            let hour = Calendar.current.component(.hour, from: .now)
+            plan = !model.device.areRemindersOn ? nil
+                : ReminderPlan(model.ledger, today: model.today, lead: model.device.reminderLead, isPastHour: hour >= ReminderPlan.hour)
+        }
     }
 }
