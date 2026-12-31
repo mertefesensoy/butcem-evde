@@ -1,6 +1,6 @@
 # Günaydın Mert
 
-> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** The new design's tests and pictures are green on its branch ([run](https://github.com/mertefesensoy/sip/actions/runs/53007219311)); the last full run on `night` was still going when I wrote this line.
+> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** **The last full run on `night` is green** ([run](https://github.com/mertefesensoy/sip/actions/runs/53030831375), commit `f69ecc0`); later commits change only documents.
 
 ## What works
 
@@ -10,9 +10,11 @@
 | His rules in `MoneyCore`, with every golden number unchanged | Swift 6.4 on Linux, [run](https://github.com/mertefesensoy/sip/actions/runs/52678660187) |
 | The six defects, each proven against his untouched code before it was fixed | `Packages/DemoDefects`, [run](https://github.com/mertefesensoy/sip/actions/runs/52677696575) |
 | Brand drawings, icon, wordmark, bowl and sound from one script, 110 colour pairs above the contrast limits | Checks in CI |
-| The app: builds without warnings, all its tests pass, and Apple's accessibility audit finds nothing unexplained on 25 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 174 core tests, 136 app tests, 31 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
-| Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 244 pictures. I looked at all of them, and compared the last run's with them by machine | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
-| The same audit at the largest text size | All 25 screens to their ends, nothing unexplained. iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
+| The app: builds without warnings, all its tests pass, and Apple's accessibility audit finds nothing unexplained on 32 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 196 core tests, among them both with your father's golden numbers, 165 app tests, 41 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
+| Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 307 pictures. I looked through those of the [run before](https://github.com/mertefesensoy/sip/actions/runs/53007219311) and compared the last run's with them by machine: only cursors, the shade of a key and one late keypad differ | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
+| The same audit at the largest text size | All 32 screens to their ends, nothing unexplained. iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) |
+| What you asked for on 31 December: a new design, a loading skeleton, a question before anything is deleted, buttons that copy, and a faster core. Also three things you didn't ask for on that day: a search on Aylar, taking back money you just added, and the records as a table for a spreadsheet (your Stretch item "CSV export") | iOS 27.2 and 26.5 simulators, [run](https://github.com/mertefesensoy/sip/actions/runs/53007219311) |
+| The tests notice when a safeguard is missing | I switched off 15 of the app's safeguards, one at a time. A test noticed 14. The last one now has its own test, which notices it too: [first run](https://github.com/mertefesensoy/sip/actions/runs/53022210311), [second run](https://github.com/mertefesensoy/sip/actions/runs/53027589710) |
 | The design of the screens | Every screen has 16 to 19 of 20 in critique and 17 to 20 in audit, and nothing is Critical. Two new AI reviewers, who built none of it, looked at the new design on 31 December. This one counts a little differently from the one of 30 December, who gave 15 to 16.5, so not all of the gain is progress. What they found was repaired afterwards, and nobody has scored it again. [Scores and findings](docs/reviews/2026-12-31-reviews.md) |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
@@ -30,7 +32,7 @@
 
 In the two slow openings of the new way the app was mostly idle, so the simulator was slow and not the app. Nobody knows whether a person ever met the fault: a tap on "Ayrıntılar" was never timed, and nothing ran on an iPhone ([record](docs/implementations/2026-12-31-ayrintilar-opens-slowly.md)).
 
-One thing stays unexplained, only in the audits at the largest text on iOS 26.5. Apple's audit never finishes on the last page of Borç kaydı, and in three of four attempts the simulator could not end the app one or two screens later. I measured the contrast on that page another way, and that screen now comes last, so nothing starts after it. That avoids the problem; I don't know its cause ([record](docs/implementations/2026-12-30-ci-and-pictures.md)).
+One thing stays unexplained, only in the audits at the largest text on iOS 26.5. With the old design Apple's audit never finished on the last page of Borç kaydı, and in three of four attempts the simulator could not end the app one or two screens later. So that screen comes last now, and nothing starts after it. In the two runs with the new design the audit did finish there. I don't know the cause ([record](docs/implementations/2026-12-30-ci-and-pictures.md)).
 
 ## Decided by you
 
@@ -74,7 +76,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | A damaged file can be shared from the page that reports it. After "Boş başla" or a restore it is still kept, but the app no longer offers it | Not started |
 | From your list of 31 December: code in chunks, minified JS and CSS, deferred scripts, a load balancer, N+1 queries, Lighthouse | They are for websites; this app has no web page, no server and no database. What does apply is built and [measured](docs/implementations/2026-12-31-speed.md): with 10,000 records a save takes 21 ms instead of 58 on a Mac runner |
 
-**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Twenty-two kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run. The pictures are taken when the screen has stopped changing, and now and then that is before the keypad of "Yeni kayıt" is up. The test that types there without tapping first has passed every time, so I take it that those pictures came too early.
+**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Twenty-two kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run. The pictures are taken when the screen has stopped changing, and now and then that is before the keypad of a form is up, once on Yeni kayıt and once on Varlık hedefi. The test that types on Yeni kayıt without tapping first has passed every time, so I take it that those pictures came too early.
 
 ## Not verified
 
@@ -116,7 +118,7 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
 - **GitHub's Macs are scarce this week**, the `xcode-27` ones ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)) and in the afternoon the `macos-26` ones too. A job that gets none within 15 minutes is dropped and shows as "cancelled"; restarting it is all it needs. The laptop was also in standby on 30 December from 15:16 to 16:05 and from 18:24 to 20:03, and on 31 December from 16:38 to 18:54.
 
-macOS minutes used by 14:54 on 31 December: 4,831 in 180 jobs (free, because the repository is public).
+macOS minutes used by 00:37 on 1 January: 5,948 in 216 jobs (free, because the repository is public).
 
 ## Babana mesaj
 

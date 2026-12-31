@@ -9,7 +9,7 @@ related: [CI, ADR-0040, ADR-0041, ARCHITECTURE, TEST-STRATEGY]
 
 # 2026-12-30 — Launch options, pictures, audits and the no-network check
 
-**Status:** Works. The last full run ([52947197388](https://github.com/mertefesensoy/sip/actions/runs/52947197388)) is green.
+**Status:** Works. The last full run ([53030831375](https://github.com/mertefesensoy/sip/actions/runs/53030831375)) is green.
 **Branch:** `agent/ci`
 
 ---
@@ -89,7 +89,7 @@ Nothing here needs a physical device.
 | A text at the top of Yedek yükle cut off, without saying which | Everything there is whole on three iPhones, at the normal and the largest text. The sizes between them are in no recording since the file name lost its ".json"; only the counts, one or two digits, are held to one line |
 | Contrast of the title "Ayarlar", page 7 | Black on the bar's glass, 11 to 1 against the darkest row of pixels beside its letters |
 
-- [ ] The pictures without iOS's English tip about sliding across the keyboard, which stood in the keyboard's place on Yeni varlık (the same run). `screens.sh` tells iOS that the tip has been shown; [Chromium's scripts](https://github.com/chromium/chromium/blob/main/ios/build/bots/scripts/iossim_util.py) do the same.
+- [x] The pictures without iOS's English tip about sliding across the keyboard, which stood in the keyboard's place on Yeni varlık (the same run). It is gone in [run 53030831375](https://github.com/mertefesensoy/sip/actions/runs/53030831375). `screens.sh` tells iOS that the tip has been shown; [Chromium's scripts](https://github.com/chromium/chromium/blob/main/ios/build/bots/scripts/iossim_util.py) do the same.
 - [x] `measureContrast`, which judges a page in the picture when the audit for contrast doesn't finish. It ran twice, on Borç and on one debt's page; the lowest contrast was 5.3 to 1 ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805)).
 - [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
 - [x] Real pictures on iOS 27.2 ([run 52682546320](https://github.com/mertefesensoy/sip/actions/runs/52682546320), six screens) and on iOS 26.5 ([run 52682658358](https://github.com/mertefesensoy/sip/actions/runs/52682658358), five stand-ins). I looked at the overviews and, for iOS 27.2, at the sheet of every real screen: right screen, right look.
@@ -103,7 +103,7 @@ Nothing here needs a physical device.
 - [x] `settle.sh`, `watch-stalls.sh` and the second swipe on a Mac ([run 52820131827](https://github.com/mertefesensoy/sip/actions/runs/52820131827) and [run 52826399575](https://github.com/mertefesensoy/sip/actions/runs/52826399575)): all 29 interface tests passed both times, no test was silent for 25 seconds, and Özet was audited to its end, 3 pages at the normal size and 9 at the largest. The Mac never got quiet: after ten minutes its load was still 98 and 349, so the waiting helps less than hoped.
 - [x] `audit.sh` on a Mac, going on after a real hang (run 52839254408, attempts 3 and 4): it restarted the simulator, looked at the five screens that were left, and the job stayed red.
 - [x] `audit.sh` against a fake `xcodebuild` with the real list of screens: both halves together name each of the 25 screens once, `borc-kaydi` comes last in its half, and the order at the normal text is unchanged.
-- [ ] The audits with every screen in one run, without findings.
+- [x] The audits with every screen in one run, 32 of them at both text sizes, without a finding that isn't explained ([run 53030831375](https://github.com/mertefesensoy/sip/actions/runs/53030831375)). `borc-kaydi` finished its third page there and in the run before, which it never did with the old design.
 - [ ] The dark and the tinted icon on the Home Screen. The dark picture has a dark wallpaper but light icons.
 - [x] `check-release.sh` on a real release build ([run 52715070603](https://github.com/mertefesensoy/sip/actions/runs/52715070603)).
 
@@ -252,6 +252,8 @@ So the last one is the likely cause, though the audit never says so. It comes wh
 | A new exception. It holds only when the audit names nothing, a text shows less than 4 points at the edge, **and every other text on the display has 4.5 to 1 in the picture of that moment** | The rule measures the page each time instead of trusting this one look. A text that can't be measured counts as too pale |
 | On a throwaway branch: Kayıt untouched, and Kayıt with "= 3.250 TL" in a pale grey | The first has to pass and the second has to fail, or the rule lets a real fault through |
 | Then once more on `night` | |
+
+**Result** ([run 53027589710](https://github.com/mertefesensoy/sip/actions/runs/53027589710)): the untouched page passes, and the log gives this reason. With "= 3.250 TL" at 1.9 to 1 the page fails twice, once for that text by name and once for the warning without a name. So the rule doesn't hide a real fault.
 
 **Why not leave more room under the row instead?** Then the next list or another iPhone puts another row there. The app is right as it is.
 
