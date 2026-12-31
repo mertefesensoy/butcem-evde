@@ -12,7 +12,10 @@ struct GoalScreen: View {
     @Environment(\.scenePhase) private var phase
     @State private var player = DropPlayer()
     @State private var adding: Adding?
-    @State private var showsDetails = false
+    /// What lies over the page. A list and not a Boolean: when a Boolean pushed the page during the start, SwiftUI
+    /// sometimes laid it out again and again, for up to a minute on a simulator
+    /// (docs/implementations/2026-12-31-ayrintilar-opens-slowly.md).
+    @State private var path: [Pushed] = []
     /// The page or sheet that the launch arguments ask for, once.
     @State private var opensWith = LaunchOptions.current.sheet
     @State private var stopsAt = LaunchOptions.current.moment
@@ -20,10 +23,12 @@ struct GoalScreen: View {
     /// The goal that "Para ekle" is open for.
     private struct Adding: Identifiable { let id: Goal.ID }
 
+    private enum Pushed { case details }
+
     private var progress: GoalProgress { model.ledger.goalProgress }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             page
                 .ready(.goal)
                 .toolbar {
@@ -38,13 +43,13 @@ struct GoalScreen: View {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button("Ayrıntılar") {
                                 player.finishAtOnce()
-                                showsDetails = true
+                                path = [.details]
                             }
                             .tint(barTint)
                         }
                     }
                 }
-                .navigationDestination(isPresented: $showsDetails) {
+                .navigationDestination(for: Pushed.self) { _ in
                     details
                         .navigationTitle("Ayrıntılar")
                         .navigationBarTitleDisplayMode(.inline)
@@ -65,13 +70,13 @@ struct GoalScreen: View {
         .onChange(of: phase) { before, _ in
             if before == .active { player.settle() }
         }
-        .onChange(of: showsDetails) {
-            if !showsDetails { player.settle() }
+        .onChange(of: path) {
+            if path.isEmpty { player.settle() }
         }
         .onAppear(perform: stopTheMoment)
         .task {
             switch opensWith {
-            case .goalDetails: showsDetails = true
+            case .goalDetails: path = [.details]
             case .addMoney: askAmount(for: Goal.mainID)
             default: break
             }
