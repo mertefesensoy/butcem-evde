@@ -72,7 +72,8 @@ See [ADR-0027](../architecture/adr/0027-search-on-aylar.md).
 
 ## 6. Verification
 
-- [ ] `SearchTests` in the MoneyCore job on Linux
+- [x] `SearchTests` in the MoneyCore job on Linux
+- [x] Mutation check: `Search.swift` broken in 16 places, one at a time, such as "one word is enough" or "a day never fits". A test failed each time ([run 52972528566](https://github.com/mertefesensoy/sip/actions/runs/52972528566), on the throwaway branch `probe/mutations`)
 - [ ] `testSearchingTheRecords`, the audit of `aylar-ara` at both sizes, and its pictures in an iOS run
 - [ ] On a phone: typing stays smooth, and VoiceOver finds the results
 
