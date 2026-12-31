@@ -31,6 +31,8 @@ struct SettingsScreen: View {
                     Text("Hakkında").quiet()
                 }
             }
+            // A goal can be removed from here, and the bar of the tab below is covered.
+            .showsUndoBar()
             .navigationTitle("Ayarlar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -152,8 +154,11 @@ private struct LockSection: View {
 /// Reminders of instalments. iOS is asked for permission when they are turned on (FR-NTF-001).
 private struct ReminderSection: View {
     @State private var wasRefused = false
+    /// Turned off in iOS's settings, perhaps long after the switch here was turned on.
+    @State private var isBlocked = false
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         @Bindable var device = model.device
@@ -166,7 +171,7 @@ private struct ReminderSection: View {
                     }
                 }
             }
-            if wasRefused {
+            if Reminders.needsPermission(isOn: device.areRemindersOn, isBlocked: isBlocked, wasRefused: wasRefused) {
                 ProblemText(Text("Bildirimlere iOS ayarlarından izin ver."))
                 Button("iOS ayarlarını aç") {
                     if let settings = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(settings) }
@@ -177,6 +182,8 @@ private struct ReminderSection: View {
         } footer: {
             Text("Bildirimde tutar yazmaz.").quiet()
         }
+        // Again after a visit to iOS's settings.
+        .task(id: phase) { if phase == .active { isBlocked = await Reminders.areBlocked() } }
     }
 
     private func change(to isOn: Bool) {
@@ -185,7 +192,9 @@ private struct ReminderSection: View {
         model.device.areRemindersOn = isOn
         guard isOn else { return }
         Task {
-            if await !Reminders.requestPermission() {
+            let isAllowed = await Reminders.requestPermission()
+            isBlocked = !isAllowed
+            if !isAllowed {
                 model.device.areRemindersOn = false
                 wasRefused = true
             }

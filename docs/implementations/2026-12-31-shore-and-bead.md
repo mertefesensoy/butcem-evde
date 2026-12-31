@@ -23,6 +23,7 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 | `App/States/LoadingScreen.swift`, `Skeleton.swift` | A plain page, and from 200 ms on the skeleton |
 | `App/Forms/` | Arrows and "Bitti" above the keyboard, menus in line with the text, the value beside a price's date, an unknown category can be added from the search |
 | `App/Goal/` | The shore on the goal's lake, during the moment too; named questions, copying, symbols, and the drawing of a full lake on Ayrıntılar |
+| `App/Settings/`, `App/Reminders/` | The settings have their own bar with "Geri al"; they say when iOS blocks the reminders although the switch is on |
 | `App/Restore/` | All fields that differ are counted, the file's name without its ending |
 | `scripts/design/tokens.mjs`, `Shared/Colors.xcassets` | Stronger colours with Increase Contrast |
 
@@ -59,6 +60,8 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 - `AppTests`: `DrawingTests`, `LakeCardTests`, `WidgetEntryTests`, and the tests of the questions, the clipboard and the skeleton. `UITests`: deleting, copying, the arrows in a form, a long reading that shows the skeleton.
 - **What the pictures and the audit of run 52926076486 found, and what was done:** the surface ran through the debt in the small widget; the copy symbol ran off its card at the largest text; the amount in Yeni kayıt had a limit and no longer grew enough; a chip with a symbol was a text for VoiceOver, not a button; the bank stood behind "Kalan borç". All of these came with this change, and all are repaired.
 - Nothing has run on a real iPhone.
+
+- **What run 52946926683 and the open findings of 30 December led to:** the symbol of a category lies over its button, because inside it iOS 27 made two elements; a menu has one layout at every text size; at the largest text the digits stop at 75 points, so that two categories stand above the keypad on iPhone 17e and one on the SE (calculated from the pictures; `testTwoCategoriesStandAboveTheKeypadAtTheLargestText` measures it on the 17e); "Kapat" on the lake has a ring there; Hedef's bar buttons are white, because glass took the lake's turquoise and in dark mode differed from the page by only 1.2 to 1; in the net worth widget a long figure takes a smaller name with it.
 
 ## 7. Related Docs
 

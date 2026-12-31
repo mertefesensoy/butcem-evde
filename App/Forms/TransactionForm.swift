@@ -54,7 +54,8 @@ struct TransactionForm: View {
         let choices = ForEach(TransactionDraft.Group.allCases) { Text(verbatim: $0.label).tag($0) }
         if typeSize.isAccessibilitySize {
             // Segments don't grow with the text. Without its name, there is room for categories above the keypad.
-            Section { ChoiceRow(name: "Tür", selection: $draft.group, showsName: false) { choices } }
+            // The text is higher than any finger, so the row does without most of its own air.
+            Section { ChoiceRow(name: "Tür", selection: $draft.group, showsName: false) { choices }.padding(.vertical, -10) }
         } else {
             Section { Picker("Tür", selection: $draft.group) { choices }.pickerStyle(.segmented).labelsHidden() }
                 .listRowBackground(Color.clear)

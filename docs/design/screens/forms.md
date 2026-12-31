@@ -64,7 +64,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - Each kind remembers its own chosen category while the form is open.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
 - A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
-- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so they are the first ones seen; on iPhone 17e one of them is above the keypad (the amount grows with the text too), and a swipe puts the keypad away; then the rest.
+- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so they are the first ones seen; on iPhone 17e both are above the keypad, on the SE the first one. For that the digits stop at 75 pt, and the line for the understood value takes no room until there is one. A swipe puts the keypad away; then the rest.
 - "Kayıt" is the same form with the values filled in and the keypad down.
 
 ## Varlık

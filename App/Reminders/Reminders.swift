@@ -43,6 +43,21 @@ enum Reminders {
         }
     }
 
+    /// Whether this app's notifications are turned off in iOS's settings.
+    static func areBlocked() async -> Bool {
+        await withCheckedContinuation { answer in
+            UNUserNotificationCenter.current().getNotificationSettings { @Sendable settings in
+                answer.resume(returning: settings.authorizationStatus == .denied)
+            }
+        }
+    }
+
+    /// Whether the settings have to say that iOS lets no reminder through: they are on, or were just refused, and
+    /// iOS still blocks them.
+    nonisolated static func needsPermission(isOn: Bool, isBlocked: Bool, wasRefused: Bool) -> Bool {
+        isBlocked && (isOn || wasRefused)
+    }
+
     /// Replaces everything that was waiting. An empty plan leaves nothing.
     static func schedule(_ plan: ReminderPlan?, language: Language) {
         let center = UNUserNotificationCenter.current()

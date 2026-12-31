@@ -33,19 +33,23 @@ struct GoalScreen: View {
                 .ready(.goal)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button("Ayarlar", systemImage: "gearshape") {
+                        Button {
                             player.finishAtOnce()
                             openForm(.settings)
+                        } label: {
+                            Label("Ayarlar", systemImage: "gearshape").foregroundStyle(barTint)
                         }
-                        .tint(barTint)
+                        .modifier(LakeBarButton(isOverLake: progress.isSet))
                     }
                     if progress.isSet {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button("Ayrıntılar") {
+                            Button {
                                 player.finishAtOnce()
                                 path = [.details]
+                            } label: {
+                                Text("Ayrıntılar").foregroundStyle(barTint)
                             }
-                            .tint(barTint)
+                            .modifier(LakeBarButton(isOverLake: true))
                         }
                     }
                 }
@@ -237,6 +241,16 @@ extension AppTab {
     /// that glass is dark: `gol` was 4.29:1 there, and 3.82:1 with a text behind it. In the neighbours' colour the
     /// label can be read, and the pill still says which tab it is. Özet has a lake too, which slides under the bar.
     var labelTint: Color { self == .goal || self == .summary ? .primary : Palette.gol }
+}
+
+/// White like "Para ekle". iOS 26's own glass took the lake's colour: bright turquoise, and in dark mode a grey that
+/// differed from the page by 1.2 to 1 (pictures of run 52946926683). iOS still draws the button.
+private struct LakeBarButton: ViewModifier {
+    let isOverLake: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *), isOverLake { content.buttonStyle(.borderedProminent).tint(Color.white) } else { content }
+    }
 }
 
 /// Before iOS 26 the tab bar is see-through over a scroll view that ends at its edge.

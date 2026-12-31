@@ -39,4 +39,13 @@ struct ReminderTests {
     @Test func nothingLeftMeansNoReminder() {
         #expect(plan(Ledger(), today).reminders.isEmpty)
     }
+
+    /// The switch can be on while notifications were turned off in iOS's settings.
+    // covers: FR-NTF-001
+    @Test func theSettingsSayWhenIOSBlocksThem() {
+        #expect(Reminders.needsPermission(isOn: true, isBlocked: true, wasRefused: false))
+        #expect(Reminders.needsPermission(isOn: false, isBlocked: true, wasRefused: true))
+        #expect(!Reminders.needsPermission(isOn: false, isBlocked: true, wasRefused: false), "nobody asked for reminders")
+        #expect(!Reminders.needsPermission(isOn: true, isBlocked: false, wasRefused: true), "allowed again")
+    }
 }

@@ -31,6 +31,23 @@ struct NetWorthWidgetView: View {
         WaterLevel(max(0, amount), of: amount + max(0, owed))
     }
 
+    /// A figure under its name. A long figure gets smaller until it fits, and then its name is the smaller kind too:
+    /// otherwise "Net varlık" stood larger over 12.214.400 TL than the amount itself.
+    private static func named(_ name: some View, spacing: CGFloat, @ViewBuilder figure: () -> some View) -> some View {
+        let amount = figure()
+        let title = name.lineLimit(1).minimumScaleFactor(0.6)
+        return ViewThatFits(in: .horizontal) {
+            VStack(alignment: .leading, spacing: spacing) {
+                title.font(.subheadline).dynamicTypeSize(...WidgetText.largestLine)
+                amount
+            }
+            VStack(alignment: .leading, spacing: spacing) {
+                title.font(.caption2).dynamicTypeSize(...DynamicTypeSize.xLarge)
+                amount
+            }
+        }
+    }
+
     /// The debt stands in one line, so that a small widget has room for it beside the surface. Where the surface would
     /// cut through a text even so, the debt goes: Özet has it.
     private func lake(_ amount: Decimal, owed: Decimal, isPartial: Bool) -> some View {
@@ -44,8 +61,7 @@ struct NetWorthWidgetView: View {
             }
         }
         .font(.caption)
-        let figure = VStack(alignment: .leading, spacing: 0) {
-            (isPartial ? Text("Net varlık, eksik") : Text("Net varlık")).font(.subheadline)
+        let figure = Self.named(isPartial ? Text("Net varlık, eksik") : Text("Net varlık"), spacing: 0) {
             Text(verbatim: format.lira(amount)).asWidgetFigure()
                 .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
                 .isPrivate()
@@ -101,16 +117,12 @@ struct NetWorthWidgetView: View {
         let format = NumberFormat(language: .ofApp)
         func page(debt: Bool) -> some View {
             VStack(alignment: .leading, spacing: Space.tight) {
-                (isPartial ? Text("Net varlık, eksik") : Text("Net varlık"))
-                    .quiet()
-                    .font(.subheadline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .dynamicTypeSize(...WidgetText.largestLine)
-                Text(verbatim: format.lira(amount))
-                    .asWidgetFigure()
-                    .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
-                    .isPrivate()
+                Self.named((isPartial ? Text("Net varlık, eksik") : Text("Net varlık")).quiet(), spacing: Space.tight) {
+                    Text(verbatim: format.lira(amount))
+                        .asWidgetFigure()
+                        .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
+                        .isPrivate()
+                }
                 Spacer(minLength: 0)
                 if debt && owed > 0 {
                     VStack(alignment: .leading, spacing: 0) {

@@ -25,6 +25,31 @@ final class SettingsTests: XCTestCase {
         XCTAssertFalse(backup.isEnabled)
     }
 
+    /// The settings cover the bar of the tab below, so they have their own.
+    // covers: FR-STO-004, FR-STO-005
+    @MainActor
+    func testAGoalRemovedInTheSettingsCanBeTakenBackThere() {
+        let app = XCUIApplication.withoutSystemLog()
+        app.launchArguments = ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR", "-sample", "1", "-today", "2026-12-29", "-sheet", "ayarlar"]
+        app.launch()
+        let goal = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Birikim hedefi'")).firstMatch
+        XCTAssertTrue(goal.waitForExistence(timeout: 60))
+        goal.tap()
+        let remove = app.buttons["Hedefi kaldır"], bars = app.buttons.matching(identifier: "Geri al")
+        XCTAssertTrue(app.navigationBars["Hedef"].waitForExistence(timeout: 10))
+        for _ in 0..<4 where !(remove.exists && remove.isHittable) { app.swipeUp() }
+        remove.tap()
+        app.answer("Hedefi sil")
+        XCTAssertTrue(bars.firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.navigationBars["Hedef"].waitForNonExistence(timeout: 8))
+        XCTAssertTrue(goal.label.contains("Yok"), goal.label)
+        // The tab below may have its own bar, which nobody can tap now.
+        guard let undo = bars.allElementsBoundByIndex.first(where: \.isHittable) else { return XCTFail("the bar lies under the settings") }
+        undo.tap()
+        XCTAssertTrue(bars.firstMatch.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(goal.label.contains("900.000 lira"), goal.label)
+    }
+
     /// The policy can be read inside the app. Its page has no other picture.
     // covers: FR-SHP-001
     @MainActor

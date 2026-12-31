@@ -42,7 +42,7 @@ Texts start 20 pt from the left. The sky block hangs 24 pt under the line; the w
 Same content, no second layout. The lake is a `ScrollView` whose content is at least as tall as the screen (`scrollBounceBehavior(.basedOnSize)`); when the text needs more, the lake grows and scrolls with it, and the water stays the same share of it. The two columns become two rows. Behind the scroll view: `sig` above, the bottom's colour below, so a bounce shows no gap.
 
 ### Bars, in light and dark
-The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarBackground(Palette.sig, for: .navigationBar)`, `toolbarBackground(.visible, for: .navigationBar)` and `toolbarColorScheme(.light, for: .navigationBar)`: iOS ignores the scheme unless the background is visible. `.tint(Palette.derin)` on the bar's buttons. The tab bar: `toolbarBackground(.visible, for: .tabBar)` before iOS 26, untouched after. While Hedef is selected its label is `.primary` and not `gol` (`AppTab.labelTint`): on iOS 26 it stands on glass over the water, where `gol` was 4.29:1, and 3.82:1 at the largest text. The pill marks the tab. A UI test measures the label in a screenshot; it must reach 4.5:1 in light and dark, at the normal and the largest text. **Look at the status bar in the dark picture.**
+The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarBackground(Palette.sig, for: .navigationBar)`, `toolbarBackground(.visible, for: .navigationBar)` and `toolbarColorScheme(.light, for: .navigationBar)`: iOS ignores the scheme unless the background is visible. The bar's buttons are `derin`, from iOS 26 on `.borderedProminent` with a white tint, like "Para ekle": plain glass took the lake's turquoise, and in dark mode a grey. The tab bar: `toolbarBackground(.visible, for: .tabBar)` before iOS 26, untouched after. While Hedef is selected its label is `.primary` and not `gol` (`AppTab.labelTint`): on iOS 26 it stands on glass over the water, where `gol` was 4.29:1, and 3.82:1 at the largest text. The pill marks the tab. A UI test measures the label in a screenshot; it must reach 4.5:1 in light and dark, at the normal and the largest text. **Look at the status bar in the dark picture.**
 
 ## States
 
@@ -53,7 +53,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 | More than 99 years, or `timeLeft` is nil although something is saved monthly | "99 yıldan uzun sürer", no duration line |
 | 100% or more | The date becomes "Göl doldu"; the duration line goes; Kalan is 0 TL; the button stays. Ayrıntılar shows the drawing of a full lake and the same two words where it otherwise asks how long it takes |
 | A dollar asset in the goal account, no rate today | "Biriken, eksik" and the partial line under the two columns |
-| Sample | The sample line sits between the bar and the goal line, in `derin`: "Örnek veriler" and a "Kapat" button |
+| Sample | The sample line sits between the bar and the goal line, in `derin`: "Örnek veriler" and a "Kapat" button (VoiceOver: "Örneği kapat"), which has a ring at the accessibility sizes, where it stands over the price |
 
 ### No goal yet
 `ScenePage`, on the normal background: the empty bowl, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.

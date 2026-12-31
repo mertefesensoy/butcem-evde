@@ -34,6 +34,21 @@ final class FormsTests: XCTestCase {
         XCTAssertTrue(amount.waitForNonExistence(timeout: 10))
     }
 
+    /// The amount and the kind leave room for the first two categories, also when every text is at its largest.
+    // covers: FR-TRX-005, NFR-A11Y-002
+    @MainActor
+    func testTwoCategoriesStandAboveTheKeypadAtTheLargestText() {
+        let app = open("yeni-kayit", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        let keypad = app.keyboards.firstMatch
+        XCTAssertTrue(keypad.waitForExistence(timeout: 60))
+        keepPicture("yeni-kayit-en-buyuk")
+        for name in ["Elektrik", "Diğer"] {
+            let category = app.buttons[name].firstMatch
+            XCTAssertTrue(category.waitForExistence(timeout: 10), name)
+            XCTAssertLessThanOrEqual(category.frame.maxY, keypad.frame.minY, "\(name) lies under the keypad")
+        }
+    }
+
     /// A refused form stays open, says why, and says it at the field.
     // covers: FR-TRX-006
     @MainActor
