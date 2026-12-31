@@ -87,6 +87,7 @@ A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApp
 - [Documentation map](../README.md)
 - [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [The unchanged demo on the iOS SDK](../implementations/2026-12-30-demo-baseline.md)
+- [2026-12-31 — Speed with many records, and what of a website's checklist an iPhone app needs](../implementations/2026-12-31-speed.md)
 - [Night log, 2026-12-30](../status/NIGHT-LOG.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
