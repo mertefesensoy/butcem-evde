@@ -13,9 +13,9 @@ related: [SRS, TEST-STRATEGY]
 
 ## Summary
 
-- Requirements: **64** (status: constraint 4 · deferred 3 · implemented 55 · planned 2)
-- Implemented **Must** requirements with an automated test: **47 / 50** (94 %; target 100 %)
-- Implemented requirements with any verification (test, reviewed picture or inspection): **54 / 55**
+- Requirements: **64** (status: constraint 4 · deferred 3 · implemented 56 · planned 1)
+- Implemented **Must** requirements with an automated test: **48 / 51** (94 %; target 100 %)
+- Implemented requirements with any verification (test, reviewed picture or inspection): **55 / 56**
 
 ## Implemented Must requirements without an automated test
 
@@ -83,7 +83,7 @@ related: [SRS, TEST-STRATEGY]
 | [FR-PAD-001](../srs/SRS.md#fr-pad-001) | The app has a layout made for iPad. | Could | 1.0 | deferred | — | [ADR-0024](../architecture/adr/0024-portrait-only.md) |
 | [NFR-A11Y-001](../srs/SRS.md#nfr-a11y-001) | Every pair of text and background the app draws passes 4.5:1, and every mark that carries meaning passes 3:1, … | Must | 1.0 | implemented | [GoalTests.swift](../../AppTests/GoalTests.swift)<br>[GoalTests.swift](../../UITests/GoalTests.swift)<br>[check-contrast.mjs](../../scripts/design/check-contrast.mjs) | [PRODUCT](../../PRODUCT.md), [ADR-0020](../architecture/adr/0020-two-more-colour-tokens.md), [IMPL-2026-12-30-design-foundations](../implementations/2026-12-30-design-foundations.md) |
 | [NFR-A11Y-002](../srs/SRS.md#nfr-a11y-002) | Every screen works with VoiceOver, and the water's level is spoken as a number. | Must | 1.0 | implemented | [AccessibilityTests.swift](../../UITests/AccessibilityTests.swift) | [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md) |
-| [NFR-A11Y-003](../srs/SRS.md#nfr-a11y-003) | Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 po… | Must | 1.0 | planned | [GoalTests.swift](../../AppTests/GoalTests.swift)<br>[LakeCardTests.swift](../../AppTests/LakeCardTests.swift)<br>[AccessibilityTests.swift](../../UITests/AccessibilityTests.swift)<br>[GoalTests.swift](../../UITests/GoalTests.swift) | [ADR-0022](../architecture/adr/0022-text-on-the-lake.md), [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md), [IMPL-2026-12-30-design-foundations](../implementations/2026-12-30-design-foundations.md) |
+| [NFR-A11Y-003](../srs/SRS.md#nfr-a11y-003) | Every screen can be read and used at the largest accessibility text size, with touch targets of at least 44 po… | Must | 1.0 | implemented | [GoalTests.swift](../../AppTests/GoalTests.swift)<br>[LakeCardTests.swift](../../AppTests/LakeCardTests.swift)<br>[AccessibilityTests.swift](../../UITests/AccessibilityTests.swift)<br>[GoalTests.swift](../../UITests/GoalTests.swift) | [ADR-0022](../architecture/adr/0022-text-on-the-lake.md), [IMPL-CI-PICTURES](../implementations/2026-12-30-ci-and-pictures.md), [IMPL-2026-12-30-design-foundations](../implementations/2026-12-30-design-foundations.md) |
 | [NFR-A11Y-004](../srs/SRS.md#nfr-a11y-004) | With Reduce Motion on, the signature moment is a crossfade and nothing moves across the screen. | Must | 1.0 | implemented | [GoalTests.swift](../../AppTests/GoalTests.swift)<br>[MomentTests.swift](../../AppTests/MomentTests.swift) | [IMPL-2026-12-30-goal-lake](../implementations/2026-12-30-goal-lake.md) |
 | [NFR-A11Y-005](../srs/SRS.md#nfr-a11y-005) | Colour is never the only signal. | Must | 1.0 | implemented | — | [PRODUCT](../../PRODUCT.md), [IMPL-2026-12-30-design-foundations](../implementations/2026-12-30-design-foundations.md) |
 | [NFR-I18N-001](../srs/SRS.md#nfr-i18n-001) | The whole app is in Turkish, also on a phone set to another language, and CI fails on a text in any other lang… | Must | 1.0 | implemented | [LaunchTests.swift](../../UITests/LaunchTests.swift)<br>[build.mjs](../../scripts/strings/build.mjs) | — |

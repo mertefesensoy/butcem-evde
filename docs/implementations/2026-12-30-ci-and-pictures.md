@@ -9,7 +9,7 @@ related: [CI, ADR-0040, ADR-0041, ARCHITECTURE, TEST-STRATEGY]
 
 # 2026-12-30 — Launch options, pictures, audits and the no-network check
 
-**Status:** Works. The last run ([52880205005](https://github.com/mertefesensoy/sip/actions/runs/52880205005)) is red for one reason, and that is a fault in the app: Ayrıntılar sometimes opens very slowly.
+**Status:** Works. The last full run ([52947197388](https://github.com/mertefesensoy/sip/actions/runs/52947197388)) is green.
 **Branch:** `agent/ci`
 
 ---
