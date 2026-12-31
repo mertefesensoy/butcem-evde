@@ -1310,17 +1310,6 @@
         }
       }
     },
-    "Değişiklikler kaydedilmez.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Değişiklikler kaydedilmez."
-          }
-        }
-      }
-    },
     "Diğer": {
       "extractionState": "manual",
       "localizations": {
@@ -4134,6 +4123,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Örnek veriler uydurmadır ve kaydedilmez."
+          }
+        }
+      }
+    },
+    "Örnek veriler, kaydedilmez": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek veriler, kaydedilmez"
           }
         }
       }

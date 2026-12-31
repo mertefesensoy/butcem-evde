@@ -25,7 +25,7 @@ related: [DESIGN-RULES, SRS]
 The drawings are [scenes](../README.md#symbols-and-scenes). Only Özet offers the sample. In a `ContentUnavailableView` the description is `.quiet()` and the button a `FilledButton`. The toolbar stays.
 
 ## Sample
-First section on Özet, Aylar, Yatırım and Borç: one row, "Örnek veriler" with "Değişiklikler kaydedilmez." below it and the button "Örneği kapat". On the goal lake it is one line, "Örnek veriler" with "Kapat" ([Hedef](hedef.md#states)). Everything can be tried; nothing is written, to the file or to the widgets. Closing it brings the person's own records back at once.
+First on Özet, Aylar, Yatırım and Borç: one quiet line without a card, "Örnek veriler, kaydedilmez" and the button "Kapat" (VoiceOver: "Örneği kapat"). On the goal lake it is one line, "Örnek veriler" with "Kapat" ([Hedef](hedef.md#states)). Everything can be tried; nothing is written, to the file or to the widgets. Closing it brings the person's own records back at once.
 
 ## Damaged file
 Replaces the whole app, tabs included.
@@ -92,7 +92,7 @@ No loading spinner, no "bir şeyler ters gitti", no e-mail address to write to, 
 |---|
 | Henüz kayıt yok |
 | Bir gelir ya da gider yazınca ayların burada görünür. |
-| Değişiklikler kaydedilmez. |
+| Örnek veriler, kaydedilmez |
 | Kayıtların okunamadı |
 | Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı. |
 | Dosyayı paylaş |

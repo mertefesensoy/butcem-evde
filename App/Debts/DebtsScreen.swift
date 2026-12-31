@@ -67,6 +67,7 @@ struct DebtsScreen: View {
             }
             plans("Bitenler", overview.finished)
         }
+        .listSectionSpacing(.compact)
     }
 
     @ViewBuilder private func plans(_ title: LocalizedStringKey, _ plans: [DebtStatus]) -> some View {

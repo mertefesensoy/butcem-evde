@@ -4,7 +4,8 @@ import SwiftUI
 // What the tabs that are lists share (docs/design/README.md, docs/design/screens/states.md). Hedef is a
 // lake and draws its own.
 
-/// The first section of a list while the sample is open, in the lake's words. Draws nothing otherwise.
+/// The first line of a list while the sample is open, as on the goal's lake. A line and not a card: it says what the
+/// page is, and the page itself comes first. Draws nothing otherwise.
 struct SampleNotice: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -16,17 +17,17 @@ struct SampleNotice: View {
                 : AnyLayout(HStackLayout(spacing: Space.medium))
             Section {
                 layout {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Örnek veriler").font(.subheadline.weight(.semibold))
-                        Text("Değişiklikler kaydedilmez.").quiet().font(.footnote)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .combine)
+                    Text("Örnek veriler, kaydedilmez").quiet()
+                        .font(.subheadline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Button { model.closeSample() } label: {
-                        Text("Kapat").isTallEnoughToTap()
+                        Text("Kapat").font(.subheadline.weight(.semibold)).isTallEnoughToTap()
                     }
+                    .buttonStyle(.borderless)
                     .accessibilityLabel(Text("Örneği kapat"))
                 }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 0, leading: Space.standard, bottom: 0, trailing: Space.standard))
             }
         }
     }

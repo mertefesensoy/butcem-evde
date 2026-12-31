@@ -14,7 +14,7 @@ struct InvestingScreen: View {
                               text: "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", button: "Varlık ekle", action: add)
                         .ready(.emptyInvesting)
                 } else {
-                    list
+                    list.listSectionSpacing(.compact)
                 }
             }
             .showsUndoBar()

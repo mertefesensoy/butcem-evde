@@ -31,6 +31,7 @@ struct MonthScreen: View {
                 }
             }
         }
+        .listSectionSpacing(.compact)
         .showsUndoBar()
         .navigationTitle(Text(verbatim: month.name(in: model.language)))
         .navigationBarTitleDisplayMode(.inline)

@@ -18,7 +18,7 @@ struct MonthsScreen: View {
                     }
                     .ready(.emptyMonths)
                 } else {
-                    list
+                    list.listSectionSpacing(.compact)
                 }
             }
             .showsUndoBar()
