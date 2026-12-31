@@ -94,6 +94,9 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 20:15 | Both repairs are seen on the iPhone SE. Two things are red: "Kategori ara" ends at the very edge of its field, and a test tapped too close to a chip | [Run](https://github.com/mertefesensoy/sip/actions/runs/52997585959) | "Ara", and another place for the tap |
 | 21:58 | **The branch is green:** 196 core, 164 app and 41 interface tests, none failed, and the pictures of all three iPhones. The pictures for the store and for MORNING.md come from this run, code `86a9478` | [Run](https://github.com/mertefesensoy/sip/actions/runs/53007219311) | |
 | 22:01 | The new design is on `night` (d9e6454) | [Run](https://github.com/mertefesensoy/sip/actions/runs/53021719002) | The full run |
+| 22:33 | One half of the audits at the largest text is red: on Kayıt the audit doubts a contrast and doesn't say whose. Every text that can be read there has 5.3 to 1 or more; of one row only 2 points show at the edge. The rest of that run is green, except the pictures of the iPhone SE, which got no Mac | [Run](https://github.com/mertefesensoy/sip/actions/runs/53021719002) | A rule that measures such a page ([record](../implementations/2026-12-30-ci-and-pictures.md)) |
+| 23:08 | That rule and a missing test are on `night` (f69ecc0). The test: 15 safeguards of the app were switched off one at a time, and nobody noticed one of them, in the sample data ([run](https://github.com/mertefesensoy/sip/actions/runs/53022210311)) | [Run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) | The full run |
+| 23:46 | Both are proven on a throwaway branch: Kayıt passes as it is and fails with one text made too pale, and the new test notices the missing safeguard | [Run](https://github.com/mertefesensoy/sip/actions/runs/53027589710) | Final numbers |
 
 ## Deviations
 

@@ -59,7 +59,7 @@ The [second review](../reviews/2026-12-30-reviews.md) found that a wrong amount 
 - [x] iOS: the four new tests in `ModelTests`, `testAddedMoneyCanBeTakenBack` ([run 53007219311](https://github.com/mertefesensoy/sip/actions/runs/53007219311))
 - [x] Its picture "hedef-eklendi", looked at (the same run): "5.000 TL eklendi" and "Geri al" stand where "Para ekle" was, and the lake is at %44,5
 - [x] Mutation check, on the throwaway branch `probe/app-mutations` ([run 53022210311](https://github.com/mertefesensoy/sip/actions/runs/53022210311)): without `forgetAddition()` in `save`, `takingMoneyBackNeverTakesAnythingElse` and two others fail; so does a test for each of three more guards: forgetting it when other records are shown, taking money back before an older deletion, and offering an undo again that couldn't be saved
-- [ ] The same guard for the sample, with its new test. No test noticed when it was gone (the same run), so I wrote `addedMoneyInTheSampleIsForgottenToo`
+- [x] The same guard for the sample. No test noticed when it was gone (the same run), so I wrote `addedMoneyInTheSampleIsForgottenToo`, which does ([run 53027589710](https://github.com/mertefesensoy/sip/actions/runs/53027589710))
 - [x] Reviewed by somebody who built none of it ([reviews](../reviews/2026-12-31-reviews.md))
 
 ## 7. Related Docs

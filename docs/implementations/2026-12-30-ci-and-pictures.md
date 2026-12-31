@@ -253,6 +253,8 @@ So the last one is the likely cause, though the audit never says so. It comes wh
 | On a throwaway branch: Kayıt untouched, and Kayıt with "= 3.250 TL" in a pale grey | The first has to pass and the second has to fail, or the rule lets a real fault through |
 | Then once more on `night` | |
 
+**Result** ([run 53027589710](https://github.com/mertefesensoy/sip/actions/runs/53027589710)): the untouched page passes, and the log gives this reason. With "= 3.250 TL" at 1.9 to 1 the page fails twice, once for that text by name and once for the warning without a name. So the rule doesn't hide a real fault.
+
 **Why not leave more room under the row instead?** Then the next list or another iPhone puts another row there. The app is right as it is.
 
 ## 7. Related Docs
