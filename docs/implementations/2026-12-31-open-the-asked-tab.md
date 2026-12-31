@@ -1,7 +1,7 @@
 ---
 id: IMPL-2026-12-31-ASKED-TAB
 title: 2026-12-31 — A widget and a reminder open their tab, also through the lock
-status: in-progress
+status: implemented
 date: 2026-12-31
 owner: Mert Efe Şensoy
 related: [SRS, ADR-0101, IMPL-2026-12-30-extensions]
@@ -9,7 +9,7 @@ related: [SRS, ADR-0101, IMPL-2026-12-30-extensions]
 
 # 2026-12-31 — A widget and a reminder open their tab, also through the lock
 
-**Status:** In progress: waits for its first iOS run
+**Status:** Implemented, not tried on an iPhone
 **Branch:** `agent/open-tab`, cut from `agent/design-lift` (b67416e)
 
 ---
@@ -55,7 +55,7 @@ The lock is untouched. Nothing of the asked tab is drawn before it opens.
 
 ## 6. Verification
 
-- [ ] `ReminderDelegateTests` in an iOS run
+- [x] `AskedTabTests` in an iOS run ([run 53007219311](https://github.com/mertefesensoy/sip/actions/runs/53007219311))
 - [ ] On an iPhone: tap a reminder and a widget, with the lock on and off, with the app closed and open. No simulator run shows this
 
 ## 7. Related Docs

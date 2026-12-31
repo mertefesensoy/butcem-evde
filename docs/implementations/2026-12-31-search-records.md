@@ -1,7 +1,7 @@
 ---
 id: IMPL-2026-12-31-SEARCH
 title: 2026-12-31 — Searching the records on Aylar
-status: in-progress
+status: implemented
 date: 2026-12-31
 owner: Mert Efe Şensoy
 related: [SRS, SCREEN-AYLAR, ADR-0027]
@@ -9,7 +9,7 @@ related: [SRS, SCREEN-AYLAR, ADR-0027]
 
 # 2026-12-31 — Searching the records on Aylar
 
-**Status:** In progress: waits for its first iOS run
+**Status:** Implemented, not tried on an iPhone
 **Branch:** `agent/search`, cut from `agent/design-lift` (eb9ce0d)
 
 ---
@@ -74,7 +74,7 @@ See [ADR-0027](../architecture/adr/0027-search-on-aylar.md).
 
 - [x] `SearchTests` in the MoneyCore job on Linux
 - [x] Mutation check: `Search.swift` broken in 16 places, one at a time, such as "one word is enough" or "a day never fits". A test failed each time ([run 52972528566](https://github.com/mertefesensoy/sip/actions/runs/52972528566), on the throwaway branch `probe/mutations`)
-- [ ] `testSearchingTheRecords`, the audit of `aylar-ara` at both sizes, and its pictures in an iOS run
+- [x] `testSearchingTheRecords` and the pictures ([run 53007219311](https://github.com/mertefesensoy/sip/actions/runs/53007219311)), and the audit of `aylar-ara` at both sizes ([run 52972641093](https://github.com/mertefesensoy/sip/actions/runs/52972641093))
 - [ ] On a phone: typing stays smooth, and VoiceOver finds the results
 
 ## 7. Related Docs
