@@ -144,17 +144,23 @@ private struct ChangeRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
         VStack(alignment: .leading, spacing: Space.tight) {
             Text(verbatim: line.name)
             if let day = line.day { Text(verbatim: day).quiet().font(.footnote) }
-            layout {
-                Text("Şimdi \(line.now)").quiet().accessibilityLabel(Text("Şimdi \(line.now.spoken)"))
-                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                Text("Yedekte \(line.backup)").fontWeight(isLeftOut ? .regular : .semibold)
-                    .accessibilityLabel(Text("Yedekte \(line.backup.spoken)"))
+            // Beside each other only when both fit in one line: "Yedekte 14.700,00 TL" broke after its first word.
+            ViewThatFits(in: .horizontal) {
+                if !typeSize.isAccessibilitySize {
+                    HStack(alignment: .firstTextBaseline, spacing: Space.medium) {
+                        now
+                        Spacer(minLength: 0)
+                        backup
+                    }
+                }
+                VStack(alignment: .leading, spacing: Space.tight) {
+                    now
+                    backup
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .font(.subheadline)
             .monospacedDigit()
@@ -162,6 +168,15 @@ private struct ChangeRow: View {
         }
         .foregroundStyle(isLeftOut ? Palette.ikincil : Color.primary)
         .accessibilityElement(children: .combine)
+    }
+
+    private var now: some View {
+        Text("Şimdi \(line.now)").quiet().accessibilityLabel(Text("Şimdi \(line.now.spoken)"))
+    }
+
+    private var backup: some View {
+        Text("Yedekte \(line.backup)").fontWeight(isLeftOut ? .regular : .semibold)
+            .accessibilityLabel(Text("Yedekte \(line.backup.spoken)"))
     }
 }
 

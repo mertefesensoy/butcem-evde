@@ -21,10 +21,9 @@ struct NumberRow: View {
     @ScaledMetric(relativeTo: .body) private var line: CGFloat = 22
 
     /// The empty strip under the digits, inside the 44 pt that can be tapped. The value moves up into it, so
-    /// that a row without one has no hole at its bottom. Not a message, which is wide, and not beside a note:
-    /// they would meet a second line on the left.
+    /// that a row without one has no hole at its bottom. Not a message, which is wide.
     private func strip(under reading: Reading) -> CGFloat {
-        guard note == nil, typeSize <= .xLarge else { return 0 }
+        guard typeSize <= .xLarge else { return 0 }
         return switch reading {
         case .nothing, .understood: max(0, (44 - line) / 2)
         case .unclear, .wrong: 0
@@ -34,6 +33,8 @@ struct NumberRow: View {
     var body: some View {
         let isLarge = typeSize.isAccessibilitySize
         let reading = Reading(number, unit: unit, problem: focus.reason(for: field), format: NumberFormat(language: model.language))
+        // Beside a note the value stands under the digits, on the note's own line. A message needs the whole width.
+        let isBesideNote = note != nil && !isLarge && reading.isShort
         VStack(alignment: .leading, spacing: 0) {
             FieldLayout {
                 VStack(alignment: .leading, spacing: 2) {
@@ -42,17 +43,23 @@ struct NumberRow: View {
                     if let note { note.quiet().font(.footnote) }
                 }
                 .layoutPriority(1)
-                TextField(text: $number.text, prompt: prompt.quiet()) { name }
-                    .keyboardType(keyboard)
-                    .monospacedDigit()
-                    .multilineTextAlignment(isLarge ? .leading : .trailing)
-                    .takesFocus(field, $isFocused)
-                    .frame(minWidth: 110, minHeight: 44)
-                    // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
-                    .accessibilityLabel(name)
-                    .accessibilityValue(reading.spoken(after: number.text))
+                VStack(spacing: 0) {
+                    TextField(text: $number.text, prompt: prompt.quiet()) { name }
+                        .keyboardType(keyboard)
+                        .monospacedDigit()
+                        .multilineTextAlignment(isLarge ? .leading : .trailing)
+                        .takesFocus(field, $isFocused)
+                        .frame(minWidth: 110, minHeight: 44)
+                        // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
+                        .accessibilityLabel(name)
+                        .accessibilityValue(reading.spoken(after: number.text))
+                    if isBesideNote { ReadingLine(reading: reading).padding(.top, 2 - strip(under: reading)) }
+                }
             }
-            ReadingLine(reading: reading, alignment: isLarge ? .leading : .trailing).padding(.top, -strip(under: reading))
+            if !isBesideNote {
+                ReadingLine(reading: reading, alignment: isLarge ? .leading : .trailing)
+                    .padding(.top, note == nil ? -strip(under: reading) : 0)
+            }
         }
         .contentShape(Rectangle())
         .onTapGesture { isFocused = true }
@@ -96,6 +103,44 @@ struct TextRow: View {
         .onChange(of: text) { focus.edited(field) }
         .onChange(of: isFocused) { focus.keyboard(isAt: field, isFocused) }
         .id(field)
+    }
+}
+
+/// One of a few choices, in iOS's own menu. At accessibility text sizes the menu goes under its name, and there iOS
+/// insets its label by some 12 points. So the row draws the label itself, and the choice begins where every other
+/// text does. The menu and its list stay iOS's.
+struct ChoiceRow<Value: Hashable, Choices: View>: View {
+    let name: LocalizedStringKey
+    /// What is chosen now, in words.
+    let chosen: String
+    @Binding var selection: Value
+    var showsName = true
+    @ViewBuilder let choices: Choices
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 0) {
+                if showsName { Text(name).accessibilityHidden(true) }
+                Menu {
+                    Picker(name, selection: $selection) { choices }.pickerStyle(.inline).labelsHidden()
+                } label: {
+                    HStack(spacing: Space.small) {
+                        Text(verbatim: chosen).multilineTextAlignment(.leading)
+                        Image(systemName: "chevron.up.chevron.down").imageScale(.small).accessibilityHidden(true)
+                    }
+                    .foregroundStyle(Palette.gol)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(name))
+                .accessibilityValue(Text(verbatim: chosen))
+            }
+        } else {
+            Picker(name, selection: $selection) { choices }.pickerStyle(.menu)
+        }
     }
 }
 
@@ -173,6 +218,14 @@ struct ReadingLine: View {
 }
 
 extension Reading {
+    /// A value or nothing, not a sentence.
+    var isShort: Bool {
+        switch self {
+        case .nothing, .understood: true
+        case .unclear, .wrong: false
+        }
+    }
+
     /// The field's value for VoiceOver: what was typed, then what was understood.
     func spoken(after typed: String) -> Text {
         guard case .understood(let value) = self else { return Text(verbatim: typed) }

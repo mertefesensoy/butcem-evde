@@ -14,6 +14,7 @@ struct NetWorthWidgetView: View {
 
     /// iOS's own margin of a small widget.
     private static let margin: CGFloat = 16
+    private static let room = ClearOfTheWaterline.Room(edge: margin, between: Space.small, clearance: Space.tight)
 
     var body: some View {
         if renderingMode == .fullColor, hasBackground, let snapshot = entry.snapshot, !snapshot.isEmpty,
@@ -30,36 +31,36 @@ struct NetWorthWidgetView: View {
         WaterLevel(max(0, amount), of: amount + max(0, owed))
     }
 
+    /// The debt stands in one line, so that a small widget has room for it beside the surface. Where the surface would
+    /// cut through a text even so, the debt goes: Özet has it.
     private func lake(_ amount: Decimal, owed: Decimal, isPartial: Bool) -> some View {
-        let format = NumberFormat(language: .ofApp)
-        func page(debt: Bool) -> some View {
-            VStack(alignment: .leading, spacing: 0) {
-                if debt {
-                    Text(owed > 0 ? "Kalan borç" : "Borç yok").font(.caption)
-                    if owed > 0 {
-                        Text(verbatim: format.lira(owed)).font(.footnote.weight(.semibold)).monospacedDigit()
-                            .accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
-                            .isPrivate()
-                    }
-                }
-                Spacer(minLength: Space.tight)
-                (isPartial ? Text("Net varlık, eksik") : Text("Net varlık")).font(.subheadline)
-                Text(verbatim: format.lira(amount)).asWidgetFigure()
-                    .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
+        let format = NumberFormat(language: .ofApp), level = Self.level(amount, owed: owed).fraction
+        let debt = HStack(alignment: .firstTextBaseline, spacing: Space.tight) {
+            Text(owed > 0 ? "Kalan borç" : "Borç yok")
+            if owed > 0 {
+                Text(verbatim: format.lira(owed)).fontWeight(.semibold).monospacedDigit()
+                    .accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
                     .isPrivate()
+            }
+        }
+        .font(.caption)
+        let figure = VStack(alignment: .leading, spacing: 0) {
+            (isPartial ? Text("Net varlık, eksik") : Text("Net varlık")).font(.subheadline)
+            Text(verbatim: format.lira(amount)).asWidgetFigure()
+                .accessibilityLabel(Text(verbatim: format.lira(amount).spoken))
+                .isPrivate()
+        }
+        return Lake(level: level, hasShore: true) {
+            ViewThatFits(in: .vertical) {
+                ClearOfTheWaterline(level: level, least: 0, fills: true, room: Self.room) {
+                    debt
+                    figure
+                }
+                figure.padding(Self.margin).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.6)
             .dynamicTypeSize(...WidgetText.largestLine)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        return Lake(level: Self.level(amount, owed: owed).fraction, hasShore: true) {
-            ViewThatFits(in: .vertical) {
-                page(debt: true)
-                page(debt: false)
-            }
-            .padding(Self.margin)
-            .frame(maxHeight: .infinity)
         }
         .accessibilityElement(children: .combine)
     }

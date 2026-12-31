@@ -92,7 +92,11 @@ private struct Chip: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
+        // One button with one name: with a symbol inside, iOS 27 made it a text (run 52926076486).
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction(.default, action)
     }
 }
 
