@@ -63,6 +63,8 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 
 - **What run 52946926683 and the open findings of 30 December led to:** the symbol of a category lies over its button, because inside it iOS 27 made two elements; a menu has one layout at every text size; at the largest text the digits stop at 75 points, so that two categories stand above the keypad on iPhone 17e and one on the SE (calculated from the pictures; `testTwoCategoriesStandAboveTheKeypadAtTheLargestText` measures it on the 17e); "Kapat" on the lake has a ring there; Hedef's bar buttons are white, because glass took the lake's turquoise and in dark mode differed from the page by only 1.2 to 1; in the net worth widget a long figure takes a smaller name with it.
 
+- **What run 52962035795 found in the forms:** "Potentially inaccessible text" on each page at the normal text size where a menu row such as "Tür" could be seen, and on no other page of a form. The row had hidden its name from VoiceOver, as the rows of text fields do. But a field's element covers its whole row (36 to 354 points), and a menu's only the choice. The name is an element again, as in the row of a date, so VoiceOver reads the name and then the menu. The log's list of texts couldn't show this: it also has texts that are hidden from VoiceOver, such as "= 120". The menus' arrows also ended some 9 points right of the other values at that size (367 against 358 in the picture), because the row took away an inset that iOS adds only in front.
+
 ## 7. Related Docs
 
 - [The brief for the design rules](../design/README.md), [DESIGN.md](../../DESIGN.md)

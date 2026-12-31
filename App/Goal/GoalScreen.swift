@@ -244,7 +244,8 @@ extension AppTab {
 }
 
 /// White like "Para ekle". iOS 26's own glass took the lake's colour: bright turquoise, and in dark mode a grey that
-/// differed from the page by 1.2 to 1 (pictures of run 52946926683). iOS still draws the button.
+/// differed from the page by 1.2 to 1 (pictures of run 52946926683). iOS still draws the button: on iOS 27 it is
+/// white, on iOS 26 the glass still gives the white a touch of the lake (pictures of run 52962035795).
 private struct LakeBarButton: ViewModifier {
     let isOverLake: Bool
 
