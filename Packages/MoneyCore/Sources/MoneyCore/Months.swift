@@ -45,21 +45,24 @@ extension Ledger {
     /// Every month from the first record to today's month, or to the last record if that is later, with
     /// the empty ones in between.
     public func months(today: Day) -> [MonthSummary] {
-        var found: [Month: MonthSummary] = [:]
+        var first = Month(today), last = first
         for transaction in transactions {
-            var summary = found[transaction.month] ?? MonthSummary(month: transaction.month)
-            summary.hasRecords = true
+            first = min(first, transaction.month)
+            last = max(last, transaction.month)
+        }
+        // Every screen with totals goes through here with all records, so each finds its month by position.
+        var months = (0...(last.index - first.index)).map { MonthSummary(month: first.adding($0)) }
+        for transaction in transactions {
+            let i = transaction.month.index - first.index
+            months[i].hasRecords = true
             switch transaction.kind {
-            case .income: summary.income += transaction.amount
-            case .spending: summary.spending += transaction.amount
-            case .investment: summary.investment += transaction.amount
+            case .income: months[i].income += transaction.amount
+            case .spending: months[i].spending += transaction.amount
+            case .investment: months[i].investment += transaction.amount
             case .sale, .transfer, .carryOver: break
             }
-            found[transaction.month] = summary
         }
-        let now = Month(today)
-        let first = min(found.keys.min() ?? now, now), last = max(found.keys.max() ?? now, now)
-        return (0...(last.index - first.index)).map { first.adding($0) }.map { found[$0] ?? MonthSummary(month: $0) }
+        return months
     }
 
     /// The months a list shows: without the empty ones after today and without empty years. A single record

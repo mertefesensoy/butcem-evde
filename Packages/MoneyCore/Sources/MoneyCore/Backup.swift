@@ -54,14 +54,19 @@ public struct Backup: Hashable, Sendable {
     /// There may be thousands of these and every change writes them all, so they skip the dictionary that the
     /// other records go through. The keys are in alphabetical order, as in the rest of the file.
     private static func json(_ x: LedgerTransaction) -> JSONValue {
-        var line = Array("{\"a\":".utf8)
+        var line: [UInt8] = []
         line.reserveCapacity(192)
-        line += x.amount.exactText.utf8
-        for (key, text) in [(",\"d\":", x.day.text), (",\"id\":", x.id), (",\"kat\":", x.category.stored),
-                            (",\"not\":", x.note.limited(to: TextLimit.note)), (",\"tur\":", x.kind.rawValue)] {
+        func add(_ key: String, _ text: String) {
             line += key.utf8
             JSONValue.write(text, to: &line)
         }
+        line += "{\"a\":".utf8
+        line += x.amount.exactText.utf8
+        add(",\"d\":", x.day.text)
+        add(",\"id\":", x.id)
+        add(",\"kat\":", x.category.stored)
+        add(",\"not\":", x.note.limited(to: TextLimit.note))
+        add(",\"tur\":", x.kind.rawValue)
         line.append(UInt8(ascii: "}"))
         return .written(line)
     }
