@@ -64,7 +64,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Undo after "Para ekle" | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
 | Speed with thousands of records | Never measured |
 
-**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Fourteen kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run.
+**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Fifteen kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run.
 
 ## Not verified
 

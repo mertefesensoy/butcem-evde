@@ -87,6 +87,12 @@ struct AuditException {
                 guard finding.type == .contrast, let text = finding.element, let contrast = finding.contrast else { return false }
                 return page.isBesideBar(text.frame) && contrast.ratio >= 4.5
             },
+            // Run 52869338767: the edge of the display went through "Hedefi kaldır" on page 2 of the goal form. The picture
+            // has 5.6 to 1, and the audit has nothing to say about the whole word on page 3.
+            AuditException(why: "the edge of the display cuts it, so the audit sees half letters, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
+                guard finding.type == .contrast, let text = finding.element, let contrast = finding.contrast else { return false }
+                return page.isCutByEdge(text.frame) && contrast.ratio >= 4.5
+            },
             AuditException(why: "iOS draws the buttons of a navigation bar and limits how far they grow") { finding, page in
                 finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isPartOfBar($0) } == true
             },
@@ -257,6 +263,9 @@ struct AuditedPage {
     }
 
     func isOnDisplay(_ frame: CGRect) -> Bool { frame.intersects(display) }
+
+    /// Partly on the display, and partly above or below it.
+    func isCutByEdge(_ frame: CGRect) -> Bool { isOnDisplay(frame) && (frame.minY < display.minY || frame.maxY > display.maxY) }
 
     func isUnderBar(_ frame: CGRect) -> Bool { bars.contains { $0.intersects(frame) } }
 

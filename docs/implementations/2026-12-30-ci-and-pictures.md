@@ -154,6 +154,20 @@ It isn't certain to happen: run 52697890007 went on after the same page, and aft
 
 **Change:** at the largest text `audit.sh` looks at `borc-kaydi` last, so no app has to start after it. The screens, the questions and the rule that a breakdown is a failure stay the same. This avoids the cause; it doesn't remove it.
 
+**It worked:** in [run 52869338767](https://github.com/mertefesensoy/sip/actions/runs/52869338767) the first half went through its 13 screens in one try, without a finding. The audit of `borc-kaydi`, page 3, again didn't finish.
+
+**The same run, second half:** one finding, "Contrast failed" for the button "Hedefi kaldır" on page 2 of the goal form. It is a false alarm. The swipe stopped 34 points higher than in the runs before, so the display's lower edge cut through the word, and the audit judged half letters. The picture of that page measures 5.6 to 1, the earlier runs had the whole word on page 2 without a finding, and so has page 3 of this run.
+
+| Change | Why it lowers nothing |
+|---|---|
+| A new exception: a text that is cut by the display's edge is accepted when the same run's picture measures at least 4.5 to 1 | It is the rule that already holds beside a bar, for the other place where the audit sees half letters. The number is what WCAG asks for. A text with less contrast fails there as before, and so does one that can't be measured |
+
+A restart would only have hoped for a better place to stop.
+
+**The first half was red all the same,** although its audit was green: putting the pages together ran into its limit of eight minutes. Before, a restarted simulator had always stood between the unfinished audit and that step, and it took half a minute. Now the job ends the simulator's processes right after the audit and prints which of them were busy. The audit's result is fixed by then.
+
+**The app job was red too,** although 174 core, 135 app and 29 interface tests passed: the audit at the normal text had looked at 20 of 25 screens without a finding when my limit of 25 minutes per try ended it. The same screens took about 35% longer than on the Mac before, which had needed 20 minutes. The limit is there to notice a frozen simulator and says nothing about the app; it was set when all screens took 14 minutes. It is 40 minutes now, the step has 60 and the job 110.
+
 **Not done:** a third attempt with the same order, which would only be hoping for luck; and letting the job pass when a later try has looked at everything, which would lower a gate.
 
 ## 7. Related Docs
