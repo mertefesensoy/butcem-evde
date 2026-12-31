@@ -261,7 +261,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** Text states the number and stops: no praise, scolding or alarm, and no advice on what to buy or sell. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** I
 
 #### NFR-UX-002
-**Statement:** Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers who did not build it. · **Pri:** Must · **Target:** 1.0 · **Status:** planned · **Verify:** I
+**Statement:** Every screen scores at least 16 of 20 in critique and in audit, with no Critical HIG finding, from reviewers who did not build it. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** I
 
 #### NFR-BRD-001
 **Statement:** The mark, wordmark, icon and gauge in the app are generated from the same source as the files in `brand/`, and CI fails if they differ. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
