@@ -58,8 +58,10 @@ struct SummaryScreen: View {
     @ViewBuilder private var figures: some View {
         let ledger = model.ledger
         let net = ledger.netWorth(today: model.today)
-        let month = ledger.thisMonth(today: model.today)
-        let years = ledger.years(today: model.today)
+        // Added up once for all three.
+        let months = ledger.months(today: model.today)
+        let month = months.thisMonth(today: model.today)
+        let years = months.lastTwoYears
         let uncounted = ledger.allHoldings.holdings.filter { $0.missingRate == .today }.count
 
         if net.lake != .nothingYet || uncounted > 0 {
@@ -92,7 +94,7 @@ struct SummaryScreen: View {
         }
         if !ledger.transactions.isEmpty {
             Section {
-                TwelveMonthsChart(months: ledger.lastTwelveMonths(today: model.today), language: model.language)
+                TwelveMonthsChart(months: months.lastTwelve(today: model.today), language: model.language)
             } header: {
                 Text("Son 12 ay (TL)").quiet()
             }

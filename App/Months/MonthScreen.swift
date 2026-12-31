@@ -9,7 +9,7 @@ struct MonthScreen: View {
 
     var body: some View {
         let format = NumberFormat(language: model.language)
-        let summary = model.ledger.months(today: model.today).first { $0.month == month } ?? MonthSummary(month: month)
+        let summary = model.ledger.summary(of: month)
         List {
             SampleNotice()
             if summary.hasRecords {
