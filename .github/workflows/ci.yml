@@ -299,7 +299,9 @@ jobs:
     name: App for the pictures
     if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]') || contains(github.event.head_commit.message, '[audits]')
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Long, because it only waits, on a machine that costs nothing: when other branches hold all five Macs, "App (iOS)"
+    # can queue for an hour, and a wait that ended earlier would drop the pictures of a run that is all right.
+    timeout-minutes: 180
     permissions:
       actions: read
       contents: read

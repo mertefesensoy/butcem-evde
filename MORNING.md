@@ -49,7 +49,11 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | **Is the name free?** Several "Bütçem" apps and an "Ev Bütçem" already exist | Before the first upload, search the App Store and the trademark registers (TÜRKPATENT, and EUIPO if you sell in Europe) for "Bütçem Evde", and reserve the name in App Store Connect. I haven't searched the registers, and I'm no lawyer |
 | Who publishes the app (see App Review below) | You, as an individual, with the notes below; a company account if Apple refuses |
 | What plays the drop ([ADR-0021](docs/architecture/adr/0021-what-plays-the-drop.md)): only "Para ekle", not an investment record | Keep |
-| Deleting without a question, with undo ([ADR-0023](docs/architecture/adr/0023-delete-without-asking.md)) | Keep |
+| You asked for a question before anything is deleted. How it asks ([ADR-0025](docs/architecture/adr/0025-ask-before-deleting.md)): iOS's own dialog, which names the record, and "Geri al" stays as well | Keep |
+| You asked for buttons that copy. What is copied stays on this iPhone and expires after ten minutes ([ADR-0026](docs/architecture/adr/0026-what-is-copied-stays-and-expires.md)) | Keep: it is about money, and other apps can ask for the clipboard |
+| You asked for a loading skeleton. The app now reads its file while the screen is already up ([ADR-0018](docs/architecture/adr/0018-the-first-reading.md)). With a normal number of records you will practically never see the skeleton | Keep |
+| **Three bolder ideas for the look,** drawn but not built: the whole app in the lake, a sky that follows the time of day, a trace on the shore for every goal that fills ([drawings](docs/design/directions/README.md#bolder-ideas-for-mert-to-decide)). Each breaks a rule of your brief | None for 1.0. The third is my favourite for later |
+| **Dates have no limit.** A record can be dated 2062 by mistake | Refuse new dates more than a year ahead, and leave old records alone. Nothing is built, because a simple limit in the date picker would silently change old records outside it |
 | How the App Store page describes the app ([ADR-0110](docs/architecture/adr/0110-a-notebook-not-a-financial-service.md)) | A notebook, in the Finance category |
 | Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
 | Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview is the protection | Keep |
@@ -66,13 +70,12 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
 | Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
 | iPad layout (Stretch) | Not started |
-| Small repairs in the forms, such as arrows above the number pad | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Most are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
+| Small repairs in the forms | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Some are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
 | The design gate of 16 | Twelve screens have 15 to 15.7 in critique, Para ekle and the widgets 15 in audit. What each point is lost for is in the [reviews](docs/reviews/2026-12-30-reviews.md) |
-| Undo after "Para ekle", and a question before it drops a typed amount | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
 | Undo after removing the goal in Ayarlar | It exists, but its bar is hidden under the settings. Shaking the phone should bring the goal back; nobody has tried that on a phone |
 | "Taksitleri hatırlat" stays on when you turn notifications off in iOS | Written on `agent/forms-small` |
 | A damaged file is kept, but you can't get at it from the app | Not started |
-| Speed with thousands of records | Never measured |
+| From your list of 31 December: code in chunks, minified JS and CSS, deferred scripts, a load balancer, N+1 queries, Lighthouse | They are for websites; this app has no web page, no server and no database. What does apply is built and [measured](docs/implementations/2026-12-31-speed.md): with 10,000 records a save takes 21 ms instead of 58 on a Mac runner |
 
 **What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Sixteen kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run. The pictures are taken when the screen has stopped changing, and now and then that is before the keypad of "Yeni kayıt" is up. The test that types there without tapping first has passed every time, so I take it that those pictures came too early.
 

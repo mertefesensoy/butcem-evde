@@ -37,7 +37,6 @@ The list is emptied when other records take the place of the present ones: after
 
 ## Backlinks
 <!-- backlinks:start -->
-- [Günaydın Mert](../../../MORNING.md)
 - [The app asks before it deletes or replaces anything](0025-ask-before-deleting.md)
 - [Architecture decision records](README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)

@@ -187,9 +187,8 @@ struct GoalScreen: View {
     /// Saves first. The old level and numbers stay on screen until the drop lands.
     private func save(_ amount: Decimal, for id: Goal.ID) -> Bool {
         guard let before = goalProgress(id) else { return false }
-        let today = model.today
         player.hold(before)
-        let isSaved = model.change { $0.addToGoal(id, amount: amount, today: today) }
+        let isSaved = model.addMoney(amount, to: id)
         if !isSaved { player.settle() }
         return isSaved
     }
@@ -198,8 +197,9 @@ struct GoalScreen: View {
     private func letTheDropFall() {
         guard let id = player.old?.id, let after = goalProgress(id) else { return }
         let format = NumberFormat(language: model.language)
-        let news = String(localized: "\(format.progress(after.level)). Biriken \(format.lira(after.saved).spoken).")
+        let news = String(localized: "\(format.progress(after.level)). Biriken \(format.lira(after.saved).spoken). Geri alabilirsin.")
         player.play(fading: reduceMotion) {
+            model.offerAddition()
             var announcement = AttributedString(news)
             // VoiceOver is still reading what the closing sheet uncovered.
             announcement.accessibilitySpeechAnnouncementPriority = .high

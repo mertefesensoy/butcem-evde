@@ -17,6 +17,7 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 - Amounts and records can be copied; a copy stays on this iPhone and expires after ten minutes ([ADR-0026](docs/architecture/adr/0026-what-is-copied-stays-and-expires.md)).
 - Symbols of its own for every category and kind of asset, drawings on the pages that have nothing to show, and a far bank and depth for the lake on Özet and in its widget.
 - A skeleton of the page when reading takes long enough to notice.
+- An amount just added to a goal can be taken back, and "Para ekle" asks before it drops a typed amount.
 - A preview before a backup is restored, and clear texts when a file can't be read or the phone is full.
 - Widgets for the goal, net worth and the next instalments; "Kayıt ekle" for Siri and Shortcuts; instalment reminders without amounts.
 

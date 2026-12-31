@@ -73,11 +73,12 @@ A small `doc.on.doc` in `gol` beside the main figure of Özet, a month, Yatırı
 The records are one file on the phone, so nearly always nobody waits. After 200 ms without them the page shows its own layout in `systemFill`: the card, then rows of a circle and two bars. It goes the moment the records are there; there is no shortest time. It breathes between 100% and 50% in 900 ms each way, not at all with Reduce Motion, and VoiceOver hears "Kayıtların açılıyor" or "Yedek okunuyor". No water in it: a height would say an amount.
 
 ## Undo
-After any deletion, on every tab: a bar above the tab bar.
+After any deletion and after money went into a goal, on every tab: a bar above the tab bar.
 - "**Market kaydı** **silindi**" and "Geri al". A record is its category and "kaydı"; an asset, a debt or a goal is its name alone, and without a name its kind or "Hedef". Two texts on one line: a long name is cut with "…", "silindi" never.
 - `safeAreaInset(edge: .bottom)` on each page's own list, so it can still scroll clear of the bar; around the `NavigationStack` the inset doesn't reach the list. Background `secondarySystemGroupedBackground`, corner radius 14, a hairline in `separator`, 16 pt from the sides, at least 50 pt tall. "Geri al" in `gol`, semibold, 44 pt. No glass, no countdown.
 - **Only the bar has a time:** 10 seconds, or until the next change. With VoiceOver or Switch Control on it stays until the next change.
 - **Every deletion since the app opened can be undone,** the last one first, by shaking the phone or with the three-finger swipe (`UndoManager`), also when the bar is gone and after other changes. After "Geri al" the bar offers the deletion before, if its bar would still be there: two wrong swipes take two taps.
+- **Money added to a goal:** "**5.000 TL** **eklendi**", from the moment the drop lands. Taking it back restores all records as they were, so any other saved change ends the offer, for the shake too. VoiceOver hears "%44,5. Biriken 400.300 lira. Geri alabilirsin." instead of a second announcement.
 - The list is emptied after a restore, after "Hepsini sil", and when the sample opens or closes. A main goal that was removed can't come back once a new one is typed, because it would overwrite it.
 - "Geri al" puts the record back in its place and shows it. VoiceOver hears "Market kaydı silindi. Geri alabilirsin." and then "Geri alındı."
 - **Largest text:** the name on one line, which shrinks a little before it is cut, "silindi" under it, then the button.
@@ -117,6 +118,7 @@ No loading spinner, no "bir şeyler ters gitti", no e-mail address to write to, 
 | silindi |
 | Hedef |
 | %@ silindi. Geri alabilirsin. |
+| %@ eklendi |
 | Geri alındı. |
 
 ## Backlinks
@@ -132,5 +134,6 @@ No loading spinner, no "bir şeyler ters gitti", no e-mail address to write to, 
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
+- [2026-12-31 — An amount just added to a goal can be taken back](../../implementations/2026-12-31-take-money-back.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

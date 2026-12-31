@@ -248,6 +248,86 @@ struct ModelTests {
         #expect(!manager.canUndo)
     }
 
+    // covers: FR-GOL-005
+    @Test func addedMoneyCanBeTakenBack() async throws {
+        let (model, before) = await openWithRecords()
+        let further = try #require(before.extraGoals.first)
+        for goal in [Goal.mainID, further.id] {
+            #expect(model.addMoney(5_000, to: goal) && model.ledger != before && phone.savedLedger == model.ledger)
+            // A sheet still covers the page, so the bar's time hasn't begun.
+            #expect(model.addition?.amount == 5_000 && model.offeredAddition == nil)
+            model.offerAddition()
+            #expect(model.offeredAddition != nil && model.undoLast())
+            #expect(model.ledger == before && phone.savedLedger == before)
+            #expect(model.addition == nil && model.offeredAddition == nil)
+        }
+        #expect(!model.undoLast())
+        // Nothing went in, so there is nothing to take back.
+        #expect(model.addMoney(0, to: Goal.mainID) && model.addMoney(5, to: "nobody") && model.addition == nil)
+    }
+
+    /// Taking it back restores all records as they were, so it must be gone as soon as anything else changes.
+    // covers: FR-GOL-005
+    @Test func takingMoneyBackNeverTakesAnythingElse() async throws {
+        let (model, before) = await openWithRecords()
+        func add() {
+            #expect(model.addMoney(5_000, to: Goal.mainID))
+            model.offerAddition()
+            #expect(model.offeredAddition != nil)
+        }
+        add()
+        model.change { $0.put(record(5)) }
+        #expect(model.offeredAddition == nil && !model.undoLast())
+        #expect(model.ledger.transactions.contains { $0.id == "a" } && model.ledger.goalProgress.saved == before.goalProgress.saved + 5_000)
+        add()
+        model.deleteDebt(before.debts[0].id)
+        #expect(model.offeredAddition == nil && model.offeredDeletion != nil && model.undoLast())
+        #expect(model.ledger.debts == before.debts && model.ledger.goalProgress.saved == before.goalProgress.saved + 10_000)
+        add()
+        let plan = try model.restorePlan(from: Backup.write(before))
+        #expect(model.restore(plan) && model.addition == nil)
+        add()
+        model.openSample()
+        #expect(model.addition == nil)
+        add()
+        model.closeSample()
+        #expect(model.addition == nil && !model.undoLast())
+    }
+
+    /// By shaking the phone too, when the bar is gone, and the last thing first.
+    // covers: FR-GOL-005, FR-STO-004
+    @Test func aShakeTakesTheMoneyBackBeforeAnOlderDeletion() async {
+        let (model, before) = await openWithRecords()
+        let manager = UndoManager()
+        model.deleteTransaction(before.transactions[0].id)
+        let deleted = model.ledger
+        model.addMoney(5_000, to: Goal.mainID)
+        model.offerAddition()
+        model.stopOfferingUndo()
+        #expect(model.offeredAddition == nil && model.offeredDeletion == nil)
+        model.registerUndo(with: manager)
+        manager.undo()
+        #expect(model.ledger == deleted)
+        model.registerUndo(with: manager)
+        manager.undo()
+        #expect(model.ledger == before)
+    }
+
+    // covers: FR-GOL-005, FR-STO-003
+    @Test func moneyThatCannotBeTakenBackStaysAndIsOfferedAgain() async {
+        let (model, before) = await openWithRecords()
+        phone.files.writeError = .fileWriteOutOfSpace
+        #expect(!model.addMoney(5_000, to: Goal.mainID) && model.addition == nil && model.ledger == before)
+        phone.files.writeError = nil
+        model.addMoney(5_000, to: Goal.mainID)
+        let after = model.ledger
+        phone.files.writeError = .fileWriteOutOfSpace
+        #expect(!model.undoLast() && model.ledger == after)
+        #expect(model.saveProblem?.attempt == .undo && model.offeredAddition != nil)
+        phone.files.writeError = nil
+        #expect(model.undoLast() && model.ledger == before)
+    }
+
     // covers: FR-STO-004
     @Test func theUndoBarNamesWhatWasDeleted() {
         #expect(Ledger.Deletion.transaction(record(5), at: 0).name == "Market kaydı")

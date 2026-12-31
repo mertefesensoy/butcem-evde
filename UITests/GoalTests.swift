@@ -68,6 +68,24 @@ final class GoalTests: XCTestCase {
         XCTAssertTrue(element(app, saying: "395.300").exists, "the dropped amount was added")
     }
 
+    // covers: FR-GOL-005
+    @MainActor
+    func testAddedMoneyCanBeTakenBack() {
+        let app = open(lake), amount = app.textFields.firstMatch, undo = app.buttons["Geri al"]
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("5000")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(undo.waitForExistence(timeout: 30), "nothing offers to take it back")
+        XCTAssertTrue(element(app, saying: "400.300").exists, "the bar came before the new numbers")
+        XCTAssertTrue(element(app, saying: "5.000 lira eklendi").exists)
+        keep(app, "hedef-eklendi")
+        undo.tap()
+        XCTAssertTrue(element(app, saying: "395.300").waitForExistence(timeout: 10), "the money is still in")
+        XCTAssertTrue(element(app, saying: "%43,9").exists)
+        XCTAssertTrue(undo.waitForNonExistence(timeout: 5))
+    }
+
     // covers: FR-GOL-004, FR-LAK-004
     @MainActor
     func testAddingMoneyToAFurtherGoalFillsItsBowl() {
