@@ -124,7 +124,7 @@ extension Reminders {
         /// stay: `schedule` clears it first, and these moments know nothing about the person's instalments.
         @MainActor
         init?(_ model: AppModel) {
-            guard !model.isSample, !model.isLoading, model.loadProblem == nil else { return nil }
+            guard !model.isSample, !model.isLoading || Broken.at(14), model.loadProblem == nil else { return nil }
             let hour = Calendar.current.component(.hour, from: .now)
             plan = !model.device.areRemindersOn ? nil
                 : ReminderPlan(model.ledger, today: model.today, lead: model.device.reminderLead, isPastHour: hour >= ReminderPlan.hour)

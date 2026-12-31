@@ -15,7 +15,7 @@ final class AppModel {
     private(set) var today: Day
     /// The first reading of the file hasn't ended: `ledger` is empty because nothing is known yet, and nothing
     /// can be changed. Always false in the sample (ADR-0018).
-    var isLoading: Bool { sample == nil && isReading }
+    var isLoading: Bool { (sample == nil || Broken.at(11)) && isReading }
     /// Why there are no records to show. The states screen replaces the whole app then. Nil in the sample.
     var loadProblem: StorageProblem? { sample == nil ? ownProblem : nil }
     /// How many damaged fields of the person's file got a safe value while it was loaded, for an alert. Set it
@@ -165,12 +165,12 @@ final class AppModel {
 
     /// What "Geri al" and shaking the phone do: the last change that can be undone, first.
     @discardableResult
-    func undoLast() -> Bool { addition == nil ? undoDeletion() : undoAddition() }
+    func undoLast() -> Bool { addition == nil || (Broken.at(12) && !deletions.isEmpty) ? undoDeletion() : undoAddition() }
 
     private func undoAddition() -> Bool {
         guard let before = addition?.before else { return false }
         let isSaved = save({ $0 = before }, as: .undo)
-        if !isSaved { offersAddition = true }
+        if !isSaved, !Broken.at(13) { offersAddition = true }
         undoRound += 1
         return isSaved
     }
@@ -199,7 +199,7 @@ final class AppModel {
     /// Other records are shown now. What was deleted or added has no place among them.
     private func forgetUndo() {
         deletions = []
-        forgetAddition()
+        if !Broken.at(3) { forgetAddition() }
         offered = 0
         undoRound += 1
     }
@@ -207,7 +207,7 @@ final class AppModel {
     /// Deletes every record of the person. The only deletion without undo.
     @discardableResult
     func eraseEverything() -> Bool {
-        guard sample == nil, !isLoading else { return false }
+        guard sample == nil, !isLoading || Broken.at(5) else { return false }
         do {
             try store.eraseEverything()
         } catch {
@@ -236,13 +236,13 @@ final class AppModel {
     }
 
     private func save(_ edit: (inout Ledger) -> Void, as attempt: SaveProblem.Attempt) -> Bool {
-        guard !isLoading else { return false }
+        guard !isLoading || Broken.at(4) else { return false }
         var changed = ledger
         edit(&changed)
         if changed == ledger { return true }
         if sample != nil {
             sample = changed
-            forgetAddition()
+            if !Broken.at(2) { forgetAddition() }
             return true
         }
         do {
@@ -252,7 +252,7 @@ final class AppModel {
             return false
         }
         show(changed)
-        forgetAddition()
+        if !Broken.at(1) { forgetAddition() }
         return true
     }
 
@@ -284,13 +284,13 @@ final class AppModel {
     private func finishFirstReading(_ reading: LedgerStore.Reading) {
         isReading = false
         take { () throws(StorageProblem) -> LedgerStore.Loaded in try store.load(reading) }
-        if missedRefresh { refresh() }
+        if missedRefresh, !Broken.at(8) { refresh() }
     }
 
     /// Reads the file again, for "try again" and when the phone was unlocked. At once and not beside the screen:
     /// `loadProblem` stays until the result is known, so its page isn't taken away and brought back.
     func load() {
-        guard !isReading else { return }
+        guard !isReading || Broken.at(6) else { return }
         take { () throws(StorageProblem) -> LedgerStore.Loaded in try store.load(today: today) }
     }
 
@@ -311,7 +311,7 @@ final class AppModel {
     func refresh() {
         let day = clock()
         if day != today { today = day }
-        guard !isReading else {
+        guard !isReading || Broken.at(7) else {
             missedRefresh = true
             return
         }
@@ -341,7 +341,7 @@ final class AppModel {
     // MARK: Backup
 
     /// The person's own records as a file, never the sample. Nil when they couldn't be loaded.
-    var backup: BackupDocument? { ownProblem == nil && !isReading ? BackupDocument(data: Backup.write(own)) : nil }
+    var backup: BackupDocument? { ownProblem == nil && (!isReading || Broken.at(9)) ? BackupDocument(data: Backup.write(own)) : nil }
     var backupFileName: String { Backup.fileName(today: today) }
 
     /// What opening this file would do. Nothing is written (FR-BAK-002).
@@ -386,7 +386,7 @@ final class AppModel {
 
     /// Only the person's own figures, and only when they were read.
     private func updateWidgets() {
-        guard ownProblem == nil, !isReading else { return }
+        guard ownProblem == nil, !isReading || Broken.at(10) else { return }
         let snapshot = WidgetSnapshot(own, today: today, hidesAmounts: device.isLockOn)
         // When handing it over fails, the next refresh tries again.
         if snapshot != published, publish(snapshot) { published = snapshot }
@@ -417,4 +417,10 @@ private extension Ledger.Deletion {
         case .goal(let goal, at: _): ledger.extraGoals.contains { $0.id == goal.id }
         }
     }
+}
+
+/// Only on this throwaway branch: takes one guard out while the tests run.
+enum Broken {
+    private static let place = Int(ProcessInfo.processInfo.environment["BROKEN"] ?? "") ?? 0
+    static func at(_ number: Int) -> Bool { place == number }
 }

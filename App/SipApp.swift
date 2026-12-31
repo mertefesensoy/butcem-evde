@@ -20,7 +20,7 @@ struct SipApp: App {
         AppDependencyManager.shared.add { model }
         // Before the app has started: iOS hands over the tap that opened it only then.
         reminders = ReminderDelegate { model.askedTab = .debts }
-        UNUserNotificationCenter.current().delegate = reminders
+        if !Broken.at(15) { UNUserNotificationCenter.current().delegate = reminders }
     }
 
     var body: some Scene {
