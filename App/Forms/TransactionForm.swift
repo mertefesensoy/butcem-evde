@@ -4,27 +4,31 @@ import SwiftUI
 /// "Yeni kayıt" and "Kayıt": the amount first, then a category, then "Kaydet" (FR-TRX-006).
 struct TransactionForm: View {
     @State private var draft: TransactionDraft
-    @State private var showsAll: Bool
+    /// The list of all categories, or nothing. A list and not a Boolean, because it can open while the app starts
+    /// (docs/implementations/2026-12-31-ayrintilar-opens-slowly.md).
+    @State private var path: [Pushed]
     private let start: TransactionDraft
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    private enum Pushed { case categories }
 
     /// - Parameter showsAll: opens on the list of all categories, for its picture.
     init(_ draft: TransactionDraft, showsAll: Bool = false) {
         start = draft
         _draft = State(initialValue: draft)
-        _showsAll = State(initialValue: showsAll)
+        _path = State(initialValue: showsAll ? [.categories] : [])
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Form {
                 kind
                 Section { AmountField(amount: $draft.amount) }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 if draft.group == .others { otherKind }
-                CategorySection(draft: $draft, showAll: { showsAll = true })
+                CategorySection(draft: $draft, showAll: { path = [.categories] })
                 Section {
                     DayRow(name: "Tarih", day: $draft.day)
                     TextRow(name: "Açıklama", text: $draft.note, field: .note, prompt: "İsteğe bağlı")
@@ -35,12 +39,12 @@ struct TransactionForm: View {
             }
             .listSectionSpacing(.compact)
             .formPage(draft.isNew ? "Yeni kayıt" : "Kayıt", hasChanges: draft.differs(from: start),
-                      startsAt: draft.isNew && !showsAll ? .amount : nil,
+                      startsAt: draft.isNew && path.isEmpty ? .amount : nil,
                       edit: draft.change)
-            .navigationDestination(isPresented: $showsAll) {
+            .navigationDestination(for: Pushed.self) { _ in
                 CategoryPage(kind: draft.kind, own: draft.ownCategories(in: model.ledger), chosen: draft.category) {
                     draft.chooseFromList($0)
-                    showsAll = false
+                    path = []
                 }
             }
         }
