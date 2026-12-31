@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** the whole app is on `night`. One interface test and a part of the audits at the largest text were red; both are being repaired, and a full run follows.
+**Now:** the whole app is on `night`. Its last run is red for one reason: "Ayrıntılar" sometimes opens very slowly under the test tool. A separate session looks for the cause; a full run follows its repair.
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -82,6 +82,10 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 00:00 | Repaired on a branch: Siri takes the kind from the category, "Özet" can be read in the tab bar over the lake card, the restore preview says that it is final, and three rows in Ayarlar look like what they are. 135 app tests and all 29 interface tests pass. The audit has two findings at the largest text on iOS 27.2, both refuted by the pictures ([record](../implementations/2026-12-30-ci-and-pictures.md)) | [Run](https://github.com/mertefesensoy/sip/actions/runs/52826399575) | Merged; one full run on `night` |
 | 03:20 | Everything in the full run is green except one job: the first half of the audits at the largest text broke down twice in the same place, right after Borç kaydı. All 13 screens were looked at in the second try and nothing was found, but a breakdown is a failure. That screen now comes last, so nothing has to start after it. This avoids the cause, which is unknown ([record](../implementations/2026-12-30-ci-and-pictures.md)) | [Run](https://github.com/mertefesensoy/sip/actions/runs/52839254408) | One more full run on `night` |
 | 04:45 | The new order works: the first half went through its 13 screens in one try. All tests and pictures are green again. Red for three other reasons, all in the checks: a false alarm about a word that the display's edge cut in half (5.6 to 1 in the picture), a slow Mac that ran into my time limit after 20 of 25 screens, and a busy simulator that held up the step that puts the pictures together. Each is repaired; the app is unchanged ([record](../implementations/2026-12-30-ci-and-pictures.md)) | [Run](https://github.com/mertefesensoy/sip/actions/runs/52869338767) | One more full run on `night` |
+| 05:55 | **Everything is green except Ayrıntılar.** The first half of the audits at the largest text hung twice while the app opened that page; the third try found nothing on all 13 screens. All other jobs pass: 174 core tests with the golden numbers, 135 app tests, 29 interface tests, none skipped, and all 244 pictures | [Run](https://github.com/mertefesensoy/sip/actions/runs/52880205005) | Find out what the app does in those minutes |
+| 09:20 | **It is a fault in the app.** A probe opened the page 106 times with the test tool, and 21 openings took over 8 seconds, the slowest 48. In each one I could look into, the app itself was computing. Without the tool, none of 190 openings hung. No stack of a slow moment yet ([CI](../process/CI.md)) | [Probe](https://github.com/mertefesensoy/sip/actions/runs/52901273227) | |
+| 09:22 | The owner suggested giving a problem that is stuck to a session with fresh eyes. Started, on `agent/ayrintilar-hang` | | Its result, then one full run on `night` |
+| 09:25 | Two false alarms of the audit on that page, both measured in the pictures and now accepted by name ([record](../implementations/2026-12-30-ci-and-pictures.md)) | | |
 
 ## Deviations
 

@@ -40,6 +40,12 @@ struct AuditException {
                 let widths: [String: CGFloat] = ["Kalan borç": 218, "70.100 TL": 234]
                 return widths[text.label].map { text.frame.width > $0 && text.frame.height > 58 } == true
             },
+            // Run 52901273227: twice in 91 audits of this page. The picture of iOS 26.5 at the largest text has every
+            // letter, and the audit has nothing to say about "Elindeki katkı" above it, in the same style.
+            AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
+                guard finding.type == .textClipped, page.screen.name == "ayrintilar", page.number == 1, let text = finding.element else { return false }
+                return text.label == "Hedef hesabı" && text.frame.width > 297 && text.frame.height > 62
+            },
             // The sheet is as high as its content needs. Look at it again when that changes: this can't measure it.
             AuditException(why: "the recording of run 52707617621 shows it whole at every text size, and the sheet grows with it") { finding, page in
                 finding.type == .textClipped && page.screen.name == "para-ekle"
@@ -269,8 +275,11 @@ struct AuditedPage {
 
     func isUnderBar(_ frame: CGRect) -> Bool { bars.contains { $0.intersects(frame) } }
 
-    /// Within 16 points of a bar: iOS's fade reaches a little beyond it.
-    func isBesideBar(_ frame: CGRect) -> Bool { bars.contains { $0.insetBy(dx: 0, dy: -16).intersects(frame) } }
+    /// iOS's fade reaches a little beyond a bar. Above the tab bar it begins 23 points up, measured in the pictures of
+    /// run 52880205005; under a title nobody has measured it, and 16 points have been enough.
+    func isBesideBar(_ frame: CGRect) -> Bool {
+        bars.contains { $0.insetBy(dx: 0, dy: $0.maxY >= display.maxY ? -24 : -16).intersects(frame) }
+    }
 
     /// Texts and buttons that are on the display and under no bar.
     var textsInTheOpen: [Finding.Element] {

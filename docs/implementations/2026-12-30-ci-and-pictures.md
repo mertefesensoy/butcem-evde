@@ -9,7 +9,7 @@ related: [CI, ADR-0040, ADR-0041, ARCHITECTURE, TEST-STRATEGY]
 
 # 2026-12-30 — Launch options, pictures, audits and the no-network check
 
-**Status:** Works, not finished. The last run is red: one interface test, and the audits at the largest text for five of 25 screens. Section 6 says what is missing.
+**Status:** Works. The last run ([52880205005](https://github.com/mertefesensoy/sip/actions/runs/52880205005)) is red for one reason, and that is a fault in the app: Ayrıntılar sometimes opens very slowly.
 **Branch:** `agent/ci`
 
 ---
@@ -75,10 +75,10 @@ Nothing here needs a physical device.
 - [x] The audits that ask about text sizes only at the top, with the keyboard closed, on a Mac ([run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621), normal text): 25 screens on 40 pages. In the pages every list moves forwards only and comes to its end. Three findings were left (below).
 - [x] The same at the largest text for 12 screens, each to its end, with the check that the list stays in place ([run 52730900202](https://github.com/mertefesensoy/sip/actions/runs/52730900202), attempt 4). Three findings, all named in `AuditExceptions.swift` or measured by the test since.
 - [x] Eight more screens at the largest text, each to its end ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805), attempt 3).
-- [ ] Özet at the largest text: only its first page was seen. **A hole in the test:** `eachPage` takes "nothing moved after a swipe" for the end of the screen, and on a slow Mac a swipe can get lost. It should swipe once more before it believes that. Until then a green run can claim too much, so compare the page counts in the log (Özet has 3 at the normal size).
-- [ ] Ayrıntılar, Yedek yükle, the locked phone and the app switcher's cover at the largest text: the simulator stopped answering before them.
+- [x] Özet at the largest text, to its end ([run 52880205005](https://github.com/mertefesensoy/sip/actions/runs/52880205005)). Before, only its first page was seen: a swipe that got lost counted as the end of the screen. Now it takes two.
+- [x] Ayrıntılar, Yedek yükle, the locked phone and the app switcher's cover at the largest text (the same run; Ayrıntılar in the third try).
 - [x] The exception for "Kalan borç" and "70.100 TL" on Özet, in two steps. First it compared the real frame with rounded numbers and never applied. Then it compared the rounded frame, and "70.100 TL" failed again: rounding outwards gives 59 or 60 points, depending on where the text stands ([run 52826399575](https://github.com/mertefesensoy/sip/actions/runs/52826399575)). Now it compares the real frame with the height of a line, 49 points × 1.193 = 58.5. Both texts are whole in the pictures of all three iPhones.
-- [ ] The same exception in a run.
+- [x] The same exception in a run (the same run).
 - **Known, not excepted:** on iOS 27.2, at the largest text, the audit doubts the contrast of the title "Ayarlar" while a text is blurred behind it (the same run, page 7). In the picture it has 13.8 to 1 against the darkest spot beside it. `night` audits the largest text on iOS 26.5, where this has never come up, so there is no exception for it; a branch that names `ayarlar` can fail for it.
 - [x] `measureContrast`, which judges a page in the picture when the audit for contrast doesn't finish. It ran twice, on Borç and on one debt's page; the lowest contrast was 5.3 to 1 ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805)).
 - [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
@@ -169,6 +169,36 @@ A restart would only have hoped for a better place to stop.
 **The app job was red too,** although 174 core, 135 app and 29 interface tests passed: the audit at the normal text had looked at 20 of 25 screens without a finding when my limit of 25 minutes per try ended it. The same screens took about 35% longer than on the Mac before, which had needed 20 minutes. The limit is there to notice a frozen simulator and says nothing about the app; it was set when all screens took 14 minutes. It is 40 minutes now, the step has 60 and the job 110.
 
 **Not done:** a third attempt with the same order, which would only be hoping for luck; and letting the job pass when a later try has looked at everything, which would lower a gate.
+
+### Plan, 05:45 on 31 December: Ayrıntılar doesn't open
+
+[Run 52880205005](https://github.com/mertefesensoy/sip/actions/runs/52880205005) is red for one reason. In the first half at the largest text the app hung twice while it opened Ayrıntılar: no idle app for 60 seconds, then "process main thread busy for 30.0s". The third try opened it in 15 seconds and found nothing. All other screens opened every time.
+
+| Try | Before it | What it is worth |
+|---|---|---|
+| 1 | Nine screens at the usual pace. The audit of `borc`, page 7, hadn't finished, five screens earlier | The real sign: no other screen has ever hung like this |
+| 2 | `borc-kaydi`, whose third page never finishes | Little: a new app after that one is known to fail. `audit.sh` put the hung screen behind `borc-kaydi`, which was my mistake |
+
+With three of 33 test runs on 30 December that is too often for one screen to call it a slow Mac. A restart would only hope. **Nobody has seen what the app was doing:** the recorder ran beside the interface tests only, not beside the audits. The one stack of a stall that exists, from 07:47 in run 52702595350, is of another screen and shows XCTest writing its log, which has been off since.
+
+| Step | What |
+|---|---|
+| 1 | `audit.sh` keeps `borc-kaydi` last in every try, with the screen that hung before it. A hang stays a failure |
+| 2 | `watch-stalls.sh` runs beside every try of the audits, and its records are uploaded with their logs |
+| 3 | A probe on a branch of its own, on two Macs, with the very build of this run: Ayrıntılar opened again and again at the largest text, with the recorder on. First it records a healthy app, because the recorder has only been tried with fakes |
+
+What follows from the probe: SwiftUI's layout, accessibility or our code on a busy main thread is a fault of the app, to be repaired with that stack as proof. A blocked or starved app is the machine, and then a restart is allowed. If it doesn't hang in 30 to 40 openings, the probe ends, one full run follows with steps 1 and 2, and MORNING.md says that the hang is unexplained.
+
+### Plan, 09:30 on 31 December: two false alarms on Ayrıntılar
+
+Opening Ayrıntılar 91 times in a row ([run 52901273227](https://github.com/mertefesensoy/sip/actions/runs/52901273227)) gave three findings that single audits had never shown. Another run of 90 openings gave the first of them once. Both would turn `night` red now and then.
+
+| Finding | How often | What the picture says | Change |
+|---|---|---|---|
+| "Kâr / zarar", contrast, page 3 | 1 of 91 and 1 of 90 | 21.0 to 1. The text ends 18 points above the tab bar | `isBesideBar` assumed that iOS's fade reaches 16 points beyond a bar. Measured on Ayrıntılar, Yatırım and Aylar (iPhone 17e, iOS 26.5, largest text), it begins 23 points above the tab bar. The rule now says 24 there and stays at 16 under a title, where nothing was measured. It still asks for 4.5 to 1 in the same run's picture |
+| "Hedef hesabı", clipped text, page 1 | 2 of 91 | Whole, with all its letters, at the largest text | The audit makes the same mistake without naming a text, and that is accepted already. Now also with this name, but only at the full height and width of the whole line |
+
+What this doesn't cover: any other text, any other page, and "Hedef hesabı" itself as soon as it gets narrower or lower. The slow opening is not touched by this: a session of its own, on `agent/ayrintilar-hang`, looks for its cause.
 
 ## 7. Related Docs
 
