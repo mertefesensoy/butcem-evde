@@ -20,6 +20,20 @@ struct FasterFileTests {
         }
     }
 
+    /// Transactions are written without a dictionary. Read back and written the former way, a record is the same.
+    @Test func aRecordOfEveryTextGivesTheSameBytes() throws {
+        for text in FasterFileTests.texts {
+            for amount in ["0", "12.5", "-0.05", "100", "999999999999999999.99"] {
+                var ledger = Ledger()
+                ledger.transactions = [LedgerTransaction(id: "x" + text, day: goldenDay, kind: .sale, category: TransactionCategory(stored: "k" + text),
+                                                         note: text, amount: n(amount))]
+                let file = Backup.write(ledger)
+                #expect(try JSONValue(file).formerData == file)
+                #expect(try Backup.read(file, today: goldenDay).ledger == ledger)
+            }
+        }
+    }
+
     @Test func everyShapeGivesTheSameBytes() {
         let leaves = FasterFileTests.texts.map(JSONValue.string) + [.null, .bool(true), .bool(false), .number("-3"), .array([]), .object([:])]
         let record = JSONValue.object(Dictionary(uniqueKeysWithValues: zip(FasterFileTests.texts, leaves)))
@@ -68,6 +82,7 @@ private extension JSONValue {
         case .bool(let value): text += value ? "true" : "false"
         case .number(let number): text += number
         case .string(let string): JSONValue.formerWrite(string, to: &text)
+        case .written(let record): text += String(decoding: record, as: UTF8.self)
         case .array(let values):
             text += "["
             for (i, value) in values.enumerated() {

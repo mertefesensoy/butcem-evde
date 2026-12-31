@@ -11,6 +11,8 @@ enum JSONValue: Hashable, Sendable {
     case string(String)
     case array([JSONValue])
     case object([String: JSONValue])
+    /// Only for writing: a record that already is JSON, on one line. Reading never gives one.
+    case written([UInt8])
 
     static func number(_ value: Decimal) -> JSONValue { .number(value.exactText) }
     static func number(_ value: Int) -> JSONValue { .number(String(value)) }
@@ -230,6 +232,7 @@ extension JSONValue {
         case .bool(let value): bytes += (value ? "true" : "false").utf8
         case .number(let number): bytes += number.utf8
         case .string(let string): JSONValue.write(string, to: &bytes)
+        case .written(let record): bytes += record
         case .array(let values):
             bytes.append(UInt8(ascii: "["))
             for (i, value) in values.enumerated() {
@@ -258,7 +261,7 @@ extension JSONValue {
         for _ in 0..<indent { bytes.append(UInt8(ascii: " ")) }
     }
 
-    private static func write(_ string: String, to bytes: inout [UInt8]) {
+    static func write(_ string: String, to bytes: inout [UInt8]) {
         bytes.append(UInt8(ascii: "\""))
         // Everything that needs an escape is a single byte, and no byte of a longer character looks like one.
         if string.utf8.contains(where: { $0 < 0x20 || $0 == UInt8(ascii: "\"") || $0 == UInt8(ascii: "\\") }) {
