@@ -2443,6 +2443,17 @@
         }
       }
     },
+    "Kayıt ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt ara"
+          }
+        }
+      }
+    },
     "Kayıt ekle": {
       "extractionState": "manual",
       "localizations": {
@@ -2461,17 +2472,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıt yok"
-          }
-        }
-      }
-    },
-    "Kayıtlarda ara": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıtlarda ara"
           }
         }
       }

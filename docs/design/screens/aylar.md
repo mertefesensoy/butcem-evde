@@ -24,7 +24,7 @@ The tab opens on this list and remembers the open month while the app runs. No c
 
 <a id="search"></a>
 ### Search
-iOS's search field under the title, "Kayıtlarda ara", always in sight ([ADR-0027](../../architecture/adr/0027-search-on-aylar.md), [FR-TRX-007](../../srs/SRS.md#fr-trx-007)). While there is something in it, one section takes the place of the months: header "16 kayıt", newest first, each a row with its symbol, "Market" and **11.700,00 TL**, note "5 Aralık 2026" and the person's own note after a "·". Tap, swipe and long press do what they do on a month's page. No sum: the results can mix income and spending. Without a result: "“zzz” ile eşleşen kayıt yok."
+iOS's search field under the title, "Kayıt ara", always in sight ([ADR-0027](../../architecture/adr/0027-search-on-aylar.md), [FR-TRX-007](../../srs/SRS.md#fr-trx-007)). While there is something in it, one section takes the place of the months: header "16 kayıt", newest first, each a row with its symbol, "Market" and **11.700,00 TL**, note "5 Aralık 2026" and the person's own note after a "·". Tap, swipe and long press do what they do on a month's page. No sum: the results can mix income and spending. Without a result: "“zzz” ile eşleşen kayıt yok."
 
 ## A month (pushed, inline title "Aralık 2026")
 "Kayıt ekle" trailing uses today in this month and the first day in any other.
@@ -54,7 +54,7 @@ No lake, no pie, no budget limit per category, no comparison with the month befo
 
 | Türkçe |
 |---|
-| Kayıtlarda ara |
+| Kayıt ara |
 | “%@” ile eşleşen kayıt yok. |
 | Gelir %@, gider %@ |
 | Kayıt yok |

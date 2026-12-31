@@ -66,6 +66,7 @@ See [ADR-0027](../architecture/adr/0027-search-on-aylar.md).
 | Decision | Alternatives considered | Why this one |
 |----------|------------------------|--------------|
 | An amount has to begin with the number | Anywhere in it | "300" would find 14.300, 23.000 and 1.300, and the list would be useless |
+| "Kayıt ara" in the empty field | "Kayıtlarda ara", the first choice | It just fitted at the largest text and touched the end of the field. Apple's audit called it cut off in [run 52962035795](https://github.com/mertefesensoy/sip/actions/runs/52962035795) |
 | A pause of 0.2 seconds | At every letter | With thousands of records every letter would sort and draw a list nobody reads |
 | Records in place of the months | A page of its own | One tap less, and clearing the field brings the months back |
 

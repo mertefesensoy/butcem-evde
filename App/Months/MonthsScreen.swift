@@ -23,7 +23,7 @@ struct MonthsScreen: View {
                 } else {
                     list.listSectionSpacing(.compact)
                         // Always in sight: a field that has to be pulled down isn't found.
-                        .searchable(text: $typed, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Kayıtlarda ara"))
+                        .searchable(text: $typed, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Kayıt ara"))
                 }
             }
             .showsUndoBar()

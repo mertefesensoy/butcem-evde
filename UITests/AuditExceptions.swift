@@ -76,6 +76,12 @@ struct AuditException {
                 guard finding.type == .elementDetection, finding.element == nil, !page.textsUnderBars.isEmpty else { return false }
                 return compared[page.screen.name]?.allSatisfy { page.labels.contains($0) } == true
             },
+            // Run 52962560853, at the largest text: 12.5 to 1. White on the lake, 24 points under the title and so in the
+            // open. The run before it, 52962035795, had nothing to say about the same page.
+            AuditException(why: "white on the water, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
+                finding.type == .contrast && page.screen.name == "ozet" && (finding.contrast?.ratio ?? 0) >= 4.5
+                    && finding.element?.label.hasPrefix("Varlıklarının toplamı") == true
+            },
             // Run 52730900202, at the largest text: 5.3 to 1. The other footers have the same grey on the same ground,
             // and the audit has nothing to say about them.
             AuditException(why: "its picture has at least the 4.5 to 1 that WCAG asks for, like every other footer with these colours") { finding, page in
@@ -116,6 +122,11 @@ struct AuditException {
             AuditException(why: "the edge of the display cuts it, so the audit sees half letters, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
                 guard finding.type == .contrast, let text = finding.element, let contrast = finding.contrast else { return false }
                 return page.isCutByEdge(text.frame) && contrast.ratio >= 4.5
+            },
+            // Run 52962035795: 21 points. It is part of `searchable`, and an app can't change it.
+            AuditException(why: "iOS draws the button that clears its own search field, and the keyboard's delete key does the same") { finding, page in
+                finding.type == .hitRegion && page.screen.name == "aylar-ara"
+                    && finding.element.map { $0.type == .button && $0.label == "Metni sil" } == true
             },
             AuditException(why: "iOS draws the buttons of a navigation bar and limits how far they grow") { finding, page in
                 finding.type == .dynamicType && finding.element.map { $0.type == .button && page.isPartOfBar($0) } == true
