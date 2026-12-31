@@ -84,7 +84,6 @@ A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApp
 ## Backlinks
 <!-- backlinks:start -->
 - [Bütçem Evde: read this first](../../CLAUDE.md)
-- [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [The unchanged demo on the iOS SDK](../implementations/2026-12-30-demo-baseline.md)

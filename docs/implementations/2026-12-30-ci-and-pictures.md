@@ -9,7 +9,7 @@ related: [CI, ADR-0040, ADR-0041, ARCHITECTURE, TEST-STRATEGY]
 
 # 2026-12-30 — Launch options, pictures, audits and the no-network check
 
-**Status:** Works, not finished. The last run is red: one interface test, and the audits at the largest text for five of 25 screens. Section 6 says what is missing.
+**Status:** Works. The last run ([52880205005](https://github.com/mertefesensoy/sip/actions/runs/52880205005)) is red for one reason, and that is a fault in the app: Ayrıntılar sometimes opens very slowly.
 **Branch:** `agent/ci`
 
 ---
@@ -75,10 +75,10 @@ Nothing here needs a physical device.
 - [x] The audits that ask about text sizes only at the top, with the keyboard closed, on a Mac ([run 52707617621](https://github.com/mertefesensoy/sip/actions/runs/52707617621), normal text): 25 screens on 40 pages. In the pages every list moves forwards only and comes to its end. Three findings were left (below).
 - [x] The same at the largest text for 12 screens, each to its end, with the check that the list stays in place ([run 52730900202](https://github.com/mertefesensoy/sip/actions/runs/52730900202), attempt 4). Three findings, all named in `AuditExceptions.swift` or measured by the test since.
 - [x] Eight more screens at the largest text, each to its end ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805), attempt 3).
-- [ ] Özet at the largest text: only its first page was seen. **A hole in the test:** `eachPage` takes "nothing moved after a swipe" for the end of the screen, and on a slow Mac a swipe can get lost. It should swipe once more before it believes that. Until then a green run can claim too much, so compare the page counts in the log (Özet has 3 at the normal size).
-- [ ] Ayrıntılar, Yedek yükle, the locked phone and the app switcher's cover at the largest text: the simulator stopped answering before them.
+- [x] Özet at the largest text, to its end ([run 52880205005](https://github.com/mertefesensoy/sip/actions/runs/52880205005)). Before, only its first page was seen: a swipe that got lost counted as the end of the screen. Now it takes two.
+- [x] Ayrıntılar, Yedek yükle, the locked phone and the app switcher's cover at the largest text (the same run; Ayrıntılar in the third try).
 - [x] The exception for "Kalan borç" and "70.100 TL" on Özet, in two steps. First it compared the real frame with rounded numbers and never applied. Then it compared the rounded frame, and "70.100 TL" failed again: rounding outwards gives 59 or 60 points, depending on where the text stands ([run 52826399575](https://github.com/mertefesensoy/sip/actions/runs/52826399575)). Now it compares the real frame with the height of a line, 49 points × 1.193 = 58.5. Both texts are whole in the pictures of all three iPhones.
-- [ ] The same exception in a run.
+- [x] The same exception in a run (the same run).
 - **Known, not excepted:** on iOS 27.2, at the largest text, the audit doubts the contrast of the title "Ayarlar" while a text is blurred behind it (the same run, page 7). In the picture it has 13.8 to 1 against the darkest spot beside it. `night` audits the largest text on iOS 26.5, where this has never come up, so there is no exception for it; a branch that names `ayarlar` can fail for it.
 - [x] `measureContrast`, which judges a page in the picture when the audit for contrast doesn't finish. It ran twice, on Borç and on one debt's page; the lowest contrast was 5.3 to 1 ([run 52771219805](https://github.com/mertefesensoy/sip/actions/runs/52771219805)).
 - [x] `wait-for-app.sh` against two real runs: it returns at once when the app is there, and fails at once when the job was cancelled.
