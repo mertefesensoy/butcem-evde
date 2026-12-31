@@ -26,8 +26,8 @@ struct NetWorthWidgetView: View {
     }
 
     /// The same level as on Özet: what is left of everything owned once the debt is taken off.
-    static func level(_ amount: Decimal, owed: Decimal) -> WaterLevel {
-        amount > 0 ? WaterLevel(ratio: amount / (amount + max(0, owed))) : WaterLevel(ratio: 0)
+    nonisolated static func level(_ amount: Decimal, owed: Decimal) -> WaterLevel {
+        WaterLevel(max(0, amount), of: amount + max(0, owed))
     }
 
     private func lake(_ amount: Decimal, owed: Decimal, isPartial: Bool) -> some View {
