@@ -376,3 +376,6 @@ jobs:
           path: contact-sheets
           retention-days: 30
           overwrite: true
+      # iOS 26 mixes the glass of the tab bar differently from iOS 27, where the interface test measures it.
+      - name: The selected tab can be read
+        run: /tmp/pillow/bin/python scripts/ci/tab-labels.py pictures

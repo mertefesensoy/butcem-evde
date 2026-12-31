@@ -221,6 +221,17 @@ What this doesn't cover: any other text, any other page, and "Hedef hesabı" its
 | "Varlıklarının toplamı 284.500 TL", contrast, Özet at the largest text, in one of the two runs | 12.5 to 1, white on the lake. It stands 24 points under the title, so the rule for texts beside a bar doesn't reach it | Accepted by name, and only when the same run's picture has 4.5 to 1. The 16 points under a title stay, because nobody has measured iOS's fade there |
 | Text without an element, on three forms | The names "Tür" and "Para birimi" can be seen, but VoiceOver had no element for them | A real fault, [repaired](2026-12-31-shore-and-bead.md) |
 
+### Plan, 19:00 on 31 December: a tab nobody could read, and no test said so
+
+A reviewer found that in light mode on iOS 26.5 the selected tab "Hedef" is almost black on a dark pill. The interface test that measures this label runs on iOS 27.2 only, where the glass stays lighter.
+
+| What | Result |
+|---|---|
+| `scripts/ci/tab-labels.py` measures the selected tab's name in every picture with a tab bar, in the job that makes the contact sheets. Below 4.5 to 1 the run is red | On the pictures of [run 52962035795](https://github.com/mertefesensoy/sip/actions/runs/52962035795) it names the nine faulty ones, with 2.63 to 1, and no other. The next lowest has 5.7 |
+| The same on the green run of `night`, [52947197388](https://github.com/mertefesensoy/sip/actions/runs/52947197388) | Every label has at least 4.8. So the fault came with the new design and was never on `night` |
+
+The strip it measures lies at a place that was read from pictures of iOS 26.5. If iOS moves the bar, the numbers mean nothing until somebody measures the place again.
+
 ## 7. Related Docs
 
 - [Continuous integration](../process/CI.md)
