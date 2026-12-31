@@ -165,6 +165,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 ## Backlinks
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
+- [Hedef, the goal lake](hedef.md)
 - [Özet, the summary](ozet.md)
 - [Settings, backup, restore and the lock](settings-restore-lock.md)
 - [Yatırım, the investments](yatirim.md)

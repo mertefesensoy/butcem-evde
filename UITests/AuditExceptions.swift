@@ -19,7 +19,7 @@ struct AuditException {
             AuditException(why: "it isn't on the display, so there is no colour to see") { finding, page in
                 finding.type == .contrast && finding.element.map { !page.isOnDisplay($0.frame) } == true
             },
-            // ReadingLine and AddMoneySheet keep a line under a number, so that nothing jumps when it fills.
+            // ReadingLine keeps a line under a number, so that nothing jumps when it fills.
             AuditException(why: "an empty line that only keeps its place: no colour to measure, no letters that could grow") { finding, _ in
                 (finding.type == .contrast || finding.type == .dynamicType)
                     && finding.element.map { $0.type == .staticText && $0.label.isBlank && !$0.label.isEmpty } == true
