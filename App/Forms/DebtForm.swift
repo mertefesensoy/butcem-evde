@@ -73,10 +73,9 @@ struct DebtForm: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Tür", selection: $draft.kind) {
+                    ChoiceRow(name: "Tür", chosen: draft.kind.label, selection: $draft.kind) {
                         ForEach(DebtKind.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
-                    .pickerStyle(.menu)
                     TextRow(name: "Ad", text: $draft.name, field: .name)
                     NumberRow(name: Text("Aylık taksit (TL)"), number: $draft.monthly, field: .monthly, unit: .lira)
                     NumberRow(name: Text("Toplam taksit sayısı"), number: $draft.count, field: .count, keyboard: .numberPad)

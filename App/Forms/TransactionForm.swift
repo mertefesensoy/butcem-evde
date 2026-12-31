@@ -47,14 +47,12 @@ struct TransactionForm: View {
     }
 
     @ViewBuilder private var kind: some View {
-        let picker = Picker("Tür", selection: $draft.group) {
-            ForEach(TransactionDraft.Group.allCases) { Text(verbatim: $0.label).tag($0) }
-        }
+        let choices = ForEach(TransactionDraft.Group.allCases) { Text(verbatim: $0.label).tag($0) }
         if typeSize.isAccessibilitySize {
             // Segments don't grow with the text. Without its name, there is room for categories above the keypad.
-            Section { picker.pickerStyle(.menu).labelsHidden() }
+            Section { ChoiceRow(name: "Tür", chosen: draft.group.label, selection: $draft.group, showsName: false) { choices } }
         } else {
-            Section { picker.pickerStyle(.segmented).labelsHidden() }
+            Section { Picker("Tür", selection: $draft.group) { choices }.pickerStyle(.segmented).labelsHidden() }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
         }
@@ -62,10 +60,9 @@ struct TransactionForm: View {
 
     private var otherKind: some View {
         Section {
-            Picker("Hareket türü", selection: $draft.kind) {
+            ChoiceRow(name: "Hareket türü", chosen: draft.kind.label, selection: $draft.kind) {
                 ForEach(TransactionKind.uncounted) { Text(verbatim: $0.label).tag($0) }
             }
-            .pickerStyle(.menu)
         } footer: {
             Text("Bunlar gelir, gider ve yatırım toplamlarına katılmaz.").quiet()
         }

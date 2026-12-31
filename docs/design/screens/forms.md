@@ -21,7 +21,7 @@ related: [DESIGN-RULES, SRS]
 - An existing record has "Sil" as its last row, red. It [asks](states.md#deleting), then the sheet closes and the undo bar appears behind it.
 - **Above the keyboard** a form with several fields to type in has "Önceki", "Sonraki" (arrows) and "Bitti", because the number pad has no key that goes on. Not in Yeni kayıt: there the bar would cover the categories.
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
-- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
+- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1. At accessibility text sizes `ChoiceRow` draws the menu's label itself, because iOS insets it there and it stood 12 points right of every other text.
 - A date stands on one line with its name, and under it only at accessibility sizes.
 
 ### The number field
@@ -64,7 +64,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - Each kind remembers its own chosen category while the form is open.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
 - A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
-- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
+- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so they are the first ones seen; on iPhone 17e one of them is above the keypad (the amount grows with the text too), and a swipe puts the keypad away; then the rest.
 - "Kayıt" is the same form with the values filled in and the keypad down.
 
 ## Varlık
@@ -79,7 +79,7 @@ Title "Alım ekle", the asset's name as the section's header. Alınan adet · Al
 
 <a id="prices"></a>
 ## Fiyatlar
-"Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin (USD)" 7,5), the day of the last change under it ("29 Aralık 2026"). Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
+"Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin (USD)" 7,5), the day of the last change under it ("29 Aralık 2026"), and on the same line, under the digits, the value as it was read. Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
 
 ## Borç
 "Yeni borç" / "Borç". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."

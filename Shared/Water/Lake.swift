@@ -221,8 +221,8 @@ struct Shore: Shape {
         return Path { p in
             switch part {
             case .bank:
-                // Lower than the sky it stands in, and gone when there is none.
-                let tall = min(46, y * 0.8)
+                // In the lowest third of the sky, so that it stays under a line of text there, and gone when there is none.
+                let tall = min(32, y / 3)
                 guard tall > 0 else { return }
                 p.move(to: at(0, y))
                 p.addLine(to: at(0, y - tall * 0.45))

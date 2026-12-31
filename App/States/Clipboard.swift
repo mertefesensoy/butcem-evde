@@ -60,9 +60,9 @@ struct CopyButton: View {
             Clipboard.copy(text)
             copies += 1
         } label: {
-            CopySymbol(isDone: isDone).foregroundStyle(Palette.gol).frame(width: 44, height: 44).contentShape(Rectangle())
+            CopySymbol(isDone: isDone).foregroundStyle(Palette.gol)
                 // The symbol ends where the amounts under it end, and the area to tap reaches past it.
-                .padding(.trailing, -12)
+                .padding(.trailing, -CopySymbol.reach)
         }
         // In a list a plain button would make the whole row one button.
         .buttonStyle(.borderless)
@@ -71,13 +71,20 @@ struct CopyButton: View {
     }
 }
 
+/// The two sheets in an area of 44 points. They stand `reach` before its right edge at every text size, and stop
+/// growing where they would leave the area: at the largest text they ran off the card.
 struct CopySymbol: View {
+    static let reach: CGFloat = Space.medium
     let isDone: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Image(systemName: isDone ? "checkmark" : "doc.on.doc")
             .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .padding(.trailing, Self.reach)
+            .frame(width: 44, height: 44, alignment: .trailing)
+            .contentShape(Rectangle())
     }
 }
 

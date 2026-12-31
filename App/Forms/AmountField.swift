@@ -4,14 +4,11 @@ import SwiftUI
 /// The amount of a record: the largest thing in the form, centred, with "TL" beside it at half the size.
 struct AmountField: View {
     @Binding var amount: NumberField
-    @ScaledMetric(relativeTo: .largeTitle) private var scaled: CGFloat = 56
+    @ScaledMetric(relativeTo: .largeTitle) private var largest: CGFloat = 56
     @State private var width: CGFloat = 0
     @Environment(AppModel.self) private var model
     @Environment(FormFocus.self) private var focus
     @FocusState private var isFocused: Bool
-
-    /// It is the largest thing on the page already. Growing further would push the categories behind the keypad.
-    private var largest: CGFloat { min(scaled, 72) }
 
     private static let unit = Currency.lira.rawValue
 
