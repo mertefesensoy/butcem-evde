@@ -73,7 +73,7 @@ A review against Apple's guidelines found nothing critical and two serious thing
 | "Hedef" was black on dark glass on iOS 26 (2.6:1) | `AppTab.labelTint(onDarkGlass:)`: white when the whole bar stands over water, only on iOS 26. `GoalScreen` says whether it does; in large text the lake scrolls, the glass is light there, and white would have 3:1 |
 | No bar above the keyboard on iOS 26 | `KeyboardBar`, the app's own, in the lower inset. It doesn't depend on what iOS draws |
 | An empty number field didn't say its hint | The hint is its value until something is typed |
-| The number pad of Yeni kayıt couldn't be closed | A tap beside the chips closes it, and a category once the amount is written. With no amount yet the pad stays, because the amount comes next |
+| The number pad of Yeni kayıt couldn't be closed | A tap beside the chips closes it, and a category once the amount is written. With no amount yet the pad stays, because the amount comes next. In large text the categories are full rows with nothing beside them, so only the category closes it |
 | "Tablo olarak kaydet" looked switched on while it was off | `ButtonLabel`, and a footer that says why |
 | Three sentences appeared in silence | `Announcement.first`: the lock, the passcode, the reminders |
 | Smaller things | A found record is teal and the number found is announced; no widget text under 11 points; "Kategori ara"; errors that say what to do; an own element for the copy button on Özet; second lines in their column |

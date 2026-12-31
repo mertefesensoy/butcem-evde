@@ -86,7 +86,8 @@ final class FormsTests: XCTestCase {
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         field.typeText("1")
         keepPicture("varlik-klavye-ax5")
-        XCTAssertLessThanOrEqual(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
+        // The bar stands on the keyboard.
+        XCTAssertLessThanOrEqual(field.frame.maxY, app.buttons["Bitti"].firstMatch.frame.minY)
     }
 
     /// The number pad has no key that goes on, so the bar above it does.
@@ -128,7 +129,7 @@ final class FormsTests: XCTestCase {
         XCTAssertTrue(pad.waitForExistence(timeout: 60))
         app.buttons["Elektrik"].firstMatch.tap()
         XCTAssertFalse(pad.waitForNonExistence(timeout: 2), "the amount is still missing")
-        let last = app.buttons["Diğer"].matching(NSPredicate(format: "label == %@", "Diğer")).firstMatch
+        let last = app.buttons["Tüm kategoriler"].firstMatch
         last.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: 16, dy: 0)).tap()
         XCTAssertTrue(pad.waitForNonExistence(timeout: 5), "a tap beside the chips")
         amount.tap()
