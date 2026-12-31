@@ -14,7 +14,7 @@ public final class LedgerStore {
         public let repairs: Int
     }
 
-    private enum State {
+    fileprivate enum State: Sendable {
         case notLoaded
         /// No file was found. That is checked once more before the first one is written.
         case new
@@ -42,24 +42,51 @@ public final class LedgerStore {
     }
 
     /// Reads the ledger. May be called again, for example after the phone was unlocked.
-    public func load(today: Day) throws(StorageProblem) -> Loaded {
-        let data: Data
-        do {
-            data = try files.read(file)
-        } catch {
-            if case .missing = FileFailure(error) {
-                state = .new
-                return Loaded(ledger: Ledger(), isNew: true, repairs: 0)
+    public func load(today: Day) throws(StorageProblem) -> Loaded { try load(reader.read(today: today)) }
+
+    /// The same in two steps, so that the slow one can happen beside the screen. Until this second step the
+    /// store hasn't loaded, and refuses to save (FR-STO-001).
+    public func load(_ reading: Reading) throws(StorageProblem) -> Loaded {
+        state = reading.state
+        return try reading.result.get()
+    }
+    public var reader: Reader { Reader(file: file, files: files) }
+
+    /// Reads the file without telling the store. It may be used on any thread.
+    public struct Reader: Sendable {
+        fileprivate let file: URL
+        fileprivate let files: any FileAccess
+
+        public func read(today: Day) -> Reading {
+            let data: Data
+            do {
+                data = try files.read(file)
+            } catch {
+                if case .missing = FileFailure(error) {
+                    return Reading(state: .new, result: .success(Loaded(ledger: Ledger(), isNew: true, repairs: 0)))
+                }
+                return Reading(StorageProblem(error))
             }
-            throw block(StorageProblem(error))
+            do {
+                let backup = try Backup.read(data, today: today, isLedgerFile: true)
+                return Reading(state: .ready(original: backup.repairs > 0 ? data : nil),
+                               result: .success(Loaded(ledger: backup.ledger, isNew: false, repairs: backup.repairs)))
+            } catch {
+                return Reading(error == .unknownVersion ? .newerVersion : .damaged)
+            }
         }
-        do {
-            let backup = try Backup.read(data, today: today, isLedgerFile: true)
-            state = .ready(original: backup.repairs > 0 ? data : nil)
-            return Loaded(ledger: backup.ledger, isNew: false, repairs: backup.repairs)
-        } catch {
-            throw block(error == .unknownVersion ? .newerVersion : .damaged)
+    }
+
+    /// What a reader found, for `load(_:)`.
+    public struct Reading: Sendable {
+        fileprivate let state: State
+        fileprivate let result: Result<Loaded, StorageProblem>
+
+        fileprivate init(state: State, result: Result<Loaded, StorageProblem>) {
+            self.state = state
+            self.result = result
         }
+        fileprivate init(_ problem: StorageProblem) { self.init(state: .blocked(problem), result: .failure(problem)) }
     }
 
     /// Writes the ledger. When this throws, the last saved version is still there and the change must not

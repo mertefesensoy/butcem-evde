@@ -70,7 +70,8 @@ struct PurchaseForm: View {
                     Text("Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.").quiet()
                 }
             }
-            .formPage("Alım ekle", hasChanges: draft != start, startsAt: .quantity, edit: draft.change)
+            .formPage("Alım ekle", hasChanges: draft != start, startsAt: .quantity,
+                      fields: [.quantity, .price] + (currency == .dollar ? [.rate] : []), edit: draft.change)
         }
     }
 }

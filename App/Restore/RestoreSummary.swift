@@ -3,7 +3,7 @@ import MoneyCore
 
 /// What the preview of a restore says, line by line (FR-BAK-002).
 struct RestoreSummary: Equatable {
-    /// Something that would change, with the first of its fields that differs.
+    /// Something that would change, with the first of its fields that differs and how many more do.
     struct Line: Equatable, Identifiable {
         let id: String
         let name: String
@@ -11,6 +11,7 @@ struct RestoreSummary: Equatable {
         var day: String?
         let now: String
         let backup: String
+        var moreFields = 0
     }
 
     let added: Int, replaced: Int, unchanged: Int
@@ -49,7 +50,8 @@ struct RestoreSummary: Equatable {
 
         private func line(_ id: String, _ name: String, _ fields: [(old: String, new: String)]) -> Line {
             let shown = fields.first { $0.old != $0.new } ?? fields[0]
-            return Line(id: id, name: name, now: shown.old, backup: shown.new)
+            let differing = fields.count(where: { $0.old != $0.new })
+            return Line(id: id, name: name, now: shown.old, backup: shown.new, moreFields: max(0, differing - 1))
         }
         private func pair<Value>(_ old: Value, _ new: Value, _ text: (Value) -> String) -> (old: String, new: String) { (text(old), text(new)) }
         private func orNone(_ text: String) -> String { text.isEmpty ? String(localized: "Yok") : text }

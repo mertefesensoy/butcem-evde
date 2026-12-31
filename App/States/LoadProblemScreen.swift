@@ -6,6 +6,7 @@ struct LoadProblemScreen: View {
     let problem: StorageProblem
     @State private var isPicking = false
     @State private var asksToStartOver = false
+    @State private var failedAgain = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -25,17 +26,11 @@ struct LoadProblemScreen: View {
         switch problem {
         case .locked:
             // Without a button: it goes away by itself when iOS gives the file back.
-            ContentUnavailableView {
-                Label("Telefon kilitli", systemImage: "lock")
-            } description: {
-                Text("Kilidi açınca kayıtların görünür.").quiet()
-            }
+            ScenePage("Telefon kilitli", scene: .shutHouse,
+                      text: "Kilidi açınca kayıtların görünür.")
         case .damaged:
-            ContentUnavailableView {
-                Label("Kayıtların okunamadı", systemImage: "doc.badge.ellipsis")
-            } description: {
-                Text("Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.").quiet()
-            } actions: {
+            ScenePage("Kayıtların okunamadı", scene: .brokenJetty,
+                      text: "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.") {
                 tryAgain
                 Button { isPicking = true } label: { Text("Yedek yükle").isTallEnoughToTap() }
                 share
@@ -48,29 +43,38 @@ struct LoadProblemScreen: View {
                     }
             }
         case .newerVersion:
-            ContentUnavailableView {
-                Label("Uygulamayı güncelle", systemImage: "arrow.down.app")
-            } description: {
-                Text("Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar.").quiet()
-            } actions: {
+            ScenePage("Uygulamayı güncelle", scene: .bottle,
+                      text: "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar.") {
                 tryAgain
                 share
             }
         case .full, .other:
-            ContentUnavailableView {
-                Label("Kayıtların şu anda açılamıyor", systemImage: "doc")
-            } description: {
-                Text("Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.").quiet()
-            } actions: {
+            ScenePage("Kayıtların şu anda açılamıyor", scene: .brokenJetty,
+                      text: "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.") {
                 tryAgain
                 share
             }
         }
     }
 
-    private var tryAgain: some View { FilledButton(Text("Yeniden dene")) { model.load() } }
+    /// The page stays the same when the file still can't be read, so it says that something was tried.
+    @ViewBuilder private var tryAgain: some View {
+        FilledButton(Text("Yeniden dene")) {
+            failedAgain = !model.loadsNow()
+            if failedAgain { Announcement.first(String(localized: "Dosya hâlâ okunamıyor.")) }
+        }
+        if failedAgain { Text("Dosya hâlâ okunamıyor.").quiet().font(.subheadline).multilineTextAlignment(.center) }
+    }
 
     private var share: some View {
         ShareLink(item: model.file) { Text("Dosyayı paylaş").isTallEnoughToTap() }
+    }
+}
+
+extension AppModel {
+    /// Reads the file again and says whether that worked.
+    func loadsNow() -> Bool {
+        load()
+        return loadProblem == nil
     }
 }

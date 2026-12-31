@@ -53,6 +53,18 @@ public struct Day: Hashable, Comparable, Sendable, CustomStringConvertible {
     }
 
     public var text: String {
+        if (0...9999).contains(year) {
+            // Straight from the digits, because every record of the file has a day.
+            return String(unsafeUninitializedCapacity: 10) { bytes in
+                func digit(_ i: Int, _ n: Int) { bytes[i] = UInt8(48 + n % 10) }
+                digit(0, year / 1000); digit(1, year / 100); digit(2, year / 10); digit(3, year)
+                digit(5, month / 10); digit(6, month)
+                digit(8, day / 10); digit(9, day)
+                bytes[4] = UInt8(ascii: "-")
+                bytes[7] = UInt8(ascii: "-")
+                return 10
+            }
+        }
         func padded(_ n: Int, _ width: Int) -> String { String(repeating: "0", count: max(0, width - String(n).count)) + String(n) }
         return "\(padded(year, 4))-\(padded(month, 2))-\(padded(day, 2))"
     }

@@ -13,6 +13,7 @@ struct LockGate<Content: View>: View {
         case .cover: CoverPage(isLocked: false).ready(.cover)
         case .damagedFile: LoadProblemScreen(problem: .damaged).ready(.damagedFile)
         case .lockedPhone: LoadProblemScreen(problem: .locked).ready(.lockedPhone)
+        case .loading: LoadingScreen()
         default: gate
         }
         #else
@@ -106,37 +107,75 @@ private struct LiveCover: View {
     let lock: AppLock
 
     var body: some View {
-        CoverPage(isLocked: lock.isLocked, hasFailed: lock.hasFailed) { Task { await lock.unlock() } }
-            .transaction { $0.animation = nil }
+        CoverPage(isLocked: lock.isLocked, hasFailed: lock.hasFailed) {
+            Task {
+                let hadFailed = lock.hasFailed
+                await lock.unlock()
+                // The words were there already, so nothing changes on the page.
+                if hadFailed, lock.hasFailed { sayItFailed() }
+            }
+        }
+        .onChange(of: lock.hasFailed) { if lock.hasFailed { sayItFailed() } }
+        .transaction { $0.animation = nil }
     }
+
+    private func sayItFailed() { Announcement.first(String(localized: "Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan.")) }
 }
 
-/// The wordmark on an empty page, with "Kilidi aç" when the app is locked.
+/// The house with its shutters closed over the wordmark, and "Kilidi aç" when the app is locked.
 struct CoverPage: View {
     let isLocked: Bool
     var hasFailed = false
     var unlock: @MainActor () -> Void = {}
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ZStack {
             Color(.systemBackground).ignoresSafeArea()
+            if isLocked, hasFailed, typeSize.isAccessibilitySize {
+                // The sentence needs half the screen, so the picture makes room and the page can scroll.
+                GeometryReader { screen in
+                    ScrollView {
+                        VStack(spacing: Space.large) {
+                            sign(withHouse: false)
+                            controls
+                        }
+                        .padding(Space.large)
+                        .frame(maxWidth: .infinity, minHeight: screen.size.height)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                }
+            } else {
+                sign(withHouse: true)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    // Over the page, so that the word stays where it is when the button goes.
+                    .overlay(alignment: .bottom) { if isLocked { controls.padding(Space.large) } }
+            }
+        }
+    }
+
+    private func sign(withHouse: Bool) -> some View {
+        VStack(spacing: Space.large) {
+            if withHouse { Image("sahne-kilitli").resizable().scaledToFit().frame(maxWidth: 240) }
             BrandWordmark()
                 .fill(Palette.halka)
                 .aspectRatio(Brand.wordmarkFrame.width / Brand.wordmarkFrame.height, contentMode: .fit)
                 // It doesn't grow with the text: it is a sign, not something to read.
                 .frame(maxWidth: 200)
-                .accessibilityElement()
-                .accessibilityLabel(Text("Bütçem Evde kilitli"))
         }
-        // Over the page, so that the word stays where it is when the button goes.
-        .overlay(alignment: .bottom) {
-            if isLocked {
-                VStack(spacing: Space.medium) {
-                    if hasFailed { Text("Kilit açılmadı.").quiet() }
-                    FilledButton(Text("Kilidi aç"), action: unlock)
-                }
-                .padding(Space.large)
+        .accessibilityElement(children: .ignore)
+        // In the app switcher nothing is locked.
+        .accessibilityLabel(isLocked ? Text("Bütçem Evde kilitli") : Text(verbatim: "Bütçem Evde"))
+    }
+
+    private var controls: some View {
+        VStack(spacing: Space.medium) {
+            if hasFailed {
+                Text("Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan.").quiet()
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            FilledButton(Text("Kilidi aç"), action: unlock)
         }
     }
 }

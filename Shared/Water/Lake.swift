@@ -27,19 +27,24 @@ struct Lake<Content: View>: View {
     private let level: Double
     private let minHeight: CGFloat
     private let drop: Moment.Frame?
+    private let hasShore: Bool
     private let content: Content
 
-    init(level: Double, minHeight: CGFloat = 0, @ViewBuilder content: () -> Content) {
+    /// - Parameter hasShore: draws the far bank behind the water and the depth under it. Both are measured from the
+    ///   surface, so they never change where it is or what it says.
+    init(level: Double, minHeight: CGFloat = 0, hasShore: Bool = false, @ViewBuilder content: () -> Content) {
         self.level = level
         self.minHeight = minHeight
+        self.hasShore = hasShore
         drop = nil
         self.content = content()
     }
 
     /// One picture of the signature moment. A clock draws the next one, so nothing is animated here.
-    init(_ frame: Moment.Frame, minHeight: CGFloat = 0, @ViewBuilder content: () -> Content) {
+    init(_ frame: Moment.Frame, minHeight: CGFloat = 0, hasShore: Bool = false, @ViewBuilder content: () -> Content) {
         level = frame.level
         self.minHeight = minHeight
+        self.hasShore = hasShore
         drop = frame
         self.content = content()
     }
@@ -65,7 +70,13 @@ struct Lake<Content: View>: View {
                 GeometryReader { space in
                     ZStack {
                         Palette.sig
+                        let top = line.map { space[$0].y } ?? 0
+                        if hasShore { Shore(part: .bank, level: level, line: top).drawn(Palette.uzak, isMoving: drop == nil) }
                         water(upTo: line, in: space).foregroundStyle(Palette.derin)
+                        if hasShore {
+                            Shore(part: .depth, level: level, line: top).drawn(Palette.dip, isMoving: drop == nil)
+                            Shore(part: .bottom, level: level, line: top).drawn(Palette.enDip, isMoving: drop == nil)
+                        }
                     }
                 }
                 .accessibilityHidden(true)
@@ -187,6 +198,70 @@ struct WaterSurface: Shape {
             water.addPath(Brand.column(height: CGFloat(column), at: foot, unit: Self.unit(rest: rest, line: line, height: rect.height)))
         }
         return water
+    }
+}
+
+/// What lies around the water: the far bank, and two steps of depth. Their edges are curves, so that none of them can
+/// be taken for a second surface, which is always a straight line.
+struct Shore: Shape {
+    enum Part { case bank, depth, bottom }
+
+    let part: Part
+    var level: Double
+    let line: CGFloat
+
+    var animatableData: Double {
+        get { level }
+        set { level = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let y = WaterSurface.surface(at: level, line: line, height: rect.height), deep = rect.height - y
+        func at(_ x: CGFloat, _ down: CGFloat) -> CGPoint { CGPoint(x: rect.minX + rect.width * x, y: rect.minY + down) }
+        return Path { p in
+            switch part {
+            case .bank:
+                // In the lowest third of the sky, so that it stays under a line of text there, and gone when there is
+                // none. A lake as high as the screen has a higher one.
+                let tall = min(y / 3, max(24, min(64, y / 5)))
+                guard tall > 0 else { return }
+                p.move(to: at(0, y))
+                p.addLine(to: at(0, y - tall * 0.45))
+                p.addCurve(to: at(0.36, y - tall * 0.3), control1: at(0.12, y - tall * 0.85), control2: at(0.24, y - tall * 0.75))
+                p.addCurve(to: at(0.8, y - tall * 0.35), control1: at(0.5, y - tall), control2: at(0.68, y - tall * 0.92))
+                p.addCurve(to: at(1, y - tall * 0.48), control1: at(0.88, y - tall * 0.6), control2: at(0.95, y - tall * 0.6))
+                p.addLine(to: at(1, y))
+            case .depth: slope(&p, from: 0.42, by: 0.16, y, deep, at)
+            case .bottom: slope(&p, from: 0.78, by: 0.18, y, deep, at)
+            }
+            p.closeSubpath()
+        }
+    }
+
+    /// Starts `share` of the way down and swings by `swing` of the depth.
+    private func slope(_ p: inout Path, from share: CGFloat, by swing: CGFloat, _ y: CGFloat, _ deep: CGFloat, _ at: (CGFloat, CGFloat) -> CGPoint) {
+        guard deep > 0 else { return }
+        p.move(to: at(0, y + deep * share))
+        p.addCurve(to: at(1, y + deep * (share - swing / 2)),
+                   control1: at(0.32, y + deep * (share - swing)), control2: at(0.6, y + deep * (share + swing)))
+        p.addLine(to: at(1, y + deep))
+        p.addLine(to: at(0, y + deep))
+    }
+}
+
+extension Shore {
+    /// It moves with the water, in the same time; during the moment a clock draws every picture instead.
+    @MainActor fileprivate func drawn(_ color: Color, isMoving: Bool) -> some View { DrawnShore(shore: self, color: color, isMoving: isMoving) }
+}
+
+private struct DrawnShore: View {
+    let shore: Shore
+    let color: Color
+    let isMoving: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        shore.fill(color).animation(isMoving && !reduceMotion ? .easeInOut(duration: 0.4) : nil, value: shore.level)
     }
 }
 

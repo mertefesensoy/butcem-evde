@@ -43,6 +43,21 @@ enum Reminders {
         }
     }
 
+    /// Whether this app's notifications are turned off in iOS's settings.
+    static func areBlocked() async -> Bool {
+        await withCheckedContinuation { answer in
+            UNUserNotificationCenter.current().getNotificationSettings { @Sendable settings in
+                answer.resume(returning: settings.authorizationStatus == .denied)
+            }
+        }
+    }
+
+    /// Whether the settings have to say that iOS lets no reminder through: they are on, or were just refused, and
+    /// iOS still blocks them.
+    nonisolated static func needsPermission(isOn: Bool, isBlocked: Bool, wasRefused: Bool) -> Bool {
+        isBlocked && (isOn || wasRefused)
+    }
+
     /// Replaces everything that was waiting. An empty plan leaves nothing.
     static func schedule(_ plan: ReminderPlan?, language: Language) {
         let center = UNUserNotificationCenter.current()
@@ -60,6 +75,29 @@ enum Reminders {
     }
 }
 
+/// What a reminder does once it is there. The app sends no other notification. Whoever makes one keeps it, because
+/// iOS only holds it weakly.
+final class ReminderDelegate: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    /// Without this iOS shows nothing while the app is in front.
+    static var whileOpen: UNNotificationPresentationOptions { [.banner, .list, .sound] }
+    let onTap: @MainActor @Sendable () -> Void
+
+    init(onTap: @escaping @MainActor @Sendable () -> Void) { self.onTap = onTap }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
+        Task { @MainActor in
+            onTap()
+            completionHandler()
+        }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
+        completionHandler(ReminderDelegate.whileOpen)
+    }
+}
+
 extension View {
     /// Keeps the waiting reminders the same as the ledger and the settings. Once, on the root view.
     func schedulesReminders(_ model: AppModel) -> some View { modifier(SchedulesReminders(model: model)) }
@@ -68,24 +106,28 @@ extension View {
 private struct SchedulesReminders: ViewModifier {
     let model: AppModel
 
-    private struct Wanted: Hashable {
-        let isOn: Bool
-        let plan: ReminderPlan?
-    }
-
     func body(content: Content) -> some View {
+        let wanted = Reminders.Wanted(model)
         content.task(id: wanted) {
             guard let wanted else { return }
-            Reminders.schedule(wanted.isOn ? wanted.plan : nil, language: model.language)
+            Reminders.schedule(wanted.plan, language: model.language)
         }
     }
+}
 
-    /// Nil while the sample is open or the records can't be read: then what is waiting stays.
-    private var wanted: Wanted? {
-        guard !model.isSample, model.loadProblem == nil else { return nil }
-        guard model.device.areRemindersOn else { return Wanted(isOn: false, plan: nil) }
-        let hour = Calendar.current.component(.hour, from: .now)
-        return Wanted(isOn: true, plan: ReminderPlan(model.ledger, today: model.today, lead: model.device.reminderLead,
-                                                     isPastHour: hour >= ReminderPlan.hour))
+extension Reminders {
+    /// What should be waiting now. Without a plan, nothing: they are switched off.
+    struct Wanted: Hashable {
+        let plan: ReminderPlan?
+
+        /// Nil while the sample is open and while the records aren't or can't be read. Then what is waiting has to
+        /// stay: `schedule` clears it first, and these moments know nothing about the person's instalments.
+        @MainActor
+        init?(_ model: AppModel) {
+            guard !model.isSample, !model.isLoading, model.loadProblem == nil else { return nil }
+            let hour = Calendar.current.component(.hour, from: .now)
+            plan = !model.device.areRemindersOn ? nil
+                : ReminderPlan(model.ledger, today: model.today, lead: model.device.reminderLead, isPastHour: hour >= ReminderPlan.hour)
+        }
     }
 }

@@ -9,14 +9,16 @@ struct MonthScreen: View {
 
     var body: some View {
         let format = NumberFormat(language: model.language)
-        let summary = model.ledger.months(today: model.today).first { $0.month == month } ?? MonthSummary(month: month)
+        let summary = model.ledger.summary(of: month)
         List {
             SampleNotice()
             if summary.hasRecords {
                 Section {
-                    FigureHeader(Text("Ay sonucu"), format.signedLira(summary.left), note: Text("Gelirden gider çıkınca kalan"))
+                    FigureHeader(Text("Ay sonucu"), format.signedLira(summary.left), note: Text("Gelirden gider çıkınca kalan")) {
+                        CopyButton(text: format.signedLira(summary.left), name: Text("Ay sonucu"))
+                    }
                 }
-                Section { MonthFigures(summary: summary, language: model.language) }
+                Section { MonthFigures(summary: summary, language: model.language) } footer: { SavingsNote(summary: summary) }
                 CategorySection(title: "Giderler", totals: totals([.spending]), hasBars: true)
                 CategorySection(title: "Gelirler", totals: totals([.income]))
                 CategorySection(title: "Yatırımlar", totals: totals([.investment]))
@@ -29,6 +31,7 @@ struct MonthScreen: View {
                 }
             }
         }
+        .listSectionSpacing(.compact)
         .showsUndoBar()
         .navigationTitle(Text(verbatim: month.name(in: model.language)))
         .navigationBarTitleDisplayMode(.inline)
@@ -68,6 +71,17 @@ struct MonthFigures: View {
     }
 }
 
+/// What the savings rate is, under the figures that show one. Investing isn't spending (FR-TRX-003).
+struct SavingsNote: View {
+    let summary: MonthSummary
+
+    var body: some View {
+        if summary.savingsRate != nil {
+            Text("Tasarruf oranı, gelirinin harcamadığın payıdır; yatırımların harcama sayılmaz.").quiet()
+        }
+    }
+}
+
 /// A month's categories of one kind, largest first. Each opens to its records.
 private struct CategorySection: View {
     let title: LocalizedStringKey
@@ -83,9 +97,11 @@ private struct CategorySection: View {
                     DisclosureGroup {
                         ForEach(total.transactions) { RecordRow(record: $0) }
                     } label: {
-                        VStack(alignment: .leading, spacing: Space.small) {
-                            AmountRow(Text(verbatim: total.category.label), NumberFormat(language: model.language).lira(total.total))
-                            if hasBars { CompareBar(share: total.shareOfLargest, color: Palette.gider) }
+                        SymbolRow(total.category.drawing, bead: total.transactions.first?.kind.bead ?? Palette.halka) {
+                            VStack(alignment: .leading, spacing: Space.small) {
+                                AmountRow(Text(verbatim: total.category.label), NumberFormat(language: model.language).lira(total.total))
+                                if hasBars { CompareBar(share: total.shareOfLargest, color: Palette.gider) }
+                            }
                         }
                     }
                 }
@@ -98,7 +114,7 @@ private struct CategorySection: View {
     }
 }
 
-/// A tap edits, a swipe deletes at once and the undo bar brings it back (FR-STO-004).
+/// A tap edits, a swipe asks and deletes, and the undo bar brings it back (FR-STO-004).
 private struct RecordRow: View {
     let record: LedgerTransaction
     @Environment(AppModel.self) private var model
@@ -112,7 +128,8 @@ private struct RecordRow: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .modifier(DeleteAndEdit(edit: edit) { model.deleteTransaction(record.id) })
+        .modifier(DeleteAndEdit(edit: edit, question: DeleteQuestion(record, language: model.language),
+                                copy: RowText.record(record, language: model.language)) { model.deleteTransaction(record.id) })
     }
 
     private func edit() { openForm(.editRecord(id: record.id)) }

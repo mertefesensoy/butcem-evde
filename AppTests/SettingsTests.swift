@@ -13,6 +13,17 @@ struct RestoreSummaryTests {
         RestoreSummary(RestorePlan(try Backup.read(Backup.write(backup), today: today), into: ledger), language: .turkish)
     }
 
+    /// One line shows one field, so it says how many others differ.
+    // covers: FR-BAK-002
+    @Test func aRecordThatDiffersInSeveralFieldsSaysSo() throws {
+        let here = Ledger.sample(today: today)
+        var theirs = here
+        theirs.transactions[0].amount += 1
+        theirs.transactions[0].note = "Başka"
+        theirs.transactions[1].amount += 1
+        #expect(try summary(theirs, into: here).records.map(\.moreFields) == [1, 0])
+    }
+
     // covers: FR-BAK-002
     @Test func itCountsWhatIsAddedReplacedAndKept() throws {
         let example = RestoreSummary(try #require(RestorePlan.example(today: today)), language: .turkish)

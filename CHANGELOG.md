@@ -13,7 +13,16 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 - Hedef is a lake whose water stands at the real percentage. Money put into the goal falls as one drop, with a sound and a tap in the hand. Özet shows net worth as water; plans, savings rate and further goals are small bowls.
 - New records take an amount, a category chip and "Kaydet"; the form shows how it read the number while you type.
 - A Face ID lock, off by default, and a cover in the app switcher.
-- Undo after every deletion, a preview before a backup is restored, and clear texts when a file can't be read or the phone is full.
+- The app asks before it deletes or replaces something, by name, and undo still brings a deletion back ([ADR-0025](docs/architecture/adr/0025-ask-before-deleting.md)).
+- Amounts and records can be copied; a copy stays on this iPhone and expires after ten minutes ([ADR-0026](docs/architecture/adr/0026-what-is-copied-stays-and-expires.md)).
+- Symbols of its own for every category and kind of asset, drawings on the pages that have nothing to show, and a far bank and depth for the lake on Özet and in its widget.
+- "Tablo olarak kaydet" in Ayarlar: the records as a CSV file for Numbers or Excel.
+- A tap on a reminder opens Borç, and a tap on a widget its tab, also while the app is locked.
+- A search over all records on Aylar: category, note, date and amount.
+- A skeleton of the page when reading takes long enough to notice.
+- Arrows and "Bitti" above the keyboard in the longer forms, and stronger colours with Increase Contrast.
+- An amount just added to a goal can be taken back, and "Para ekle" asks before it drops a typed amount.
+- A preview before a backup is restored, and clear texts when a file can't be read or the phone is full.
 - Widgets for the goal, net worth and the next instalments; "Kayıt ekle" for Siri and Shortcuts; instalment reminders without amounts.
 
 ### Fixed, compared with the demo

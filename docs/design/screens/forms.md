@@ -18,9 +18,11 @@ related: [DESIGN-RULES, SRS]
 - **"Kaydet" is always enabled.** If something is wrong, nothing is saved, the first wrong field gets the focus, its message appears under it in `kotu` with `exclamationmark.circle`, and VoiceOver hears it. No alert for a typing mistake. The message goes when the field changes.
 - A failed write is an alert, "Kaydedilmedi", with the reason, and the form stays open with everything in it.
 - With changes, a swipe down does nothing (`interactiveDismissDisabled(hasChanges)`; iOS doesn't tell the app that someone tried) and "Vazgeç" asks: "Yazdıkların silinsin mi?", "Sil" (destructive) and "Yazmaya devam et". Without changes both just close.
-- An existing record has "Sil" as its last row, red. It deletes at once and the undo bar appears behind the closing sheet: no question, because it can be undone.
+- An existing record has "Sil" as its last row, red. It [asks](states.md#deleting), then the sheet closes and the undo bar appears behind it.
+- **Above the keyboard** a form with several fields to type in has "Önceki", "Sonraki" (arrows) and "Bitti", because the number pad has no key that goes on. The bar is the app's own (`KeyboardBar`), in the lower inset: iOS 26 drew nothing in the place iOS has for it when a sheet opened with the keyboard up. Its text stops growing at xxxLarge, or nothing of the form would be left above it. Not in Yeni kayıt: there the bar would cover the categories. A tap beside the chips closes the pad, and so does a category once the amount is written; before that the amount comes next.
+- **An empty number field** has its hint as VoiceOver's value: "Alış kuru (TL), İsteğe bağlı".
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
-- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1.
+- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1. `ChoiceRow` stands it beside or under its name like every field, and takes away the 12 points by which iOS insets a menu's label.
 - A date stands on one line with its name, and under it only at accessibility sizes.
 
 ### The number field
@@ -39,10 +41,10 @@ A field of money ends in TL or USD, a quantity in nothing. A message takes the p
 
 | What is wrong | Message |
 |---|---|
-| Empty | Bu alan boş. |
+| Empty | Bir sayı yaz. A name: Bir ad yaz. |
 | Not a number | Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Zero where an amount is needed | Sıfırdan büyük bir sayı yaz. |
-| 18 digits or more | Bu sayı çok büyük. |
+| 18 digits or more | Daha küçük bir sayı yaz. |
 
 **Needed:** the name, and above zero the amount of a record, an asset's quantity and price, a purchase's quantity and price, an instalment and its count, a goal's price. Everything else may stay empty.
 
@@ -58,17 +60,20 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 **Taps after the digits:** chip, Kaydet: 2. Another kind: 3. From the full list: "Tüm kategoriler", the category, Kaydet: 3. A kind with only one built-in category (Yatırım satışı, Devir) has it chosen already.
 **More than three:** another kind and the full list, 4. Diğer with another type than Transfer, 4. Another kind at the largest text, where the menu is a tap of its own, 4.
 
-- **"Tüm kategoriler"** pushes a list: "Yeni kategori" as a text field on top, then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
+- **"Tüm kategoriler"** pushes a list: "Yeni kategori" on top, a text field with a plus and its prompt in `gol`, so that it looks like a way to add one (no plus in large text), then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
 - **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
+- **Yatırım** (kind) has a footer under the chips: "Varlığın kendisi Yatırım sekmesinde eklenir." The record is only the money that moved.
 - Each kind remembers its own chosen category while the form is open.
+- Every refused "Kaydet" brings the wrong field back into view, not only the first.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
 - A saved record closes the sheet and nothing else: no haptic, no drop. The one haptic that celebrates belongs to the drop on [Hedef](hedef.md).
-- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so both are above the keypad on iPhone 17e; then the rest.
+- **Largest text:** the kind is a menu `Picker` without its name; chips are full-width rows, the most used first and "Diğer" second, so they are the first ones seen; on iPhone 17e both are above the keypad, on the SE the first one. For that the digits stop at 75 pt, and the line for the understood value takes no room until there is one. A swipe puts the keypad away; then the rest.
 - "Kayıt" is the same form with the values filled in and the keypad down.
 
 ## Varlık
-"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ort. birim maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
+"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ortalama maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
 
+- **Footer of the numbers:** "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır." The dividend is asked for Kripto too, because an old record may hold one.
 - Alış kuru, footer: "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir." It may stay empty, and never holds today's rate as a suggestion.
 - An old dollar asset opens with it empty and "kur bilgisi yok" as the prompt.
 - An asset with several purchases shows "3 alım" and its averages. Making only the quantity smaller keeps the purchases. Any other change to quantity, cost, currency or rate makes them one, and the footer then says "Alımlar tek alım olarak birleşir."
@@ -78,7 +83,7 @@ Title "Alım ekle", the asset's name as the section's header. Alınan adet · Al
 
 <a id="prices"></a>
 ## Fiyatlar
-"Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin (USD)" 7,5), the day of the last change under it ("29 Aralık 2026"). Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
+"Dolar kuru (TL)" 40, then "Birim fiyatlar": one field per asset except cash, name and currency as its label ("Örnek Coin (USD)" 7,5), the day of the last change under it ("29 Aralık 2026"), and on the same line, under the digits, the value as it was read. Only a price that changed gets today's date. The form adds no price by itself and says so: "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
 
 ## Borç
 "Yeni borç" / "Borç". Tür (Kredi kartı, Kredi, Diğer) · Ad · Aylık taksit (TL) · Toplam taksit sayısı · İlk ödeme tarihi. Once filled, one row: "4 / 9 ödendi" and "Kalan 12.000 TL". Footer: "Tarihi gelen taksitler ödenmiş sayılır." Not a whole number from 1 to 600: "1 ile 600 arasında bir tam sayı yaz."
@@ -92,7 +97,7 @@ The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the a
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
 
 ## Not here
-No calculator, no camera, no currency symbol, no suggestion of an amount or a price, no "are you sure", no progress dots, no praise after saving.
+No calculator, no camera, no currency symbol, no suggestion of an amount or a price, no progress dots, no praise after saving.
 
 ## Texts
 
@@ -104,16 +109,22 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | = %@ |
 | okunan %@ |
 | İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi. |
-| Bu alan boş. |
+| Bir ad yaz. |
+| Bir sayı yaz. |
 | Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Sıfırdan büyük bir sayı yaz. |
-| Bu sayı çok büyük. |
+| Daha küçük bir sayı yaz. |
 | Yeni kayıt |
 | Kayıt |
 | Tür |
 | Tutar |
 | Kategori |
 | Tüm kategoriler |
+| Ara |
+| Böyle bir kategori yok |
+| Önceki |
+| Sonraki |
+| “%@” kategorisini ekle |
 | Yeni kategori |
 | Bir kategori seç. |
 | Açıklama |
@@ -124,7 +135,9 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Varlık |
 | Ad veya kod |
 | Para birimi |
-| Ort. birim maliyet |
+| Ortalama maliyet |
+| Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır. |
+| Varlığın kendisi Yatırım sekmesinde eklenir. |
 | Güncel birim fiyat |
 | Alış kuru (TL) |
 | Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir. |
@@ -163,6 +176,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 ## Backlinks
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
+- [Hedef, the goal lake](hedef.md)
 - [Özet, the summary](ozet.md)
 - [Settings, backup, restore and the lock](settings-restore-lock.md)
 - [Yatırım, the investments](yatirim.md)

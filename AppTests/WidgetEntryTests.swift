@@ -89,6 +89,20 @@ struct WidgetTextTests {
         }
     }
 
+    /// Apple's smallest text in a widget is 11 points.
+    // covers: FR-WID-001, NFR-A11Y-003
+    @Test func noTextShrinksUnderElevenPoints() {
+        let styles: [UIFont.TextStyle] = [.title2, .title3, .headline, .subheadline, .footnote, .caption1, .caption2]
+        for size in Self.sizes {
+            guard let typeSize = DynamicTypeSize(size) else { Issue.record("no such size"); continue }
+            for style in styles {
+                let points = UIFont.preferredFont(forTextStyle: style, compatibleWith: UITraitCollection(preferredContentSizeCategory: size)).pointSize
+                let scale = WidgetText.smallestScale(of: style, at: typeSize)
+                #expect(scale <= 1 && points * scale >= min(points, 11) - 0.01, "\(style.rawValue) at \(typeSize)")
+            }
+        }
+    }
+
     /// The smallest form of the last line; below that the whole line goes.
     // covers: FR-LAK-003
     @Test func whatIsLeftFitsUpToTensOfMillions() {
@@ -105,4 +119,16 @@ struct WidgetTextTests {
         #expect(NetWorthWidgetView.whyHidden(byApp: snapshot.hidesAmounts) == "Uygulama kilidi gizliyor")
         #expect(NetWorthWidgetView.whyHidden(byApp: false) == "Kilidi açınca görünür")
     }
+
+    /// The widget's lake stands where the one on Özet does.
+    // covers: FR-LAK-002
+    @Test func theNetWorthWidgetHasTheLevelOfOzet() throws {
+        let day = Day("2026-12-29")!, ledger = Ledger.sample(today: day), net = ledger.netWorth(today: day)
+        guard case .water(let level) = net.lake else { throw Expected() }
+        #expect(NetWorthWidgetView.level(net.amount, owed: net.owed) == level)
+        #expect(NetWorthWidgetView.level(-5, owed: 10) == WaterLevel(ratio: 0))
+        #expect(NetWorthWidgetView.level(10, owed: 0) == WaterLevel(ratio: 1))
+    }
+
+    private struct Expected: Error {}
 }

@@ -28,4 +28,16 @@ final class LaunchTests: XCTestCase {
             XCTAssertTrue(app.isReady(on: tab, timeout: 60), "\(tab.name) didn't open")
         }
     }
+
+    /// Without `-still`, so the 200 ms are really waited for. VoiceOver hears one sentence and none of the grey shapes.
+    // covers: FR-STO-006
+    @MainActor
+    func testALongReadingShowsTheSkeleton() {
+        let app = XCUIApplication.withoutSystemLog()
+        app.launchArguments = ["-sample", "1", "-today", "2026-12-29", "-sheet", "yukleniyor"]
+        app.launch()
+        XCTAssertTrue(app.isReady(on: Screen(name: "yukleniyor", option: "-sheet")), "the skeleton never came")
+        let page = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Kayıtların açılıyor")).firstMatch
+        XCTAssertTrue(page.waitForExistence(timeout: 8))
+    }
 }

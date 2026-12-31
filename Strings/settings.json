@@ -52,6 +52,7 @@
   "Bunları da yükle": {},
   "Şimdi %@": {},
   "Yedekte %@": {},
+  "ve %lld alan daha": {},
   "ve %lld kayıt daha": {},
   "Onarılanlar": {},
   "Yedekteki %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et.": {},
@@ -62,9 +63,12 @@
   "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene.": {},
   "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.": {},
   "Kilidi aç": {},
-  "Kilit açılmadı.": {},
+  "Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan.": {},
+  "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan.": {},
   "Önce telefonuna bir parola koy.": {},
   "Yok": {},
+  "Örnek açıkken tablo kaydedilmez.": {},
+  "Aylar bölümünde henüz kayıt yok.": {},
   "Vazgeç": {},
   "Bitti": {},
   "Kapat": {},
@@ -80,5 +84,8 @@
   "Bütçem Evde kilitli": {},
   "Dosya yazılamadı. Başka bir yer seçip yeniden dene.": {},
   "Gizlilik politikası": {},
-  "Destek": {}
+  "Destek": {},
+  "Kayıtlarının üzerine yazılsın mı?": {},
+  "%lld kayıt yedektekiyle değişir. Bu geri alınamaz.": {},
+  "Ayarların yedektekiyle değişir. Bu geri alınamaz.": {}
 }

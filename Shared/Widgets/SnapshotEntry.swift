@@ -1,5 +1,6 @@
 import MoneyCore
 import SwiftUI
+import UIKit
 import WidgetKit
 
 // The widgets' views are in Shared so that a DEBUG build can show them inside the app: a simulator can't be
@@ -49,6 +50,21 @@ enum WidgetText {
     static let largestLine = DynamicTypeSize.xxxLarge
     /// For sentences: a word that is wider than the line isn't shrunk, it is broken.
     static let largestSentence = DynamicTypeSize.xLarge
+    /// Apple's smallest text in a widget. Whatever doesn't fit even so gives way to something shorter.
+    static let smallest: CGFloat = 11
+
+    /// How far a text of this style may shrink at this text size.
+    @MainActor static func smallestScale(of style: UIFont.TextStyle, at size: DynamicTypeSize) -> CGFloat {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+        return min(1, smallest / UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).pointSize)
+    }
+}
+
+private struct ShrinksInWidget: ViewModifier {
+    let style: UIFont.TextStyle
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    func body(content: Content) -> some View { content.minimumScaleFactor(WidgetText.smallestScale(of: style, at: typeSize)) }
 }
 
 /// One sentence instead of figures.
@@ -59,7 +75,7 @@ struct WidgetMessage: View {
     var body: some View {
         Text(text)
             .font(.subheadline)
-            .minimumScaleFactor(0.6)
+            .shrinksInWidget(.subheadline)
             .dynamicTypeSize(...WidgetText.largestSentence)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
@@ -69,7 +85,11 @@ extension View {
     /// An amount or a name: iOS hides it when the person turned off access on the locked phone.
     func isPrivate() -> some View { privacySensitive() }
 
-    /// The one figure of a widget: on one line, however long it is and however large the text.
+    /// Shrinks to 11 points at most, for a text of this style. A limit on the text size belongs around it.
+    func shrinksInWidget(_ style: UIFont.TextStyle) -> some View { modifier(ShrinksInWidget(style: style)) }
+
+    /// The one figure of a widget: on one line, however long it is and however large the text. The only text that may
+    /// go under 11 points, because an amount without its end is a wrong one. That takes more than ten billion lira.
     func asWidgetFigure() -> some View {
         font(.title2.bold())
             .monospacedDigit()

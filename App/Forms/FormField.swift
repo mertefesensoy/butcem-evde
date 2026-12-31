@@ -9,6 +9,14 @@ enum FormField: Hashable {
     case priceOf(Asset.ID)
 }
 
+extension FormField {
+    /// The field above or below this one. Nil at the ends, and when no field has the keyboard.
+    static func neighbour(of field: FormField?, by step: Int, in fields: [FormField]) -> FormField? {
+        guard let field, let place = fields.firstIndex(of: field), fields.indices.contains(place + step) else { return nil }
+        return fields[place + step]
+    }
+}
+
 /// The first thing in a form that keeps it from being saved.
 struct FieldProblem: Error, Hashable {
     enum Reason: Hashable {
@@ -31,7 +39,7 @@ struct FieldProblem: Error, Hashable {
 extension FieldProblem.Reason {
     func text(_ format: NumberFormat) -> String {
         switch self {
-        case .emptyName: String(localized: "Bu alan boş.")
+        case .emptyName: String(localized: "Bir ad yaz.")
         case .number(let problem): problem.text(format)
         case .noCategory: String(localized: "Bir kategori seç.")
         case .notACount: String(localized: "1 ile 600 arasında bir tam sayı yaz.")
@@ -42,11 +50,11 @@ extension FieldProblem.Reason {
 extension NumberInput.Problem {
     func text(_ format: NumberFormat) -> String {
         switch self {
-        case .empty: String(localized: "Bu alan boş.")
+        case .empty: String(localized: "Bir sayı yaz.")
         case .notANumber: String(localized: "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi.")
         case .ambiguous(let a, let b):
             String(localized: "İki türlü okunabiliyor: \(format.quantity(a)) ya da \(format.quantity(b)). Binleri ayırmadan yaz, 12345 gibi.")
-        case .tooLarge: String(localized: "Bu sayı çok büyük.")
+        case .tooLarge: String(localized: "Daha küçük bir sayı yaz.")
         case .zero: String(localized: "Sıfırdan büyük bir sayı yaz.")
         }
     }

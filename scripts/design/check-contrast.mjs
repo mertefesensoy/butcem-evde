@@ -63,6 +63,8 @@ const PAIRS = [
     { fg: 'kotu', on: plain, min: TEXT, use: 'a loss or a debt, always with its minus sign or its word' },
     { fg: 'derin', on: ['sig'], min: TEXT, use: 'text on the sky of a lake' },
     { fg: 'white', on: ['derin'], min: TEXT, use: 'text where water covers it' },
+    { fg: 'derin', on: ['uzak'], min: TEXT, use: 'text on a lake\'s far bank' },
+    { fg: 'white', on: ['dip', 'enDip'], min: TEXT, use: 'text in the depth of a lake' },
     { fg: 'derin', on: ['white'], min: TEXT, use: "the lake button's label" },
 
     { fg: 'derin', on: ['sig'], min: MARK, use: "the water's surface, the dotted goal line, the lake button's ring" },

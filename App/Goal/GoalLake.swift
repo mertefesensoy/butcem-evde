@@ -23,8 +23,8 @@ struct GoalLake: View {
     /// One type for every state, so that VoiceOver's place on the lake survives the moment.
     private func scene(_ progress: GoalProgress, drop: Moment.Frame?) -> Lake<EquatableView<GoalFigures>> {
         let figures = GoalFigures(progress: progress, addMoney: addMoney).equatable()
-        guard let drop else { return Lake(level: progress.level.fraction, minHeight: height) { figures } }
-        return Lake(drop, minHeight: height) { figures }
+        guard let drop else { return Lake(level: progress.level.fraction, minHeight: height, hasShore: true) { figures } }
+        return Lake(drop, minHeight: height, hasShore: true) { figures }
     }
 }
 
@@ -64,18 +64,24 @@ struct GoalFigures: View {
     // MARK: Above the line
 
     private var sampleLine: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+        let isLarge = typeSize.isAccessibilitySize
+        let layout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
             : AnyLayout(HStackLayout(spacing: Space.medium))
         return layout {
             Text("Örnek veriler").frame(maxWidth: .infinity, alignment: .leading)
             Button { model.closeSample() } label: {
                 Text("Kapat")
                     .fontWeight(.semibold)
+                    .padding(.horizontal, isLarge ? Space.standard : 0)
                     .frame(minWidth: 44, minHeight: 44)
+                    // Under each other, it stood over the price like a second figure. The lake has no colours for it.
+                    .overlay { if isLarge { Capsule().strokeBorder(lineWidth: 2) } }
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(.bottom, isLarge ? Space.medium : 0)
+            .accessibilityLabel(Text("Örneği kapat"))
         }
         .font(.subheadline)
         .padding(.horizontal, Self.side)

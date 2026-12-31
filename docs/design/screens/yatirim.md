@@ -13,11 +13,11 @@ related: [DESIGN-RULES, SRS]
 
 **What the person wants:** what is it worth, what did it bring, and let me put in today's prices.
 
-Large title "Yatırım", "Ayarlar" leading, "Varlık ekle" trailing. A native list, no lake, no chart.
+Large title "Yatırım", "Ayarlar" leading, "Varlık ekle" trailing. A native list, no lake, no chart. Every asset has the [symbol](../README.md#symbols-and-scenes) of its kind.
 
 1. **`FigureHeader`:** Portföy, **188.200 TL**, "Kripto, nakit ve hedef hesabı hariç".
    Then an `AmountRow`: Toplam getiri **+25.100 TL**, note "Temettü dahil", in `gelir` or `kotu` with its sign.
-2. **Two buttons as rows:** "Fiyatları güncelle", note "Son fiyat 29 Aralık 2026" (the oldest price day among the assets) · "Varlık başına hedef", trailing "100.000 TL" or "Yok".
+2. **Two buttons as rows:** "Fiyatları güncelle", note "En eski fiyat 29 Aralık 2026" (the oldest price day among the assets) · "Varlık başına hedef", trailing "100.000 TL" or "Yok".
 3. **"Varlık hedeflerine ilerleme"** (only with a target; it stands under 4, because people come for their assets): "188.200 / 400.000 TL" and **%47,1**, a `ProgressView` tinted `yatirim` under it. Footer "4 varlık, varlık başına 100.000 TL".
 4. **"Varlıklar",** largest first, each a `DisclosureGroup`:
 
@@ -47,7 +47,7 @@ Its value in lira uses today's rate; the price, average cost and dividend stay i
 **No rate for today** (`Dolar kuru` empty): the asset's value is "kur bilgisi yok", the header is "Portföy, eksik" when it belongs to the portfolio, and the note and button of [Özet](ozet.md#2-what-is-missing-only-when-something-is) stand under the header.
 
 ## Empty
-`ContentUnavailableView`: symbol `chart.pie`, "Henüz varlık yok", "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", `FilledButton` "Varlık ekle".
+`ScenePage`: the plant, "Henüz varlık yok", "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", `FilledButton` "Varlık ekle".
 
 ## Largest text
 Rows become columns: name, value, note. "188.200 / 400.000 TL" may break at the slash.
@@ -68,7 +68,7 @@ No live prices, no price chart, no ranking of best and worst, no "al" or "sat", 
 | Toplam getiri |
 | Toplam getiri, eksik |
 | Temettü dahil |
-| Son fiyat %@ |
+| En eski fiyat %@ |
 | Yok |
 | Varlık hedeflerine ilerleme |
 | %lld varlık, varlık başına %@ |

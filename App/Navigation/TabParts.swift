@@ -4,7 +4,8 @@ import SwiftUI
 // What the tabs that are lists share (docs/design/README.md, docs/design/screens/states.md). Hedef is a
 // lake and draws its own.
 
-/// The first section of a list while the sample is open, in the lake's words. Draws nothing otherwise.
+/// The first line of a list while the sample is open, as on the goal's lake. A line and not a card: it says what the
+/// page is, and the page itself comes first. Draws nothing otherwise.
 struct SampleNotice: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -16,17 +17,17 @@ struct SampleNotice: View {
                 : AnyLayout(HStackLayout(spacing: Space.medium))
             Section {
                 layout {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Örnek veriler").font(.subheadline.weight(.semibold))
-                        Text("Değişiklikler kaydedilmez.").quiet().font(.footnote)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .combine)
+                    Text("Örnek veriler, kaydedilmez").quiet()
+                        .font(.subheadline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Button { model.closeSample() } label: {
-                        Text("Kapat").isTallEnoughToTap()
+                        Text("Kapat").font(.subheadline.weight(.semibold)).isTallEnoughToTap()
                     }
+                    .buttonStyle(.borderless)
                     .accessibilityLabel(Text("Örneği kapat"))
                 }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 0, leading: Space.standard, bottom: 0, trailing: Space.standard))
             }
         }
     }
@@ -36,16 +37,16 @@ struct SampleNotice: View {
 /// text makes it taller than the screen.
 struct EmptyPage: View {
     private let title: LocalizedStringKey
-    private let symbol: String
+    private let scene: SceneImage.Place
     private let text: LocalizedStringKey
     private let button: LocalizedStringKey
     private let action: @MainActor () -> Void
     @Environment(AppModel.self) private var model
 
-    init(_ title: LocalizedStringKey, systemImage symbol: String, text: LocalizedStringKey,
+    init(_ title: LocalizedStringKey, scene: SceneImage.Place, text: LocalizedStringKey,
          button: LocalizedStringKey, action: @escaping @MainActor () -> Void) {
         self.title = title
-        self.symbol = symbol
+        self.scene = scene
         self.text = text
         self.button = button
         self.action = action
@@ -55,11 +56,7 @@ struct EmptyPage: View {
         GeometryReader { space in
             ScrollView {
                 VStack(spacing: Space.standard) {
-                    ContentUnavailableView {
-                        Label(title, systemImage: symbol)
-                    } description: {
-                        Text(text).quiet()
-                    } actions: {
+                    ScenePage(title, scene: scene, text: text) {
                         FilledButton(Text(button), action: action)
                     }
                     // Someone deleted everything in the sample: the way out must stay.
@@ -75,22 +72,47 @@ struct EmptyPage: View {
     }
 }
 
-/// What every record row offers besides a tap: a swipe deletes at once and the undo bar brings it back
-/// (FR-STO-004); a long press and VoiceOver offer both.
+/// What every record row offers besides a tap: a swipe asks and deletes (ADR-0025), and the undo bar brings it back
+/// (FR-STO-004); a long press and VoiceOver offer both, and whatever can be copied from the row.
 struct DeleteAndEdit: ViewModifier {
     let edit: @MainActor () -> Void
+    let question: DeleteQuestion
+    /// What "Kopyala" puts on the clipboard, or nil for no such button.
+    let copy: String?
     let delete: @MainActor () -> Void
+    @State private var asks = false
+    @State private var copies = 0
+
+    init(edit: @escaping @MainActor () -> Void, question: DeleteQuestion, copy: String? = nil,
+         delete: @escaping @MainActor () -> Void) {
+        self.edit = edit
+        self.question = question
+        self.copy = copy
+        self.delete = delete
+    }
 
     func body(content: Content) -> some View {
         content
             .swipeActions(edge: .trailing) {
-                Button("Sil", systemImage: "trash", role: .destructive) { delete() }
+                // Without the destructive role: with it iOS takes the row away before the question is answered.
+                Button("Sil", systemImage: "trash") { asks = true }.tint(.red)
             }
             .contextMenu {
                 Button("Düzenle", systemImage: "pencil") { edit() }
-                Button("Sil", systemImage: "trash", role: .destructive) { delete() }
+                if copy != nil { Button("Kopyala", systemImage: "doc.on.doc", action: copyRow) }
+                Button("Sil", systemImage: "trash", role: .destructive) { asks = true }
             }
             .accessibilityAction(named: Text("Düzenle")) { edit() }
+            .accessibilityActions { if copy != nil { Button("Kopyala", action: copyRow) } }
+            .asks(question, isPresented: $asks) { delete() }
+            .sensoryFeedback(.success, trigger: copies)
+    }
+
+    private func copyRow() {
+        guard let copy else { return }
+        Clipboard.copy(copy)
+        copies += 1
+        CopyNotice.shared.show()
     }
 }
 

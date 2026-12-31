@@ -6,6 +6,8 @@ import SwiftUI
 /// A full-screen lake while the goal has a price. Without one, the empty page, or the details list when
 /// there is something in the goal account or a further goal.
 struct GoalScreen: View {
+    /// Whether the tab bar stands over the lake's water and nothing else, for the colour of its label.
+    @Binding var isWaterUnderBar: Bool
     @Environment(AppModel.self) private var model
     @Environment(\.openForm) private var openForm
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -25,6 +27,9 @@ struct GoalScreen: View {
 
     private enum Pushed { case details }
 
+    /// In large text the lake is higher than the screen and scrolls.
+    @State private var lakeFits = false
+
     private var progress: GoalProgress { model.ledger.goalProgress }
 
     var body: some View {
@@ -33,19 +38,23 @@ struct GoalScreen: View {
                 .ready(.goal)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button("Ayarlar", systemImage: "gearshape") {
+                        Button {
                             player.finishAtOnce()
                             openForm(.settings)
+                        } label: {
+                            Label("Ayarlar", systemImage: "gearshape").foregroundStyle(barTint)
                         }
-                        .tint(barTint)
+                        .modifier(LakeBarButton(isOverLake: progress.isSet))
                     }
                     if progress.isSet {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button("Ayrıntılar") {
+                            Button {
                                 player.finishAtOnce()
                                 path = [.details]
+                            } label: {
+                                Text("Ayrıntılar").foregroundStyle(barTint)
                             }
-                            .tint(barTint)
+                            .modifier(LakeBarButton(isOverLake: true))
                         }
                     }
                 }
@@ -82,6 +91,7 @@ struct GoalScreen: View {
             }
             opensWith = nil
         }
+        .onChange(of: progress.isSet && hasWater && lakeFits && path.isEmpty, initial: true) { isWaterUnderBar = $1 }
         // The tab view's tint is only for the tab's label: `AppTab.labelTint`.
         .tint(Palette.gol)
     }
@@ -92,11 +102,12 @@ struct GoalScreen: View {
         if progress.isSet {
             lake
         } else if model.ledger.goalAccount.isEmpty, model.ledger.extraGoals.isEmpty {
-            EmptyPage("Henüz hedef yok", systemImage: "flag",
+            EmptyPage("Henüz hedef yok", scene: .bowl,
                       text: "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", button: "Hedef belirle") {
                 openForm(.goal(id: Goal.mainID))
             }
             .showsUndoBar()
+            .ready(.emptyGoal)
             .navigationTitle("Hedef")
         } else {
             details.navigationTitle("Hedef")
@@ -120,6 +131,7 @@ struct GoalScreen: View {
                                  height: space.size.height) { askAmount(for: now.id) }
                     }
                     .background { surfaceMark }
+                    .onGeometryChange(for: Bool.self) { [height = space.size.height] in $0.size.height <= height + 1 } action: { lakeFits = $0 }
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .tapFinishes(player)
@@ -142,7 +154,7 @@ struct GoalScreen: View {
             // Seen behind the bars, and when a long lake bounces.
             VStack(spacing: 0) {
                 Palette.sig
-                hasWater ? Palette.derin : Palette.sig
+                hasWater ? Palette.enDip : Palette.sig
             }
             // The first money: the strip under the tab bar turns to water while the lake rises, not in one frame.
             .animation(.easeOut(duration: 0.25), value: hasWater)
@@ -192,9 +204,8 @@ struct GoalScreen: View {
     /// Saves first. The old level and numbers stay on screen until the drop lands.
     private func save(_ amount: Decimal, for id: Goal.ID) -> Bool {
         guard let before = goalProgress(id) else { return false }
-        let today = model.today
         player.hold(before)
-        let isSaved = model.change { $0.addToGoal(id, amount: amount, today: today) }
+        let isSaved = model.addMoney(amount, to: id)
         if !isSaved { player.settle() }
         return isSaved
     }
@@ -203,8 +214,9 @@ struct GoalScreen: View {
     private func letTheDropFall() {
         guard let id = player.old?.id, let after = goalProgress(id) else { return }
         let format = NumberFormat(language: model.language)
-        let news = String(localized: "\(format.progress(after.level)). Biriken \(format.lira(after.saved).spoken).")
+        let news = String(localized: "\(format.progress(after.level)). Biriken \(format.lira(after.saved).spoken). Geri alabilirsin.")
         player.play(fading: reduceMotion) {
+            model.offerAddition()
             var announcement = AttributedString(news)
             // VoiceOver is still reading what the closing sheet uncovered.
             announcement.accessibilitySpeechAnnouncementPriority = .high
@@ -235,7 +247,36 @@ extension AppTab {
     /// The tint of the selected tab, for the `TabView`. iOS 26 draws the label on glass, and over the lake's water
     /// that glass is dark: `gol` was 4.29:1 there, and 3.82:1 with a text behind it. In the neighbours' colour the
     /// label can be read, and the pill still says which tab it is. Özet has a lake too, which slides under the bar.
-    var labelTint: Color { self == .goal || self == .summary ? .primary : Palette.gol }
+    ///
+    /// Black isn't the neighbours' colour everywhere: when Hedef opens with water under the whole bar, iOS 26 turns the
+    /// glass dark and the neighbours white, in light mode too. Black was 2.58:1 there and white is 7.12:1. Where a lake
+    /// scrolls under the bar the glass stays light: there black has 5.9:1 on Hedef and 6.9:1 on Özet, and white would
+    /// have 3 (pictures of run 52962035795).
+    func labelTint(onDarkGlass: Bool) -> Color {
+        switch self {
+        case .goal: onDarkGlass ? .white : .primary
+        case .summary: .primary
+        case .months, .investing, .debts: Palette.gol
+        }
+    }
+
+    /// iOS 27's glass stays light over the water, and white would have 3.96:1 on it.
+    static var glassTurnsDark: Bool {
+        if #available(iOS 27, *) { return false }
+        if #available(iOS 26, *) { return true }
+        return false
+    }
+}
+
+/// White like "Para ekle". iOS 26's own glass took the lake's colour: bright turquoise, and in dark mode a grey that
+/// differed from the page by 1.2 to 1 (pictures of run 52946926683). iOS still draws the button: on iOS 27 it is
+/// white, on iOS 26 the glass still gives the white a touch of the lake (pictures of run 52962035795).
+private struct LakeBarButton: ViewModifier {
+    let isOverLake: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *), isOverLake { content.buttonStyle(.borderedProminent).tint(Color.white) } else { content }
+    }
 }
 
 /// Before iOS 26 the tab bar is see-through over a scroll view that ends at its edge.

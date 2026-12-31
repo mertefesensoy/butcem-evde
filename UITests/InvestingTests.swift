@@ -30,6 +30,10 @@ final class InvestingTests: XCTestCase {
         let cost = text("Ortalama maliyet", in: app)
         for _ in 0..<3 where !cost.waitForExistence(timeout: 3) { app.swipeUp(velocity: .slow) }
         XCTAssertTrue(cost.exists, "the asset opened, but its figures never came")
+        let picture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        picture.name = "varlik-acik"
+        picture.lifetime = .keepAlways
+        add(picture)
     }
 
     @MainActor
@@ -51,6 +55,7 @@ final class InvestingTests: XCTestCase {
         XCTAssertTrue(plan.waitForExistence(timeout: 30))
         plan.swipeLeft()
         app.buttons["Sil"].firstMatch.tap()
+        app.answer("Borcu sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         for _ in 0..<3 { app.swipeUp(velocity: .fast) }
         let last = text("Bu taksitleri ayrıca gider olarak girme", in: app)

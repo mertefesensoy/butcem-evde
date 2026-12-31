@@ -12,11 +12,13 @@ struct SummaryScreen: View {
                 SampleNotice()
                 if model.ledger.isEmpty { start } else { figures }
             }
+            .listSectionSpacing(.compact)
             .showsUndoBar()
             .navigationTitle("Özet")
             .tabToolbar(add: "Kayıt ekle") { openForm(.newRecord(.spending)) }
         }
         .ready(.summary)
+        .ready(.emptySummary, when: model.ledger.isEmpty)
         // The tab view's tint is only for the tab's label: `AppTab.labelTint`.
         .tint(Palette.gol)
     }
@@ -24,6 +26,11 @@ struct SummaryScreen: View {
     // MARK: Empty
 
     @ViewBuilder private var start: some View {
+        Section {
+            SceneImage(.house).frame(maxWidth: .infinity)
+        }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets())
         Section {
             Button("İlk kaydı ekle") { openForm(.newRecord(.spending)) }
             Button("Varlık ekle") { openForm(.newAsset(.stock)) }
@@ -51,8 +58,10 @@ struct SummaryScreen: View {
     @ViewBuilder private var figures: some View {
         let ledger = model.ledger
         let net = ledger.netWorth(today: model.today)
-        let month = ledger.thisMonth(today: model.today)
-        let years = ledger.years(today: model.today)
+        // Added up once for all three.
+        let months = ledger.months(today: model.today)
+        let month = months.thisMonth(today: model.today)
+        let years = months.lastTwoYears
         let uncounted = ledger.allHoldings.holdings.filter { $0.missingRate == .today }.count
 
         if net.lake != .nothingYet || uncounted > 0 {
@@ -82,10 +91,12 @@ struct SummaryScreen: View {
             }
         } header: {
             Text(verbatim: month.month.name(in: model.language)).quiet()
+        } footer: {
+            SavingsNote(summary: month)
         }
         if !ledger.transactions.isEmpty {
             Section {
-                TwelveMonthsChart(months: ledger.lastTwelveMonths(today: model.today), language: model.language)
+                TwelveMonthsChart(months: months.lastTwelve(today: model.today), language: model.language)
             } header: {
                 Text("Son 12 ay (TL)").quiet()
             }
@@ -111,13 +122,13 @@ private struct NetWorthParts: View {
     var body: some View {
         let format = NumberFormat(language: language)
         ForEach(net.parts) { part in
-            AmountRow(Text(verbatim: part.kind.label), format.lira(part.value))
+            SymbolRow(part.kind.drawing, bead: part.kind.bead) { AmountRow(Text(verbatim: part.kind.label), format.lira(part.value)) }
         }
         if let goalAccount = net.goalAccount {
-            AmountRow(goalName.isEmpty ? Text("Hedef hesabı") : Text("\(goalName) hesabı"), format.lira(goalAccount))
+            SymbolRow(.goal) { AmountRow(goalName.isEmpty ? Text("Hedef hesabı") : Text("\(goalName) hesabı"), format.lira(goalAccount)) }
         }
         if net.owed > 0 {
-            AmountRow(Text("Kalan borç"), format.lira(-net.owed), tone: Palette.kotu)
+            SymbolRow(.cardPayment, bead: Palette.kotu) { AmountRow(Text("Kalan borç"), format.lira(-net.owed), tone: Palette.kotu) }
         }
     }
 }

@@ -7,17 +7,23 @@ struct MonthsScreen: View {
     @Environment(\.openForm) private var openForm
     /// The open month stays open while the app runs.
     @State private var path: [Month] = []
+    @State private var typed = LaunchOptions.current.sheet == .search ? "market" : ""
+    /// Nil while nothing is searched for: then the months are there.
+    @State private var search: RecordSearch?
 
     var body: some View {
         NavigationStack(path: $path) {
             Group {
                 if model.ledger.transactions.isEmpty {
-                    EmptyPage("Henüz kayıt yok", systemImage: "calendar",
+                    EmptyPage("Henüz kayıt yok", scene: .washingLine,
                               text: "Bir gelir ya da gider yazınca ayların burada görünür.", button: "Kayıt ekle") {
                         openForm(.newRecord(.spending))
                     }
+                    .ready(.emptyMonths)
                 } else {
-                    list
+                    list.listSectionSpacing(.compact)
+                        // Always in sight: a field that has to be pulled down isn't found.
+                        .searchable(text: $typed, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Kayıt ara"))
                 }
             }
             .showsUndoBar()
@@ -26,12 +32,31 @@ struct MonthsScreen: View {
             .navigationDestination(for: Month.self) { MonthScreen(month: $0) }
             .ready(.months)
         }
+        .task(id: question) {
+            let answer = await RecordSearch.answer(question, after: search, language: model.language)
+            if Task.isCancelled { return }
+            let isNew = answer?.words != search?.words
+            search = answer
+            // Once the typing has stopped: VoiceOver still reads the letters before that, and the next one cancels this.
+            guard isNew, let answer, (try? await Task.sleep(for: .seconds(1))) != nil else { return }
+            AccessibilityNotification.Announcement(answer.spoken).post()
+        }
         .task {
             if LaunchOptions.current.sheet == .month { path = [Month(model.today)] }
         }
     }
 
-    private var list: some View {
+    private var question: RecordSearch.Question { .init(words: typed.withoutEdges, ledger: model.ledger) }
+
+    @ViewBuilder private var list: some View {
+        if let search, !question.words.isEmpty {
+            List { FoundRecords(search: search) }.ready(.search)
+        } else {
+            months
+        }
+    }
+
+    private var months: some View {
         let years = Dictionary(grouping: model.ledger.monthsToList(today: model.today), by: \.month.year)
             .sorted { $0.key > $1.key }
         return List {

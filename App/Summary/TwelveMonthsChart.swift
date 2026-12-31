@@ -10,6 +10,8 @@ struct TwelveMonthsChart: View {
     /// The short name of the month under the finger: unique among twelve months in a row.
     @State private var selected: String?
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// The only key to the colours, so it grows with the words beside it.
+    @ScaledMetric(relativeTo: .subheadline) private var dot: CGFloat = 10
 
     private struct Series: Identifiable {
         let name: String
@@ -45,7 +47,7 @@ struct TwelveMonthsChart: View {
         return layout {
             ForEach(series) { one in
                 HStack(spacing: Space.small) {
-                    Circle().fill(one.color).frame(width: 10, height: 10)
+                    Circle().fill(one.color).frame(width: dot, height: dot)
                     Text(verbatim: one.name).font(.subheadline)
                 }
             }
@@ -83,11 +85,17 @@ struct TwelveMonthsChart: View {
             AxisMarks(values: .automatic(desiredCount: typeSize.isAccessibilitySize ? 2 : 4)) { mark in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let value = mark.as(Double.self) { Text(verbatim: format.compact(Decimal(value))).quiet().font(.caption) }
+                    if let value = mark.as(Double.self) { Text(verbatim: Self.axis(Decimal(value), format)).quiet().font(.caption) }
                 }
             }
         }
         .accessibilityLabel(Text("Son 12 ayın geliri, gideri ve yatırımı"))
+    }
+
+    /// "100 bin" and "1,5 mn": `compact` writes "100b", and nobody says what the b is.
+    static func axis(_ value: Decimal, _ format: NumberFormat) -> String {
+        guard value.magnitude >= 1000, value.magnitude < 1_000_000 else { return format.compact(value) }
+        return String(localized: "\(format.quantity(value / 1000)) bin")
     }
 
     /// Every second one, counted from this month backwards, so that this month always has its name.
@@ -97,9 +105,10 @@ struct TwelveMonthsChart: View {
     }
 
     /// The line under the bars. It keeps the room of its longest month, so that nothing below it moves at a tap.
+    /// In large text that room was half an empty screen, so there it grows with the tap.
     private var selection: some View {
         ZStack(alignment: .topLeading) {
-            if let longest = months.max(by: { text(of: $0).count < text(of: $1).count }) { amounts(of: longest).hidden() }
+            if !typeSize.isAccessibilitySize, let longest = months.max(by: { text(of: $0).count < text(of: $1).count }) { amounts(of: longest).hidden() }
             if let month = months.first(where: { $0.month.shortName(in: language) == selected }) {
                 amounts(of: month)
             } else {

@@ -71,6 +71,10 @@ jobs:
       - name: The demo's defects are real
         if: ${{ !cancelled() && hashFiles('Packages/DemoDefects/Package.swift') != '' }}
         run: swift test --package-path Packages/DemoDefects
+      # Prints a table and judges nothing: this machine is shared.
+      - name: Speed with thousands of records
+        if: ${{ !cancelled() && hashFiles('Packages/Speed/Package.swift') != '' }}
+        run: swift run -c release --package-path Packages/Speed
 
   ios:
     name: App (iOS)
@@ -333,6 +337,14 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b | tail -1; uptime
       - name: Pictures
         run: bash scripts/ci/screens.sh "$SIM" Sip.app pictures ${{ matrix.device }} tr light dark light-xxl
+      # Saved before the Home Screen, which can hang the whole Mac: then no later step runs, not even an upload.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pictures-${{ matrix.device }}
+          path: pictures
+          retention-days: 14
+          overwrite: true
       - name: Home Screen
         if: ${{ !cancelled() && env.SIM != '' && matrix.device != 'large' }}
         timeout-minutes: 15
@@ -364,3 +376,6 @@ jobs:
           path: contact-sheets
           retention-days: 30
           overwrite: true
+      # iOS 26 mixes the glass of the tab bar differently from iOS 27, where the interface test measures it.
+      - name: The selected tab can be read
+        run: /tmp/pillow/bin/python scripts/ci/tab-labels.py pictures

@@ -29,7 +29,9 @@ Texts start 20 pt from the left. The sky block hangs 24 pt under the line; the w
 
 ### The scale
 - **0 is the top edge of the tab bar, 100% is the dotted line,** and the water's height is exactly its share of that distance. No smallest height, no rounding.
+- The far bank and two depths lie around the water ([DESIGN.md](../../../DESIGN.md)), during the moment too. They follow the surface and say nothing.
 - Under the tab bar the scene goes on in the colour of its lowest point. Above the line there is only sky.
+- **The selected tab's label** has its neighbours' colour. On iOS 26 the glass turns dark over the water, so the label is white there (7.1:1, black had 2.6:1); in large text the lake scrolls under the bar, the glass stays light and the label black, as on iOS 27 and on the empty page.
 - Over 100% the water stops at the line and the number goes on: `%104,2`.
 
 ### The text and the water
@@ -41,7 +43,7 @@ Texts start 20 pt from the left. The sky block hangs 24 pt under the line; the w
 Same content, no second layout. The lake is a `ScrollView` whose content is at least as tall as the screen (`scrollBounceBehavior(.basedOnSize)`); when the text needs more, the lake grows and scrolls with it, and the water stays the same share of it. The two columns become two rows. Behind the scroll view: `sig` above, the bottom's colour below, so a bounce shows no gap.
 
 ### Bars, in light and dark
-The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarBackground(Palette.sig, for: .navigationBar)`, `toolbarBackground(.visible, for: .navigationBar)` and `toolbarColorScheme(.light, for: .navigationBar)`: iOS ignores the scheme unless the background is visible. `.tint(Palette.derin)` on the bar's buttons. The tab bar: `toolbarBackground(.visible, for: .tabBar)` before iOS 26, untouched after. While Hedef is selected its label is `.primary` and not `gol` (`AppTab.labelTint`): on iOS 26 it stands on glass over the water, where `gol` was 4.29:1, and 3.82:1 at the largest text. The pill marks the tab. A UI test measures the label in a screenshot; it must reach 4.5:1 in light and dark, at the normal and the largest text. **Look at the status bar in the dark picture.**
+The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarBackground(Palette.sig, for: .navigationBar)`, `toolbarBackground(.visible, for: .navigationBar)` and `toolbarColorScheme(.light, for: .navigationBar)`: iOS ignores the scheme unless the background is visible. The bar's buttons are `derin`, from iOS 26 on `.borderedProminent` with a white tint, like "Para ekle": plain glass took the lake's turquoise, and in dark mode a grey. iOS 27 draws them white; on iOS 26 the glass still tints the white, `#B6FFFF` in light and `#E0FFFF` in dark mode (run 52962035795). The tab bar: `toolbarBackground(.visible, for: .tabBar)` before iOS 26, untouched after. While Hedef is selected its label is `.primary` and not `gol` (`AppTab.labelTint`): on iOS 26 it stands on glass over the water, where `gol` was 4.29:1, and 3.82:1 at the largest text. The pill marks the tab. A UI test measures the label in a screenshot; it must reach 4.5:1 in light and dark, at the normal and the largest text. **Look at the status bar in the dark picture.**
 
 ## States
 
@@ -50,15 +52,16 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 | No price yet | No number, so no lake: [below](#no-goal-yet) |
 | No monthly saving | The date and duration become "Aylık birikim yazılmamış" |
 | More than 99 years, or `timeLeft` is nil although something is saved monthly | "99 yıldan uzun sürer", no duration line |
-| 100% or more | The date becomes "Göl doldu"; the duration line goes; Kalan is 0 TL; the button stays |
+| 100% or more | The date becomes "Göl doldu"; the duration line goes; Kalan is 0 TL; the button stays. Ayrıntılar shows the drawing of a full lake and the same two words where it otherwise asks how long it takes |
 | A dollar asset in the goal account, no rate today | "Biriken, eksik" and the partial line under the two columns |
-| Sample | The sample line sits between the bar and the goal line, in `derin`: "Örnek veriler" and a "Kapat" button |
+| Sample | The sample line sits between the bar and the goal line, in `derin`: "Örnek veriler" and a "Kapat" button (VoiceOver: "Örneği kapat"), which has a ring at the accessibility sizes, where it stands over the price |
 
 ### No goal yet
-`ContentUnavailableView`, on the normal background: symbol `flag`, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
+`ScenePage`, on the normal background: the empty bowl, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
 
 ## Adding money
-"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", one amount field with the keypad up and the value it understood, "Vazgeç" and "Ekle". Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", the amount field of "Yeni kayıt" with the keypad up and the value it understood, "Vazgeç" and "Ekle", black like in every form. A typed amount isn't dropped without the question every form asks ([forms](forms.md)). Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+When the drop lands, the [undo bar](states.md#undo) offers "**5.000 TL** **eklendi**", "Geri al". Taking it back only lets the water fall: no drop, no sound. For those ten seconds the bar lies over "Para ekle"; scrolling brings the button above it.
 It is saved first. Then the sheet closes, and when it is gone the moment starts: the old level and numbers stay until the drop lands at 380 ms.
 
 ### Where the drop falls
@@ -122,5 +125,7 @@ The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 - [Empty, sample, problems and undo](states.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Hedef, the lake and the signature moment](../../implementations/2026-12-30-goal-lake.md)
+- [2026-12-31 — Para ekle is a form like the others](../../implementations/2026-12-31-para-ekle.md)
+- [2026-12-31 — An amount just added to a goal can be taken back](../../implementations/2026-12-31-take-money-back.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

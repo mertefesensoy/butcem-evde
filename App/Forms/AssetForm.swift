@@ -108,15 +108,13 @@ struct AssetForm: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Tür", selection: $draft.kind) {
+                    ChoiceRow(name: "Tür", selection: $draft.kind) {
                         ForEach(AssetKind.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
-                    .pickerStyle(.menu)
                     TextRow(name: draft.kind == .cash ? "Ad" : "Ad veya kod", text: $draft.name, field: .name)
-                    Picker("Para birimi", selection: $draft.currency) {
+                    ChoiceRow(name: "Para birimi", selection: $draft.currency) {
                         ForEach(Currency.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
-                    .pickerStyle(.menu)
                     if draft.kind == .cash {
                         NumberRow(name: Text("Tutar"), number: $draft.quantity, field: .quantity, unit: draft.currency)
                     }
@@ -126,22 +124,39 @@ struct AssetForm: View {
                     if draft.currency == .dollar { rate }
                 }
                 Section { Toggle("Hedef hesabına ait", isOn: $draft.inGoalAccount) }
-                if let id { DeleteRow { $0.deleteAsset(id) } }
+                if let id, let asset = model.ledger.assets.first(where: { $0.id == id }) {
+                    DeleteRow(question: DeleteQuestion(asset)) { $0.deleteAsset(id) }
+                }
             }
-            .formPage(start.isNew ? "Yeni varlık" : "Varlık", hasChanges: draft != start, startsAt: field,
+            .formPage(start.isNew ? "Yeni varlık" : "Varlık", hasChanges: draft != start, startsAt: field, warning: draft.joinsPurchases(today: model.today) ? Self.joining : nil,
+                      fields: fields,
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }
+
+    /// What can be typed in now, from top to bottom.
+    private var fields: [FormField] {
+        if draft.kind == .cash { return [.name, .quantity] }
+        return [.name, .quantity, .cost, .price, .dividends] + (draft.currency == .dollar ? [.rate] : [])
+    }
+
+    /// The purchases can't be brought back once they are one: only a deletion can be undone.
+    private static let joining = SaveWarning(title: String(localized: "Alımlar birleştirilsin mi?"),
+                                             message: String(localized: "Yazdığın alımların yerine tek bir alım geçer. Bu geri alınamaz."),
+                                             button: String(localized: "Birleştir ve kaydet"))
 
     private var numbers: some View {
         Section {
             NumberRow(name: Text("Adet"), number: $draft.quantity, field: .quantity,
                       note: draft.purchases > 1 ? Text("\(draft.purchases) alım") : nil)
-            NumberRow(name: Text("Ort. birim maliyet"), number: $draft.cost, field: .cost, unit: draft.currency)
+            NumberRow(name: Text("Ortalama maliyet"), number: $draft.cost, field: .cost, unit: draft.currency)
             NumberRow(name: Text("Güncel birim fiyat"), number: $draft.price, field: .price, unit: draft.currency)
             NumberRow(name: Text("Alınan temettü"), number: $draft.dividends, field: .dividends, unit: draft.currency)
         } footer: {
-            if draft.joinsPurchases(today: model.today) { Text("Alımlar tek alım olarak birleşir.").quiet() }
+            VStack(alignment: .leading, spacing: Space.small) {
+                if draft.joinsPurchases(today: model.today) { Text("Alımlar tek alım olarak birleşir.").quiet() }
+                Text("Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır.").quiet()
+            }
         }
     }
 

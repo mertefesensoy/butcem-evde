@@ -20,7 +20,7 @@ struct GoalDetails: View {
         List {
             if progress.isSet {
                 figures
-                if !progress.isReached { howLong }
+                if progress.isReached { full } else { howLong }
             } else {
                 SampleNotice()
                 Section { Button("Hedef belirle") { openForm(.goal(id: Goal.mainID)) } }
@@ -28,6 +28,7 @@ struct GoalDetails: View {
             account
             furtherGoals
         }
+        .listSectionSpacing(.compact)
         .onChange(of: progress.goal) { trial = nil }
         .tapFinishes(player)
     }
@@ -45,6 +46,18 @@ struct GoalDetails: View {
             Button("Hedefi düzenle") { openForm(.goal(id: Goal.mainID)) }
         } header: {
             header(progress.goal.name.isEmpty ? Text("Hedef") : Text(progress.goal.name))
+        }
+    }
+
+    /// In the place of the question how long it takes. It says what the lake says, and no more.
+    private var full: some View {
+        Section {
+            VStack(spacing: Space.small) {
+                SceneImage(.fullLake)
+                Text(GoalForecast.reached.headline(in: model.language)).font(.headline)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Space.small)
         }
     }
 
@@ -119,13 +132,17 @@ struct GoalDetails: View {
         let edit: @MainActor () -> Void = { openForm(.editAsset(id: asset.id)) }
         return Button(action: edit) {
             // A tap opens the form, so the name has the colour of a button, as cash has on Yatırım.
-            AmountRow(Text(asset.name).foregroundStyle(Palette.gol),
-                      holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
-                      note: units.map { Text($0) }, spokenNote: units.map { Text($0.spoken) })
-                .contentShape(Rectangle())
+            SymbolRow(asset.kind.drawing, bead: asset.kind.bead) {
+                AmountRow(Text(asset.name).foregroundStyle(Palette.gol),
+                          holding.missingRate == .today ? String(localized: "kur bilgisi yok") : format.lira(holding.value),
+                          note: units.map { Text($0) }, spokenNote: units.map { Text($0.spoken) })
+            }
+            .contentShape(Rectangle())
         }
         .foregroundStyle(Color.primary)
-        .modifier(DeleteAndEdit(edit: edit) { model.deleteAsset(asset.id) })
+        .modifier(DeleteAndEdit(edit: edit, question: DeleteQuestion(asset), copy: RowText.holding(holding, language: model.language)) {
+            model.deleteAsset(asset.id)
+        })
     }
 
     // MARK: Further goals
@@ -134,7 +151,7 @@ struct GoalDetails: View {
         Section {
             ForEach(model.ledger.extraGoalProgress) { goal in
                 FurtherGoalRow(now: goal, player: player) { addMoney(goal.id) }
-                    .modifier(DeleteAndEdit(edit: { openForm(.goal(id: goal.id)) }, delete: { model.deleteGoal(goal.id) }))
+                    .modifier(DeleteAndEdit(edit: { openForm(.goal(id: goal.id)) }, question: DeleteQuestion(goal.goal), delete: { model.deleteGoal(goal.id) }))
             }
             Button("Hedef ekle") { openForm(.goal(id: nil)) }
         } header: {

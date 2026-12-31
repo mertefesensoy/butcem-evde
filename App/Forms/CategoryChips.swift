@@ -32,13 +32,16 @@ struct CategoryChips: View {
                 ForEach(CategoryChips.choices(categories), id: \.count) { flow($0) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            // Beside the chips: the number pad has no key that closes it, and a bar over it would cover them.
+            .contentShape(Rectangle())
+            .onTapGesture { Keyboard.close() }
         }
     }
 
     private func flow(_ categories: [TransactionCategory]) -> some View {
         ChipFlow(rows: 3) {
             ForEach(categories) { category in
-                Chip(title: Text(verbatim: category.label), isChosen: category == chosen) { choose(category) }
+                Chip(title: Text(verbatim: category.label), drawing: category.drawing, isChosen: category == chosen) { choose(category) }
             }
             Chip(title: Text("Tüm kategoriler"), isChosen: false, action: showAll)
         }
@@ -63,31 +66,45 @@ struct CategoryChips: View {
     }
 }
 
-/// A capsule to tap. It is as wide with its checkmark as without, so choosing one moves nothing.
+/// A capsule to tap. The checkmark takes the symbol's place, so choosing one moves nothing.
+///
+/// The symbol lies over the button, in the room its name leaves. Inside the button, iOS 27 made a second element of the
+/// label, and the audit couldn't tell whether that one grows (runs 52926076486 and 52946926683).
 private struct Chip: View {
     let title: Text
+    var drawing: Drawing?
     let isChosen: Bool
     let action: @MainActor () -> Void
     @ScaledMetric(relativeTo: .body) private var mark: CGFloat = 14
+    @ScaledMetric(relativeTo: .body) private var symbol: CGFloat = 20
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Space.tight) {
-                if isChosen {
-                    Image(systemName: "checkmark").resizable().scaledToFit().fontWeight(.bold).frame(width: mark)
-                        .accessibilityHidden(true)
-                }
-                title
-            }
-            .padding(.horizontal, isChosen ? Space.medium : Space.medium + (mark + Space.tight) / 2)
-            .padding(.vertical, Space.small)
-            .frame(minHeight: 44)
-            .foregroundStyle(isChosen ? Palette.golUstu : Color.primary)
-            .background(isChosen ? Palette.gol : Color(.tertiarySystemFill), in: Capsule())
-            .contentShape(Capsule())
+            title
+                .padding(.leading, isChosen || drawing != nil ? symbol + Space.tight : 0)
+                .padding(.horizontal, Space.medium)
+                .padding(.vertical, Space.small)
+                .frame(minHeight: 44)
+                .foregroundStyle(isChosen ? Palette.golUstu : Color.primary)
+                .background(isChosen ? Palette.gol : Color(.tertiarySystemFill), in: Capsule())
+                .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isChosen ? .isSelected : [])
+        .overlay(alignment: .leading) {
+            Group {
+                if isChosen {
+                    Image(systemName: "checkmark").resizable().scaledToFit().fontWeight(.bold).frame(width: mark)
+                        .frame(width: symbol, height: symbol)
+                        .foregroundStyle(Palette.golUstu)
+                } else if let drawing {
+                    OwnSymbol(drawing, ink: .primary, size: 20)
+                }
+            }
+            .padding(.leading, Space.medium)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
     }
 }
 

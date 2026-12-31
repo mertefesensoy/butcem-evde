@@ -48,7 +48,8 @@ enum FormRoute: Hashable, Identifiable {
         case .goalForm: self = .goal(id: Goal.mainID)
         case .settings: self = .settings
         case .restore: self = .restore
-        case .month, .addMoney, .goalDetails, .lock, .cover, .damagedFile, .lockedPhone, .widgets: return nil
+        case .month, .search, .addMoney, .goalDetails, .lock, .cover, .damagedFile, .lockedPhone, .widgets,
+             .emptySummary, .emptyMonths, .emptyInvesting, .emptyGoal, .emptyDebts, .loading: return nil
         }
     }
 }

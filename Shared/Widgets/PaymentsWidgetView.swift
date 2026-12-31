@@ -27,10 +27,9 @@ struct PaymentsWidgetView: View {
         switch family {
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: day.shortText(in: language)).font(.headline).widgetAccentable()
-                Text("\(payments.count) taksit").font(.subheadline)
+                Text(verbatim: day.shortText(in: language)).font(.headline).shrinksInWidget(.headline).widgetAccentable()
+                Text("\(payments.count) taksit").font(.subheadline).shrinksInWidget(.subheadline)
             }
-            .minimumScaleFactor(0.6)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
         case .systemMedium where !isLocked:
@@ -49,20 +48,26 @@ struct PaymentsWidgetView: View {
     private func summary(_ payments: [Payment], _ day: Day, _ format: NumberFormat, isLocked: Bool) -> some View {
         func page(count: Bool) -> some View {
             VStack(alignment: .leading, spacing: Space.tight) {
-                Text("Sıradaki taksit").quiet().font(.subheadline)
-                Text(verbatim: day.shortText(in: .ofApp)).font(.title2.bold()).widgetAccentable()
+                Text("Sıradaki taksit").quiet().font(.subheadline).shrinksInWidget(.subheadline)
+                Text(verbatim: day.shortText(in: .ofApp)).font(.title2.bold()).shrinksInWidget(.title2).widgetAccentable()
                 Spacer(minLength: 0)
-                if count { Text("\(payments.count) taksit").font(.subheadline) }
+                if count {
+                    HStack(spacing: Space.tight) {
+                        Text("\(payments.count) taksit").font(.subheadline).shrinksInWidget(.subheadline)
+                        Spacer(minLength: 0)
+                        OwnSymbol(.cardPayment, bead: Palette.gider, size: 20)
+                    }
+                }
                 if !isLocked {
                     Text(verbatim: format.price(payments.total, in: .lira))
                         .font(.subheadline.weight(.semibold))
+                        .shrinksInWidget(.subheadline)
                         .monospacedDigit()
                         .accessibilityLabel(Text(verbatim: format.price(payments.total, in: .lira).spoken))
                         .isPrivate()
                 }
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.5)
             .dynamicTypeSize(...WidgetText.largestLine)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
@@ -83,7 +88,7 @@ struct PaymentsWidgetView: View {
             Text("Sıradaki taksit, \(day.shortText(in: .ofApp))")
                 .font(.headline)
                 .lineLimit(1)
-                .minimumScaleFactor(0.5)
+                .shrinksInWidget(.headline)
                 .dynamicTypeSize(...WidgetText.largestFigure)
                 .widgetAccentable()
             Spacer(minLength: 0)
@@ -93,7 +98,7 @@ struct PaymentsWidgetView: View {
                     Text(verbatim: format.price(payment.amount, in: .lira))
                         .monospacedDigit()
                         .lineLimit(1)
-                        .minimumScaleFactor(0.5)
+                        .shrinksInWidget(.subheadline)
                         .fixedSize(horizontal: !isStacked, vertical: false)
                         .accessibilityLabel(Text(verbatim: format.price(payment.amount, in: .lira).spoken))
                 }

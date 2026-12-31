@@ -65,12 +65,11 @@ struct AmountRow: View {
     var body: some View {
         Group {
             if typeSize.stacksRows {
-                VStack(alignment: .leading, spacing: Space.tight) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        title
-                        noteLine
-                    }
+                // The amount right under its name: a note can be three lines here, and would push it off the screen.
+                VStack(alignment: .leading, spacing: 2) {
+                    title
                     figure
+                    noteLine
                 }
             } else {
                 // The note has the whole width, under the amount as well.
@@ -151,19 +150,29 @@ struct GaugeRow<Gauge: View>: View {
     }
 }
 
-/// The number at the top of a list screen, with its name above and a line below.
-struct FigureHeader: View {
+/// The number at the top of a list screen, with its name above and a line below, and on the right whatever can be
+/// done with it.
+struct FigureHeader<Action: View>: View {
     private let name: Text
     private let amount: String
     private let note: Text?
+    private let action: Action
 
-    init(_ name: Text, _ amount: String, note: Text? = nil) {
+    init(_ name: Text, _ amount: String, note: Text? = nil, @ViewBuilder action: () -> Action) {
         self.name = name
         self.amount = amount
         self.note = note
+        self.action = action()
     }
 
     var body: some View {
+        HStack(alignment: .top, spacing: Space.small) {
+            words
+            action
+        }
+    }
+
+    private var words: some View {
         VStack(alignment: .leading, spacing: Space.tight) {
             name.quiet().font(.subheadline)
             Text(amount)

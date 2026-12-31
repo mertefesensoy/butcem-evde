@@ -51,6 +51,15 @@ extension XCUIApplication {
         return app
     }
 
+    /// Taps this button of the question that is open (FR-STO-005). It says more than "Sil", so it can't be mistaken
+    /// for the button that opened the question.
+    @MainActor
+    func answer(_ button: String, file: StaticString = #filePath, line: UInt = #line) {
+        let answer = buttons[button].firstMatch
+        XCTAssertTrue(answer.waitForExistence(timeout: 8), "nothing asked \(button)", file: file, line: line)
+        answer.tap()
+    }
+
     /// CI's simulators can need minutes for the first start, so this waits long; it returns as soon as it's up.
     @MainActor
     func isReady(on screen: Screen, timeout: TimeInterval = 180) -> Bool {

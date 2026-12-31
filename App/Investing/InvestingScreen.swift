@@ -10,10 +10,11 @@ struct InvestingScreen: View {
         NavigationStack {
             Group {
                 if model.ledger.assets.isEmpty {
-                    EmptyPage("Henüz varlık yok", systemImage: "chart.pie",
+                    EmptyPage("Henüz varlık yok", scene: .plant,
                               text: "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", button: "Varlık ekle", action: add)
+                        .ready(.emptyInvesting)
                 } else {
-                    list
+                    list.listSectionSpacing(.compact)
                 }
             }
             .showsUndoBar()
@@ -34,7 +35,9 @@ struct InvestingScreen: View {
             SampleNotice()
             Section {
                 FigureHeader(portfolio.holdings.contains { $0.missingRate == .today } ? Text("Portföy, eksik") : Text("Portföy"),
-                             format.lira(portfolio.value), note: Text("Kripto, nakit ve hedef hesabı hariç"))
+                             format.lira(portfolio.value), note: Text("Kripto, nakit ve hedef hesabı hariç")) {
+                    CopyButton(text: format.lira(portfolio.value), name: Text("Portföy"))
+                }
                 if !portfolio.isEmpty { totalReturn(of: portfolio, format) }
             }
             if uncounted > 0 {
@@ -46,7 +49,7 @@ struct InvestingScreen: View {
             Section {
                 Button { openForm(.prices) } label: {
                     AmountRow(Text("Fiyatları güncelle").foregroundStyle(Palette.gol), "",
-                              note: ledger.assets.compactMap(\.priceDay).min().map { Text("Son fiyat \($0.longText(in: model.language))") })
+                              note: ledger.assets.compactMap(\.priceDay).min().map { Text("En eski fiyat \($0.longText(in: model.language))") })
                 }
                 Button { openForm(.assetGoal) } label: {
                     AmountRow(Text("Varlık başına hedef").foregroundStyle(Palette.gol),

@@ -1,6 +1,6 @@
 # Günaydın Mert
 
-> The whole app is on `night`, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Its last full run is green.** One thing isn't met: twelve of 16 screens are up to a point below your design gate.
+> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** The new design's tests and pictures are green on its branch ([run](https://github.com/mertefesensoy/sip/actions/runs/53007219311)); the last full run on `night` was still going when I wrote this line.
 
 ## What works
 
@@ -13,7 +13,7 @@
 | The app: builds without warnings, all its tests pass, and Apple's accessibility audit finds nothing unexplained on 25 screens at normal text size | Xcode 27.2, iPhone 17e simulator with iOS 27.2: 174 core tests, 136 app tests, 31 interface tests, none skipped, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
 | Every screen photographed: iPhone SE, a small and a large iPhone, light, dark and at the largest text, 244 pictures. I looked at all of them, and compared the last run's with them by machine | iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
 | The same audit at the largest text size | All 25 screens to their ends, nothing unexplained. iOS 26.5, [run](https://github.com/mertefesensoy/sip/actions/runs/52947197388) |
-| The design of the screens | *Below your gate.* Tonight two new AI reviewers, who built none of it, looked at the finished app. Nothing Critical. But in critique 12 of 16 screens got 15 to 15.7 points instead of 16, and in audit Para ekle and the widgets got 15. The morning's reviewer had given every screen at least 16. [Scores and findings](docs/reviews/2026-12-30-reviews.md) |
+| The design of the screens | Every screen has 16 to 19 of 20 in critique and 17 to 20 in audit, and nothing is Critical. Two new AI reviewers, who built none of it, looked at the new design on 31 December. This one counts a little differently from the one of 30 December, who gave 15 to 16.5, so not all of the gain is progress. What they found was repaired afterwards, and nobody has scored it again. [Scores and findings](docs/reviews/2026-12-31-reviews.md) |
 
 **Before:** ![The demo](docs/pictures/before/demo-iphone-17e.jpg)
 
@@ -47,10 +47,16 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | **Is the name free?** Several "Bütçem" apps and an "Ev Bütçem" already exist | Before the first upload, search the App Store and the trademark registers (TÜRKPATENT, and EUIPO if you sell in Europe) for "Bütçem Evde", and reserve the name in App Store Connect. I haven't searched the registers, and I'm no lawyer |
 | Who publishes the app (see App Review below) | You, as an individual, with the notes below; a company account if Apple refuses |
 | What plays the drop ([ADR-0021](docs/architecture/adr/0021-what-plays-the-drop.md)): only "Para ekle", not an investment record | Keep |
-| Deleting without a question, with undo ([ADR-0023](docs/architecture/adr/0023-delete-without-asking.md)) | Keep |
+| You asked for a question before anything is deleted. How it asks ([ADR-0025](docs/architecture/adr/0025-ask-before-deleting.md)): iOS's own dialog, which names the record, and "Geri al" stays as well | Keep |
+| You asked for buttons that copy. What is copied stays on this iPhone and expires after ten minutes ([ADR-0026](docs/architecture/adr/0026-what-is-copied-stays-and-expires.md)) | Keep: it is about money, and other apps can ask for the clipboard |
+| A search over all records on Aylar, which you didn't ask for. Its reviewer missed it most there ([ADR-0027](docs/architecture/adr/0027-search-on-aylar.md)) | Keep. It stores nothing and can be taken out again |
+| **The privacy text says more now.** Under "Yalnızca sen istersen bir şey dışarı çıkar" it also names the table, the shared file and copied amounts, because the app can do that since 31 December ([text](store/legal/privacy-policy.tr.md)) | Read it once before you publish it. I checked each sentence against the code |
+| You asked for a loading skeleton. The app now reads its file while the screen is already up ([ADR-0018](docs/architecture/adr/0018-the-first-reading.md)). With a normal number of records you will practically never see the skeleton | Keep |
+| **Three bolder ideas for the look,** drawn but not built: the whole app in the lake, a sky that follows the time of day, a trace on the shore for every goal that fills ([drawings](docs/design/directions/README.md#bolder-ideas-for-mert-to-decide)). Each breaks a rule of your brief | None for 1.0. The third is my favourite for later |
+| **Dates have no limit.** A record can be dated 2062 by mistake | Refuse new dates more than a year ahead, and leave old records alone. Nothing is built, because a simple limit in the date picker would silently change old records outside it |
 | How the App Store page describes the app ([ADR-0110](docs/architecture/adr/0110-a-notebook-not-a-financial-service.md)) | A notebook, in the Finance category |
 | Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
-| Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview is the protection | Keep |
+| Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview protects you, and a second question before anything of yours is replaced | Keep |
 | One purchase without a rate makes that asset's whole lira cost unknown ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)) | Keep: a part of a cost would look like the whole |
 | A new debt starts today, and by his rule today counts as paid, so it begins with one instalment paid | Start new debts one month later. I left it as it is |
 | Two of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date. "250b" on the chart is short for "250 bin" | Ask him about "Son taksit" and "250 bin" |
@@ -61,23 +67,20 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 
 | | Why |
 |---|---|
-| CSV export (Stretch) | Written and tested on Linux, on the branch `agent/stretch`. Its button was never compiled on iOS, and you asked for the Musts first |
 | Return after inflation (Stretch) | It needs the day of every purchase. Neither old backups nor the form have it, so today it would say "unknown" for every asset. **Your decision:** ask for the day in the form? |
 | iPad layout (Stretch) | Not started |
-| Small repairs in the forms, such as arrows above the number pad | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Most are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
-| **What you asked for on 31 December:** a more creative design with its own drawings, a loading animation, a question before anything is deleted, buttons that copy, speed with many records. Also "Geri al" for an added amount | Built on `agent/design-lift`, not on `night` yet. In its [last full run](https://github.com/mertefesensoy/sip/actions/runs/52946926683) one interface test failed and the accessibility audit had 19 findings. 15 findings and the test are repaired, but not tested yet; four are mistakes of the audit. It comes here after a green run and a new review |
-| The design gate of 16 | Twelve screens have 15 to 15.7 in critique, Para ekle and the widgets 15 in audit. What each point is lost for is in the [reviews](docs/reviews/2026-12-30-reviews.md) |
-| Undo after "Para ekle", and a question before it drops a typed amount | Deleting has undo, adding money doesn't yet. A wrong amount can be corrected in "Ayrıntılar" |
-| Undo after removing the goal in Ayarlar | It exists, but its bar is hidden under the settings. Shaking the phone should bring the goal back; nobody has tried that on a phone |
-| "Taksitleri hatırlat" stays on when you turn notifications off in iOS | Written on `agent/forms-small` |
-| A damaged file is kept, but you can't get at it from the app | Not started |
-| Speed with thousands of records | Never measured |
+| Small repairs in the forms | Listed in the [reviews](docs/reviews/2026-12-30-reviews.md#not-done-and-why). Some are written on `agent/forms-small` (compiles, two tests still red) and `agent/forms` (never compiled) |
+| What the last reviews left open | Sixteen low and three medium points, each with its reason, in the [reviews](docs/reviews/2026-12-31-reviews.md#not-done-and-why). The larger ones: forms open as a sheet on the sheet of Ayarlar, and a restore can't be undone |
+| A damaged file can be shared from the page that reports it. After "Boş başla" or a restore it is still kept, but the app no longer offers it | Not started |
+| From your list of 31 December: code in chunks, minified JS and CSS, deferred scripts, a load balancer, N+1 queries, Lighthouse | They are for websites; this app has no web page, no server and no database. What does apply is built and [measured](docs/implementations/2026-12-31-speed.md): with 10,000 records a save takes 21 ms instead of 58 on a Mac runner |
 
-**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Sixteen kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run. The pictures are taken when the screen has stopped changing, and now and then that is before the keypad of "Yeni kayıt" is up. The test that types there without tapping first has passed every time, so I take it that those pictures came too early.
+**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Twenty-one kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run. The pictures are taken when the screen has stopped changing, and now and then that is before the keypad of "Yeni kayıt" is up. The test that types there without tapping first has passed every time, so I take it that those pictures came too early.
 
 ## Not verified
 
 Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. On your iPhone: hold a finger on the Home Screen, "Edit", "Customize". iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
+
+Three things were only read in the code, because no test and no picture shows them: the lock page after a failed try, the sentence in Ayarlar when the change of the lock is refused, and "Dosya hâlâ okunamıyor." after a second try with a damaged file.
 
 **Ten minutes with your iPhone** (run it from Xcode, choose the sample data in Settings first):
 

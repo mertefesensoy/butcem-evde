@@ -20,6 +20,7 @@ enum AppSheet: String, CaseIterable, Sendable {
     case editRecord = "kayit"
     case categories = "kategoriler"
     case month = "ay"
+    case search = "aylar-ara"
     case newAsset = "yeni-varlik"
     case editAsset = "varlik"
     case purchase = "alim"
@@ -36,16 +37,25 @@ enum AppSheet: String, CaseIterable, Sendable {
     case cover = "ortu"
     case damagedFile = "bozuk-dosya"
     case lockedPhone = "kilitli-telefon"
+    case loading = "yukleniyor"
     case widgets = "araclar"
+    case emptySummary = "bos-ozet"
+    case emptyMonths = "bos-aylar"
+    case emptyInvesting = "bos-yatirim"
+    case emptyGoal = "bos-hedef"
+    case emptyDebts = "bos-borc"
+
+    /// A tab without records.
+    var isEmptyTab: Bool { [.emptySummary, .emptyMonths, .emptyInvesting, .emptyGoal, .emptyDebts].contains(self) }
 
     /// The tab behind it.
     var tab: AppTab {
         switch self {
-        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets: .summary
-        case .editRecord, .month: .months
-        case .newAsset, .editAsset, .purchase, .prices, .assetGoal: .investing
-        case .goalForm, .addMoney, .goalDetails: .goal
-        case .newDebt, .editDebt: .debts
+        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets, .emptySummary, .loading: .summary
+        case .editRecord, .month, .search, .emptyMonths: .months
+        case .newAsset, .editAsset, .purchase, .prices, .assetGoal, .emptyInvesting: .investing
+        case .goalForm, .addMoney, .goalDetails, .emptyGoal: .goal
+        case .newDebt, .editDebt, .emptyDebts: .debts
         }
     }
 }

@@ -18,7 +18,7 @@ related: [SCREEN-HEDEF, SCREEN-OZET, SRS]
 - **Texts have fixed places.** The same content is drawn twice, in `derin` and over it in white clipped to the water, so a letter that the surface crosses is dark above it and white below.
 - **0 is the top edge of the tab bar, 100% is the dotted line.** The water's height is its exact share of that distance.
 - **At large text sizes the lake grows and scrolls with its content.** The level stays the same share of the taller lake. There is no second layout.
-- **One exception: the card in Özet at the accessibility sizes** (added at 09:30 after the guideline review). A debt with a line through it looks crossed out, as if it were paid. The card's height is free, so there it grows until the surface runs through neither text (`ClearOfTheWaterline`). The lake in Hedef keeps the fixed places.
+- **One exception: the card in Özet at the accessibility sizes** (added at 09:30 after the guideline review). A debt with a line through it looks crossed out, as if it were paid. The card's height is free, so there it grows until the surface runs through neither text (`ClearOfTheWaterline`). The lake in Hedef keeps the fixed places. Since 2026-12-31 the small widget uses it too: its debt is one line there, and when no place is clear of the surface, the debt is left out.
 - Only the main numbers stand on the lake. Everything else is one step away under "Ayrıntılar".
 
 ## Consequences

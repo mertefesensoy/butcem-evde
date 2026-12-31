@@ -16,6 +16,7 @@ struct SettingsScreen: View {
                 LockSection()
                 ReminderSection()
                 BackupSection()
+                TableSection()
                 sample
                 Section {
                     Text("Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir.")
@@ -31,6 +32,8 @@ struct SettingsScreen: View {
                     Text("Hakkında").quiet()
                 }
             }
+            // A goal can be removed from here, and the bar of the tab below is covered.
+            .showsUndoBar()
             .navigationTitle("Ayarlar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -111,6 +114,7 @@ private struct SoundSection: View {
 private struct LockSection: View {
     @State private var biometry: String?
     @State private var needsPasscode = false
+    @State private var wasRefused = false
     @State private var isAsking = false
     @Environment(AppModel.self) private var model
 
@@ -121,6 +125,8 @@ private struct LockSection: View {
             }
             .disabled(isAsking)
             if needsPasscode { ProblemText(Text("Önce telefonuna bir parola koy.")) }
+            // The switch has jumped back by itself.
+            if wasRefused { ProblemText(Text("Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan.")) }
         } header: {
             Text("Kilit").quiet()
         } footer: {
@@ -135,15 +141,24 @@ private struct LockSection: View {
 
     private func change(to isOn: Bool) {
         needsPasscode = false
+        wasRefused = false
         isAsking = true
         Task {
             let answer = await DeviceOwner.confirm(String(localized: "Kilit ayarını değiştirmek için."))
             isAsking = false
             switch answer {
             case .confirmed: model.device.isLockOn = isOn
-            case .refused: break
+            case .refused:
+                wasRefused = true
+                Announcement.first(String(localized: "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan."))
             // Without a passcode there is nothing to lock with, and nothing that keeps the lock on.
-            case .noPasscode: if isOn { needsPasscode = true } else { model.device.isLockOn = false }
+            case .noPasscode:
+                if isOn {
+                    needsPasscode = true
+                    Announcement.first(String(localized: "Önce telefonuna bir parola koy."))
+                } else {
+                    model.device.isLockOn = false
+                }
             }
         }
     }
@@ -152,22 +167,24 @@ private struct LockSection: View {
 /// Reminders of instalments. iOS is asked for permission when they are turned on (FR-NTF-001).
 private struct ReminderSection: View {
     @State private var wasRefused = false
+    /// Turned off in iOS's settings, perhaps long after the switch here was turned on.
+    @State private var isBlocked = false
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         @Bindable var device = model.device
         Section {
             Toggle("Taksitleri hatırlat", isOn: Binding { model.device.areRemindersOn } set: { change(to: $0) })
             if device.areRemindersOn {
-                Picker("Ne zaman", selection: $device.reminderLead) {
+                ChoiceRow(name: "Ne zaman", selection: $device.reminderLead) {
                     ForEach(DeviceSettings.ReminderLead.allCases) { lead in
                         if lead == .sameDay { Text("Aynı gün").tag(lead) } else { Text("\(lead.days) gün önce").tag(lead) }
                     }
                 }
-                .pickerStyle(.menu)
             }
-            if wasRefused {
+            if Reminders.needsPermission(isOn: device.areRemindersOn, isBlocked: isBlocked, wasRefused: wasRefused) {
                 ProblemText(Text("Bildirimlere iOS ayarlarından izin ver."))
                 Button("iOS ayarlarını aç") {
                     if let settings = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(settings) }
@@ -178,6 +195,8 @@ private struct ReminderSection: View {
         } footer: {
             Text("Bildirimde tutar yazmaz.").quiet()
         }
+        // Again after a visit to iOS's settings.
+        .task(id: phase) { if phase == .active { isBlocked = await Reminders.areBlocked() } }
     }
 
     private func change(to isOn: Bool) {
@@ -186,9 +205,12 @@ private struct ReminderSection: View {
         model.device.areRemindersOn = isOn
         guard isOn else { return }
         Task {
-            if await !Reminders.requestPermission() {
+            let isAllowed = await Reminders.requestPermission()
+            isBlocked = !isAllowed
+            if !isAllowed {
                 model.device.areRemindersOn = false
                 wasRefused = true
+                Announcement.first(String(localized: "Bildirimlere iOS ayarlarından izin ver."))
             }
         }
     }
@@ -258,11 +280,13 @@ private struct BackupSection: View {
     }
 }
 
-/// A symbol and a word. A list draws its own `Label` the same whether the button works or not.
-private struct ButtonLabel: View {
+/// A symbol and a word. A list draws its own `Label` the same whether the button works or not. In large text there is only
+/// the word, as in `SymbolRow`: its second line went under the symbol.
+struct ButtonLabel: View {
     private let title: LocalizedStringKey
     private let systemImage: String
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(_ title: LocalizedStringKey, systemImage: String) {
         self.title = title
@@ -270,11 +294,15 @@ private struct ButtonLabel: View {
     }
 
     var body: some View {
-        Label {
-            Text(title).foregroundStyle(isEnabled ? Color.primary : Palette.ikincil)
-        } icon: {
-            Image(systemName: systemImage).foregroundStyle(isEnabled ? Palette.gol : Palette.ikincil)
+        if typeSize.isAccessibilitySize {
+            word
+        } else {
+            Label { word } icon: { Image(systemName: systemImage).foregroundStyle(isEnabled ? Palette.gol : Palette.ikincil) }
         }
+    }
+
+    private var word: some View {
+        Text(title).foregroundStyle(isEnabled ? Color.primary : Palette.ikincil).multilineTextAlignment(.leading)
     }
 }
 
@@ -310,7 +338,11 @@ private struct ProblemText: View {
     init(_ text: Text) { self.text = text }
 
     var body: some View {
-        Label { text } icon: { Image(systemName: "exclamationmark.circle") }
+        // Not a `Label`: in a list its second line went under the symbol.
+        HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+            Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
+            text
+        }
             .font(.subheadline)
             .foregroundStyle(Palette.kotu)
     }

@@ -39,13 +39,69 @@ final class GoalTests: XCTestCase {
         XCTAssertTrue(element(app, saying: "400.300").exists)
     }
 
+    /// 504.700 TL are missing in the sample.
+    // covers: FR-GOL-002, FR-LAK-001
+    @MainActor
+    func testAFullLakeSaysSoOnBothPages() {
+        let app = open(lake), amount = app.textFields.firstMatch
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("504700")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(element(app, saying: "Göl doldu").waitForExistence(timeout: 30), "the lake isn't full")
+        keep(app, "hedef-doldu")
+        app.buttons["Ayrıntılar"].tap()
+        XCTAssertTrue(app.navigationBars["Ayrıntılar"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["Göl doldu"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.sliders.firstMatch.exists, "it still asks how long it takes")
+        keep(app, "ayrintilar-doldu")
+    }
+
     // covers: FR-GOL-003
     @MainActor
     func testAnEmptyAmountIsNotAdded() {
         let app = open(Screen(name: "para-ekle", option: "-sheet"))
         XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 30))
         app.buttons["Ekle"].tap()
-        XCTAssertTrue(app.staticTexts["Bu alan boş."].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Bir sayı yaz."].waitForExistence(timeout: 10))
+    }
+
+    /// Like in every other form. Without an amount there is nothing to ask.
+    // covers: FR-GOL-003, FR-STO-005
+    @MainActor
+    func testATypedAmountIsNotDroppedWithoutAsking() {
+        let app = open(lake), amount = app.textFields.firstMatch
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        app.buttons["Vazgeç"].tap()
+        XCTAssertTrue(amount.waitForNonExistence(timeout: 10), "an empty sheet didn't close at once")
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("5000")
+        app.buttons["Vazgeç"].tap()
+        XCTAssertTrue(element(app, saying: "Yazdıkların silinsin mi?").waitForExistence(timeout: 10), "it didn't ask")
+        XCTAssertTrue(amount.exists, "the amount is gone before the answer")
+        app.buttons["Sil"].tap()
+        XCTAssertTrue(amount.waitForNonExistence(timeout: 10), "the sheet stayed open")
+        XCTAssertTrue(element(app, saying: "395.300").exists, "the dropped amount was added")
+    }
+
+    // covers: FR-GOL-005
+    @MainActor
+    func testAddedMoneyCanBeTakenBack() {
+        let app = open(lake), amount = app.textFields.firstMatch, undo = app.buttons["Geri al"]
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("5000")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(undo.waitForExistence(timeout: 30), "nothing offers to take it back")
+        XCTAssertTrue(element(app, saying: "400.300").exists, "the bar came before the new numbers")
+        XCTAssertTrue(element(app, saying: "5.000 lira eklendi").exists)
+        keep(app, "hedef-eklendi")
+        undo.tap()
+        XCTAssertTrue(element(app, saying: "395.300").waitForExistence(timeout: 10), "the money is still in")
+        XCTAssertTrue(element(app, saying: "%43,9").exists)
+        XCTAssertTrue(undo.waitForNonExistence(timeout: 5))
     }
 
     // covers: FR-GOL-004, FR-LAK-004
@@ -130,6 +186,8 @@ final class GoalTests: XCTestCase {
         for _ in 0..<6 where !(goal.exists && goal.isHittable) { app.swipeUp() }
         goal.swipeLeft()
         app.buttons["Sil"].firstMatch.tap()
+        XCTAssertTrue(element(app, saying: "Örnek tatil silinsin mi?").waitForExistence(timeout: 5), "the question doesn't name the goal")
+        app.answer("Hedefi sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(button.waitForExistence(timeout: 5))
@@ -152,6 +210,7 @@ final class GoalTests: XCTestCase {
         let delete = app.buttons["Sil"], button = app.buttons["Para ekle"], bar = app.buttons["Geri al"]
         for _ in 0..<4 where !(delete.exists && delete.isHittable) { app.swipeUp() }
         delete.tap()
+        app.answer("Kaydı sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 8))
         app.tabBars.buttons["Hedef"].tap()
         XCTAssertTrue(button.waitForExistence(timeout: 5))

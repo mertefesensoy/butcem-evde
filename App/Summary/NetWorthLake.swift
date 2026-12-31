@@ -9,27 +9,40 @@ struct NetWorthLake: View {
     let isPartial: Bool
     let language: Language
     @Environment(\.dynamicTypeSize) private var typeSize
+    // Outside the lake: its content is drawn twice.
+    @State private var copies = 0
+    @State private var isCopied = false
 
     var body: some View {
         let format = NumberFormat(language: language)
-        Lake(level: level.fraction, minHeight: 220) {
+        Lake(level: level.fraction, minHeight: 220, hasShore: true) {
             if typeSize.isAccessibilitySize {
                 ClearOfTheWaterline(level: level.fraction) {
-                    debt(format)
+                    debt(format).accessibilityHidden(true)
                     figure(format)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 0) {
                     // `fixedSize`: an amount may shrink to fit the width, never to save height.
-                    debt(format).fixedSize(horizontal: false, vertical: true)
+                    debt(format).fixedSize(horizontal: false, vertical: true).accessibilityHidden(true)
                     Spacer(minLength: Space.large)
                     figure(format).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(Space.standard)
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spoken(format))
+        // One sentence for all the texts. Not around the card: the button has to stay an element of its own, or Voice
+        // Control has nothing to tap.
+        .background {
+            Color.clear.accessibilityElement().accessibilityLabel(spoken(format)).accessibilitySortPriority(1)
+        }
+        .accessibilityElement(children: .contain)
+        .confirmsCopy(copies, isDone: $isCopied)
+    }
+
+    private func copy(_ format: NumberFormat) {
+        Clipboard.copy(format.lira(net.amount))
+        copies += 1
     }
 
     private func figure(_ format: NumberFormat) -> some View {
@@ -40,6 +53,15 @@ struct NetWorthLake: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             Text(lastLine(format, spoken: false)).font(.footnote).padding(.top, Space.tight)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityHidden(true)
+        // Beside the name, over the figure's empty end. It has no colour of its own, so it reads on sky and in water.
+        .overlay(alignment: .topTrailing) {
+            Button { copy(format) } label: { CopySymbol(isDone: isCopied) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Kopyala, \(Text(name))"))
+                .offset(x: CopySymbol.reach, y: -Space.medium)
         }
     }
 
@@ -88,55 +110,5 @@ struct NetWorthLake: View {
         parts.append(lastLine(format, spoken: true))
         if case .water(let level) = net.lake { parts.append(String(localized: "Su seviyesi \(format.progress(level))")) }
         return Text(verbatim: parts.map { $0.hasSuffix(".") ? $0 : $0 + "." }.joined(separator: " "))
-    }
-}
-
-/// Two texts on a lake whose surface doesn't cut through either: at the largest sizes a line through the debt
-/// looks as if it were crossed out. The first text stands on top and the second at the bottom, or both on the
-/// same side of the surface, whichever needs the lower card. The level itself is never touched.
-struct ClearOfTheWaterline: Layout {
-    let level: Double
-
-    private static let edge = Space.standard, between = Space.large
-    /// The least distance from a text to the surface.
-    private static let clearance = Space.small
-
-    struct Places: Equatable {
-        var height: CGFloat
-        var first: CGFloat
-        var second: CGFloat
-    }
-
-    /// Where two texts of these heights start, in a card that is at least `least` tall.
-    static func places(first: CGFloat, second: CGFloat, level: Double, least: CGFloat) -> Places {
-        let water = CGFloat(level), sky = 1 - water, stacked = first + between + second
-        // How tall the card has to be for each of the three ways. A part that doesn't exist needs infinity.
-        func height(_ part: CGFloat, _ text: CGFloat) -> CGFloat { part > 0 ? (text + clearance + edge) / part : .infinity }
-        let apart = max(height(sky, first), height(water, second))
-        let under = height(water, stacked), over = height(sky, stacked)
-        let card = max(min(apart, under, over), stacked + 2 * edge, least)
-        let surface = card * sky
-        if apart <= card { return Places(height: card, first: edge, second: card - edge - second) }
-        if under <= card { return Places(height: card, first: max(edge, surface + clearance), second: card - edge - second) }
-        let end = min(card - edge, surface - clearance)
-        return Places(height: card, first: edge, second: end - second)
-    }
-
-    private func places(width: CGFloat, least: CGFloat, _ subviews: Subviews) -> Places {
-        let heights = subviews.map { $0.sizeThatFits(ProposedViewSize(width: width - 2 * Self.edge, height: nil)).height }
-        return Self.places(first: heights[0], second: heights[1], level: level, least: least)
-    }
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.replacingUnspecifiedDimensions().width
-        return CGSize(width: width, height: places(width: width, least: 220, subviews).height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let spots = places(width: bounds.width, least: bounds.height, subviews)
-        let inner = ProposedViewSize(width: bounds.width - 2 * Self.edge, height: nil)
-        for (subview, y) in zip(subviews, [spots.first, spots.second]) {
-            subview.place(at: CGPoint(x: bounds.minX + Self.edge, y: bounds.minY + y), proposal: inner)
-        }
     }
 }

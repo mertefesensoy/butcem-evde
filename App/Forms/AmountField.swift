@@ -4,13 +4,17 @@ import SwiftUI
 /// The amount of a record: the largest thing in the form, centred, with "TL" beside it at half the size.
 struct AmountField: View {
     @Binding var amount: NumberField
-    @ScaledMetric(relativeTo: .largeTitle) private var largest: CGFloat = 56
+    @ScaledMetric(relativeTo: .largeTitle) private var scaled: CGFloat = 56
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var width: CGFloat = 0
     @Environment(AppModel.self) private var model
     @Environment(FormFocus.self) private var focus
     @FocusState private var isFocused: Bool
 
     private static let unit = Currency.lira.rawValue
+    /// The digits grow by a third and no more: at the largest text they are larger than every other text even so, and
+    /// more would push the categories under the keypad.
+    private var largest: CGFloat { min(scaled, 75) }
 
     var body: some View {
         let reading = Reading(amount, unit: .lira, problem: focus.reason(for: .amount), format: NumberFormat(language: model.language))
@@ -25,7 +29,7 @@ struct AmountField: View {
                     .frame(width: fit.fieldWidth)
                     // With a prompt of its own, iOS 27 doesn't hand the label above to VoiceOver.
                     .accessibilityLabel(Text("Tutar"))
-                    .accessibilityValue(reading.spoken(after: amount.text))
+                    .accessibilityValue(amount.text.isEmpty ? Text(verbatim: "0") : reading.spoken(after: amount.text))
                 Text(verbatim: Self.unit)
                     .font(.system(size: fit.size / 2, weight: .bold))
                     // VoiceOver reads it: until there is a digit, nothing else says that the amount is in lira.
@@ -33,7 +37,9 @@ struct AmountField: View {
             }
             // The line keeps its height when the digits get smaller.
             .frame(maxWidth: .infinity, minHeight: largest * 1.2)
-            ReadingLine(reading: reading, alignment: .center)
+            // Until there is something to read, its line keeps its place, so that nothing jumps. In large text that place
+            // is a whole category, and with the first digit the page moves up anyway (`FormPage`).
+            if reading != .nothing || !typeSize.isAccessibilitySize { ReadingLine(reading: reading, alignment: .center) }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .contentShape(Rectangle())

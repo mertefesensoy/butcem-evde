@@ -28,6 +28,9 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"; xcrun simctl ui "$SIM" content_size large; xcrun simctl ui "$SIM" appearance light' EXIT
 xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$SIM" "$APP"
+# iOS explains sliding across the letters once, in English and in the keyboard's place (run 52946926683, Yeni varlık).
+xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool YES ||
+  echo "::warning::The keyboard's tip couldn't be turned off; look at the pictures with a keyboard"
 READY="$(xcrun simctl get_app_container "$SIM" "$BID" data)/tmp/ready.txt"
 
 # launch <launch arguments>: sets PID, or WHY when it fails

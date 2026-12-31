@@ -21,6 +21,19 @@ struct LakeCardTests {
         #expect(places.height <= max(220, 2 * (first + second + 48)))
     }
 
+    /// The small widget of every iPhone has room for the debt of the sample in one line, clear of the surface. In
+    /// two lines the surface ran through the amount (run 52926076486).
+    // covers: FR-LAK-002, NFR-A11Y-003
+    @Test(arguments: [141.0, 158, 170])
+    func theWidgetsDebtIsNotCrossedOut(height: Double) {
+        let room = ClearOfTheWaterline.Room(edge: 16, between: 8, clearance: 4)
+        let places = ClearOfTheWaterline.places(first: 16, second: 54, level: 0.754, least: CGFloat(height), room: room)
+        let surface = places.height * CGFloat(1 - 0.754)
+        #expect(places.height == CGFloat(height))
+        #expect(places.first + 16 <= surface || places.first >= surface)
+        #expect(places.first + 16 < places.second)
+    }
+
     /// In the card's own height the places are the same: both copies of the text are laid out alike.
     // covers: FR-LAK-002
     @Test func theSecondCopyStandsWhereTheFirstDoes() {

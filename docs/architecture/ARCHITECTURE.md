@@ -34,7 +34,7 @@ typed text ─▶ NumberInput ─▶ form ─▶ AppModel.change ─▶ LedgerSt
 ## 3. How screens fit together
 
 - `SipApp` creates the one `AppModel`; every screen reads it from the environment.
-- `RootView` shows the tabs, or `LoadProblemScreen` when the ledger can't be read, and presents every form.
+- `RootView` shows the tabs, `LoadingScreen` until the file has been read for the first time ([ADR-0018](adr/0018-the-first-reading.md)), or `LoadProblemScreen` when it can't be read, and presents every form.
 - A screen opens a form with `@Environment(\.openForm)`: `openForm(.newRecord(.spending))`. The routes are in `App/Navigation/FormRoute.swift`; `FormSheet` draws them. "Para ekle" is the exception: it sits on the lake, so Hedef shows it.
 
 ## 4. Launch arguments for tests and pictures

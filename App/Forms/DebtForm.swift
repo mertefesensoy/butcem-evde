@@ -73,10 +73,9 @@ struct DebtForm: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Tür", selection: $draft.kind) {
+                    ChoiceRow(name: "Tür", selection: $draft.kind) {
                         ForEach(DebtKind.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
-                    .pickerStyle(.menu)
                     TextRow(name: "Ad", text: $draft.name, field: .name)
                     NumberRow(name: Text("Aylık taksit (TL)"), number: $draft.monthly, field: .monthly, unit: .lira)
                     NumberRow(name: Text("Toplam taksit sayısı"), number: $draft.count, field: .count, keyboard: .numberPad)
@@ -88,10 +87,13 @@ struct DebtForm: View {
                 } footer: {
                     Text("Tarihi gelen taksitler ödenmiş sayılır.").quiet()
                 }
-                if let id = draft.original { DeleteRow { $0.deleteDebt(id) } }
+                if let id = draft.original, let debt = model.ledger.debts.first(where: { $0.id == id }) {
+                    DeleteRow(question: DeleteQuestion(debt)) { $0.deleteDebt(id) }
+                }
             }
             .formPage(draft.original == nil ? "Yeni borç" : "Borç", hasChanges: draft != start,
-                      startsAt: draft.original == nil ? .name : nil, edit: draft.change)
+                      startsAt: draft.original == nil ? .name : nil,
+                      fields: [.name, .monthly, .count], edit: draft.change)
         }
     }
 }

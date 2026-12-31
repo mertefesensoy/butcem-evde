@@ -26,7 +26,7 @@ related: [SRS, ARCHITECTURE, PARALLEL-WORK]
 
 Sample numbers are the sample ledger on 2026-12-29 (`-sample 1 -today 2026-12-29`).
 
-Proposed decisions behind these pages: [two more colours](../architecture/adr/0020-two-more-colour-tokens.md), [what plays the drop](../architecture/adr/0021-what-plays-the-drop.md), [text on the lake](../architecture/adr/0022-text-on-the-lake.md), [deleting without a question](../architecture/adr/0023-delete-without-asking.md).
+Proposed decisions behind these pages: [two more colours](../architecture/adr/0020-two-more-colour-tokens.md), [what plays the drop](../architecture/adr/0021-what-plays-the-drop.md), [text on the lake](../architecture/adr/0022-text-on-the-lake.md), [a question before deleting](../architecture/adr/0025-ask-before-deleting.md), [what copying leaves behind](../architecture/adr/0026-what-is-copied-stays-and-expires.md).
 
 ## 1. Colour
 
@@ -42,7 +42,7 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 
 - `MoneyCore`'s `NumberFormat` writes every figure. Lira is `214.400 TL`, a percentage is `%43,9`. Never put a literal `%` in a text: pass the finished percentage as `%@`.
 - **Rows and headings show whole lira,** `lira(_:)`, with `signedLira(_:)` for a result or a gain. **A single record, a price and an instalment show kuruş,** `price(_:in:)`: `2.400,00 TL`, `7,50 USD`. A lake's or a bowl's percentage is `progress(_:)`, which never says 100 before it is done.
-- Every amount says `TL` or `USD`, except on a chart's axis, `compact(_:)`: `80b`, `80K`.
+- Every amount says `TL` or `USD`, except on a chart's axis: `80 bin`, `1,2 mn`.
 - **Dates and durations are the core's too,** in the app's language and never the phone's region: `Day.shortText` "15 Aralık" / "15 December", `Day.longText` "29 Aralık 2026" / "29 December 2026", `Month.name` "Aralık 2026", `Month.shortName` "Ara" / "Dec", `Month.whenText` "2030 Temmuz'da" / "in July 2030", `MonthSpan.text` "3 yıl 7 ay" / "3 years 7 months".
 - Text styles: `.figure` for the one number a screen is about, `.figureSmall` for a pair of numbers, otherwise the row's own style with `.monospacedDigit()`.
 - An amount never breaks or ends in "…": one line, `minimumScaleFactor(0.5)`.
@@ -57,6 +57,14 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - `Shared/Design/Style.swift` has the few shared parts: `AmountRow`, `GaugeRow` (a bowl beside a name and an amount), `FigureHeader`, `CompareBar`, `MissingNote`, `FilledButton`, `Space`. The lake is in `Shared/Water`, the bowl in `Shared/Brand`.
 - Bars that compare amounts with each other are `CompareBar`: no track, because a track says "of a limit".
 - A bowl in a row is 44 pt and grows with the text up to 88; `GaugeRow` does it. The number is always written beside it, so the `Bowl` gets no label and VoiceOver skips it.
+
+## Symbols and scenes
+
+- `SymbolRow(.rent, bead: Palette.gider) { AmountRow(…) }` puts a symbol before a row. 26 pt, it grows with the text up to 44. At the accessibility sizes it goes, because the words need the whole width and it only repeats them.
+- `category.drawing` and `kind.drawing` give the right one; a category of the person's own is a label (`.own`).
+- The bead never says something new, and VoiceOver skips symbols and scenes.
+- `EmptyPage(…, scene: .emptyJetty, …)` for a tab without records; `ScenePage` and `SceneImage` elsewhere, not `ContentUnavailableView`, which makes the drawing and the title one element: the audit then measures the title in the drawing. 240 pt wide, 150 at the accessibility sizes.
+- **A new one:** draw it in `scripts/art/symbols.mjs` or `scenes.mjs`, run `node scripts/art/build.mjs --write` on a PC with VectorCraft, and look at it at 24 pt. No teardrop, coin, wallet, piggy bank or rising bars.
 
 ## 4. The largest text (AX1 to AX5)
 
@@ -97,4 +105,5 @@ Proposed decisions behind these pages: [two more colours](../architecture/adr/00
 - [Colours, the contrast check, shared parts and the screen briefs](../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../implementations/2026-12-30-list-screens.md)
 - [Fixes after the design review and the attack with extreme data](../implementations/2026-12-30-review-fixes.md)
+- [2026-12-31 — The shore and the bead, a question before deleting, copying, and a skeleton](../implementations/2026-12-31-shore-and-bead.md)
 <!-- backlinks:end -->
