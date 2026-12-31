@@ -129,6 +129,9 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 #### FR-GOL-004
 **Statement:** Further goals can be kept beside the main one, each with a name, a price and an amount saved, and they survive a trip through the web version. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
+#### FR-GOL-005
+**Statement:** An amount just added to a goal can be taken back until another record changes, and nothing else changes with it. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+
 ### 3.7 Summary
 
 #### FR-SUM-001

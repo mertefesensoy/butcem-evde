@@ -59,6 +59,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 
 ## Adding money
 "Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", the amount field of "Yeni kayıt" with the keypad up and the value it understood, "Vazgeç" and "Ekle", black like in every form. A typed amount isn't dropped without the question every form asks ([forms](forms.md)). Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+When the drop lands, the [undo bar](states.md#undo) offers "**5.000 TL** **eklendi**", "Geri al". Taking it back only lets the water fall: no drop, no sound. For those ten seconds the bar lies over "Para ekle"; scrolling brings the button above it.
 It is saved first. Then the sheet closes, and when it is gone the moment starts: the old level and numbers stay until the drop lands at 380 ms.
 
 ### Where the drop falls
@@ -123,5 +124,6 @@ The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Hedef, the lake and the signature moment](../../implementations/2026-12-30-goal-lake.md)
 - [2026-12-31 — Para ekle is a form like the others](../../implementations/2026-12-31-para-ekle.md)
+- [2026-12-31 — An amount just added to a goal can be taken back](../../implementations/2026-12-31-take-money-back.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

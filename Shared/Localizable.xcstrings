@@ -23,6 +23,17 @@
         }
       }
     },
+    "%@ eklendi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eklendi"
+          }
+        }
+      }
+    },
     "%@ hesabı": {
       "extractionState": "manual",
       "localizations": {
@@ -177,13 +188,13 @@
         }
       }
     },
-    "%@. Biriken %@.": {
+    "%@. Biriken %@. Geri alabilirsin.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@. Biriken %@."
+            "value": "%@. Biriken %@. Geri alabilirsin."
           }
         }
       }
@@ -4002,6 +4013,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yıllık karşılaştırma"
+          }
+        }
+      }
+    },
+    "eklendi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eklendi"
           }
         }
       }

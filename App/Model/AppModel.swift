@@ -31,12 +31,24 @@ final class AppModel {
     private(set) var deletions: [Ledger.Deletion] = []
     /// What the undo bar offers to put back. Nil when its time is over; `undoDeletion()` still works then.
     var offeredDeletion: Ledger.Deletion? { offered > 0 ? deletions.last : nil }
+    /// The money that was the last change, or nil: any other saved change forgets it (FR-GOL-005).
+    private(set) var addition: Addition?
+    /// What the undo bar offers to take back. Never together with a deletion.
+    var offeredAddition: Addition? { offersAddition ? addition : nil }
     /// Another number whenever there is something else to undo, and after an undo that couldn't be saved.
     private(set) var undoRound = 0
     /// Lock, sound and reminders. They belong to this phone and are in no backup.
     let device: DeviceSettings
     /// The language of the texts, for `NumberFormat`, months and durations.
     let language: Language
+
+    /// Money that went into a goal.
+    struct Addition: Identifiable {
+        let id = UUID()
+        let amount: Decimal
+        /// All records as they were. Nothing else has changed since, or this would be gone.
+        fileprivate let before: Ledger
+    }
 
     struct SaveProblem: Identifiable, Hashable {
         let id = UUID()
@@ -64,6 +76,7 @@ final class AppModel {
     private var ownRepairs = 0
     /// How many of `deletions`, from the last one on, the bar still offers.
     private var offered = 0
+    private var offersAddition = false
     @ObservationIgnored private let store: LedgerStore
     @ObservationIgnored private let clock: () -> Day
     @ObservationIgnored private let publish: @MainActor (WidgetSnapshot) -> Bool
@@ -110,6 +123,28 @@ final class AppModel {
         return true
     }
 
+    /// Adds an amount to a goal and remembers the records as they were, so that it can be taken back.
+    ///
+    /// The bar doesn't offer that yet: this is saved while a sheet still covers the page. Call `offerAddition()`
+    /// when the person sees the new level.
+    @discardableResult
+    func addMoney(_ amount: Decimal, to goal: Goal.ID) -> Bool {
+        let before = ledger, day = today
+        guard change({ $0.addToGoal(goal, amount: amount, today: day) }) else { return false }
+        if ledger != before {
+            addition = Addition(amount: amount, before: before)
+            undoRound += 1
+        }
+        return true
+    }
+
+    /// The bar offers to take the money back from now on, for as long as it offers a deletion.
+    func offerAddition() {
+        guard addition != nil else { return }
+        offersAddition = true
+        undoRound += 1
+    }
+
     @discardableResult
     func deleteTransaction(_ id: String) -> Bool { delete { $0.deleteTransaction(id) } }
     @discardableResult
@@ -119,6 +154,18 @@ final class AppModel {
     /// `Goal.mainID` empties the main goal; the assets in its account stay.
     @discardableResult
     func deleteGoal(_ id: String) -> Bool { delete { $0.deleteGoal(id) } }
+
+    /// What "Geri al" and shaking the phone do: the last change that can be undone, first.
+    @discardableResult
+    func undoLast() -> Bool { addition == nil ? undoDeletion() : undoAddition() }
+
+    private func undoAddition() -> Bool {
+        guard let before = addition?.before else { return false }
+        let isSaved = save({ $0 = before }, as: .undo)
+        if !isSaved { offersAddition = true }
+        undoRound += 1
+        return isSaved
+    }
 
     /// Puts the last deleted record back in its place (FR-STO-004). The bar then offers the one before, if its
     /// time isn't over: two wrong swipes take two taps.
@@ -136,11 +183,15 @@ final class AppModel {
         undoRound += 1
         return isSaved
     }
-    /// The undo bar has been there long enough. Shaking the phone still brings the records back.
-    func stopOfferingUndo() { offered = 0 }
-    /// Other records are shown now. The deleted ones have no place among them.
-    private func forgetDeletions() {
+    /// The undo bar has been there long enough. Shaking the phone still undoes.
+    func stopOfferingUndo() {
+        offered = 0
+        offersAddition = false
+    }
+    /// Other records are shown now. What was deleted or added has no place among them.
+    private func forgetUndo() {
         deletions = []
+        forgetAddition()
         offered = 0
         undoRound += 1
     }
@@ -156,8 +207,15 @@ final class AppModel {
             return false
         }
         show(Ledger())
-        forgetDeletions()
+        forgetUndo()
         return true
+    }
+
+    private func forgetAddition() {
+        guard addition != nil else { return }
+        addition = nil
+        offersAddition = false
+        undoRound += 1
     }
 
     private func delete(_ remove: (inout Ledger) -> Ledger.Deletion?) -> Bool {
@@ -176,6 +234,7 @@ final class AppModel {
         if changed == ledger { return true }
         if sample != nil {
             sample = changed
+            forgetAddition()
             return true
         }
         do {
@@ -185,6 +244,7 @@ final class AppModel {
             return false
         }
         show(changed)
+        forgetAddition()
         return true
     }
 
@@ -200,11 +260,11 @@ final class AppModel {
     /// Everything can be tried in it; nothing is written, neither to the file nor to the widgets.
     func openSample() {
         sample = Ledger.sample(today: today, language: language)
-        forgetDeletions()
+        forgetUndo()
     }
     func closeSample() {
         sample = nil
-        forgetDeletions()
+        forgetUndo()
     }
 
     // MARK: Loading and the clock
@@ -266,7 +326,7 @@ final class AppModel {
         }
         ownProblem = nil
         show(Ledger())
-        forgetDeletions()
+        forgetUndo()
         return true
     }
 
@@ -310,7 +370,7 @@ final class AppModel {
         guard sample == nil, !isLoading else { return false }
         if ownProblem == .damaged, !setDamagedFileAside(for: .restore) { return false }
         guard save({ $0 = plan.applied(to: $0) }, as: .restore) else { return false }
-        forgetDeletions()
+        forgetUndo()
         return true
     }
 
