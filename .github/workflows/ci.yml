@@ -76,7 +76,7 @@ jobs:
     name: App (iOS)
     if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]') || contains(github.event.head_commit.message, '[audits]')
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 110
     env:
       # The iOS 27.0 runtime hangs on this image: https://github.com/actions/runner-images/issues/15609
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -178,10 +178,11 @@ jobs:
             | grep --line-buffered -E "error:|Test Case|✔|✘|Executed|Test run|\*\* "
       - name: Audit
         if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
-        timeout-minutes: 35
+        timeout-minutes: 60
         shell: bash
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
+          TRY_SECONDS: 2400 # 25 screens took 20 minutes on one Mac and would have taken about 27 on another
         run: |
           # The audits get their list of screens from here (UITests/Screens.swift): all of them, or the tabs
           # and the screens that the commit message names. With all of them, the largest text has its own job.
@@ -253,6 +254,19 @@ jobs:
         run: |
           bash scripts/ci/audit.sh largest "$(node scripts/ci/screens.mjs --audits | awk 'NR % 2 == ${{ matrix.part }} % 2' | paste -sd, -)" \
             -xctestrun Products/*.xctestrun -destination "id=$SIM"
+      # An audit that never finished keeps the simulator busy, and then the pages took more than their eight minutes
+      # (run 52869338767). Nothing needs it any more. `simctl shutdown` hung for a minute in that state, so this ends
+      # the processes, and says first which of them were busy.
+      - name: Stop the simulator
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          uptime; ps -Aro pcpu,etime,comm | head -12 || true
+          pkill -9 launchd_sim || true
+          pkill -9 -f RuntimeRoot || true
+          killall -9 com.apple.CoreSimulator.CoreSimulatorService || true
+          sleep 5; uptime
       # Before the pages: when those hang, the findings are safe.
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

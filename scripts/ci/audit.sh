@@ -6,7 +6,8 @@
 # When the simulator stops answering, XCTest ends the whole test, and nobody looks at the screens behind that
 # one (run 52687650605). So this says where it stopped, which is a failure in any case, and starts again with
 # the screens that are left, the one that hung last. At most three times in all. Before each new try it restarts
-# the simulator: a dead one took the next try with it (run 52771219805). A try has 25 minutes; 25 screens took 14.
+# the simulator: a dead one took the next try with it (run 52771219805). A try has 25 minutes,
+# or TRY_SECONDS: that is for a simulator that froze, so give a slow Mac enough.
 #
 # At the largest text borc-kaydi comes last: the audit of its third page never finishes there, and in three of
 # four attempts the simulator couldn't start another app one or two screens later (runs 52771219805, 52839254408).
