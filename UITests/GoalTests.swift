@@ -177,6 +177,35 @@ final class GoalTests: XCTestCase {
         }
     }
 
+    /// Two taps push the page once, so one step back shows the lake; and it opens again.
+    // covers: FR-GOL-004
+    @MainActor
+    func testTheDetailsOpenOnceAndAgain() {
+        let app = open(lake)
+        let more = app.buttons["Ayrıntılar"], title = app.navigationBars["Ayrıntılar"], back = title.buttons.firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 30))
+        more.doubleTap()
+        XCTAssertTrue(title.waitForExistence(timeout: 30))
+        back.tap()
+        XCTAssertTrue(title.waitForNonExistence(timeout: 10), "the page was pushed twice")
+        XCTAssertTrue(app.buttons["Para ekle"].waitForExistence(timeout: 10))
+        more.tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 30), "it didn't open again")
+    }
+
+    /// Back on the lake nobody sees the drop fall into the bowl, so nothing is left for a tap to finish.
+    // covers: FR-LAK-004
+    @MainActor
+    func testGoingBackEndsTheMoment() {
+        let app = open(details, "-moment", "190")
+        let title = app.navigationBars["Ayrıntılar"]
+        XCTAssertTrue(title.waitForExistence(timeout: 30))
+        title.buttons.firstMatch.tap()
+        XCTAssertTrue(title.waitForNonExistence(timeout: 10))
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 30), "the tap only finished a moment that nobody sees")
+    }
+
     /// Two sizes before the accessibility ones, the button already takes the room that the amounts need.
     // covers: NFR-A11Y-003
     @MainActor

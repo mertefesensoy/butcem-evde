@@ -1,6 +1,6 @@
 # 2026-12-31 — Ayrıntılar sometimes needs up to a minute to open under XCTest
 
-**Status:** Plan
+**Status:** In progress
 **Branch:** `agent/ayrintilar-hang`
 
 ---
@@ -22,6 +22,14 @@ What the recordings of run 52907512372 and the older logs say (read before any c
   whenever it loads a library. Most of its recordings of slow openings began after the wait was over.
 
 So the question is what on this page turns a mildly slow Mac into a very slow opening.
+
+## 2. What Changed
+
+| File | Change |
+|------|--------|
+| `App/Goal/GoalScreen.swift` | Ayrıntılar is pushed through a path instead of a Boolean. |
+| `AppTests/GoalTests.swift` | A test that reads `App/Goal` and fails if a page there is pushed in another way than through the path. |
+| `UITests/GoalTests.swift` | Two tests: the page opens once and again; going back ends the moment. |
 
 ## 3. Implementation Approach
 
@@ -102,6 +110,15 @@ that at most *k* of the slow ones fall on the new kind, if the kind makes no dif
 Σ(i = 0..k) C(K, i) · C(N − K, n − i) / C(N, n). For run 52925996120, "first commit busy over 3 s": *N* = 313, *K* = 26,
 *n* = 64, *k* = 0 gives 0.002. Slow openings come in groups, so the openings aren't independent and the true
 chance is higher; that is why episodes are counted too.
+
+## 5. Design Decisions
+
+| Decision | Alternatives considered | Why this one |
+|----------|------------------------|--------------|
+| Push through a path | Set the Boolean later than the start | A delay only hides the loop, and nobody knows how long is enough. |
+| | Leave the app and let the audit wait longer | The loop is in the app's process, and a longer limit lowers a gate. |
+| Assign the whole list | Append to it | Two quick taps would push the page twice. |
+| Guard by reading the source | Time the opening | Most openings with the fault are quick, so a timing test would pass with it and fail on a slow Mac without it. |
 
 ## 7. Related Docs
 
