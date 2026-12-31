@@ -59,7 +59,7 @@ The rules are in the [SRS](../srs/SRS.md#3-specific-requirements). The golden nu
 
 ## 6. Verification
 
-- [ ] `gh run list --branch night --limit 3` shows green runs. The last one is red ([MORNING.md](../../MORNING.md#not-green))
+- [ ] `gh run list --branch night --limit 3` shows green runs. The newest is green ([52947197388](https://github.com/mertefesensoy/sip/actions/runs/52947197388)); the two before it are red ([why](2026-12-31-ayrintilar-opens-slowly.md)).
 - [x] `node scripts/docs/check-docs.mjs` exits 0
 - [ ] Every Must in the SRS is `implemented` and has a test or a recorded check
 
