@@ -88,7 +88,9 @@ struct DebtForm: View {
                 } footer: {
                     Text("Tarihi gelen taksitler ödenmiş sayılır.").quiet()
                 }
-                if let id = draft.original { DeleteRow { $0.deleteDebt(id) } }
+                if let id = draft.original, let debt = model.ledger.debts.first(where: { $0.id == id }) {
+                    DeleteRow(question: DeleteQuestion(debt)) { $0.deleteDebt(id) }
+                }
             }
             .formPage(draft.original == nil ? "Yeni borç" : "Borç", hasChanges: draft != start,
                       startsAt: draft.original == nil ? .name : nil, edit: draft.change)

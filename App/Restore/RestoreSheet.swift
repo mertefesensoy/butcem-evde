@@ -9,6 +9,7 @@ struct RestoreSheet: View {
     private let onRestored: @MainActor (RestoreSummary) -> Void
     @State private var plan: RestorePlan
     @State private var failure: AppModel.SaveProblem?
+    @State private var asks = false
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
@@ -50,13 +51,27 @@ struct RestoreSheet: View {
                 }
                 if !summary.isEmpty {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Yükle", action: restore).disabled(plan.changesNothing)
+                        Button("Yükle") { if replacesSomething { asks = true } else { restore() } }
+                            .disabled(plan.changesNothing)
+                            .confirmationDialog("Kayıtlarının üzerine yazılsın mı?", isPresented: $asks, titleVisibility: .visible) {
+                                Button("Yedeği yükle", role: .destructive, action: restore)
+                                Button("Vazgeç", role: .cancel) {}
+                            } message: {
+                                if summary.replaced > 0 {
+                                    Text("\(summary.replaced) kayıt yedektekiyle değişir. Bu geri alınamaz.")
+                                } else {
+                                    Text("Ayarların yedektekiyle değişir. Bu geri alınamaz.")
+                                }
+                            }
                     }
                 }
             }
             .saveProblemAlert($failure)
         }
     }
+
+    /// Records that are only added take nothing away, so then nothing is asked (ADR-0025).
+    private var replacesSomething: Bool { summary.replaced > 0 || (plan.includesSettings && !summary.settings.isEmpty) }
 
     private var counts: some View {
         Section {
@@ -159,9 +174,10 @@ extension View {
 }
 
 private struct RestoresBackup: ViewModifier {
+    /// The sheet, first with the skeleton and then with the plan. The same id, so that it stays the same sheet.
     private struct Opened: Identifiable {
-        let id = UUID()
-        let plan: RestorePlan
+        var id = UUID()
+        var plan: RestorePlan?
         let fileName: String
     }
 
@@ -169,13 +185,23 @@ private struct RestoresBackup: ViewModifier {
     let onRestored: @MainActor (RestoreSummary) -> Void
     @State private var opened: Opened?
     @State private var problem: AppModel.RestoreProblem?
+    /// Waits for the sheet to go: an alert can't open while it does.
+    @State private var problemAfterSheet: AppModel.RestoreProblem?
+    /// The file that is being read. Nil once it is read or the person gave up.
+    @State private var reading: UUID?
     @Environment(AppModel.self) private var model
 
     func body(content: Content) -> some View {
         content
             // Plain text too: a file that was sent through another app may have lost its type. What is in it decides.
             .fileImporter(isPresented: $isPicking, allowedContentTypes: [.json, .plainText]) { open($0) }
-            .sheet(item: $opened) { RestoreSheet($0.plan, fileName: $0.fileName, language: model.language, onRestored: onRestored) }
+            .sheet(item: $opened, onDismiss: closed) { opened in
+                if let plan = opened.plan {
+                    RestoreSheet(plan, fileName: opened.fileName, language: model.language, onRestored: onRestored)
+                } else {
+                    ReadingPage()
+                }
+            }
             .alert("Yedek açılamadı", isPresented: Binding { problem != nil } set: { if !$0 { problem = nil } }, presenting: problem) { _ in
                 Button("Tamam", role: .cancel) {}
             } message: {
@@ -184,13 +210,73 @@ private struct RestoresBackup: ViewModifier {
     }
 
     private func open(_ picked: Result<URL, any Error>) {
-        do throws(AppModel.RestoreProblem) {
-            switch picked {
-            case .success(let file): opened = Opened(plan: try model.restorePlan(from: file), fileName: file.lastPathComponent)
-            case .failure(let error): throw .unreadable(error.localizedDescription)
+        switch picked {
+        case .success(let file): Task { await read(file) }
+        case .failure(let error): problem = .unreadable(error.localizedDescription)
+        }
+    }
+
+    /// Reads away from the screen, so that a large file or one from iCloud doesn't freeze it. The sheet opens as soon
+    /// as the file is read, or with the skeleton when that takes long enough to notice.
+    private func read(_ file: URL) async {
+        let page = Opened(fileName: file.lastPathComponent)
+        reading = page.id
+        let skeleton = Task {
+            try await Task.sleep(for: Skeleton.delay)
+            if reading == page.id { opened = page }
+        }
+        let result = await BackupFile.read(file, today: model.today)
+        skeleton.cancel()
+        // Given up, or another file was picked.
+        guard reading == page.id else { return }
+        reading = nil
+        switch result {
+        case .success(let backup):
+            opened = Opened(id: page.id, plan: RestorePlan(backup, into: model.ledger), fileName: page.fileName)
+        case .failure(let error):
+            if opened == nil { problem = error } else {
+                problemAfterSheet = error
+                opened = nil
             }
-        } catch {
-            problem = error
+        }
+    }
+
+    private func closed() {
+        reading = nil
+        problem = problemAfterSheet
+        problemAfterSheet = nil
+    }
+}
+
+/// Reads a backup away from the main thread. Nothing is written.
+enum BackupFile {
+    static func read(_ file: URL, today: Day) async -> Result<Backup, AppModel.RestoreProblem> {
+        await Task.detached(priority: .userInitiated) { () -> Result<Backup, AppModel.RestoreProblem> in
+            // A file from the Files app is readable only between these two calls.
+            let isScoped = file.startAccessingSecurityScopedResource()
+            defer { if isScoped { file.stopAccessingSecurityScopedResource() } }
+            let data: Data
+            do { data = try Data(contentsOf: file) } catch { return .failure(.unreadable(error.localizedDescription)) }
+            do throws(BackupProblem) {
+                return .success(try Backup.read(data, today: today))
+            } catch {
+                return .failure(error == .unknownVersion ? .unknownVersion : .notABackup)
+            }
+        }.value
+    }
+}
+
+/// The restore's page while its file is still being read.
+private struct ReadingPage: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List { SkeletonRows(count: 4) }
+                .skeleton("Yedek okunuyor")
+                .navigationTitle("Yedeği yükle")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Vazgeç") { dismiss() } } }
         }
     }
 }

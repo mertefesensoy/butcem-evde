@@ -59,7 +59,7 @@ struct GoalForm: View {
                     }
                 }
                 if !draft.isNew {
-                    DeleteRow(title: draft.isMain ? "Hedefi kaldır" : "Sil") { [id = draft.id] in $0.deleteGoal(id) }
+                    DeleteRow(title: draft.isMain ? "Hedefi kaldır" : "Sil", question: DeleteQuestion(Goal(name: start.name))) { [id = draft.id] in $0.deleteGoal(id) }
                 }
             }
             .formPage("Hedef", hasChanges: draft != start, startsAt: draft.isNew ? .name : nil, edit: draft.change)

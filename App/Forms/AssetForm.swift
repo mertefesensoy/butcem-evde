@@ -126,12 +126,19 @@ struct AssetForm: View {
                     if draft.currency == .dollar { rate }
                 }
                 Section { Toggle("Hedef hesabına ait", isOn: $draft.inGoalAccount) }
-                if let id { DeleteRow { $0.deleteAsset(id) } }
+                if let id, let asset = model.ledger.assets.first(where: { $0.id == id }) {
+                    DeleteRow(question: DeleteQuestion(asset)) { $0.deleteAsset(id) }
+                }
             }
-            .formPage(start.isNew ? "Yeni varlık" : "Varlık", hasChanges: draft != start, startsAt: field,
+            .formPage(start.isNew ? "Yeni varlık" : "Varlık", hasChanges: draft != start, startsAt: field, warning: draft.joinsPurchases(today: model.today) ? Self.joining : nil,
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }
+
+    /// The purchases can't be brought back once they are one: only a deletion can be undone.
+    private static let joining = SaveWarning(title: String(localized: "Alımlar birleştirilsin mi?"),
+                                             message: String(localized: "Yazdığın alımların yerine tek bir alım geçer. Bu geri alınamaz."),
+                                             button: String(localized: "Birleştir ve kaydet"))
 
     private var numbers: some View {
         Section {

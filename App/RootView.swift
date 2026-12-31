@@ -29,7 +29,10 @@ struct RootView: View {
                     if let asked = WidgetLink.tab(in: url).flatMap(AppTab.init(rawValue:)) { tab = asked }
                 }
                 .task {
-                    if let sheet = LaunchOptions.current.sheet { form = FormRoute(sheet, in: model.ledger) }
+                    guard let sheet = LaunchOptions.current.sheet else { return }
+                    // Only in the sample, which is never written.
+                    if sheet.isEmptyTab, model.isSample { model.change { $0 = Ledger() } }
+                    form = FormRoute(sheet, in: model.ledger)
                 }
         }
     }

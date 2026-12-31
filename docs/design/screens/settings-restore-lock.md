@@ -29,7 +29,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 - **With the sample open,** "Yedek al" and "Yedek yükle" are disabled; the footer says "Örnek açıkken yedek alınmaz ve yüklenmez."
 
 ## Restore
-`fileImporter`, then a sheet "Yedeği yükle", "Vazgeç" and "Yükle". **Nothing is written before "Yükle".**
+`fileImporter`, then a sheet "Yedeği yükle", "Vazgeç" and "Yükle". **Nothing is written before "Yükle".** While the file is being read and that takes longer than 300 ms, the sheet shows the [skeleton](states.md#waiting). When the backup changes a record or a setting, "Yükle" asks "Kayıtlarının üzerine yazılsın mı?" with the number of records and "Bu geri alınamaz."; its button is "Yedeği yükle". A restore that only adds doesn't ask.
 
 1. The file's name and "243 kayıt".
 2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez." and, unless the records can't be read, "Bu geri alınamaz. Önce yedek alabilirsin."

@@ -19,7 +19,7 @@ struct HoldingRow: View {
     }
 
     private var actions: DeleteAndEdit {
-        DeleteAndEdit(edit: edit) { model.deleteAsset(asset.id) }
+        DeleteAndEdit(edit: edit, question: DeleteQuestion(asset), copy: RowText.holding(holding, language: model.language)) { model.deleteAsset(asset.id) }
     }
     private func edit() { openForm(.editAsset(id: asset.id)) }
 

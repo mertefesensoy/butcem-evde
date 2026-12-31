@@ -44,27 +44,38 @@ extension View {
     ///   - hasChanges: something would be lost. Then a swipe doesn't close the form and "Vazgeç" asks.
     ///   - startsAt: the field that has the keyboard when the form opens.
     ///   - edit: reads the form. Returns the change to the ledger, or throws the first problem.
-    func formPage(_ title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField? = nil,
+    ///   - warning: what saving would throw away. Then "Kaydet" asks first (ADR-0025).
+    func formPage(_ title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField? = nil, warning: SaveWarning? = nil,
                   edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) -> some View {
-        modifier(FormPage(title: title, hasChanges: hasChanges, startsAt: field, edit: edit))
+        modifier(FormPage(title: title, hasChanges: hasChanges, startsAt: field, warning: warning, edit: edit))
     }
+}
+
+/// The question before a save that replaces something that can't be brought back.
+struct SaveWarning {
+    let title: String
+    let message: String
+    let button: String
 }
 
 private struct FormPage: ViewModifier {
     let title: LocalizedStringKey
     let hasChanges: Bool
+    let warning: SaveWarning?
     let edit: @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void
     @State private var focus: FormFocus
     @State private var failure: AppModel.SaveProblem?
     @State private var asksToDiscard = false
+    @State private var asksToSave = false
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?,
+    init(title: LocalizedStringKey, hasChanges: Bool, startsAt field: FormField?, warning: SaveWarning?,
          edit: @escaping @MainActor () throws(FieldProblem) -> (inout Ledger) -> Void) {
         self.title = title
         self.hasChanges = hasChanges
+        self.warning = warning
         self.edit = edit
         _focus = State(initialValue: FormFocus(startsAt: field))
     }
@@ -96,7 +107,13 @@ private struct FormPage: ViewModifier {
                     }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Kaydet", action: save)
+                Button("Kaydet") { if warning == nil { save() } else { asksToSave = true } }
+                    .confirmationDialog(warning?.title ?? "", isPresented: $asksToSave, titleVisibility: .visible, presenting: warning) { warning in
+                        Button(warning.button, role: .destructive, action: save)
+                        Button("Vazgeç", role: .cancel) {}
+                    } message: {
+                        Text(verbatim: $0.message)
+                    }
             }
         }
         .interactiveDismissDisabled(hasChanges)
@@ -127,11 +144,13 @@ private struct FormPage: ViewModifier {
     }
 }
 
-/// The last row of an existing record. It deletes at once, because it can be undone (ADR-0023).
+/// The last row of an existing record. It asks first (ADR-0025), and the undo bar brings it back.
 struct DeleteRow: View {
     var title: LocalizedStringKey = "Sil"
+    let question: DeleteQuestion
     /// Returns whether it was deleted.
     let delete: @MainActor (AppModel) -> Bool
+    @State private var asks = false
     @State private var failure: AppModel.SaveProblem?
     @Environment(AppModel.self) private var model
     @Environment(FormFocus.self) private var focus
@@ -139,18 +158,21 @@ struct DeleteRow: View {
 
     var body: some View {
         Section {
-            Button(role: .destructive) {
-                if focus.isDone { return }
-                if delete(model) {
-                    focus.isDone = true
-                    dismiss()
-                } else {
-                    failure = model.takeSaveProblem()
-                }
-            } label: {
+            Button(role: .destructive) { asks = true } label: {
                 Text(title).foregroundStyle(Palette.kotu).frame(maxWidth: .infinity)
             }
+            .asks(question, isPresented: $asks, delete: deleteAndClose)
             .saveProblemAlert($failure)
+        }
+    }
+
+    private func deleteAndClose() {
+        if focus.isDone { return }
+        if delete(model) {
+            focus.isDone = true
+            dismiss()
+        } else {
+            failure = model.takeSaveProblem()
         }
     }
 }

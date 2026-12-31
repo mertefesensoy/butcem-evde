@@ -154,6 +154,18 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 #### FR-STO-004
 **Statement:** Deleting a record can be undone. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
+#### FR-STO-005
+**Statement:** Before anything the person wrote is deleted or replaced, the app asks, and the question names what would go. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
+
+#### FR-STO-006
+**Statement:** When reading the records or a backup takes long enough to notice, the page shows its layout in grey until they are there; the app never waits longer than the reading does. · **Pri:** Should · **Target:** 1.0 · **Status:** in progress · **Verify:** T, S
+
+#### FR-CPY-001
+**Statement:** The main figure of a page and the line of a record, an asset or a debt can be copied as they are written on the screen, and the app says that it was done. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+
+#### FR-CPY-002
+**Statement:** What is copied stays on this iPhone and expires after ten minutes, and nothing can be copied while the app is locked. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, D
+
 #### FR-BAK-001
 **Statement:** Backups written by the web version and by the demo open without loss, and backups written here open there. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 

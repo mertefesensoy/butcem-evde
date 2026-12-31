@@ -54,6 +54,24 @@ What was tried decides the words, because only somebody who typed something can 
 - An undo: **"Geri alınamadı"**, with the text of a deletion. The bar is there again.
 - "Boş başla" beside a damaged file: **"Yeni dosya açılamadı"**, "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat."
 
+## Deleting
+Every deletion asks first, from a swipe, a long press and a form ([ADR-0025](../../architecture/adr/0025-ask-before-deleting.md)). iOS's `confirmationDialog` on what was tapped.
+
+| What | Title | Below it | Button |
+|---|---|---|---|
+| A record | "Market kaydı silinsin mi?" | "15 Aralık 2026, 11.700,00 TL." | "Kaydı sil" |
+| An asset | its name and "silinsin mi?" | "Yazdığın 3 alım da silinir." when there are several | "Varlığı sil" |
+| A debt | the same | "12 taksitlik plan silinir." | "Borcu sil" |
+| A goal | the same | | "Hedefi sil" |
+
+All of them end with "Sildikten hemen sonra geri alabilirsin." and then the undo bar comes. An asset whose purchases become one asks at "Kaydet": "Alımlar birleştirilsin mi?", "Yazdığın alımların yerine tek bir alım geçer. Bu geri alınamaz.", "Birleştir ve kaydet".
+
+## Copying
+A small `doc.on.doc` in `gol` beside the main figure of Özet, a month, Yatırım and Borç; on the lake it has the lake's two inks. It becomes a checkmark for two seconds, the phone taps back, and VoiceOver hears "Kopyalandı". In the long-press menu of a row "Kopyala" takes the row as one line, "15 Aralık 2026, Market, 11.700,00 TL"; there "Kopyalandı" stands where the undo bar would be, unless that is there. It stays on the iPhone for ten minutes ([ADR-0026](../../architecture/adr/0026-what-is-copied-stays-and-expires.md)).
+
+## Waiting
+The records are one file on the phone, so nearly always nobody waits. After 300 ms without them the page shows its own layout in `systemFill`: the card, then rows of a circle and two bars. It goes the moment the records are there; there is no shortest time. It breathes between 100% and 50% in 900 ms each way, not at all with Reduce Motion, and VoiceOver hears "Kayıtların açılıyor" or "Yedek okunuyor". No water in it: a height would say an amount.
+
 ## Undo
 After any deletion, on every tab: a bar above the tab bar.
 - "**Market kaydı** **silindi**" and "Geri al". A record is its category and "kaydı"; an asset, a debt or a goal is its name alone, and without a name its kind or "Hedef". Two texts on one line: a long name is cut with "…", "silindi" never.
@@ -66,7 +84,7 @@ After any deletion, on every tab: a bar above the tab bar.
 - It fades in 200 ms; with Reduce Motion the same.
 
 ## Not here
-No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no illustration, no e-mail address to write to, no toast for things that went well.
+No loading spinner, no "bir şeyler ters gitti", no e-mail address to write to, no toast for things that went well, except that something was copied.
 
 ## Texts
 
@@ -108,6 +126,7 @@ No loading spinner (a local file opens at once), no "bir şeyler ters gitti", no
 - [Borç, instalments and loans](borc.md)
 - [Forms, new record to goal](forms.md)
 - [Hedef, the goal lake](hedef.md)
+- [Settings, backup, restore and the lock](settings-restore-lock.md)
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)

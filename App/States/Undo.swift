@@ -16,14 +16,21 @@ extension Ledger.Deletion {
     /// What a person calls the deleted record.
     var name: String {
         switch self {
-        // The category alone would sound as if the category were gone.
-        case .transaction(let record, at: _): String(localized: "\(record.category.label) kaydı")
-        // An old backup can hold records without a name.
-        case .asset(let asset, at: _): asset.name.isEmpty ? asset.kind.label : asset.name
-        case .debt(let debt, at: _): debt.name.isEmpty ? debt.kind.label : debt.name
-        case .goal(let goal, at: _): goal.name.isEmpty ? String(localized: "Hedef") : goal.name
+        case .transaction(let record, at: _): Self.name(of: record)
+        case .asset(let asset, at: _): Self.name(of: asset)
+        case .debt(let debt, at: _): Self.name(of: debt)
+        case .goal(let goal, at: _): Self.name(of: goal)
         }
     }
+
+    // The question before a deletion uses the same names (`DeleteQuestion`).
+
+    /// The category alone would sound as if the category were gone.
+    static func name(of record: LedgerTransaction) -> String { String(localized: "\(record.category.label) kaydı") }
+    // An old backup can hold records without a name.
+    static func name(of asset: Asset) -> String { asset.name.isEmpty ? asset.kind.label : asset.name }
+    static func name(of debt: Debt) -> String { debt.name.isEmpty ? debt.kind.label : debt.name }
+    static func name(of goal: Goal) -> String { goal.name.isEmpty ? String(localized: "Hedef") : goal.name }
 }
 
 private struct UndoAndSaveProblems: ViewModifier {
@@ -95,11 +102,29 @@ private struct ShowsUndoBar: ViewModifier {
             ZStack {
                 if let deletion = model.offeredDeletion {
                     UndoBar(name: deletion.name) { model.undoDeletionAloud() }.transition(.opacity)
+                } else if CopyNotice.shared.isShown {
+                    CopiedBar().transition(.opacity)
                 }
             }
             // Only the bar fades: the list behind it moves as it always does.
             .animation(.easeOut(duration: 0.2), value: model.offeredDeletion)
+            .animation(.easeOut(duration: 0.2), value: CopyNotice.shared.isShown)
         }
+    }
+}
+
+/// The undo bar's quiet sister. VoiceOver has heard it already.
+private struct CopiedBar: View {
+    var body: some View {
+        Label("Kopyalandı", systemImage: "checkmark")
+            .fontWeight(.semibold)
+            .padding(.horizontal, Space.standard)
+            .padding(.vertical, Space.small)
+            .frame(minHeight: 44)
+            .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+            .overlay { Capsule().strokeBorder(Color(.separator), lineWidth: 0.5) }
+            .padding(.bottom, Space.small)
+            .accessibilityHidden(true)
     }
 }
 

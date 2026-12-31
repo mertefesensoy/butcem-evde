@@ -74,8 +74,8 @@ final class FormsTests: XCTestCase {
         XCTAssertLessThanOrEqual(field.frame.maxY, app.keyboards.firstMatch.frame.minY)
     }
 
-    /// Deleting asks nothing, and the bar brings the record back.
-    // covers: FR-STO-004
+    /// Deleting asks first and names the record; only the answer deletes it, and the bar brings it back.
+    // covers: FR-STO-004, FR-STO-005
     @MainActor
     func testADeletedRecordCanBeBroughtBack() {
         let app = open("kayit")
@@ -83,7 +83,11 @@ final class FormsTests: XCTestCase {
         let delete = app.buttons["Sil"]
         for _ in 0..<4 where !delete.isHittable { app.swipeUp() }
         delete.tap()
+        XCTAssertTrue(app.staticTexts["Ulaşım ve araç kaydı silinsin mi?"].waitForExistence(timeout: 8))
+        keepPicture("silme-sorusu")
         let bar = app.staticTexts["Ulaşım ve araç kaydı silindi"]
+        XCTAssertFalse(bar.exists, "it was deleted before the question was answered")
+        app.answer("Kaydı sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 8))
         keepPicture("geri-al")
         app.buttons["Geri al"].tap()

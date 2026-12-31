@@ -51,6 +51,7 @@ final class InvestingTests: XCTestCase {
         XCTAssertTrue(plan.waitForExistence(timeout: 30))
         plan.swipeLeft()
         app.buttons["Sil"].firstMatch.tap()
+        app.answer("Borcu sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         for _ in 0..<3 { app.swipeUp(velocity: .fast) }
         let last = text("Bu taksitleri ayrıca gider olarak girme", in: app)

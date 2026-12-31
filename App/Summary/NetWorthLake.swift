@@ -9,6 +9,9 @@ struct NetWorthLake: View {
     let isPartial: Bool
     let language: Language
     @Environment(\.dynamicTypeSize) private var typeSize
+    // Outside the lake: its content is drawn twice.
+    @State private var copies = 0
+    @State private var isCopied = false
 
     var body: some View {
         let format = NumberFormat(language: language)
@@ -30,6 +33,13 @@ struct NetWorthLake: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken(format))
+        .accessibilityAction(named: Text("Kopyala")) { copy(format) }
+        .confirmsCopy(copies, isDone: $isCopied)
+    }
+
+    private func copy(_ format: NumberFormat) {
+        Clipboard.copy(format.lira(net.amount))
+        copies += 1
     }
 
     private func figure(_ format: NumberFormat) -> some View {
@@ -40,6 +50,13 @@ struct NetWorthLake: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             Text(lastLine(format, spoken: false)).font(.footnote).padding(.top, Space.tight)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // Beside the name, over the figure's empty end. It has no colour of its own, so it reads on sky and in water.
+        .overlay(alignment: .topTrailing) {
+            Button { copy(format) } label: { CopySymbol(isDone: isCopied).frame(width: 44, height: 44).contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .offset(x: Space.medium, y: -Space.medium)
         }
     }
 

@@ -29,8 +29,8 @@ struct TransactionForm: View {
                     DayRow(name: "Tarih", day: $draft.day)
                     TextRow(name: "Açıklama", text: $draft.note, field: .note, prompt: "İsteğe bağlı")
                 }
-                if !draft.isNew {
-                    DeleteRow { [id = draft.id] in $0.deleteTransaction(id) }
+                if !draft.isNew, let record = model.ledger.transactions.first(where: { $0.id == draft.id }) {
+                    DeleteRow(question: DeleteQuestion(record, language: model.language)) { [id = draft.id] in $0.deleteTransaction(id) }
                 }
             }
             .listSectionSpacing(.compact)

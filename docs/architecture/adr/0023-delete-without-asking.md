@@ -1,13 +1,15 @@
 ---
 id: ADR-0023
 title: Deleting a record doesn't ask, it can be undone
-status: proposed
+status: superseded by ADR-0025
 date: 2026-12-30
 owner: Mert Efe Şensoy
 related: [SCREEN-STATES, SRS]
 ---
 
 # ADR-0023: Deleting a record doesn't ask, it can be undone
+
+**Superseded on 31 December 2026 by [ADR-0025](0025-ask-before-deleting.md):** Mert asked for a question before every deletion. Undo works as described here.
 
 ## Context
 
@@ -36,8 +38,8 @@ The list is emptied when other records take the place of the present ones: after
 ## Backlinks
 <!-- backlinks:start -->
 - [Günaydın Mert](../../../MORNING.md)
+- [The app asks before it deletes or replaces anything](0025-ask-before-deleting.md)
 - [Architecture decision records](README.md)
-- [Design, the rules every screen shares](../../design/README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
 - [2026-12-31 — The shore and the bead, a question before deleting, copying, and a skeleton](../../implementations/2026-12-31-shore-and-bead.md)

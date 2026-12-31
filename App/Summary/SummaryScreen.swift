@@ -17,6 +17,7 @@ struct SummaryScreen: View {
             .tabToolbar(add: "Kayıt ekle") { openForm(.newRecord(.spending)) }
         }
         .ready(.summary)
+        .ready(.emptySummary, when: model.ledger.isEmpty)
         // The tab view's tint is only for the tab's label: `AppTab.labelTint`.
         .tint(Palette.gol)
     }

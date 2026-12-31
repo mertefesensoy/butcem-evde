@@ -14,6 +14,7 @@ struct DebtsScreen: View {
                               text: "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.", button: "Borç ekle") {
                         openForm(.newDebt)
                     }
+                    .ready(.emptyDebts)
                 } else {
                     list
                 }
@@ -31,7 +32,9 @@ struct DebtsScreen: View {
         return List {
             SampleNotice()
             Section {
-                FigureHeader(Text("Kalan borç"), format.lira(overview.total), note: Text("Kalan taksitlerin toplamı"))
+                FigureHeader(Text("Kalan borç"), format.lira(overview.total), note: Text("Kalan taksitlerin toplamı")) {
+                    CopyButton(text: format.lira(overview.total), name: Text("Kalan borç"))
+                }
             } footer: {
                 Text("Tarihi gelen taksitler ödenmiş sayılır.").quiet()
             }
@@ -111,7 +114,7 @@ private struct PlanRow: View {
                      spokenNote: Text("\(status.debt.count) taksitin \(status.paid) tanesi ödendi, ayda \(monthly.spoken)")) {
                 Bowl(level: status.level.fraction)
             }
-            .modifier(DeleteAndEdit(edit: edit) { model.deleteDebt(status.id) })
+            .modifier(DeleteAndEdit(edit: edit, question: DeleteQuestion(status.debt), copy: RowText.debt(status, language: model.language)) { model.deleteDebt(status.id) })
         }
     }
 

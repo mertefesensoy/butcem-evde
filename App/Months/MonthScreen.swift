@@ -14,7 +14,9 @@ struct MonthScreen: View {
             SampleNotice()
             if summary.hasRecords {
                 Section {
-                    FigureHeader(Text("Ay sonucu"), format.signedLira(summary.left), note: Text("Gelirden gider çıkınca kalan"))
+                    FigureHeader(Text("Ay sonucu"), format.signedLira(summary.left), note: Text("Gelirden gider çıkınca kalan")) {
+                        CopyButton(text: format.signedLira(summary.left), name: Text("Ay sonucu"))
+                    }
                 }
                 Section { MonthFigures(summary: summary, language: model.language) }
                 CategorySection(title: "Giderler", totals: totals([.spending]), hasBars: true)
@@ -98,7 +100,7 @@ private struct CategorySection: View {
     }
 }
 
-/// A tap edits, a swipe deletes at once and the undo bar brings it back (FR-STO-004).
+/// A tap edits, a swipe asks and deletes, and the undo bar brings it back (FR-STO-004).
 private struct RecordRow: View {
     let record: LedgerTransaction
     @Environment(AppModel.self) private var model
@@ -112,7 +114,8 @@ private struct RecordRow: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .modifier(DeleteAndEdit(edit: edit) { model.deleteTransaction(record.id) })
+        .modifier(DeleteAndEdit(edit: edit, question: DeleteQuestion(record, language: model.language),
+                                copy: RowText.record(record, language: model.language)) { model.deleteTransaction(record.id) })
     }
 
     private func edit() { openForm(.editRecord(id: record.id)) }

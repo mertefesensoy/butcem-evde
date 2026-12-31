@@ -25,7 +25,7 @@ The tab opens on this list and remembers the open month while the app runs. No c
 ## A month (pushed, inline title "Aralık 2026")
 "Kayıt ekle" trailing uses today in this month and the first day in any other.
 
-1. **`FigureHeader`:** Ay sonucu, **+30.940 TL**, "Gelirden gider çıkınca kalan". In the primary colour: the sign says it.
+1. **`FigureHeader`:** Ay sonucu, **+30.940 TL**, "Gelirden gider çıkınca kalan", and a [copy button](states.md#copying). In the primary colour: the sign says it.
 2. **The month's figures:** bowl and Tasarruf oranı **%36,6** · ● Gelir 84.500 TL · ● Gider 53.560 TL · ● Yatırım 15.600 TL. No income or a negative rate: as on [Özet](ozet.md#4-aralık-2026).
 3. **"Giderler",** largest first, each a `DisclosureGroup` with an `AmountRow` and a `CompareBar` in `gider` under it (1 is the largest category). This is the screen's one chart.
    Kira 23.400 TL · Kredi kartı ödemesi 14.300 TL · Market 11.700 TL · Ulaşım ve araç 3.250 TL · Elektrik 910 TL
@@ -33,7 +33,7 @@ The tab opens on this list and remembers the open month while the app runs. No c
 5. **"Yatırımlar":** Hisse alımı 15.600 TL. No bars.
 6. **"Diğer hareketler":** transfers, sales and carry-overs, footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz." Left out when there are none.
 
-**Open a category** and its records appear, oldest first: "15 Aralık" with **14.300,00 TL**, note the person's own note if there is one. A tap edits. A swipe from the right deletes at once, with the [undo bar](states.md#undo); "Düzenle" is also in the context menu and among VoiceOver's actions.
+**Open a category** and its records appear, oldest first: "15 Aralık" with **14.300,00 TL**, note the person's own note if there is one. A tap edits. A swipe from the right [asks and deletes](states.md#deleting), with the [undo bar](states.md#undo); "Düzenle" and "Kopyala" are also in the context menu and among VoiceOver's actions.
 
 **A month without records:** figures 1 and 2 are left out; "Bu ayda kayıt yok." and the button "Kayıt ekle".
 

@@ -71,5 +71,8 @@
   "Alınan temettü": {},
   "Varlık hedefi": {},
   "%lld / %lld ödendi": {},
-  "kur bilgisi yok": {}
+  "kur bilgisi yok": {},
+  "Alımlar birleştirilsin mi?": {},
+  "Yazdığın alımların yerine tek bir alım geçer. Bu geri alınamaz.": {},
+  "Birleştir ve kaydet": {}
 }

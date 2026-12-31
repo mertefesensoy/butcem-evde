@@ -29,8 +29,10 @@ Numbers are handed out in tens, so parallel work never collides: 0001 ground, 00
 | [0020](0020-two-more-colour-tokens.md) | Our own secondary text colour, and a colour for text on göl | proposed |
 | [0021](0021-what-plays-the-drop.md) | The drop plays only where water rises in front of the person | proposed |
 | [0022](0022-text-on-the-lake.md) | Text on a lake stays where it is and changes colour at the waterline | proposed |
-| [0023](0023-delete-without-asking.md) | Deleting a record doesn't ask, it can be undone | proposed |
+| [0023](0023-delete-without-asking.md) | Deleting a record doesn't ask, it can be undone | superseded by 0025 |
 | [0024](0024-portrait-only.md) | The first version is portrait only | proposed |
+| [0025](0025-ask-before-deleting.md) | The app asks before it deletes or replaces anything | proposed |
+| [0026](0026-what-is-copied-stays-and-expires.md) | A copied amount stays on this iPhone and is gone after ten minutes | proposed |
 | [0030](0030-the-drip.md) | The drip starts softer than the sketch, and is on by default | proposed |
 | [0040](0040-pictures-wait-for-the-app.md) | The app says which screen is up, and the pictures wait for it | proposed |
 | [0041](0041-pictures-on-ios-26.md) | Pictures on iOS 26, tests on iOS 27 | proposed |

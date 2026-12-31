@@ -12,6 +12,7 @@ struct InvestingScreen: View {
                 if model.ledger.assets.isEmpty {
                     EmptyPage("Henüz varlık yok", systemImage: "chart.pie",
                               text: "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.", button: "Varlık ekle", action: add)
+                        .ready(.emptyInvesting)
                 } else {
                     list
                 }
@@ -34,7 +35,9 @@ struct InvestingScreen: View {
             SampleNotice()
             Section {
                 FigureHeader(portfolio.holdings.contains { $0.missingRate == .today } ? Text("Portföy, eksik") : Text("Portföy"),
-                             format.lira(portfolio.value), note: Text("Kripto, nakit ve hedef hesabı hariç"))
+                             format.lira(portfolio.value), note: Text("Kripto, nakit ve hedef hesabı hariç")) {
+                    CopyButton(text: format.lira(portfolio.value), name: Text("Portföy"))
+                }
                 if !portfolio.isEmpty { totalReturn(of: portfolio, format) }
             }
             if uncounted > 0 {

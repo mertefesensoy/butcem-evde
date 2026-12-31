@@ -130,6 +130,8 @@ final class GoalTests: XCTestCase {
         for _ in 0..<6 where !(goal.exists && goal.isHittable) { app.swipeUp() }
         goal.swipeLeft()
         app.buttons["Sil"].firstMatch.tap()
+        // The rows of Ayrıntılar don't say yet what they are (App/Goal), so the question is the general one.
+        app.answer("Evet, sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(button.waitForExistence(timeout: 5))
@@ -152,6 +154,7 @@ final class GoalTests: XCTestCase {
         let delete = app.buttons["Sil"], button = app.buttons["Para ekle"], bar = app.buttons["Geri al"]
         for _ in 0..<4 where !(delete.exists && delete.isHittable) { app.swipeUp() }
         delete.tap()
+        app.answer("Kaydı sil")
         XCTAssertTrue(bar.waitForExistence(timeout: 8))
         app.tabBars.buttons["Hedef"].tap()
         XCTAssertTrue(button.waitForExistence(timeout: 5))

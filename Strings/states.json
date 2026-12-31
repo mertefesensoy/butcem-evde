@@ -33,5 +33,22 @@
   "%@ kaydı": {},
   "silindi": {},
   "Geri alınamadı": {},
-  "Hedef": {}
+  "Hedef": {},
+  "%@ silinsin mi?": {},
+  "Bu silinsin mi?": {},
+  "Sildikten hemen sonra geri alabilirsin.": {},
+  "%@, %@.": {},
+  "Yazdığın %lld alım da silinir.": {},
+  "%lld taksitlik plan silinir.": {},
+  "Kaydı sil": {},
+  "Varlığı sil": {},
+  "Borcu sil": {},
+  "Hedefi sil": {},
+  "Evet, sil": {},
+  "Kopyala": {},
+  "Kopyalandı": {},
+  "Kopyala, %@": {},
+  "kalan %@": {},
+  "Yedek okunuyor": {},
+  "Kayıtların açılıyor": {}
 }

@@ -75,22 +75,47 @@ struct EmptyPage: View {
     }
 }
 
-/// What every record row offers besides a tap: a swipe deletes at once and the undo bar brings it back
-/// (FR-STO-004); a long press and VoiceOver offer both.
+/// What every record row offers besides a tap: a swipe asks and deletes (ADR-0025), and the undo bar brings it back
+/// (FR-STO-004); a long press and VoiceOver offer both, and whatever can be copied from the row.
 struct DeleteAndEdit: ViewModifier {
     let edit: @MainActor () -> Void
+    let question: DeleteQuestion
+    /// What "Kopyala" puts on the clipboard, or nil for no such button.
+    let copy: String?
     let delete: @MainActor () -> Void
+    @State private var asks = false
+    @State private var copies = 0
+
+    init(edit: @escaping @MainActor () -> Void, question: DeleteQuestion = .unnamed, copy: String? = nil,
+         delete: @escaping @MainActor () -> Void) {
+        self.edit = edit
+        self.question = question
+        self.copy = copy
+        self.delete = delete
+    }
 
     func body(content: Content) -> some View {
         content
             .swipeActions(edge: .trailing) {
-                Button("Sil", systemImage: "trash", role: .destructive) { delete() }
+                // Without the destructive role: with it iOS takes the row away before the question is answered.
+                Button("Sil", systemImage: "trash") { asks = true }.tint(.red)
             }
             .contextMenu {
                 Button("Düzenle", systemImage: "pencil") { edit() }
-                Button("Sil", systemImage: "trash", role: .destructive) { delete() }
+                if copy != nil { Button("Kopyala", systemImage: "doc.on.doc", action: copyRow) }
+                Button("Sil", systemImage: "trash", role: .destructive) { asks = true }
             }
             .accessibilityAction(named: Text("Düzenle")) { edit() }
+            .accessibilityActions { if copy != nil { Button("Kopyala", action: copyRow) } }
+            .asks(question, isPresented: $asks) { delete() }
+            .sensoryFeedback(.success, trigger: copies)
+    }
+
+    private func copyRow() {
+        guard let copy else { return }
+        Clipboard.copy(copy)
+        copies += 1
+        CopyNotice.shared.show()
     }
 }
 

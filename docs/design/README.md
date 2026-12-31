@@ -26,7 +26,7 @@ related: [SRS, ARCHITECTURE, PARALLEL-WORK]
 
 Sample numbers are the sample ledger on 2026-12-29 (`-sample 1 -today 2026-12-29`).
 
-Proposed decisions behind these pages: [two more colours](../architecture/adr/0020-two-more-colour-tokens.md), [what plays the drop](../architecture/adr/0021-what-plays-the-drop.md), [text on the lake](../architecture/adr/0022-text-on-the-lake.md), [deleting without a question](../architecture/adr/0023-delete-without-asking.md).
+Proposed decisions behind these pages: [two more colours](../architecture/adr/0020-two-more-colour-tokens.md), [what plays the drop](../architecture/adr/0021-what-plays-the-drop.md), [text on the lake](../architecture/adr/0022-text-on-the-lake.md), [a question before deleting](../architecture/adr/0025-ask-before-deleting.md), [what copying leaves behind](../architecture/adr/0026-what-is-copied-stays-and-expires.md).
 
 ## 1. Colour
 

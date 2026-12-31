@@ -16,6 +16,7 @@ struct MonthsScreen: View {
                               text: "Bir gelir ya da gider yazınca ayların burada görünür.", button: "Kayıt ekle") {
                         openForm(.newRecord(.spending))
                     }
+                    .ready(.emptyMonths)
                 } else {
                     list
                 }

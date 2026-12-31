@@ -37,15 +37,23 @@ enum AppSheet: String, CaseIterable, Sendable {
     case damagedFile = "bozuk-dosya"
     case lockedPhone = "kilitli-telefon"
     case widgets = "araclar"
+    case emptySummary = "bos-ozet"
+    case emptyMonths = "bos-aylar"
+    case emptyInvesting = "bos-yatirim"
+    case emptyDebts = "bos-borc"
+    case loading = "iskelet"
+
+    /// A tab without records.
+    var isEmptyTab: Bool { [.emptySummary, .emptyMonths, .emptyInvesting, .emptyDebts].contains(self) }
 
     /// The tab behind it.
     var tab: AppTab {
         switch self {
-        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets: .summary
-        case .editRecord, .month: .months
-        case .newAsset, .editAsset, .purchase, .prices, .assetGoal: .investing
+        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets, .emptySummary, .loading: .summary
+        case .editRecord, .month, .emptyMonths: .months
+        case .newAsset, .editAsset, .purchase, .prices, .assetGoal, .emptyInvesting: .investing
         case .goalForm, .addMoney, .goalDetails: .goal
-        case .newDebt, .editDebt: .debts
+        case .newDebt, .editDebt, .emptyDebts: .debts
         }
     }
 }
