@@ -41,7 +41,7 @@ enum AppSheet: String, CaseIterable, Sendable {
     case emptyMonths = "bos-aylar"
     case emptyInvesting = "bos-yatirim"
     case emptyDebts = "bos-borc"
-    case loading = "iskelet"
+    case loading = "yukleniyor"
 
     /// A tab without records.
     var isEmptyTab: Bool { [.emptySummary, .emptyMonths, .emptyInvesting, .emptyDebts].contains(self) }

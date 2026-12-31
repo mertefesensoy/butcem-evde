@@ -13,7 +13,7 @@ struct LockGate<Content: View>: View {
         case .cover: CoverPage(isLocked: false).ready(.cover)
         case .damagedFile: LoadProblemScreen(problem: .damaged).ready(.damagedFile)
         case .lockedPhone: LoadProblemScreen(problem: .locked).ready(.lockedPhone)
-        case .loading: LoadingPage().ready(.loading)
+        case .loading: LoadingScreen()
         default: gate
         }
         #else

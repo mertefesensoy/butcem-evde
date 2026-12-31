@@ -50,25 +50,3 @@ private struct Breathing: ViewModifier {
             .accessibilityAddTraits(.updatesFrequently)
     }
 }
-
-/// Özet before its records are there. The card has no water in it: its height would say an amount.
-struct LoadingPage: View {
-    @State private var isLate = LaunchOptions.current.still
-
-    var body: some View {
-        NavigationStack {
-            List {
-                if isLate {
-                    Section { Rectangle().fill(Color(.systemFill)).frame(height: 220).listRowInsets(EdgeInsets()) }
-                    Section { SkeletonRows(count: 6) }
-                }
-            }
-            .skeleton("Kayıtların açılıyor")
-            .navigationTitle("Özet")
-        }
-        .task {
-            try? await Task.sleep(for: Skeleton.delay)
-            isLate = true
-        }
-    }
-}
