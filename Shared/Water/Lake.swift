@@ -250,7 +250,7 @@ struct Shore: Shape {
 
 extension Shore {
     /// It moves with the water, in the same time.
-    fileprivate func moving(_ color: Color) -> some View { MovingShore(shore: self, color: color) }
+    @MainActor fileprivate func moving(_ color: Color) -> some View { MovingShore(shore: self, color: color) }
 }
 
 private struct MovingShore: View {
