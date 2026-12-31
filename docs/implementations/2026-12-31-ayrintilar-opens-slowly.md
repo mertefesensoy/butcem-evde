@@ -112,12 +112,42 @@ old, new, new, old and so on, with a simulator restart every four minutes, both 
   a slow fixed piece of work, is the Mac's.
 - If the old one is never slow in this run, the run proves nothing.
 
+### Result
+
+Run 52937957408, 411 openings on three Macs, commit `245ebc4` of the throwaway branch:
+
+| | Old, by a Boolean | New, by a path |
+|---|---|---|
+| Wait over 8 s | 20 of 206 | 2 of 205 |
+| Wait, median and longest | 3.7 s, 33.7 s | 2.5 s, 9.7 s |
+| First commit busy over 3 s after 1.5 s | 36 of 207 | 0 of 205 |
+| The same, longest | 30.6 s | 3.0 s |
+| Stacks with an observation change in the first commit | 244 | 1 |
+
+By the rules above, the change passes. The loop came in all three Macs with the old one and in none with the new one.
+
+- **Episodes.** Slow openings at most five minutes apart are one episode. There were eight, on three Macs. The old one
+  was slow in all eight; the new one in two of them, once each.
+- **The two slow openings of the new one are the Mac's.** `probe-1798709160-new-10142` (Mac 3, 9.3 s) and
+  `probe-1798709259-new-15725` (Mac 2, 9.7 s): after the first second the main thread is almost idle, and there is no loop.
+- **The new one's 3.0 s** (`probe-1798709543-new-18974`) lies just under the limit, but it isn't the loop: the main thread
+  mostly waited, and an observation change doesn't keep coming back.
+- **A stricter count gives the same picture.** Counting only the CPU time of the main thread in the first commit after
+  1.5 s, the old one is over 3 s in 37 of 207 and the longest new one is 0.9 s. This count was made after the run.
+- **Another count differs.** The lead session counted the first commit with a tool of its own: old 15 of 207, new 0 of
+  205, longest new one 1.4 s. Why its number for the old one is lower wasn't looked into. The conclusion is the same.
+- **What the change doesn't touch.** Before the wait, a launch can take over 15 s, mostly before the app's process
+  exists: 6 times with the new one and once with the old one. The order old, new, new, old usually puts a new one right
+  after a slow old one. Where the process did exist early, its main thread was mostly idle.
+
 ## 4. Mathematical / Statistical Details
 
 Fisher's exact test, one-sided. With *K* slow ones among all *N* openings and *n* openings of the new kind, the chance
 that at most *k* of the slow ones fall on the new kind, if the kind makes no difference, is
 Σ(i = 0..k) C(K, i) · C(N − K, n − i) / C(N, n). For run 52925996120, "first commit busy over 3 s": *N* = 313, *K* = 26,
-*n* = 64, *k* = 0 gives 0.002. Slow openings come in groups, so the openings aren't independent and the true
+*n* = 64, *k* = 0 gives 0.002. That limit was chosen from the same data, so it is only a hint. For run 52937957408,
+"wait over 8 s": *N* = 411, *K* = 22, *n* = 205, *k* = 2 gives 0.00004; "first commit busy over 3 s": *N* = 412, *K* = 36,
+*n* = 205, *k* = 0 gives 3 · 10⁻¹². Slow openings come in groups, so the openings aren't independent and the true
 chance is higher; that is why episodes are counted too.
 
 ## 5. Design Decisions
@@ -128,6 +158,22 @@ chance is higher; that is why episodes are counted too.
 | | Leave the app and let the audit wait longer | The loop is in the app's process, and a longer limit lowers a gate. |
 | Assign the whole list | Append to it | Two quick taps would push the page twice. |
 | Guard by reading the source | Time the opening | Most openings with the fault are quick, so a timing test would pass with it and fail on a slow Mac without it. |
+
+## 6. Verification
+
+- [x] Old against new, in turn: run 52937957408, above.
+- [x] The app's tests and the new ones, commit `3a70bf5`: run 52937911694, job "App (iOS)". `hedefPushesItsPagesThroughAPath`,
+      `testTheDetailsOpenOnceAndAgain` and `testGoingBackEndsTheMoment` passed.
+- [x] The audits at the largest text: both jobs of the same run.
+- [ ] The new tests notice a broken app: job "Do the new tests notice" of run 52937957408.
+
+**What stays unknown**
+
+- Why SwiftUI's loop ends sooner or later, and why it is longer on a simulator that has just started.
+- Whether a person ever met it. Everything here was measured in a simulator with iOS 26.5, under XCTest, at the largest
+  text, with the page pushed while the app starts. A tap on "Ayrıntılar" wasn't timed, and nothing ran on an iPhone.
+- `App/Forms/TransactionForm.swift` pushes its category list with a Boolean too, after a tap. Nobody has seen it slow.
+  Once it has changed, the guard test can read all of `App/`.
 
 ## 7. Related Docs
 
