@@ -73,7 +73,7 @@ struct DebtForm: View {
         NavigationStack {
             Form {
                 Section {
-                    ChoiceRow(name: "Tür", chosen: draft.kind.label, selection: $draft.kind) {
+                    ChoiceRow(name: "Tür", selection: $draft.kind) {
                         ForEach(DebtKind.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
                     TextRow(name: "Ad", text: $draft.name, field: .name)

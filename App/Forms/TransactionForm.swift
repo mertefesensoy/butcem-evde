@@ -54,7 +54,7 @@ struct TransactionForm: View {
         let choices = ForEach(TransactionDraft.Group.allCases) { Text(verbatim: $0.label).tag($0) }
         if typeSize.isAccessibilitySize {
             // Segments don't grow with the text. Without its name, there is room for categories above the keypad.
-            Section { ChoiceRow(name: "Tür", chosen: draft.group.label, selection: $draft.group, showsName: false) { choices } }
+            Section { ChoiceRow(name: "Tür", selection: $draft.group, showsName: false) { choices } }
         } else {
             Section { Picker("Tür", selection: $draft.group) { choices }.pickerStyle(.segmented).labelsHidden() }
                 .listRowBackground(Color.clear)
@@ -64,7 +64,7 @@ struct TransactionForm: View {
 
     private var otherKind: some View {
         Section {
-            ChoiceRow(name: "Hareket türü", chosen: draft.kind.label, selection: $draft.kind) {
+            ChoiceRow(name: "Hareket türü", selection: $draft.kind) {
                 ForEach(TransactionKind.uncounted) { Text(verbatim: $0.label).tag($0) }
             }
         } footer: {

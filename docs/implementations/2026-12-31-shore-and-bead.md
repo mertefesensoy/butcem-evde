@@ -39,7 +39,7 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 
 ## 4. Mathematical / Statistical Details
 
-**The shore.** With height *H* and level *p* the surface is at *y = H (1 − p)*, as before. The bank rises from it by *min(y / 3, max(32, min(64, y / 5)))* points: at most 32 on a card and 64 on Hedef, and always in the lowest third of the sky, and it is gone when there is no sky. The two depths begin at 42% and 78% of the way from the surface to the bottom and swing by 16% and 18% of it. All follow from *y*; none has an influence on it.
+**The shore.** With height *H* and level *p* the surface is at *y = H (1 − p)*, as before. The bank rises from it by *min(y / 3, max(24, min(64, y / 5)))* points: at most 24 on a low card and 64 on Hedef, and always in the lowest third of the sky, and it is gone when there is no sky. The two depths begin at 42% and 78% of the way from the surface to the bottom and swing by 16% and 18% of it. All follow from *y*; none has an influence on it.
 
 **A text clear of the surface.** For texts of heights *a* and *b*, with *e* to the edge, *g* between them and *c* to the surface, three cards are possible: one text on each side, *max((a + c + e) / (1 − p), (b + c + e) / p)*; both under water, *(a + g + b + c + e) / p*; both in the sky, the same over *1 − p*. The lowest is taken. In the small widget (141, 158 or 170 points) with *a* = 16, *b* = 54, *e* = 16, *g* = 8, *c* = 4 and the sample's *p* = 0.754, the second needs 130 points, so the debt fits on every iPhone. Where none fits, the debt is left out.
 

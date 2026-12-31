@@ -106,41 +106,29 @@ struct TextRow: View {
     }
 }
 
-/// One of a few choices, in iOS's own menu. At accessibility text sizes the menu goes under its name, and there iOS
-/// insets its label by some 12 points. So the row draws the label itself, and the choice begins where every other
-/// text does. The menu and its list stay iOS's.
+/// One of a few choices, in iOS's own menu. iOS insets a menu's label by some 12 points, so under its name the choice
+/// stood right of every other text; the row takes the inset away again. It has the same parts at every text size, like
+/// the other rows: with a layout of its own at the largest sizes, the audit doubted its texts (run 52946926683).
 struct ChoiceRow<Value: Hashable, Choices: View>: View {
     let name: LocalizedStringKey
-    /// What is chosen now, in words.
-    let chosen: String
     @Binding var selection: Value
     var showsName = true
     @ViewBuilder let choices: Choices
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        if typeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 0) {
-                if showsName { Text(name).accessibilityHidden(true) }
-                Menu {
-                    Picker(name, selection: $selection) { choices }.pickerStyle(.inline).labelsHidden()
-                } label: {
-                    HStack(spacing: Space.small) {
-                        Text(verbatim: chosen).multilineTextAlignment(.leading)
-                        Image(systemName: "chevron.up.chevron.down").imageScale(.small).accessibilityHidden(true)
-                    }
-                    .foregroundStyle(Palette.gol)
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-                }
-                .menuStyle(.button)
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(name))
-                .accessibilityValue(Text(verbatim: chosen))
+        let isLarge = typeSize.isAccessibilitySize
+        FieldLayout(alignment: .center) {
+            if showsName {
+                // VoiceOver reads the name as the menu's label.
+                Text(name).accessibilityHidden(true).frame(maxWidth: isLarge ? nil : .infinity, alignment: .leading)
             }
-        } else {
-            Picker(name, selection: $selection) { choices }.pickerStyle(.menu)
+            Picker(name, selection: $selection) { choices }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .padding(isLarge ? .leading : .trailing, -Space.medium)
         }
+        .frame(minHeight: 44)
     }
 }
 

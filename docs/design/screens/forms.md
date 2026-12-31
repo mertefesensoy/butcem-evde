@@ -21,7 +21,7 @@ related: [DESIGN-RULES, SRS]
 - An existing record has "Sil" as its last row, red. It [asks](states.md#deleting), then the sheet closes and the undo bar appears behind it.
 - **Above the keyboard** a form with several fields to type in has "Önceki", "Sonraki" (arrows) and "Bitti", because the number pad has no key that goes on. Not in Yeni kayıt: there the bar would cover the categories.
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
-- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1. At accessibility text sizes `ChoiceRow` draws the menu's label itself, because iOS insets it there and it stood 12 points right of every other text.
+- A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1. `ChoiceRow` stands it beside or under its name like every field, and takes away the 12 points by which iOS insets a menu's label.
 - A date stands on one line with its name, and under it only at accessibility sizes.
 
 ### The number field

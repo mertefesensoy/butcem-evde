@@ -108,11 +108,11 @@ struct AssetForm: View {
         NavigationStack {
             Form {
                 Section {
-                    ChoiceRow(name: "Tür", chosen: draft.kind.label, selection: $draft.kind) {
+                    ChoiceRow(name: "Tür", selection: $draft.kind) {
                         ForEach(AssetKind.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
                     TextRow(name: draft.kind == .cash ? "Ad" : "Ad veya kod", text: $draft.name, field: .name)
-                    ChoiceRow(name: "Para birimi", chosen: draft.currency.label, selection: $draft.currency) {
+                    ChoiceRow(name: "Para birimi", selection: $draft.currency) {
                         ForEach(Currency.allCases) { Text(verbatim: $0.label).tag($0) }
                     }
                     if draft.kind == .cash {

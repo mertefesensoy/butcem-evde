@@ -72,16 +72,18 @@ struct CopyButton: View {
 }
 
 /// The two sheets in an area of 44 points. They stand `reach` before its right edge at every text size, and stop
-/// growing where they would leave the area: at the largest text they ran off the card.
+/// growing where they would leave the area: at the largest text they ran off the card. The limit is on the size itself,
+/// because on the lake iOS 26 didn't keep to a limit on the text size.
 struct CopySymbol: View {
     static let reach: CGFloat = Space.medium
     let isDone: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .body) private var size: CGFloat = 17
 
     var body: some View {
         Image(systemName: isDone ? "checkmark" : "doc.on.doc")
+            .font(.system(size: min(size, 28)))
             .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
-            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .padding(.trailing, Self.reach)
             .frame(width: 44, height: 44, alignment: .trailing)
             .contentShape(Rectangle())

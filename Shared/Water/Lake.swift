@@ -223,7 +223,7 @@ struct Shore: Shape {
             case .bank:
                 // In the lowest third of the sky, so that it stays under a line of text there, and gone when there is
                 // none. A lake as high as the screen has a higher one.
-                let tall = min(y / 3, max(32, min(64, y / 5)))
+                let tall = min(y / 3, max(24, min(64, y / 5)))
                 guard tall > 0 else { return }
                 p.move(to: at(0, y))
                 p.addLine(to: at(0, y - tall * 0.45))

@@ -64,6 +64,9 @@ struct CategoryChips: View {
 }
 
 /// A capsule to tap. The checkmark takes the symbol's place, so choosing one moves nothing.
+///
+/// The symbol lies over the button, in the room its name leaves. Inside the button, iOS 27 made a second element of the
+/// label, and the audit couldn't tell whether that one grows (runs 52926076486 and 52946926683).
 private struct Chip: View {
     let title: Text
     var drawing: Drawing?
@@ -74,29 +77,31 @@ private struct Chip: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Space.tight) {
+            title
+                .padding(.leading, isChosen || drawing != nil ? symbol + Space.tight : 0)
+                .padding(.horizontal, Space.medium)
+                .padding(.vertical, Space.small)
+                .frame(minHeight: 44)
+                .foregroundStyle(isChosen ? Palette.golUstu : Color.primary)
+                .background(isChosen ? Palette.gol : Color(.tertiarySystemFill), in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
+        .overlay(alignment: .leading) {
+            Group {
                 if isChosen {
                     Image(systemName: "checkmark").resizable().scaledToFit().fontWeight(.bold).frame(width: mark)
                         .frame(width: symbol, height: symbol)
-                        .accessibilityHidden(true)
+                        .foregroundStyle(Palette.golUstu)
                 } else if let drawing {
                     OwnSymbol(drawing, ink: .primary, size: 20)
                 }
-                title
             }
-            .padding(.horizontal, Space.medium)
-            .padding(.vertical, Space.small)
-            .frame(minHeight: 44)
-            .foregroundStyle(isChosen ? Palette.golUstu : Color.primary)
-            .background(isChosen ? Palette.gol : Color(.tertiarySystemFill), in: Capsule())
-            .contentShape(Capsule())
+            .padding(.leading, Space.medium)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
         }
-        .buttonStyle(.plain)
-        // One button with one name: with a symbol inside, iOS 27 made it a text (run 52926076486).
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(title)
-        .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
-        .accessibilityAction(.default, action)
     }
 }
 

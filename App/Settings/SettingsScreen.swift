@@ -160,12 +160,11 @@ private struct ReminderSection: View {
         Section {
             Toggle("Taksitleri hatırlat", isOn: Binding { model.device.areRemindersOn } set: { change(to: $0) })
             if device.areRemindersOn {
-                Picker("Ne zaman", selection: $device.reminderLead) {
+                ChoiceRow(name: "Ne zaman", selection: $device.reminderLead) {
                     ForEach(DeviceSettings.ReminderLead.allCases) { lead in
                         if lead == .sameDay { Text("Aynı gün").tag(lead) } else { Text("\(lead.days) gün önce").tag(lead) }
                     }
                 }
-                .pickerStyle(.menu)
             }
             if wasRefused {
                 ProblemText(Text("Bildirimlere iOS ayarlarından izin ver."))
