@@ -8,7 +8,7 @@
 # Exit: 0 green, 1 failed, 2 still running (run it again), 3 no run for this commit (was it pushed?).
 set -uo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd)
-sha=$(git -C "$here" rev-parse HEAD); repo=mertefesensoy/sip; only=${2:-}
+sha=$(git -C "$here" rev-parse HEAD); repo=mertefesensoy/butcem-evde; only=${2:-}
 end=$(( $(date +%s) + ${1:-9} * 60 )); last=""
 while :; do
   run=$(gh run list -R $repo --workflow ci.yml --commit "$sha" --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null)
