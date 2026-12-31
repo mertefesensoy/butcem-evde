@@ -146,7 +146,13 @@ private struct LockSection: View {
             case .confirmed: model.device.isLockOn = isOn
             case .refused: break
             // Without a passcode there is nothing to lock with, and nothing that keeps the lock on.
-            case .noPasscode: if isOn { needsPasscode = true } else { model.device.isLockOn = false }
+            case .noPasscode:
+                if isOn {
+                    needsPasscode = true
+                    Announcement.first(String(localized: "Önce telefonuna bir parola koy."))
+                } else {
+                    model.device.isLockOn = false
+                }
             }
         }
     }
@@ -198,6 +204,7 @@ private struct ReminderSection: View {
             if !isAllowed {
                 model.device.areRemindersOn = false
                 wasRefused = true
+                Announcement.first(String(localized: "Bildirimlere iOS ayarlarından izin ver."))
             }
         }
     }
@@ -267,11 +274,13 @@ private struct BackupSection: View {
     }
 }
 
-/// A symbol and a word. A list draws its own `Label` the same whether the button works or not.
-private struct ButtonLabel: View {
+/// A symbol and a word. A list draws its own `Label` the same whether the button works or not. In large text there is only
+/// the word, as in `SymbolRow`: its second line went under the symbol.
+struct ButtonLabel: View {
     private let title: LocalizedStringKey
     private let systemImage: String
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(_ title: LocalizedStringKey, systemImage: String) {
         self.title = title
@@ -279,11 +288,15 @@ private struct ButtonLabel: View {
     }
 
     var body: some View {
-        Label {
-            Text(title).foregroundStyle(isEnabled ? Color.primary : Palette.ikincil)
-        } icon: {
-            Image(systemName: systemImage).foregroundStyle(isEnabled ? Palette.gol : Palette.ikincil)
+        if typeSize.isAccessibilitySize {
+            word
+        } else {
+            Label { word } icon: { Image(systemName: systemImage).foregroundStyle(isEnabled ? Palette.gol : Palette.ikincil) }
         }
+    }
+
+    private var word: some View {
+        Text(title).foregroundStyle(isEnabled ? Color.primary : Palette.ikincil).multilineTextAlignment(.leading)
     }
 }
 
@@ -319,7 +332,11 @@ private struct ProblemText: View {
     init(_ text: Text) { self.text = text }
 
     var body: some View {
-        Label { text } icon: { Image(systemName: "exclamationmark.circle") }
+        // Not a `Label`: in a list its second line went under the symbol.
+        HStack(alignment: .firstTextBaseline, spacing: Space.small) {
+            Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
+            text
+        }
             .font(.subheadline)
             .foregroundStyle(Palette.kotu)
     }

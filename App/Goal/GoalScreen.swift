@@ -6,6 +6,8 @@ import SwiftUI
 /// A full-screen lake while the goal has a price. Without one, the empty page, or the details list when
 /// there is something in the goal account or a further goal.
 struct GoalScreen: View {
+    /// Whether the tab bar stands over the lake's water and nothing else, for the colour of its label.
+    @Binding var isWaterUnderBar: Bool
     @Environment(AppModel.self) private var model
     @Environment(\.openForm) private var openForm
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -24,6 +26,9 @@ struct GoalScreen: View {
     private struct Adding: Identifiable { let id: Goal.ID }
 
     private enum Pushed { case details }
+
+    /// In large text the lake is higher than the screen and scrolls.
+    @State private var lakeFits = false
 
     private var progress: GoalProgress { model.ledger.goalProgress }
 
@@ -86,6 +91,7 @@ struct GoalScreen: View {
             }
             opensWith = nil
         }
+        .onChange(of: progress.isSet && hasWater && lakeFits && path.isEmpty, initial: true) { isWaterUnderBar = $1 }
         // The tab view's tint is only for the tab's label: `AppTab.labelTint`.
         .tint(Palette.gol)
     }
@@ -125,6 +131,7 @@ struct GoalScreen: View {
                                  height: space.size.height) { askAmount(for: now.id) }
                     }
                     .background { surfaceMark }
+                    .onGeometryChange(for: Bool.self) { [height = space.size.height] in $0.size.height <= height + 1 } action: { lakeFits = $0 }
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .tapFinishes(player)
@@ -240,7 +247,25 @@ extension AppTab {
     /// The tint of the selected tab, for the `TabView`. iOS 26 draws the label on glass, and over the lake's water
     /// that glass is dark: `gol` was 4.29:1 there, and 3.82:1 with a text behind it. In the neighbours' colour the
     /// label can be read, and the pill still says which tab it is. Özet has a lake too, which slides under the bar.
-    var labelTint: Color { self == .goal || self == .summary ? .primary : Palette.gol }
+    ///
+    /// Black isn't the neighbours' colour everywhere: when Hedef opens with water under the whole bar, iOS 26 turns the
+    /// glass dark and the neighbours white, in light mode too. Black was 2.58:1 there and white is 7.12:1. Where a lake
+    /// scrolls under the bar the glass stays light: there black has 5.9:1 on Hedef and 6.9:1 on Özet, and white would
+    /// have 3 (pictures of run 52962035795).
+    func labelTint(onDarkGlass: Bool) -> Color {
+        switch self {
+        case .goal: onDarkGlass ? .white : .primary
+        case .summary: .primary
+        case .months, .investing, .debts: Palette.gol
+        }
+    }
+
+    /// iOS 27's glass stays light over the water, and white would have 3.96:1 on it.
+    static var glassTurnsDark: Bool {
+        if #available(iOS 27, *) { return false }
+        if #available(iOS 26, *) { return true }
+        return false
+    }
 }
 
 /// White like "Para ekle". iOS 26's own glass took the lake's colour: bright turquoise, and in dark mode a grey that

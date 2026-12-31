@@ -210,7 +210,15 @@ struct TabTintTests {
     // covers: NFR-A11Y-001
     @Test func onlyTheTabsOverWaterHaveTheNeighboursColour() {
         let overWater: [AppTab] = [.summary, .goal]
-        for tab in AppTab.allCases { #expect(tab.labelTint == (overWater.contains(tab) ? Color.primary : Palette.gol)) }
+        for tab in AppTab.allCases { #expect(tab.labelTint(onDarkGlass: false) == (overWater.contains(tab) ? Color.primary : Palette.gol)) }
+    }
+
+    /// iOS 26 turns the glass dark over Hedef's water, in light mode too, and black was 2.58:1 on it.
+    // covers: NFR-A11Y-001
+    @Test func onDarkGlassOnlyHedefIsWhite() {
+        for tab in AppTab.allCases {
+            #expect(tab.labelTint(onDarkGlass: true) == (tab == .goal ? Color.white : tab.labelTint(onDarkGlass: false)))
+        }
     }
 }
 

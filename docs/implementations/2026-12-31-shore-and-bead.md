@@ -65,6 +65,21 @@ The critique of 30 December gave twelve of sixteen screens 15 to 15.7 of 20; the
 
 - **What run 52962035795 found in the forms:** "Potentially inaccessible text" on each page at the normal text size where a menu row such as "Tür" could be seen, and on no other page of a form. The row had hidden its name from VoiceOver, as the rows of text fields do. But a field's element covers its whole row (36 to 354 points), and a menu's only the choice. The name is an element again, as in the row of a date, so VoiceOver reads the name and then the menu. The log's list of texts couldn't show this: it also has texts that are hidden from VoiceOver, such as "= 120". The menus' arrows also ended some 9 points right of the other values at that size (367 against 358 in the picture), because the row took away an inset that iOS adds only in front.
 
+### The interface review, 31 December
+A review against Apple's guidelines found nothing critical and two serious things. Nothing here could be compiled on this PC; the next run on GitHub does that, and its iOS 26 pictures have to show the first two.
+
+| Found | Repaired by |
+|---|---|
+| "Hedef" was black on dark glass on iOS 26 (2.6:1) | `AppTab.labelTint(onDarkGlass:)`: white when the whole bar stands over water, only on iOS 26. `GoalScreen` says whether it does; in large text the lake scrolls, the glass is light there, and white would have 3:1 |
+| No bar above the keyboard on iOS 26 | `KeyboardBar`, the app's own, in the lower inset. It doesn't depend on what iOS draws |
+| An empty number field didn't say its hint | The hint is its value until something is typed |
+| The number pad of Yeni kayıt couldn't be closed | A tap beside the chips closes it, and a category once the amount is written. With no amount yet the pad stays, because the amount comes next |
+| "Tablo olarak kaydet" looked switched on while it was off | `ButtonLabel`, and a footer that says why |
+| Three sentences appeared in silence | `Announcement.first`: the lock, the passcode, the reminders |
+| Smaller things | A found record is teal and the number found is announced; no widget text under 11 points; "Kategori ara"; errors that say what to do; an own element for the copy button on Özet; second lines in their column |
+
+Left for the owner: a sheet over a sheet, and closing a changed form by a swipe, which would need a bridge into UIKit.
+
 ## 7. Related Docs
 
 - [The brief for the design rules](../design/README.md), [DESIGN.md](../../DESIGN.md)

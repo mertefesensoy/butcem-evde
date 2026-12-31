@@ -34,7 +34,12 @@ struct MonthsScreen: View {
         }
         .task(id: question) {
             let answer = await RecordSearch.answer(question, after: search, language: model.language)
-            if !Task.isCancelled { search = answer }
+            if Task.isCancelled { return }
+            let isNew = answer?.words != search?.words
+            search = answer
+            // Once the typing has stopped: VoiceOver still reads the letters before that, and the next one cancels this.
+            guard isNew, let answer, (try? await Task.sleep(for: .seconds(1))) != nil else { return }
+            AccessibilityNotification.Announcement(answer.spoken).post()
         }
         .task {
             if LaunchOptions.current.sheet == .month { path = [Month(model.today)] }

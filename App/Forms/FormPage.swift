@@ -107,6 +107,7 @@ private struct FormPage: ViewModifier {
     func body(content: Content) -> some View {
         ScrollViewReader { scroll in
             content
+                .safeAreaInset(edge: .bottom, spacing: 0) { KeyboardBar(fields: fields) }
                 .scrollDismissesKeyboard(.interactively)
                 // A row that is off the screen doesn't exist yet, so it can't take the keyboard before this.
                 .onChange(of: focus.problem) {
@@ -142,26 +143,9 @@ private struct FormPage: ViewModifier {
                         Text(verbatim: $0.message)
                     }
             }
-            if fields.count > 1 {
-                ToolbarItemGroup(placement: .keyboard) {
-                    arrow("Önceki", systemImage: "chevron.up", by: -1)
-                    arrow("Sonraki", systemImage: "chevron.down", by: 1)
-                    Spacer()
-                    Button("Bitti") {
-                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-                    }
-                }
-            }
         }
         .interactiveDismissDisabled(hasChanges)
         .saveProblemAlert($failure)
-    }
-
-    private func arrow(_ title: LocalizedStringKey, systemImage: String, by step: Int) -> some View {
-        let next = FormField.neighbour(of: focus.current, by: step, in: fields)
-        return Button(title, systemImage: systemImage) { if let next { focus.move(to: next) } }
-            .labelStyle(.iconOnly)
-            .disabled(next == nil)
     }
 
     private func save() {
@@ -175,15 +159,8 @@ private struct FormPage: ViewModifier {
             }
         } catch {
             focus.point(at: error)
-            announce(error.reason.text(NumberFormat(language: model.language)))
+            Announcement.first(error.reason.text(NumberFormat(language: model.language)))
         }
-    }
-
-    /// The keyboard moves at the same moment, and VoiceOver would talk about that instead.
-    private func announce(_ message: String) {
-        var announcement = AttributedString(message)
-        announcement.accessibilitySpeechAnnouncementPriority = .high
-        AccessibilityNotification.Announcement(announcement).post()
     }
 }
 

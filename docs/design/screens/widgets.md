@@ -60,6 +60,7 @@ The timeline has an entry for every midnight up to the day after the next paymen
 - Full colour: tokens as in the app. Tinted, clear and Lock Screen: `Bowl` draws itself in one solid colour with the empty part clear; the number is `widgetAccentable()`.
 - Lock Screen: `.secondary` is allowed there with `// contrast: vibrant on the Lock Screen`.
 - StandBy removes the background; nothing depends on it.
+- **Smallest text:** 11 points. A text shrinks no further than that; then a shorter one takes its place ("Kalan borç" becomes "Borç"), then the line goes. Only the one large figure may go under it, from about ten billion lira on, because an amount without its end is a wrong one.
 - **Largest text:** iOS gives widgets every size up to AX5 ([HIG, Widgets](https://developer.apple.com/design/human-interface-guidelines/widgets)). `ViewThatFits` makes the bowl smaller first, then drops the last line, then the name; in Taksitler the number of instalments goes and the amount stays. The percentage, the net worth or the date always stays, on one line. Figures grow up to AX1 and sentences up to xLarge: beyond that a figure would only be shrunk again, and a long word would break. `WidgetText` holds these limits.
 
 ## No data yet

@@ -7,6 +7,11 @@ struct RecordSearch: Equatable, Sendable {
     let words: String
     let records: [LedgerTransaction]
 
+    /// How many there are, in the words of the page. The page changes far from the field, so VoiceOver is told.
+    var spoken: String {
+        records.isEmpty ? String(localized: "“\(words)” ile eşleşen kayıt yok.") : String(localized: "\(records.count) kayıt")
+    }
+
     /// What has to change for a new search.
     struct Question: Equatable {
         let words: String
@@ -43,7 +48,7 @@ struct FoundRecords: View {
     }
 }
 
-/// As a record on its month's page, but with the category's name and the whole date.
+/// As a record on its month's page, but with the category's name and the whole date. What is teal opens the record.
 private struct FoundRow: View {
     let record: LedgerTransaction
     @Environment(AppModel.self) private var model
@@ -53,7 +58,7 @@ private struct FoundRow: View {
         let day = record.day.longText(in: model.language)
         Button(action: edit) {
             SymbolRow(record.category.drawing, bead: record.kind.bead) {
-                AmountRow(Text(verbatim: record.category.label), NumberFormat(language: model.language).price(record.amount, in: .lira),
+                AmountRow(Text(verbatim: record.category.label).foregroundStyle(Palette.gol), NumberFormat(language: model.language).price(record.amount, in: .lira),
                           note: Text(verbatim: record.note.isEmpty ? day : "\(day) · \(record.note)"),
                           spokenNote: Text(verbatim: record.note.isEmpty ? day : "\(day), \(record.note)"))
             }

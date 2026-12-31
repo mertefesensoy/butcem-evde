@@ -8,7 +8,7 @@ struct TableSection: View {
     @State private var table: TableDocument?
     @State private var isSaving = false
     @State private var isSaved = false
-    @State private var failure: String?
+    @State private var hasFailed = false
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -18,21 +18,28 @@ struct TableSection: View {
                 table = TableDocument(TransactionTable(model.ledger.transactions))
                 isSaving = true
             } label: {
-                Label("Tablo olarak kaydet", systemImage: "tablecells")
+                ButtonLabel("Tablo olarak kaydet", systemImage: "tablecells")
             }
             .disabled(model.isSample || model.ledger.transactions.isEmpty)
             .fileExporter(isPresented: $isSaving, document: table, contentType: .commaSeparatedText,
                           defaultFilename: "Bütçem Evde kayıtlar \(model.today.text)") { finish($0) }
-            .alert("Tablo kaydedilemedi", isPresented: Binding { failure != nil } set: { if !$0 { failure = nil } }, presenting: failure) { _ in
+            .alert("Tablo kaydedilemedi", isPresented: $hasFailed) {
                 Button("Tamam", role: .cancel) {}
             } message: {
-                Text(verbatim: $0)
+                Text("Dosya yazılamadı. Başka bir yer seçip yeniden dene.")
             }
             if isSaved { Text("Tablo kaydedildi.").quiet() }
         } header: {
             Text("Tablo").quiet()
         } footer: {
-            Text("Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez.").quiet()
+            // Why the button is off, when it is.
+            if model.isSample {
+                Text("Örnek açıkken tablo kaydedilmez.").quiet()
+            } else if model.ledger.transactions.isEmpty {
+                Text("Aylar bölümünde henüz kayıt yok.").quiet()
+            } else {
+                Text("Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez.").quiet()
+            }
         }
     }
 
@@ -42,7 +49,7 @@ struct TableSection: View {
             isSaved = true
             AccessibilityNotification.Announcement(String(localized: "Tablo kaydedildi.")).post()
         case .failure(let error as CocoaError) where error.code == .userCancelled: break
-        case .failure(let error): failure = error.localizedDescription
+        case .failure: hasFailed = true
         }
     }
 }

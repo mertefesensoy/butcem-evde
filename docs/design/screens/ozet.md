@@ -73,7 +73,7 @@ One year only: the header is "2026 yılı" and there is one column. A year witho
 No card. The house on the shore, then the section "Buradan başla": "İlk kaydı ekle", "Varlık ekle", "Borç ekle", footer "Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır." and under it "Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez." That is the only place in the app that uses the second meaning of the name, and it holds only while there is no network and no account. Then "Örnek verilerle gez", footer "Örnek veriler uydurmadır ve kaydedilmez."
 
 ## VoiceOver
-The card is one element: "Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su seviyesi %75,4." Empty: "Net varlık, -12.300 lira. Borcun, varlıklarından 12.300 lira fazla." Then the sections in order. The bowl is hidden; its row reads "Tasarruf oranı, %36,6".
+The card's texts are one element, and its button is another, "Kopyala, Net varlık", so that Voice Control can tap it. The texts: "Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su seviyesi %75,4." Empty: "Net varlık, -12.300 lira. Borcun, varlıklarından 12.300 lira fazla." Then the sections in order. The bowl is hidden; its row reads "Tasarruf oranı, %36,6".
 
 ## Not here
 No portfolio return (Yatırım), no month result (Aylar), no goal percentage (Hedef), no limits, no advice, no comparison words such as "better" or "less than last year".

@@ -63,7 +63,7 @@ final class GoalTests: XCTestCase {
         let app = open(Screen(name: "para-ekle", option: "-sheet"))
         XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 30))
         app.buttons["Ekle"].tap()
-        XCTAssertTrue(app.staticTexts["Bu alan boş."].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Bir sayı yaz."].waitForExistence(timeout: 10))
     }
 
     /// Like in every other form. Without an amount there is nothing to ask.

@@ -107,9 +107,19 @@ private struct LiveCover: View {
     let lock: AppLock
 
     var body: some View {
-        CoverPage(isLocked: lock.isLocked, hasFailed: lock.hasFailed) { Task { await lock.unlock() } }
-            .transaction { $0.animation = nil }
+        CoverPage(isLocked: lock.isLocked, hasFailed: lock.hasFailed) {
+            Task {
+                let hadFailed = lock.hasFailed
+                await lock.unlock()
+                // The words were there already, so nothing changes on the page.
+                if hadFailed, lock.hasFailed { sayItFailed() }
+            }
+        }
+        .onChange(of: lock.hasFailed) { if lock.hasFailed { sayItFailed() } }
+        .transaction { $0.animation = nil }
     }
+
+    private func sayItFailed() { Announcement.first(String(localized: "Kilit açılmadı.")) }
 }
 
 /// The house with its shutters closed over the wordmark, and "Kilidi aç" when the app is locked.

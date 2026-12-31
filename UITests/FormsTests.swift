@@ -57,9 +57,9 @@ final class FormsTests: XCTestCase {
         let amount = app.textFields["Tutar"]
         XCTAssertTrue(amount.waitForExistence(timeout: 60))
         app.buttons["Kaydet"].tap()
-        XCTAssertTrue(app.staticTexts["Bu alan boş."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Bir sayı yaz."].waitForExistence(timeout: 5))
         amount.typeText("5")
-        XCTAssertFalse(app.staticTexts["Bu alan boş."].exists)
+        XCTAssertFalse(app.staticTexts["Bir sayı yaz."].exists)
         app.buttons["Kaydet"].tap()
         XCTAssertTrue(app.staticTexts["Bir kategori seç."].waitForExistence(timeout: 5))
         keepPicture("yeni-kayit-kategori-yok")
@@ -104,6 +104,38 @@ final class FormsTests: XCTestCase {
         keepPicture("yeni-borc-oklar")
         app.buttons["Bitti"].tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+    }
+
+    /// A form of numbers opens on the pad, which has no way on and none out. On iOS 26 the pictures show the same.
+    // covers: FR-AST-004, NFR-A11Y-002
+    @MainActor
+    func testTheNumberPadHasAWayOnAndOut() {
+        let app = open("alim"), pad = app.keyboards.firstMatch, done = app.buttons["Bitti"].firstMatch
+        XCTAssertTrue(pad.waitForExistence(timeout: 60))
+        XCTAssertTrue(done.waitForExistence(timeout: 5) && done.isHittable)
+        XCTAssertLessThanOrEqual(done.frame.maxY, pad.frame.minY + 1)
+        XCTAssertEqual(app.textFields["Alış kuru (TL)"].value as? String, "İsteğe bağlı")
+        keepPicture("alim-klavye")
+        done.tap()
+        XCTAssertTrue(pad.waitForNonExistence(timeout: 5))
+    }
+
+    /// Yeni kayıt has no bar over the pad. A tap beside the chips closes it, and so does a category after the amount.
+    // covers: FR-TRX-006
+    @MainActor
+    func testThePadOfANewRecordCloses() {
+        let app = open("yeni-kayit"), pad = app.keyboards.firstMatch, amount = app.textFields["Tutar"]
+        XCTAssertTrue(pad.waitForExistence(timeout: 60))
+        app.buttons["Elektrik"].firstMatch.tap()
+        XCTAssertFalse(pad.waitForNonExistence(timeout: 2), "the amount is still missing")
+        let last = app.buttons["Diğer"].matching(NSPredicate(format: "label == %@", "Diğer")).firstMatch
+        last.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: 16, dy: 0)).tap()
+        XCTAssertTrue(pad.waitForNonExistence(timeout: 5), "a tap beside the chips")
+        amount.tap()
+        XCTAssertTrue(pad.waitForExistence(timeout: 5))
+        amount.typeText("5")
+        app.buttons["Market"].firstMatch.tap()
+        XCTAssertTrue(pad.waitForNonExistence(timeout: 5), "a category after the amount")
     }
 
     /// Deleting asks first and names the record; only the answer deletes it, and the bar brings it back.

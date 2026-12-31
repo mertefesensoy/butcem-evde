@@ -18,22 +18,25 @@ struct NetWorthLake: View {
         Lake(level: level.fraction, minHeight: 220, hasShore: true) {
             if typeSize.isAccessibilitySize {
                 ClearOfTheWaterline(level: level.fraction) {
-                    debt(format)
+                    debt(format).accessibilityHidden(true)
                     figure(format)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 0) {
                     // `fixedSize`: an amount may shrink to fit the width, never to save height.
-                    debt(format).fixedSize(horizontal: false, vertical: true)
+                    debt(format).fixedSize(horizontal: false, vertical: true).accessibilityHidden(true)
                     Spacer(minLength: Space.large)
                     figure(format).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(Space.standard)
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(spoken(format))
-        .accessibilityAction(named: Text("Kopyala")) { copy(format) }
+        // One sentence for all the texts. Not around the card: the button has to stay an element of its own, or Voice
+        // Control has nothing to tap.
+        .background {
+            Color.clear.accessibilityElement().accessibilityLabel(spoken(format)).accessibilitySortPriority(1)
+        }
+        .accessibilityElement(children: .contain)
         .confirmsCopy(copies, isDone: $isCopied)
     }
 
@@ -52,10 +55,12 @@ struct NetWorthLake: View {
             Text(lastLine(format, spoken: false)).font(.footnote).padding(.top, Space.tight)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityHidden(true)
         // Beside the name, over the figure's empty end. It has no colour of its own, so it reads on sky and in water.
         .overlay(alignment: .topTrailing) {
             Button { copy(format) } label: { CopySymbol(isDone: isCopied) }
                 .buttonStyle(.plain)
+                .accessibilityLabel(Text("Kopyala, \(Text(name))"))
                 .offset(x: CopySymbol.reach, y: -Space.medium)
         }
     }

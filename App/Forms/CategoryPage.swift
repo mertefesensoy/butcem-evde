@@ -34,7 +34,7 @@ struct CategoryPage: View {
                 }
             }
         }
-        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always))
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Kategori ara"))
         .navigationTitle("Kategori")
         .navigationBarTitleDisplayMode(.inline)
         .ready(.categories)
