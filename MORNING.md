@@ -59,7 +59,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview protects you, and a second question before anything of yours is replaced | Keep |
 | One purchase without a rate makes that asset's whole lira cost unknown ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)) | Keep: a part of a cost would look like the whole |
 | A new debt starts today, and by his rule today counts as paid, so it begins with one instalment paid | Start new debts one month later. I left it as it is |
-| Two of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date. "250b" on the chart is short for "250 bin" | Ask him about "Son taksit" and "250 bin" |
+| One of your father's words. "Son ödeme" on a plan means its last instalment, but bills use it for the due date | Ask him about "Son taksit" |
 | Portrait only, as in the demo ([ADR-0024](docs/architecture/adr/0024-portrait-only.md)) | Keep for 1.0 |
 | All other proposed decisions | The [list](docs/architecture/adr/README.md), marked `proposed` |
 
@@ -80,7 +80,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 
 Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. On your iPhone: hold a finger on the Home Screen, "Edit", "Customize". iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
 
-Three things were only read in the code, because no test and no picture shows them: the lock page after a failed try, the sentence in Ayarlar when the change of the lock is refused, and "Dosya hâlâ okunamıyor." after a second try with a damaged file.
+Two things were only read in the code, because no test and no picture shows them: the sentence in Ayarlar when the change of the lock is refused, and "Dosya hâlâ okunamıyor." after a second try with a damaged file.
 
 **Ten minutes with your iPhone** (run it from Xcode, choose the sample data in Settings first):
 
@@ -114,7 +114,7 @@ Bütçem Evde performs no financial service: it is a notebook that adds up what 
 - **iOS 26 and iOS 27 draw some things differently.** The large set of pictures comes from iOS 26.5, because those machines are easier to get. On iOS 27.2 the month names under the chart in Özet stood over each other, which I saw only at 13:27 in a recording. It is repaired, and the picture at normal text shows it. At the largest text I have no new picture from iOS 27, so look at that chart on your phone too.
 - **Findings were lost.** Around 13:10 I cancelled a run whose last step hung, and its log was gone with it. The log is saved first now.
 - **A repair can fill in a wrong value.** If a backup has a number that can't be read, it becomes 0. The preview says how many fields were repaired, not which.
-- **GitHub's Macs are scarce this week**, the `xcode-27` ones ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)) and in the afternoon the `macos-26` ones too. A job that gets none within 15 minutes is dropped and shows as "cancelled"; restarting it is all it needs. The laptop was also in standby from 15:16 to 16:05 and from 18:24 to 20:03.
+- **GitHub's Macs are scarce this week**, the `xcode-27` ones ([runner-images 15609](https://github.com/actions/runner-images/issues/15609)) and in the afternoon the `macos-26` ones too. A job that gets none within 15 minutes is dropped and shows as "cancelled"; restarting it is all it needs. The laptop was also in standby on 30 December from 15:16 to 16:05 and from 18:24 to 20:03, and on 31 December from 16:38 to 18:54.
 
 macOS minutes used by 14:54 on 31 December: 4,831 in 180 jobs (free, because the repository is public).
 
