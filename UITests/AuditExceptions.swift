@@ -15,6 +15,12 @@ struct AuditException {
                 guard let element = finding.element else { return !page.textsUnderBars.isEmpty }
                 return !page.isPartOfBar(element) && page.isUnderBar(element.frame)
             },
+            // Run 53021719002, at the largest text: on the first page of Kayıt 2 of the 156 points of "Kredi kartı ödemesi" are
+            // on the display, so there is nothing of it but white. All other texts there have 5.3 to 1 or more. This measures
+            // them each time, because the audit doesn't say which one it means.
+            AuditException(why: "it names no text; in its picture every text has at least the 4.5 to 1 that WCAG asks for, except one that has only just begun at the edge of the display and comes whole on the next page") { finding, page in
+                finding.type == .contrast && finding.element == nil && page.hasTextOnlyBegun && page.everyTextHasContrast
+            },
             // Run 52707617621: "Fon" on the second page of Özet, 22 points high and 22 points above the top edge.
             AuditException(why: "it isn't on the display, so there is no colour to see") { finding, page in
                 finding.type == .contrast && finding.element.map { !page.isOnDisplay($0.frame) } == true
@@ -314,6 +320,17 @@ struct AuditedPage {
     var textsInTheOpen: [Finding.Element] {
         let hasColours: [XCUIElement.ElementType] = [.staticText, .button, .textField]
         return found.filter { hasColours.contains($0.type) && isOnDisplay($0.frame) && !isUnderBar($0.frame) }
+    }
+
+    /// Less than 4 points of it are on the display, which is less than what a row or a line keeps free above its letters.
+    private func isOnlyBegun(_ frame: CGRect) -> Bool { isCutByEdge(frame) && frame.intersection(display).height < 4 }
+
+    var hasTextOnlyBegun: Bool { textsInTheOpen.contains { isOnlyBegun($0.frame) } }
+
+    /// Whether the picture has 4.5 to 1 for every text that has more than begun. One that can't be measured counts as no.
+    @MainActor
+    var everyTextHasContrast: Bool {
+        textsInTheOpen.allSatisfy { isOnlyBegun($0.frame) || (contrast(of: $0)?.ratio ?? 0) >= 4.5 }
     }
 
     /// What can be tapped and is smaller than the 44 points that Apple asks for, whether or not the audit says so.

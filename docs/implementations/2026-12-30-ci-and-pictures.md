@@ -232,6 +232,29 @@ A reviewer found that in light mode on iOS 26.5 the selected tab "Hedef" is almo
 
 The strip it measures lies at a place that was read from pictures of iOS 26.5. If iOS moves the bar, the numbers mean nothing until somebody measures the place again.
 
+### Plan, 22:45 on 31 December: a warning about contrast that names nothing
+
+The first full run of the new design on `night` ([53021719002](https://github.com/mertefesensoy/sip/actions/runs/53021719002)) had one finding: on the first page of Kayıt at the largest text on iOS 26.5, the audit doubts the contrast of something and doesn't say of what. No text lies under a bar there, which was the only explanation accepted so far.
+
+I measured every text of that page in the full picture of the same run:
+
+| Text | Contrast | On the display |
+|---|---:|---|
+| "TL" and "= 3.250 TL" | 5.3 to 1 | whole |
+| "Gider" and the tick | 6.0 to 1 | whole |
+| The amount and four categories | 18.8 to 1 and more | whole |
+| "Kredi kartı ödemesi" | 1.2 to 1 | 2 of its 156 points: the line above the row, and none of its letters |
+
+So the last one is the likely cause, though the audit never says so. It comes whole on the next page, where the audit has nothing to say about it.
+
+| Step | Why |
+|---|---|
+| A new exception. It holds only when the audit names nothing, a text shows less than 4 points at the edge, **and every other text on the display has 4.5 to 1 in the picture of that moment** | The rule measures the page each time instead of trusting this one look. A text that can't be measured counts as too pale |
+| On a throwaway branch: Kayıt untouched, and Kayıt with "= 3.250 TL" in a pale grey | The first has to pass and the second has to fail, or the rule lets a real fault through |
+| Then once more on `night` | |
+
+**Why not leave more room under the row instead?** Then the next list or another iPhone puts another row there. The app is right as it is.
+
 ## 7. Related Docs
 
 - [Continuous integration](../process/CI.md)

@@ -355,6 +355,19 @@ struct ModelTests {
         #expect(await phone.open(sample: true).isSample)
     }
 
+    /// The sample has its own way to save, so it needs its own look: the other test only changes the person's records.
+    // covers: FR-GOL-005
+    @Test func addedMoneyInTheSampleIsForgottenToo() async {
+        let model = await phone.open(sample: true), before = model.ledger
+        #expect(model.addMoney(5_000, to: Goal.mainID))
+        model.offerAddition()
+        #expect(model.offeredAddition != nil && model.undoLast() && model.ledger == before)
+        #expect(model.addMoney(5_000, to: Goal.mainID))
+        model.offerAddition()
+        #expect(model.change { $0.put(record(5)) } && model.addition == nil && model.offeredAddition == nil)
+        #expect(!model.undoLast() && model.ledger.transactions.contains { $0.id == "a" })
+    }
+
     // covers: FR-CAL-002
     @Test func aNewDayIsNoticed() async {
         let model = await phone.open()
