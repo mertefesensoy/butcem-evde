@@ -1,0 +1,146 @@
+# Builds the app from main, signs it and sends it to TestFlight, without a Mac at home.
+#
+# Started by hand only (Actions, TestFlight, "Run workflow"), and it waits for the reviewer of the environment
+# "testflight", which also holds the four secrets. It sends a build to TestFlight for internal testers and nothing
+# else: such a build can't be submitted to the App Store.
+#
+# Signing happens at the export, not at the archive. An archive with automatic signing wants a development profile,
+# which Apple makes only for a team with a registered iPhone, and it leaves a new certificate behind on every run.
+# So the archive is unsigned, gets an ad hoc signature that only carries the app group, and the export replaces that
+# signature with Apple's cloud-managed distribution certificate. That needs a team key with the role Admin.
+
+name: TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Build and upload
+    if: github.ref == 'refs/heads/main'
+    runs-on: xcode-27
+    environment: testflight
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      GROUP: group.com.mertefesensoy.butcemevde
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The four secrets are there
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        shell: bash
+        run: |
+          bad=0
+          [[ $P8 == *"BEGIN PRIVATE KEY"*"END PRIVATE KEY"* ]] || { echo "::error::ASC_KEY_P8 must be the whole text of the .p8 file, with its first and last line"; bad=1; }
+          [[ $KEY_ID =~ ^[A-Z0-9]{8,14}$ ]] || { echo "::error::ASC_KEY_ID is missing or has another character in it"; bad=1; }
+          [[ $ISSUER =~ ^[0-9a-fA-F-]{36}$ ]] || { echo "::error::ASC_ISSUER_ID must be the long id above the list of keys"; bad=1; }
+          [[ $TEAM =~ ^[A-Z0-9]{10}$ ]] || { echo "::error::APPLE_TEAM_ID must be the ten characters from Membership details"; bad=1; }
+          exit $bad
+      - name: Texts
+        run: node scripts/strings/build.mjs --write
+      - name: Archive, unsigned
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild archive -project Sip.xcodeproj -scheme Sip -configuration Release \
+            -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/Sip.xcarchive" -derivedDataPath build \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGNING_ALLOWED=NO 2>&1 \
+            | tee "$RUNNER_TEMP/archive.log" | { grep -E "error:|\*\* " || true; }
+      # An export takes the entitlements from the signature it replaces. Without one the app group would be lost,
+      # and the widgets with it. The inner program first.
+      - name: Carry the app group
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/Sip.xcarchive/Products/Applications/Sip.app"
+          codesign --force --sign - --entitlements Config/SipWidgets.entitlements "$app/PlugIns/SipWidgets.appex"
+          codesign --force --sign - --entitlements Config/Sip.entitlements "$app"
+      - name: Export options
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          options() {
+            cat > "$RUNNER_TEMP/$1.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>$1</string>
+          <key>teamID</key><string>$TEAM</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          <key>uploadSymbols</key><true/>
+          <key>testFlightInternalTestingOnly</key><true/>
+          </dict></plist>
+          PLIST
+            plutil -lint "$RUNNER_TEMP/$1.plist"
+          }
+          options export; options upload
+      - name: The key, for this job only
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        shell: bash
+        run: |
+          umask 077
+          printf '%s\n' "$P8" > "$RUNNER_TEMP/key.p8"
+      # First into a file on this machine, so that a build without its app group never reaches Apple.
+      - name: Sign, and look at the result
+        timeout-minutes: 15
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Sip.xcarchive" -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" 2>&1 \
+            | tee "$RUNNER_TEMP/export.log" | { grep -E "error:|\*\* " || true; }
+          unzip -q "$RUNNER_TEMP"/export/*.ipa -d "$RUNNER_TEMP/ipa"
+          app="$RUNNER_TEMP/ipa/Payload/Sip.app"
+          look() {
+            codesign --verify --strict "$1"
+            codesign -d --entitlements - --xml "$1" 2>/dev/null > "$RUNNER_TEMP/has.plist"
+            [ "$(plutil -extract com\\.apple\\.security\\.application-groups.0 raw "$RUNNER_TEMP/has.plist")" = "$GROUP" ] \
+              || { echo "::error::$(basename "$1") lost its app group"; exit 1; }
+            [ "$(plutil -extract application-identifier raw "$RUNNER_TEMP/has.plist")" = "$TEAM.$2" ] \
+              || { echo "::error::$(basename "$1") is signed for another identifier"; exit 1; }
+            [ "$(plutil -extract CFBundleVersion raw "$1/Info.plist")" = "$GITHUB_RUN_NUMBER" ] \
+              || { echo "::error::$(basename "$1") has another build number"; exit 1; }
+            echo "✔ $(basename "$1"): signed, with its app group, build $GITHUB_RUN_NUMBER"
+          }
+          look "$app/PlugIns/SipWidgets.appex" com.mertefesensoy.butcemevde.widgets
+          look "$app" com.mertefesensoy.butcemevde
+      - name: Upload to TestFlight
+        timeout-minutes: 20
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Sip.xcarchive" -exportPath "$RUNNER_TEMP/upload" \
+            -exportOptionsPlist "$RUNNER_TEMP/upload.plist" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" 2>&1 \
+            | tee "$RUNNER_TEMP/upload.log" | { grep -E "error:|\*\* |Upload succeeded" || true; }
+          echo "Build $GITHUB_RUN_NUMBER was sent. App Store Connect shows it in TestFlight when Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"

@@ -84,7 +84,7 @@ Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinte
 
 Two things were only read in the code, because no test and no picture shows them: the sentence in Ayarlar when the change of the lock is refused, and "Dosya hâlâ okunamıyor." after a second try with a damaged file.
 
-**Ten minutes with your iPhone** (run it from Xcode, choose the sample data in Settings first):
+**Ten minutes with your iPhone** (from TestFlight, choose the sample data in Settings first):
 
 1. **Drop (2 min).** Hedef, "Para ekle", an amount, save. Does the drop land together with the sound and the tap in your hand? Is the sound pleasant? Again with the silent switch on: no sound. Again with Reduce Motion on: a fade, no drop.
 2. **Lock (2 min).** Settings, turn on Face ID. Leave the app and come back: it asks. Look at the app switcher: no amounts.
@@ -95,11 +95,29 @@ Two things were only read in the code, because no test and no picture shows them
 
 ## To TestFlight
 
-1. Join the Apple Developer Program, or use your membership, and accept its agreements.
-2. In Xcode, set your team on the `Sip` and `SipWidgets` targets; it registers the two bundle ids and the app group.
-3. In App Store Connect, create the app with the bundle id `com.mertefesensoy.butcemevde` and the name "Bütçem Evde". If the name is taken, it says so there. After the first upload the bundle id can't change.
-4. Archive, upload, answer the export question (the app has no encryption of its own).
-5. Add yourself and your father as internal testers. Internal testing needs no review.
+No Mac needed: GitHub builds, signs and uploads ([testflight.yml](.github/workflows/testflight.yml)). **That workflow has never run**, because it needs your key. Everything here works in a browser on Windows.
+
+1. **Membership.** On [developer.apple.com/account](https://developer.apple.com/account): active, and all agreements accepted. Copy the Team ID from "Membership details".
+2. **Identifiers.** Under "Certificates, Identifiers & Profiles", "Identifiers", in this order:
+   - App Group `group.com.mertefesensoy.butcemevde`
+   - App ID (explicit) `com.mertefesensoy.butcemevde`, with the capability App Groups, set to that group
+   - App ID (explicit) `com.mertefesensoy.butcemevde.widgets`, with the same capability and group
+3. **The app.** In App Store Connect, "Apps", "+", "New App": iOS, name `Bütçem Evde`, language Turkish, bundle id `com.mertefesensoy.butcemevde`, SKU `butcemevde-ios`. If the name is taken, it says so there. After the first upload the bundle id can't change.
+4. **The key.** App Store Connect, "Users and Access", "Integrations", "App Store Connect API", "Team Keys", "+", role Admin. A lesser role or an individual key can't sign. The `.p8` file can be downloaded once.
+5. **GitHub.** Merge the pull request first: the workflow can only be started once it is on `main`. Then "Settings", "Environments", new environment `testflight`: yourself as required reviewer, only the branch `main`, and these environment secrets:
+
+   | Secret | Value |
+   |---|---|
+   | `ASC_KEY_P8` | the whole text of the `.p8` file, with its first and last line |
+   | `ASC_KEY_ID` | the id next to the key |
+   | `ASC_ISSUER_ID` | the long id above the list of keys |
+   | `APPLE_TEAM_ID` | the ten characters from step 1 |
+
+   This key can do almost anything in your Apple account. Never put it into a file here, a chat or an issue, and revoke it in App Store Connect if it gets out.
+6. **Upload.** "Actions", "TestFlight", "Run workflow" on `main`, then approve it.
+7. **Tester.** In App Store Connect, open the app, "TestFlight", and add yourself to an internal group. Internal testing needs no review. On the iPhone, install Apple's TestFlight app. Add nobody else: internal testers are users of your developer account.
+
+These builds are for internal testing only. The one for the App Store needs `testFlightInternalTestingOnly` taken out of the workflow.
 
 ## App Review risk
 
