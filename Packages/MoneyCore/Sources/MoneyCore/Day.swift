@@ -53,6 +53,10 @@ public struct Day: Hashable, Comparable, Sendable, CustomStringConvertible {
     }
 
     public var text: String {
+        if (0...9999).contains(year) {
+            let digits = [year / 1000, year / 100 % 10, year / 10 % 10, year % 10, -3, month / 10, month % 10, -3, day / 10, day % 10]
+            return String(decoding: digits.map { UInt8(48 + $0) }, as: UTF8.self) // 48 is "0", and 45 is "-"
+        }
         func padded(_ n: Int, _ width: Int) -> String { String(repeating: "0", count: max(0, width - String(n).count)) + String(n) }
         return "\(padded(year, 4))-\(padded(month, 2))-\(padded(day, 2))"
     }

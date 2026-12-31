@@ -135,7 +135,10 @@ private struct JSONParser {
 
     private mutating func string() throws(JSONError) -> String {
         try expect("\"")
-        var units: [UInt8] = []
+        // Nearly every text has nothing to translate and is taken as it stands.
+        let start = position
+        while let c = next, c >= 0x20, c != UInt8(ascii: "\""), c != UInt8(ascii: "\\") { position += 1 }
+        var units = bytes[start..<position]
         while let c = next {
             position += 1
             switch c {
@@ -204,61 +207,77 @@ private struct JSONParser {
 extension JSONValue {
     /// The document as a file: keys in alphabetical order, one record per line.
     var data: Data {
-        var text = ""
-        write(to: &text, depth: 0)
-        return Data((text + "\n").utf8)
+        var bytes: [UInt8] = []
+        write(to: &bytes, depth: 0)
+        bytes.append(UInt8(ascii: "\n"))
+        return Data(bytes)
     }
 
     /// On one line. Equal values give equal text.
     var compactText: String {
-        var text = ""
-        write(to: &text, depth: 2)
-        return text
+        var bytes: [UInt8] = []
+        write(to: &bytes, depth: 2)
+        return String(decoding: bytes, as: UTF8.self)
     }
 
-    private func write(to text: inout String, depth: Int) {
+    /// Bytes and not a `String`: every change writes the whole file while the person waits
+    /// (docs/implementations/2026-12-31-speed.md).
+    private func write(to bytes: inout [UInt8], depth: Int) {
         // The document and its lists are spread over lines, a record inside a list is not.
-        let newLine = depth < 2 ? "\n" + String(repeating: " ", count: depth + 1) : ""
-        let lastLine = depth < 2 ? "\n" + String(repeating: " ", count: depth) : ""
+        let isSpread = depth < 2
         switch self {
-        case .null: text += "null"
-        case .bool(let value): text += value ? "true" : "false"
-        case .number(let number): text += number
-        case .string(let string): JSONValue.write(string, to: &text)
+        case .null: bytes += "null".utf8
+        case .bool(let value): bytes += (value ? "true" : "false").utf8
+        case .number(let number): bytes += number.utf8
+        case .string(let string): JSONValue.write(string, to: &bytes)
         case .array(let values):
-            text += "["
+            bytes.append(UInt8(ascii: "["))
             for (i, value) in values.enumerated() {
-                text += (i > 0 ? "," : "") + newLine
-                value.write(to: &text, depth: depth + 1)
+                if i > 0 { bytes.append(UInt8(ascii: ",")) }
+                if isSpread { JSONValue.startLine(indent: depth + 1, in: &bytes) }
+                value.write(to: &bytes, depth: depth + 1)
             }
-            text += (values.isEmpty ? "" : lastLine) + "]"
+            if isSpread, !values.isEmpty { JSONValue.startLine(indent: depth, in: &bytes) }
+            bytes.append(UInt8(ascii: "]"))
         case .object(let values):
-            text += "{"
+            bytes.append(UInt8(ascii: "{"))
             for (i, item) in values.sorted(by: { $0.key < $1.key }).enumerated() {
-                text += (i > 0 ? "," : "") + newLine
-                JSONValue.write(item.key, to: &text)
-                text += ":"
-                item.value.write(to: &text, depth: depth + 1)
+                if i > 0 { bytes.append(UInt8(ascii: ",")) }
+                if isSpread { JSONValue.startLine(indent: depth + 1, in: &bytes) }
+                JSONValue.write(item.key, to: &bytes)
+                bytes.append(UInt8(ascii: ":"))
+                item.value.write(to: &bytes, depth: depth + 1)
             }
-            text += (values.isEmpty ? "" : lastLine) + "}"
+            if isSpread, !values.isEmpty { JSONValue.startLine(indent: depth, in: &bytes) }
+            bytes.append(UInt8(ascii: "}"))
         }
     }
 
-    private static func write(_ string: String, to text: inout String) {
-        text += "\""
-        for scalar in string.unicodeScalars {
-            switch scalar {
-            case "\"": text += "\\\""
-            case "\\": text += "\\\\"
-            case "\n": text += "\\n"
-            case "\r": text += "\\r"
-            case "\t": text += "\\t"
-            case "\0"..<" ":
-                let hex = String(scalar.value, radix: 16)
-                text += "\\u" + String(repeating: "0", count: 4 - hex.count) + hex
-            default: text.unicodeScalars.append(scalar)
+    private static func startLine(indent: Int, in bytes: inout [UInt8]) {
+        bytes.append(UInt8(ascii: "\n"))
+        for _ in 0..<indent { bytes.append(UInt8(ascii: " ")) }
+    }
+
+    private static func write(_ string: String, to bytes: inout [UInt8]) {
+        bytes.append(UInt8(ascii: "\""))
+        // Everything that needs an escape is a single byte, and no byte of a longer character looks like one.
+        if string.utf8.contains(where: { $0 < 0x20 || $0 == UInt8(ascii: "\"") || $0 == UInt8(ascii: "\\") }) {
+            for byte in string.utf8 {
+                switch byte {
+                case UInt8(ascii: "\""): bytes += "\\\"".utf8
+                case UInt8(ascii: "\\"): bytes += "\\\\".utf8
+                case UInt8(ascii: "\n"): bytes += "\\n".utf8
+                case UInt8(ascii: "\r"): bytes += "\\r".utf8
+                case UInt8(ascii: "\t"): bytes += "\\t".utf8
+                case 0..<0x20:
+                    bytes += (byte < 0x10 ? "\\u000" : "\\u00").utf8
+                    bytes += String(byte, radix: 16).utf8
+                default: bytes.append(byte)
+                }
             }
+        } else {
+            bytes += string.utf8
         }
-        text += "\""
+        bytes.append(UInt8(ascii: "\""))
     }
 }
