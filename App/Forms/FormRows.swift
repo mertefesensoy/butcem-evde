@@ -202,7 +202,11 @@ struct ReadingLine: View {
         case .nothing: Text(verbatim: " ").accessibilityHidden(true)
         // VoiceOver reads it as part of the field.
         case .understood(let value):
-            Text("= \(value)").quiet().monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).accessibilityHidden(true)
+            if Broken.at(16) {
+                Text("= \(value)").foregroundStyle(Color(white: 0.7)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).accessibilityHidden(true)
+            } else {
+                Text("= \(value)").quiet().monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).accessibilityHidden(true)
+            }
         case .unclear(let message): Text(message).quiet()
         case .wrong(let message): FieldMessage(message)
         }

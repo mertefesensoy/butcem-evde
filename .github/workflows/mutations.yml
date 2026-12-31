@@ -22,6 +22,11 @@ jobs:
           set -o pipefail
           xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
             -destination "generic/platform=iOS Simulator" 2>&1 | { grep -E "error:|\*\* " || true; } | sort | uniq -c
+      - run: tar -czf tests.tgz -C build/Build Products
+      - uses: actions/upload-artifact@v7
+        with:
+          name: probe-tests-build
+          path: tests.tgz
       - name: Boot
         timeout-minutes: 15
         shell: bash
@@ -32,3 +37,44 @@ jobs:
         timeout-minutes: 12
       - name: Break
         run: python3 -u mutate-app.py "$SIM"
+
+  wait:
+    name: Tests for the audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          for _ in $(seq 230); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[]|select(.name=="probe-tests-build")]|length')
+            [ "$n" -gt 0 ] && exit 0; sleep 30
+          done; exit 1
+  audit:
+    name: Kayıt audited (iOS 26.5)
+    needs: wait
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: probe-tests-build
+      - run: tar -xzf tests.tgz
+      - timeout-minutes: 15
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1
+      - run: bash scripts/ci/settle.sh
+        timeout-minutes: 12
+      - name: Untouched, and with one text too pale
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          bad=0
+          TEST_RUNNER_BROKEN=0 bash scripts/ci/audit.sh largest "kayit -sheet" -xctestrun Products/*.xctestrun -destination "id=$SIM" && echo "UNTOUCHED passes" || { echo "UNTOUCHED fails"; bad=1; }
+          rm -rf audits-*.xcresult audits-*.log
+          TEST_RUNNER_BROKEN=16 bash scripts/ci/audit.sh largest "kayit -sheet" -xctestrun Products/*.xctestrun -destination "id=$SIM" && { echo "TOO PALE passes"; bad=1; } || echo "TOO PALE fails"
+          exit $bad

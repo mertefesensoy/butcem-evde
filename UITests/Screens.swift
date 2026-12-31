@@ -26,6 +26,7 @@ extension XCUIApplication {
     static func withoutSystemLog() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["OS_ACTIVITY_MODE"] = "disable"
+        app.launchEnvironment["BROKEN"] = ProcessInfo.processInfo.environment["BROKEN"] ?? "0"
         return app
     }
 

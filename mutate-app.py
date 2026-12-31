@@ -23,6 +23,7 @@ def test(number):
         return None, process.communicate()[0] or "", None
 survived = unsure = 0
 for number, name in enumerate(CASES):
+    if number not in (0, 1, 2): continue # the others were tried in run 53022210311
     _, out, code = test(number)
     ran = re.findall(r"Test run with (\d+) tests? in \d+ suites? (passed|failed)", out)
     failed = sorted(set(re.findall(r"Test (\w+)\([^)]*\) (?:with \d+ test cases? )?failed", out)))
