@@ -59,6 +59,10 @@ line("Aylar: monthsToList", ledgers.map { l in median { l.monthsToList(today: to
 line("Özet: this month, twelve months, years", ledgers.map { l in median {
     (l.thisMonth(today: today).hasRecords ? 1 : 0) + l.lastTwelveMonths(today: today).count + l.years(today: today).count
 } })
+line("  the same, added up once", ledgers.map { l in median {
+    let months = l.months(today: today)
+    return (months.thisMonth(today: today).hasRecords ? 1 : 0) + months.lastTwelve(today: today).count + months.lastTwoYears.count
+} })
 line("Özet: net worth", ledgers.map { l in median { l.netWorth(today: today).parts.count } })
 line("Hedef: goal progress", ledgers.map { l in median { l.extraGoalProgress.count + l.goalAccount.holdings.count } })
 line("The widgets' snapshot", ledgers.map { l in median { WidgetSnapshot(l, today: today).hashValue } })
@@ -66,6 +70,9 @@ line("Saving: the whole file is written", try ledgers.map { l in
     let store = try openedStore()
     return try median(7) { try store.save(l); return 1 }
 })
+line("  of that, the text without the disk", ledgers.map { l in median(7) { Backup.write(l).count } })
+line("  of that, only the amounts", ledgers.map { l in median(7) { l.transactions.reduce(0) { $0 + $1.amount.exactText.utf8.count } } })
+line("  of that, only the days", ledgers.map { l in median(7) { l.transactions.reduce(0) { $0 + $1.day.text.utf8.count } } })
 line("Starting the app: the file is read", try ledgers.map { l in
     let store = try openedStore()
     try store.save(l)

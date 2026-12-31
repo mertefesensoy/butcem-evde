@@ -68,26 +68,42 @@ extension Ledger {
     /// The months a list shows: without the empty ones after today and without empty years. A single record
     /// with a wrong year would otherwise put hundreds of empty months around this one.
     public func monthsToList(today: Day) -> [MonthSummary] {
-        let all = months(today: today), now = Month(today)
-        let years = Set(all.filter(\.hasRecords).map(\.month.year)).union([now.year])
-        return all.filter { $0.hasRecords || ($0.month <= now && years.contains($0.month.year)) }
+        months(today: today).toList(today: today)
     }
 
     /// This month, with zeros when it has no records.
-    public func thisMonth(today: Day) -> MonthSummary {
-        months(today: today).first { $0.month == Month(today) } ?? MonthSummary(month: Month(today))
+    public func thisMonth(today: Day) -> MonthSummary { months(today: today).thisMonth(today: today) }
+    /// Always twelve, ending with today's month.
+    public func lastTwelveMonths(today: Day) -> [MonthSummary] { months(today: today).lastTwelve(today: today) }
+    /// The last two years that have records, the earlier one first.
+    public func years(today: Day) -> [YearSummary] { months(today: today).lastTwoYears }
+}
+
+/// The same questions for months that are already added up. A screen that asks more than one of them calls
+/// `months(today:)` once, because that goes through all records.
+extension [MonthSummary] {
+    /// See `Ledger.monthsToList`.
+    public func toList(today: Day) -> [MonthSummary] {
+        let now = Month(today)
+        let years = Set(filter(\.hasRecords).map(\.month.year)).union([now.year])
+        return filter { $0.hasRecords || ($0.month <= now && years.contains($0.month.year)) }
     }
 
-    /// Always twelve, ending with today's month.
-    public func lastTwelveMonths(today: Day) -> [MonthSummary] {
-        let known = Dictionary(uniqueKeysWithValues: months(today: today).map { ($0.month, $0) })
+    /// See `Ledger.thisMonth`.
+    public func thisMonth(today: Day) -> MonthSummary {
+        first { $0.month == Month(today) } ?? MonthSummary(month: Month(today))
+    }
+
+    /// See `Ledger.lastTwelveMonths`.
+    public func lastTwelve(today: Day) -> [MonthSummary] {
+        let known = Dictionary(uniqueKeysWithValues: map { ($0.month, $0) })
         return (0..<12).map { Month(today).adding($0 - 11) }.map { known[$0] ?? MonthSummary(month: $0) }
     }
 
-    /// The last two years that have records, the earlier one first.
-    public func years(today: Day) -> [YearSummary] {
+    /// See `Ledger.years`.
+    public var lastTwoYears: [YearSummary] {
         var found: [Int: YearSummary] = [:]
-        for month in months(today: today) where month.hasRecords {
+        for month in self where month.hasRecords {
             var year = found[month.month.year] ?? YearSummary(year: month.month.year)
             year.income += month.income
             year.spending += month.spending
@@ -95,9 +111,11 @@ extension Ledger {
             year.monthsWithRecords += 1
             found[month.month.year] = year
         }
-        return Array(found.values.sorted { $0.year < $1.year }.suffix(2))
+        return [YearSummary](found.values.sorted { $0.year < $1.year }.suffix(2))
     }
+}
 
+extension Ledger {
     /// A month's categories for these kinds, the largest first, each with its records.
     public func categories(in month: Month, kinds: [TransactionKind]) -> [CategoryTotal] {
         let groups = Dictionary(grouping: transactions.filter { $0.month == month && kinds.contains($0.kind) }, by: \.category)
