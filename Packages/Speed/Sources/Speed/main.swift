@@ -32,6 +32,13 @@ var kept = 0
     return times.sorted()[rounds / 2]
 }
 
+/// A store saves only after it has loaded.
+@MainActor func openedStore() throws -> LedgerStore {
+    let store = LedgerStore(folder: folder)
+    _ = try store.load(today: today)
+    return store
+}
+
 @MainActor func line(_ name: String, _ values: [Double]) {
     let cells = values.map { String(format: "%10.3f", $0) }.joined(separator: " |")
     print("| \(name.padding(toLength: 46, withPad: " ", startingAt: 0)) |\(cells) |")
@@ -56,11 +63,11 @@ line("Özet: net worth", ledgers.map { l in median { l.netWorth(today: today).pa
 line("Hedef: goal progress", ledgers.map { l in median { l.extraGoalProgress.count + l.goalAccount.holdings.count } })
 line("The widgets' snapshot", ledgers.map { l in median { WidgetSnapshot(l, today: today).hashValue } })
 line("Saving: the whole file is written", try ledgers.map { l in
-    let store = LedgerStore(folder: folder)
+    let store = try openedStore()
     return try median(7) { try store.save(l); return 1 }
 })
 line("Starting the app: the file is read", try ledgers.map { l in
-    let store = LedgerStore(folder: folder)
+    let store = try openedStore()
     try store.save(l)
     return try median(7) { try store.load(today: today).ledger.recordCount }
 })
