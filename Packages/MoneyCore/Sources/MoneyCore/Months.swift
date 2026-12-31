@@ -13,6 +13,16 @@ public struct MonthSummary: Identifiable, Hashable, Sendable {
     /// (Income − spending) ÷ income. Nil without income (FR-TRX-003).
     public var savingsRate: Decimal? { income > 0 ? left.divided(by: income) : nil }
     public init(month: Month) { self.month = month }
+
+    mutating func add(_ transaction: LedgerTransaction) {
+        hasRecords = true
+        switch transaction.kind {
+        case .income: income += transaction.amount
+        case .spending: spending += transaction.amount
+        case .investment: investment += transaction.amount
+        case .sale, .transfer, .carryOver: break
+        }
+    }
 }
 
 /// One year's totals and its averages over the months that have records (FR-TRX-004).
@@ -52,17 +62,15 @@ extension Ledger {
         }
         // Every screen with totals goes through here with all records, so each finds its month by position.
         var months = (0...(last.index - first.index)).map { MonthSummary(month: first.adding($0)) }
-        for transaction in transactions {
-            let i = transaction.month.index - first.index
-            months[i].hasRecords = true
-            switch transaction.kind {
-            case .income: months[i].income += transaction.amount
-            case .spending: months[i].spending += transaction.amount
-            case .investment: months[i].investment += transaction.amount
-            case .sale, .transfer, .carryOver: break
-            }
-        }
+        for transaction in transactions { months[transaction.month.index - first.index].add(transaction) }
         return months
+    }
+
+    /// One month alone, with zeros when it has no records. Adds up only that month's records.
+    public func summary(of month: Month) -> MonthSummary {
+        var summary = MonthSummary(month: month)
+        for transaction in transactions where transaction.month == month { summary.add(transaction) }
+        return summary
     }
 
     /// The months a list shows: without the empty ones after today and without empty years. A single record
@@ -72,7 +80,7 @@ extension Ledger {
     }
 
     /// This month, with zeros when it has no records.
-    public func thisMonth(today: Day) -> MonthSummary { months(today: today).thisMonth(today: today) }
+    public func thisMonth(today: Day) -> MonthSummary { summary(of: Month(today)) }
     /// Always twelve, ending with today's month.
     public func lastTwelveMonths(today: Day) -> [MonthSummary] { months(today: today).lastTwelve(today: today) }
     /// The last two years that have records, the earlier one first.

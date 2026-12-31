@@ -30,7 +30,10 @@ struct FasterMonthsTests {
         for _ in 0..<400 {
             let ledger = Ledger.random(&dice, today: goldenDay)
             for today in [goldenDay, day("2024-02-29"), day("2031-01-01")] {
-                #expect(ledger.months(today: today) == FasterMonthsTests.formerMonths(ledger, today: today))
+                let former = FasterMonthsTests.formerMonths(ledger, today: today)
+                #expect(ledger.months(today: today) == former)
+                for month in former { #expect(ledger.summary(of: month.month) == month) }
+                #expect(ledger.thisMonth(today: today) == former.thisMonth(today: today))
             }
         }
     }

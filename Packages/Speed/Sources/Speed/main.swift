@@ -55,6 +55,10 @@ line("A month's page: months + 4 × categories", ledgers.map { l in median {
     l.months(today: today).count + [[TransactionKind.spending], [.income], [.investment], TransactionKind.uncounted]
         .map { l.categories(in: Month(today), kinds: $0).count }.reduce(0, +)
 } })
+line("  the same, with only that month added up", ledgers.map { l in median {
+    (l.summary(of: Month(today)).hasRecords ? 1 : 0) + [[TransactionKind.spending], [.income], [.investment], TransactionKind.uncounted]
+        .map { l.categories(in: Month(today), kinds: $0).count }.reduce(0, +)
+} })
 line("Aylar: monthsToList", ledgers.map { l in median { l.monthsToList(today: today).count } })
 line("Özet: this month, twelve months, years", ledgers.map { l in median {
     (l.thisMonth(today: today).hasRecords ? 1 : 0) + l.lastTwelveMonths(today: today).count + l.years(today: today).count
