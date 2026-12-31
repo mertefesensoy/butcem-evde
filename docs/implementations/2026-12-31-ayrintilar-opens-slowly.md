@@ -134,8 +134,10 @@ By the rules above, the change passes. The loop came in all three Macs with the 
   mostly waited, and an observation change doesn't keep coming back.
 - **A stricter count gives the same picture.** Counting only the CPU time of the main thread in the first commit after
   1.5 s, the old one is over 3 s in 37 of 207 and the longest new one is 0.9 s. This count was made after the run.
-- **Another count differs.** The lead session counted the first commit with a tool of its own: old 15 of 207, new 0 of
-  205, longest new one 1.4 s. Why its number for the old one is lower wasn't looked into. The conclusion is the same.
+- **Another count differs, and it was the wrong one.** The lead session's own tool found 15 of 207 for the old one. It
+  looks for the first commit by its name, and names are written at the end of a recording: 47 recordings of the old one and
+  84 of the new one have none, nearly all cut off before their end. A count without names, all CPU time of the main thread
+  after 1.5 s, has the old one over 3 s in 57 of 207 and the new one in 0 of 205.
 - **What the change doesn't touch.** Before the wait, a launch can take over 15 s, mostly before the app's process
   exists: 6 times with the new one and once with the old one. The order old, new, new, old usually puts a new one right
   after a slow old one. Where the process did exist early, its main thread was mostly idle.
@@ -182,7 +184,7 @@ The commit of the throwaway branch, `245ebc4`, is gone with the branch; the reco
 - Whether a person ever met it. Everything here was measured in a simulator with iOS 26.5, under XCTest, at the largest
   text, with the page pushed while the app starts. A tap on "Ayrıntılar" wasn't timed, and nothing ran on an iPhone.
 - `App/Forms/TransactionForm.swift` pushes its category list with a Boolean too, after a tap. Nobody has seen it slow.
-  Once it has changed, the guard test can read all of `App/`.
+  Branch `agent/undo-money` (a59a11c) changes it and lets the guard test read all of `App/`; it isn't on `night` yet.
 
 ## 7. Related Docs
 
