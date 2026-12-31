@@ -314,6 +314,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 - [Continuous integration](../process/CI.md)
 - [Reviews of the first version](../reviews/2026-12-30-reviews.md)
+- [Reviews of the new design](../reviews/2026-12-31-reviews.md)
 - [Roadmap](../roadmap/ROADMAP.md)
 - [Test strategy](../testing/TEST-STRATEGY.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)
