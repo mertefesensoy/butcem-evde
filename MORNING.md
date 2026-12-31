@@ -1,6 +1,6 @@
 # Günaydın Mert
 
-> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** **The last full run on `night` is green** ([run](https://github.com/mertefesensoy/sip/actions/runs/53030831375), commit `f69ecc0`); later commits change no code of the app.
+> The whole app is on `main`, with the new design you asked for on 31 December: [the pull request](https://github.com/mertefesensoy/butcem-evde/pull/1) was merged on 1 January, and the repository is called `butcem-evde` since then. **Every screen reaches your design gate of 16.** **The last full run is green** ([run](https://github.com/mertefesensoy/butcem-evde/actions/runs/53047995021), commit `7f8d6d4`, the one that was merged). The runs named below are from the days before; no code of the app has changed since the newest of them.
 
 ## What works
 
@@ -104,7 +104,7 @@ No Mac needed: GitHub builds, signs and uploads ([testflight.yml](.github/workfl
    - App ID (explicit) `com.mertefesensoy.butcemevde.widgets`, with the same capability and group
 3. **The app.** In App Store Connect, "Apps", "+", "New App": iOS, name `Bütçem Evde`, language Turkish, bundle id `com.mertefesensoy.butcemevde`, SKU `butcemevde-ios`. If the name is taken, it says so there. After the first upload the bundle id can't change.
 4. **The key.** App Store Connect, "Users and Access", "Integrations", "App Store Connect API", "Team Keys", "+", role Admin. The first time, "Request Access" stands there instead; only the Account Holder can click it. An individual key can't sign, and people report that a lesser role can't either. The `.p8` file can be downloaded once.
-5. **GitHub.** Merge the pull request first: the workflow can only be started once it is on `main`. Then "Settings", "Environments", new environment `testflight`: yourself as required reviewer, "Prevent self-review" off (otherwise nobody can approve a run that you started), only the branch `main`, and these environment secrets:
+5. **GitHub.** The workflow is on `main` since the merge. In the repository `butcem-evde`: "Settings", "Environments", new environment `testflight`: yourself as required reviewer, "Prevent self-review" off (otherwise nobody can approve a run that you started), only the branch `main`, and these environment secrets:
 
    | Secret | Value |
    |---|---|
