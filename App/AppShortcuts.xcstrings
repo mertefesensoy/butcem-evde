@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "tr",
+  "strings" : {
+    "${applicationName} ile ${category} ekle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : { "stringSet" : { "state" : "translated", "values" : [ "${applicationName} ile ${category} ekle" ] } }
+      }
+    },
+    "${applicationName} ile kayıt ekle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : { "stringSet" : { "state" : "translated", "values" : [ "${applicationName} ile kayıt ekle" ] } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

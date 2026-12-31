@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "tr",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bütçem Evde" } }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bütçem Evde'yi yalnızca sen açabilesin diye." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,1 +1,20 @@
-# butce-yat-r-m-mobile-app
+# Bütçem Evde
+
+A budget, savings and instalment tracker for iPhone, in Turkish. *Damlaya damlaya göl olur.*
+
+Bütçem Evde records what you type: income, spending, investments, instalments and the thing you're saving for. It connects to no bank, sends nothing anywhere and gives no advice.
+
+**Status:** in development, not released.
+
+| Folder | What it is |
+|---|---|
+| `App/`, `Shared/`, `Widgets/` | The app and its widgets (SwiftUI, iOS 17 and later) |
+| `Packages/MoneyCore/` | The rules, without any interface |
+| `Strings/` | Every text the app shows |
+| `brand/` | The mark, wordmark and icon, and the script that draws them |
+| `docs/` | Requirements, decisions and records: start at the [map](docs/README.md) |
+| `demo/` | The original app this one grew from, unchanged |
+
+The calculation rules and the backup format come from the original demo, an iOS and a web app.
+
+No licence has been chosen yet, so all rights are reserved for now.

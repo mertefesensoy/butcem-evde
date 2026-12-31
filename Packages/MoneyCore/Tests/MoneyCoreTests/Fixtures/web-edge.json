@@ -1,0 +1,77 @@
+{
+ "surum": 1,
+ "tx": [
+  {
+   "id": "lk3x9_a-B",
+   "d": "2026-12-01",
+   "tur": "Gider",
+   "kat": "Kahve & \"çay\"",
+   "not": "satır\nsonu \\ sekme\t",
+   "a": 0.30000000000000004
+  },
+  {
+   "id": "t2",
+   "d": "2026-12-02",
+   "tur": "Yatırım satışı",
+   "kat": "Diğer",
+   "not": "",
+   "a": 12.5
+  }
+ ],
+ "as": [
+  {
+   "id": "a1",
+   "k": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d",
+   "s": "Kripto",
+   "cur": "USD",
+   "q": 1.9e-7,
+   "o": 61234.56,
+   "f": 1e-7,
+   "t": 0,
+   "h": false,
+   "pd": ""
+  },
+  {
+   "id": "a2",
+   "k": "Örnek",
+   "s": "Altın",
+   "cur": "TL",
+   "q": 0.3333333333333333,
+   "o": 2666.6666666666665,
+   "f": 3000,
+   "t": 1.5,
+   "h": true,
+   "pd": "2026-12-29"
+  }
+ ],
+ "de": [
+  {
+   "id": "d1",
+   "k": "Örnek",
+   "o": "Kredi",
+   "n": 600,
+   "a": 1234.5,
+   "d": "2026-01-31"
+  }
+ ],
+ "ay": [
+  {
+   "id": "11x",
+   "usd": 0,
+   "vh": 0,
+   "hk": "Örnek tatil",
+   "hf": 60000,
+   "hm": 0,
+   "ha": 21000
+  },
+  {
+   "id": "genel",
+   "usd": 41.25,
+   "vh": 0,
+   "hk": "Örnek ev",
+   "hf": 3000000,
+   "hm": 0,
+   "ha": 0
+  }
+ ]
+}

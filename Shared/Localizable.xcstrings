@@ -1,0 +1,4484 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "${amount} lira, ${category} ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${amount} lira, ${category} ekle"
+          }
+        }
+      }
+    },
+    "%@ (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@)"
+          }
+        }
+      }
+    },
+    "%@ bin": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bin"
+          }
+        }
+      }
+    },
+    "%@ eklendi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eklendi"
+          }
+        }
+      }
+    },
+    "%@ hesabı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hesabı"
+          }
+        }
+      }
+    },
+    "%@ ile aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ile aç"
+          }
+        }
+      }
+    },
+    "%@ kaldı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kaldı"
+          }
+        }
+      }
+    },
+    "%@ kaydı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kaydı"
+          }
+        }
+      }
+    },
+    "%@ olur": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ olur"
+          }
+        }
+      }
+    },
+    "%@ silindi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ silindi"
+          }
+        }
+      }
+    },
+    "%@ silindi. Geri alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ silindi. Geri alabilirsin."
+          }
+        }
+      }
+    },
+    "%@ silinsin mi?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ silinsin mi?"
+          }
+        }
+      }
+    },
+    "%@ yılı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yılı"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@ · hedefin %@ kadarı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · hedefin %@ kadarı"
+          }
+        }
+      }
+    },
+    "%@ ödemesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ödemesi"
+          }
+        }
+      }
+    },
+    "%@, %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@."
+          }
+        }
+      }
+    },
+    "%@, ayda %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, ayda %@"
+          }
+        }
+      }
+    },
+    "%@. Biriken %@. Geri alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Biriken %@. Geri alabilirsin."
+          }
+        }
+      }
+    },
+    "%@: %@, %@ eklendi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@ eklendi."
+          }
+        }
+      }
+    },
+    "%@: para ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: para ekle"
+          }
+        }
+      }
+    },
+    "%lld / %lld ödendi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld ödendi"
+          }
+        }
+      }
+    },
+    "%lld / %lld ödendi, ayda %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld ödendi, ayda %@"
+          }
+        }
+      }
+    },
+    "%lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi yazılmış olabilir. Kayıtlarını kontrol et. Dosyanın eski hâli telefonunda duruyor."
+          }
+        }
+      }
+    },
+    "%lld alım": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld alım"
+          }
+        }
+      }
+    },
+    "%lld gün önce": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün önce"
+          }
+        }
+      }
+    },
+    "%lld kayıt": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kayıt"
+          }
+        }
+      }
+    },
+    "%lld kayıt eklendi, %lld kayıt değişti.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kayıt eklendi, %lld kayıt değişti."
+          }
+        }
+      }
+    },
+    "%lld kayıt yedektekiyle değişir. Bu geri alınamaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kayıt yedektekiyle değişir. Bu geri alınamaz."
+          }
+        }
+      }
+    },
+    "%lld taksit": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld taksit"
+          }
+        }
+      }
+    },
+    "%lld taksitin %lld tanesi ödendi, ayda %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld taksitin %lld tanesi ödendi, ayda %@"
+          }
+        }
+      }
+    },
+    "%lld taksitin ödeme günü.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld taksitin ödeme günü."
+          }
+        }
+      }
+    },
+    "%lld taksitlik plan silinir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld taksitlik plan silinir."
+          }
+        }
+      }
+    },
+    "%lld varlık sayılmadı: kur bilgisi yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld varlık sayılmadı: kur bilgisi yok."
+          }
+        }
+      }
+    },
+    "%lld varlık, varlık başına %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld varlık, varlık başına %@"
+          }
+        }
+      }
+    },
+    "1 ile 600 arasında bir tam sayı yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ile 600 arasında bir tam sayı yaz."
+          }
+        }
+      }
+    },
+    "99 yıldan uzun sürer": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "99 yıldan uzun sürer"
+          }
+        }
+      }
+    },
+    "= %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "= %@"
+          }
+        }
+      }
+    },
+    "Ad": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        }
+      }
+    },
+    "Ad veya kod": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad veya kod"
+          }
+        }
+      }
+    },
+    "Adet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adet"
+          }
+        }
+      }
+    },
+    "Altın": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altın"
+          }
+        }
+      }
+    },
+    "Altın alımı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altın alımı"
+          }
+        }
+      }
+    },
+    "Alım ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alım ekle"
+          }
+        }
+      }
+    },
+    "Alımlar birleştirilsin mi?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alımlar birleştirilsin mi?"
+          }
+        }
+      }
+    },
+    "Alımlar tek alım olarak birleşir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alımlar tek alım olarak birleşir."
+          }
+        }
+      }
+    },
+    "Alınan adet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alınan adet"
+          }
+        }
+      }
+    },
+    "Alınan temettü": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alınan temettü"
+          }
+        }
+      }
+    },
+    "Alış fiyatı (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış fiyatı (TL)"
+          }
+        }
+      }
+    },
+    "Alış fiyatı (USD)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış fiyatı (USD)"
+          }
+        }
+      }
+    },
+    "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir."
+          }
+        }
+      }
+    },
+    "Alış kuru (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış kuru (TL)"
+          }
+        }
+      }
+    },
+    "Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış kuru yazılmamış, bu yüzden lira kârı bilinmiyor."
+          }
+        }
+      }
+    },
+    "Alış kurunu yaz": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alış kurunu yaz"
+          }
+        }
+      }
+    },
+    "Ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
+          }
+        }
+      }
+    },
+    "Ay": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ay"
+          }
+        }
+      }
+    },
+    "Ay sonucu": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ay sonucu"
+          }
+        }
+      }
+    },
+    "Ayarlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
+          }
+        }
+      }
+    },
+    "Ayarların yedektekiyle değişir. Bu geri alınamaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarların yedektekiyle değişir. Bu geri alınamaz."
+          }
+        }
+      }
+    },
+    "Aylar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylar"
+          }
+        }
+      }
+    },
+    "Aylar bölümünde henüz kayıt yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylar bölümünde henüz kayıt yok."
+          }
+        }
+      }
+    },
+    "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylar bölümündeki kayıtların, Numbers ya da Excel için. Şifreli değildir ve yedek yerine geçmez."
+          }
+        }
+      }
+    },
+    "Aylık birikim": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık birikim"
+          }
+        }
+      }
+    },
+    "Aylık birikim (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık birikim (TL)"
+          }
+        }
+      }
+    },
+    "Aylık birikim isteğe bağlıdır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık birikim isteğe bağlıdır."
+          }
+        }
+      }
+    },
+    "Aylık birikim yazılmamış": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık birikim yazılmamış"
+          }
+        }
+      }
+    },
+    "Aylık ort. gelir": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık ort. gelir"
+          }
+        }
+      }
+    },
+    "Aylık ort. gider": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık ort. gider"
+          }
+        }
+      }
+    },
+    "Aylık ort. yatırım": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık ort. yatırım"
+          }
+        }
+      }
+    },
+    "Aylık taksit (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık taksit (TL)"
+          }
+        }
+      }
+    },
+    "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
+          }
+        }
+      }
+    },
+    "Aynı gün": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı gün"
+          }
+        }
+      }
+    },
+    "Aynı kalacak": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı kalacak"
+          }
+        }
+      }
+    },
+    "Ayrıntılar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
+          }
+        }
+      }
+    },
+    "Açıklama": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıklama"
+          }
+        }
+      }
+    },
+    "Açılışta %@ istenir; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılışta %@ istenir; olmazsa telefonunun parolası. Bu ayar açıkken araç takımlarında tutar görünmez."
+          }
+        }
+      }
+    },
+    "Açılışta telefonunun parolası istenir. Bu ayar açıkken araç takımlarında tutar görünmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılışta telefonunun parolası istenir. Bu ayar açıkken araç takımlarında tutar görünmez."
+          }
+        }
+      }
+    },
+    "Banka faizi ve masrafı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banka faizi ve masrafı"
+          }
+        }
+      }
+    },
+    "Bazı alanlar okunamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı alanlar okunamadı"
+          }
+        }
+      }
+    },
+    "Bildirimde tutar yazmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimde tutar yazmaz."
+          }
+        }
+      }
+    },
+    "Bildirimlere iOS ayarlarından izin ver.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimlere iOS ayarlarından izin ver."
+          }
+        }
+      }
+    },
+    "Bir ad yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir ad yaz."
+          }
+        }
+      }
+    },
+    "Bir aya dokun, tutarlarını gör.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir aya dokun, tutarlarını gör."
+          }
+        }
+      }
+    },
+    "Bir gelir ya da gider yazınca ayların burada görünür.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir gelir ya da gider yazınca ayların burada görünür."
+          }
+        }
+      }
+    },
+    "Bir kategori seç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kategori seç."
+          }
+        }
+      }
+    },
+    "Bir sayı yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sayı yaz."
+          }
+        }
+      }
+    },
+    "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir."
+          }
+        }
+      }
+    },
+    "Biriken": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biriken"
+          }
+        }
+      }
+    },
+    "Biriken (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biriken (TL)"
+          }
+        }
+      }
+    },
+    "Biriken, eksik": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biriken, eksik"
+          }
+        }
+      }
+    },
+    "Birikim hedefi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birikim hedefi"
+          }
+        }
+      }
+    },
+    "Birim fiyatlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birim fiyatlar"
+          }
+        }
+      }
+    },
+    "Birleştir ve kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birleştir ve kaydet"
+          }
+        }
+      }
+    },
+    "Bitenler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitenler"
+          }
+        }
+      }
+    },
+    "Bitti": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Borcu sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borcu sil"
+          }
+        }
+      }
+    },
+    "Borcun, varlıklarından %@ fazla.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borcun, varlıklarından %@ fazla."
+          }
+        }
+      }
+    },
+    "Borç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borç"
+          }
+        }
+      }
+    },
+    "Borç ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borç ekle"
+          }
+        }
+      }
+    },
+    "Borç yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borç yok"
+          }
+        }
+      }
+    },
+    "Boş başla": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boş başla"
+          }
+        }
+      }
+    },
+    "Boş bırakırsan kategoriden anlaşılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boş bırakırsan kategoriden anlaşılır."
+          }
+        }
+      }
+    },
+    "Bu ayda kayıt yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ayda kayıt yok."
+          }
+        }
+      }
+    },
+    "Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya bu uygulamanın yedeği değil. Başka bir dosya seç."
+          }
+        }
+      }
+    },
+    "Bu geri alınamaz. Yedeğin yoksa önce yedek al.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu geri alınamaz. Yedeğin yoksa önce yedek al."
+          }
+        }
+      }
+    },
+    "Bu geri alınamaz. Önce yedek alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu geri alınamaz. Önce yedek alabilirsin."
+          }
+        }
+      }
+    },
+    "Bu sayı çok büyük. Kaç lira?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayı çok büyük. Kaç lira?"
+          }
+        }
+      }
+    },
+    "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir."
+          }
+        }
+      }
+    },
+    "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yedek uygulamanın başka bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene."
+          }
+        }
+      }
+    },
+    "Bu yedekteki her şey sende zaten var.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yedekteki her şey sende zaten var."
+          }
+        }
+      }
+    },
+    "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi."
+          }
+        }
+      }
+    },
+    "Bunlar gelir, gider ve yatırım toplamlarına katılmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
+          }
+        }
+      }
+    },
+    "Bunları da yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunları da yükle"
+          }
+        }
+      }
+    },
+    "Buradan başla": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buradan başla"
+          }
+        }
+      }
+    },
+    "Böyle bir kategori yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Böyle bir kategori yok"
+          }
+        }
+      }
+    },
+    "Bütçem Evde kilitli": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütçem Evde kilitli"
+          }
+        }
+      }
+    },
+    "Bütün verilerimi sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütün verilerimi sil"
+          }
+        }
+      }
+    },
+    "Bütün verilerin silinsin mi?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütün verilerin silinsin mi?"
+          }
+        }
+      }
+    },
+    "Daha küçük bir sayı yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha küçük bir sayı yaz."
+          }
+        }
+      }
+    },
+    "Damla sesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damla sesi"
+          }
+        }
+      }
+    },
+    "Destek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destek"
+          }
+        }
+      }
+    },
+    "Devir": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devir"
+          }
+        }
+      }
+    },
+    "Değişecek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişecek"
+          }
+        }
+      }
+    },
+    "Değişecek ayarlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişecek ayarlar"
+          }
+        }
+      }
+    },
+    "Değişecek kayıtlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişecek kayıtlar"
+          }
+        }
+      }
+    },
+    "Diğer": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
+          }
+        }
+      }
+    },
+    "Diğer gelir": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer gelir"
+          }
+        }
+      }
+    },
+    "Diğer hareketler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer hareketler"
+          }
+        }
+      }
+    },
+    "Diğer hedefler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer hedefler"
+          }
+        }
+      }
+    },
+    "Diğer yatırım": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer yatırım"
+          }
+        }
+      }
+    },
+    "Dolar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolar"
+          }
+        }
+      }
+    },
+    "Dolar kuru": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolar kuru"
+          }
+        }
+      }
+    },
+    "Dolar kuru (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolar kuru (TL)"
+          }
+        }
+      }
+    },
+    "Dolar kurunu yaz": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolar kurunu yaz"
+          }
+        }
+      }
+    },
+    "Dolar olarak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolar olarak %@"
+          }
+        }
+      }
+    },
+    "Dolarla tuttuğun %lld varlık sayılmadı: dolar kuru yazılmamış.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolarla tuttuğun %lld varlık sayılmadı: dolar kuru yazılmamış."
+          }
+        }
+      }
+    },
+    "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya bozulmuş görünüyor. Olduğu gibi duruyor, üzerine bir şey yazılmadı."
+          }
+        }
+      }
+    },
+    "Dosya hâlâ okunamıyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya hâlâ okunamıyor."
+          }
+        }
+      }
+    },
+    "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya okunamadı. Dosyalar uygulamasında indirildiğinden emin ol."
+          }
+        }
+      }
+    },
+    "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya olduğu gibi duruyor, üzerine bir şey yazılmadı. Yeniden dene; olmazsa telefonunu yeniden başlat."
+          }
+        }
+      }
+    },
+    "Dosya yazılamadı. Başka bir yer seçip yeniden dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya yazılamadı. Başka bir yer seçip yeniden dene."
+          }
+        }
+      }
+    },
+    "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyaya yazılamadı. Yazdıkların burada duruyor; yeniden dene."
+          }
+        }
+      }
+    },
+    "Dosyayı paylaş": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı paylaş"
+          }
+        }
+      }
+    },
+    "Doğal gaz": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğal gaz"
+          }
+        }
+      }
+    },
+    "Döviz": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döviz"
+          }
+        }
+      }
+    },
+    "Döviz alımı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Döviz alımı"
+          }
+        }
+      }
+    },
+    "Düzenle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
+        }
+      }
+    },
+    "Ek gelir": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ek gelir"
+          }
+        }
+      }
+    },
+    "Ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Eklenecek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklenecek"
+          }
+        }
+      }
+    },
+    "Elektrik": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elektrik"
+          }
+        }
+      }
+    },
+    "Elindeki katkı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elindeki katkı"
+          }
+        }
+      }
+    },
+    "Elindeki katkı (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elindeki katkı (TL)"
+          }
+        }
+      }
+    },
+    "En eski fiyat %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En eski fiyat %@"
+          }
+        }
+      }
+    },
+    "Ev bakım ve eşya": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ev bakım ve eşya"
+          }
+        }
+      }
+    },
+    "Eğitim": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eğitim"
+          }
+        }
+      }
+    },
+    "Fiyat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyat"
+          }
+        }
+      }
+    },
+    "Fiyatlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatlar"
+          }
+        }
+      }
+    },
+    "Fiyatları güncelle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatları güncelle"
+          }
+        }
+      }
+    },
+    "Fiyatları sen yazarsın; uygulama internete bağlanmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatları sen yazarsın; uygulama internete bağlanmaz."
+          }
+        }
+      }
+    },
+    "Fiyatı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatı"
+          }
+        }
+      }
+    },
+    "Fiyatı (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatı (TL)"
+          }
+        }
+      }
+    },
+    "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör."
+          }
+        }
+      }
+    },
+    "Fon": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fon"
+          }
+        }
+      }
+    },
+    "Gelir": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelir"
+          }
+        }
+      }
+    },
+    "Gelir %@, gider %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelir %@, gider %@"
+          }
+        }
+      }
+    },
+    "Gelir %@, gider %@, yatırım %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelir %@, gider %@, yatırım %@"
+          }
+        }
+      }
+    },
+    "Gelir yazılmamış": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelir yazılmamış"
+          }
+        }
+      }
+    },
+    "Gelirden gider çıkınca kalan": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelirden gider çıkınca kalan"
+          }
+        }
+      }
+    },
+    "Gelirler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelirler"
+          }
+        }
+      }
+    },
+    "Geri al": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri al"
+          }
+        }
+      }
+    },
+    "Geri alınamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri alınamadı"
+          }
+        }
+      }
+    },
+    "Geri alındı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri alındı."
+          }
+        }
+      }
+    },
+    "Gider": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gider"
+          }
+        }
+      }
+    },
+    "Giderler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giderler"
+          }
+        }
+      }
+    },
+    "Gizlilik": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik"
+          }
+        }
+      }
+    },
+    "Gizlilik politikası": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik politikası"
+          }
+        }
+      }
+    },
+    "Göl doldu": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göl doldu"
+          }
+        }
+      }
+    },
+    "Güncel birim fiyat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel birim fiyat"
+          }
+        }
+      }
+    },
+    "Güncellemek için uygulamayı aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemek için uygulamayı aç"
+          }
+        }
+      }
+    },
+    "Hakkında": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hakkında"
+          }
+        }
+      }
+    },
+    "Hangi kategori?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangi kategori?"
+          }
+        }
+      }
+    },
+    "Hareket türü": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket türü"
+          }
+        }
+      }
+    },
+    "Harçlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harçlık"
+          }
+        }
+      }
+    },
+    "Hatırlatmalar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmalar"
+          }
+        }
+      }
+    },
+    "Hedef": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef"
+          }
+        }
+      }
+    },
+    "Hedef %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef %@"
+          }
+        }
+      }
+    },
+    "Hedef %@, şu an %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef %@, şu an %@"
+          }
+        }
+      }
+    },
+    "Hedef (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef (TL)"
+          }
+        }
+      }
+    },
+    "Hedef belirle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef belirle"
+          }
+        }
+      }
+    },
+    "Hedef ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef ekle"
+          }
+        }
+      }
+    },
+    "Hedef hesabı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef hesabı"
+          }
+        }
+      }
+    },
+    "Hedef hesabına ait": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef hesabına ait"
+          }
+        }
+      }
+    },
+    "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+          }
+        }
+      }
+    },
+    "Hedef hesabındaki varlıklar Hedef sekmesinde.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef hesabındaki varlıklar Hedef sekmesinde."
+          }
+        }
+      }
+    },
+    "Hedefi düzenle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefi düzenle"
+          }
+        }
+      }
+    },
+    "Hedefi kaldır": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefi kaldır"
+          }
+        }
+      }
+    },
+    "Hedefi sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefi sil"
+          }
+        }
+      }
+    },
+    "Hedefin adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefin adı"
+          }
+        }
+      }
+    },
+    "Hedefine para eklediğinde çalar. Sessiz modda çalmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefine para eklediğinde çalar. Sessiz modda çalmaz."
+          }
+        }
+      }
+    },
+    "Hedefinin ne kadarının tamam olduğunu gör.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefinin ne kadarının tamam olduğunu gör."
+          }
+        }
+      }
+    },
+    "Hedefler ve kur": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefler ve kur"
+          }
+        }
+      }
+    },
+    "Henüz hedef yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz hedef yok"
+          }
+        }
+      }
+    },
+    "Henüz kayıt yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kayıt yok"
+          }
+        }
+      }
+    },
+    "Henüz varlık yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz varlık yok"
+          }
+        }
+      }
+    },
+    "Hepsini sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hepsini sil"
+          }
+        }
+      }
+    },
+    "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
+          }
+        }
+      }
+    },
+    "Hesaplar arası transfer": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaplar arası transfer"
+          }
+        }
+      }
+    },
+    "Hisse": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hisse"
+          }
+        }
+      }
+    },
+    "Hisse alımı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hisse alımı"
+          }
+        }
+      }
+    },
+    "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hisse, altın, fon, döviz, kripto ve nakit varlıklarını ekle."
+          }
+        }
+      }
+    },
+    "Kalan": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan"
+          }
+        }
+      }
+    },
+    "Kalan %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan %@"
+          }
+        }
+      }
+    },
+    "Kalan borç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan borç"
+          }
+        }
+      }
+    },
+    "Kalan taksit": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan taksit"
+          }
+        }
+      }
+    },
+    "Kalan taksitlerin toplamı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan taksitlerin toplamı"
+          }
+        }
+      }
+    },
+    "Kalan toplam": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan toplam"
+          }
+        }
+      }
+    },
+    "Kapat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kart taksitlerini ve kredilerini ekle. Taksitler, tarihi geldikçe ödenmiş sayılır."
+          }
+        }
+      }
+    },
+    "Karta düşecek taksitler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karta düşecek taksitler"
+          }
+        }
+      }
+    },
+    "Kategori": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori"
+          }
+        }
+      }
+    },
+    "Kategori, not, gün, ay, yıl ya da tutarın başını yazabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategori, not, gün, ay, yıl ya da tutarın başını yazabilirsin."
+          }
+        }
+      }
+    },
+    "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katkı, örneğin satacağın aracın değeridir ve net varlığına eklenmez. Katkı ve aylık birikim isteğe bağlıdır."
+          }
+        }
+      }
+    },
+    "Kaydedilemedi. Uygulamayı açıp oradan ekle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilemedi. Uygulamayı açıp oradan ekle."
+          }
+        }
+      }
+    },
+    "Kaydedilmedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmedi"
+          }
+        }
+      }
+    },
+    "Kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Kaydı sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı sil"
+          }
+        }
+      }
+    },
+    "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırarak dene. Getiri hesaba katılmaz; hedefin fiyatıyla birikimin aynı oranda arttığı varsayılır."
+          }
+        }
+      }
+    },
+    "Kayıt": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
+          }
+        }
+      }
+    },
+    "Kayıt ara": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt ara"
+          }
+        }
+      }
+    },
+    "Kayıt ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt ekle"
+          }
+        }
+      }
+    },
+    "Kayıt yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt yok"
+          }
+        }
+      }
+    },
+    "Kayıtların açılıyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların açılıyor"
+          }
+        }
+      }
+    },
+    "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir."
+          }
+        }
+      }
+    },
+    "Kayıtların okunamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların okunamadı"
+          }
+        }
+      }
+    },
+    "Kayıtların okunamadı. Uygulamayı aç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların okunamadı. Uygulamayı aç."
+          }
+        }
+      }
+    },
+    "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların olduğu gibi duruyor. Yeniden dene; olmazsa telefonunda biraz yer aç."
+          }
+        }
+      }
+    },
+    "Kayıtların şu anda açılamıyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların şu anda açılamıyor"
+          }
+        }
+      }
+    },
+    "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtların, uygulamanın daha yeni bir sürümüyle yazılmış. Olduğu gibi duruyorlar."
+          }
+        }
+      }
+    },
+    "Kayıtlarını göstermek için.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarını göstermek için."
+          }
+        }
+      }
+    },
+    "Kayıtlarının üzerine yazılsın mı?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarının üzerine yazılsın mı?"
+          }
+        }
+      }
+    },
+    "Kaç lira?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaç lira?"
+          }
+        }
+      }
+    },
+    "Kilidi aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilidi aç"
+          }
+        }
+      }
+    },
+    "Kilidi açınca görünür": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilidi açınca görünür"
+          }
+        }
+      }
+    },
+    "Kilidi açınca kayıtların görünür.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilidi açınca kayıtların görünür."
+          }
+        }
+      }
+    },
+    "Kilit": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit"
+          }
+        }
+      }
+    },
+    "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit ayarı değişmedi. Yeniden dene ya da telefonunun parolasını kullan."
+          }
+        }
+      }
+    },
+    "Kilit ayarını değiştirmek için.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit ayarını değiştirmek için."
+          }
+        }
+      }
+    },
+    "Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit açılmadı. Yeniden dene ya da telefonunun parolasını kullan."
+          }
+        }
+      }
+    },
+    "Kira": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kira"
+          }
+        }
+      }
+    },
+    "Kopyala": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
+          }
+        }
+      }
+    },
+    "Kopyala, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala, %@"
+          }
+        }
+      }
+    },
+    "Kopyalandı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyalandı"
+          }
+        }
+      }
+    },
+    "Kredi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi"
+          }
+        }
+      }
+    },
+    "Kredi kartı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi kartı"
+          }
+        }
+      }
+    },
+    "Kredi kartı taksitleri": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi kartı taksitleri"
+          }
+        }
+      }
+    },
+    "Kredi kartı ödemesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi kartı ödemesi"
+          }
+        }
+      }
+    },
+    "Kredi taksiti": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi taksiti"
+          }
+        }
+      }
+    },
+    "Krediler ve diğer borçlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krediler ve diğer borçlar"
+          }
+        }
+      }
+    },
+    "Kripto": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kripto"
+          }
+        }
+      }
+    },
+    "Kripto, nakit ve hedef hesabı hariç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kripto, nakit ve hedef hesabı hariç"
+          }
+        }
+      }
+    },
+    "Kâr / zarar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kâr / zarar"
+          }
+        }
+      }
+    },
+    "Kısa vadeli fon": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa vadeli fon"
+          }
+        }
+      }
+    },
+    "Maaş": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maaş"
+          }
+        }
+      }
+    },
+    "Market": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Market"
+          }
+        }
+      }
+    },
+    "Nakit": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakit"
+          }
+        }
+      }
+    },
+    "Nakit harcama": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakit harcama"
+          }
+        }
+      }
+    },
+    "Ne kadar sürer?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne kadar sürer?"
+          }
+        }
+      }
+    },
+    "Ne olacak?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne olacak?"
+          }
+        }
+      }
+    },
+    "Ne zaman": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne zaman"
+          }
+        }
+      }
+    },
+    "Nelerden oluşuyor?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nelerden oluşuyor?"
+          }
+        }
+      }
+    },
+    "Net varlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net varlık"
+          }
+        }
+      }
+    },
+    "Net varlık, eksik": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net varlık, eksik"
+          }
+        }
+      }
+    },
+    "Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net varlığın, tasarruf oranın ve kalan borcun yazdıklarından hesaplanır."
+          }
+        }
+      }
+    },
+    "Net varlığını gör.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net varlığını gör."
+          }
+        }
+      }
+    },
+    "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunamayan dosya olduğu gibi duruyor. Yeniden dene; olmazsa telefonunu yeniden başlat."
+          }
+        }
+      }
+    },
+    "Okunamayan dosya silinmez, telefonunda kalır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunamayan dosya silinmez, telefonunda kalır."
+          }
+        }
+      }
+    },
+    "Onarılanlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onarılanlar"
+          }
+        }
+      }
+    },
+    "Ortalama maliyet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama maliyet"
+          }
+        }
+      }
+    },
+    "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır."
+          }
+        }
+      }
+    },
+    "Ortalamalar, kayıt girdiğin ay sayısına bölünür.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalamalar, kayıt girdiğin ay sayısına bölünür."
+          }
+        }
+      }
+    },
+    "Para birimi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para birimi"
+          }
+        }
+      }
+    },
+    "Para ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ekle"
+          }
+        }
+      }
+    },
+    "Parola ile aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parola ile aç"
+          }
+        }
+      }
+    },
+    "Portföy": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portföy"
+          }
+        }
+      }
+    },
+    "Portföy, eksik": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portföy, eksik"
+          }
+        }
+      }
+    },
+    "Sağlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık"
+          }
+        }
+      }
+    },
+    "Sende olup yedekte olmayan kayıtlar silinmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende olup yedekte olmayan kayıtlar silinmez."
+          }
+        }
+      }
+    },
+    "Ses": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses"
+          }
+        }
+      }
+    },
+    "Sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
+        }
+      }
+    },
+    "Sildikten hemen sonra geri alabilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sildikten hemen sonra geri alabilirsin."
+          }
+        }
+      }
+    },
+    "Silinemedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silinemedi"
+          }
+        }
+      }
+    },
+    "Son 12 ay (TL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 12 ay (TL)"
+          }
+        }
+      }
+    },
+    "Son 12 ayın geliri, gideri ve yatırımı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 12 ayın geliri, gideri ve yatırımı"
+          }
+        }
+      }
+    },
+    "Son ödeme": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son ödeme"
+          }
+        }
+      }
+    },
+    "Sonraki": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki"
+          }
+        }
+      }
+    },
+    "Sonraki ödeme": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki ödeme"
+          }
+        }
+      }
+    },
+    "Su": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su"
+          }
+        }
+      }
+    },
+    "Su seviyesi %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su seviyesi %@"
+          }
+        }
+      }
+    },
+    "Sürüm": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm"
+          }
+        }
+      }
+    },
+    "Sıfırdan büyük bir sayı yaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırdan büyük bir sayı yaz."
+          }
+        }
+      }
+    },
+    "Sıradaki taksit": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki taksit"
+          }
+        }
+      }
+    },
+    "Sıradaki taksit, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki taksit, %@"
+          }
+        }
+      }
+    },
+    "Sıradaki taksitlerini ve ödeme gününü gör.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki taksitlerini ve ödeme gününü gör."
+          }
+        }
+      }
+    },
+    "TL": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TL"
+          }
+        }
+      }
+    },
+    "Tablo": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo"
+          }
+        }
+      }
+    },
+    "Tablo kaydedildi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo kaydedildi."
+          }
+        }
+      }
+    },
+    "Tablo kaydedilemedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo kaydedilemedi"
+          }
+        }
+      }
+    },
+    "Tablo olarak kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo olarak kaydet"
+          }
+        }
+      }
+    },
+    "Taksit yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taksit yok"
+          }
+        }
+      }
+    },
+    "Taksitler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taksitler"
+          }
+        }
+      }
+    },
+    "Taksitleri hatırlat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taksitleri hatırlat"
+          }
+        }
+      }
+    },
+    "Tamam": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
+        }
+      }
+    },
+    "Tarih": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarih"
+          }
+        }
+      }
+    },
+    "Tarihi gelen taksitler ödenmiş sayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarihi gelen taksitler ödenmiş sayılır."
+          }
+        }
+      }
+    },
+    "Tasarruf oranı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarruf oranı"
+          }
+        }
+      }
+    },
+    "Tasarruf oranı, gelirinin harcamadığın payıdır; yatırımların harcama sayılmaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarruf oranı, gelirinin harcamadığın payıdır; yatırımların harcama sayılmaz."
+          }
+        }
+      }
+    },
+    "Tatil ve eğlence": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tatil ve eğlence"
+          }
+        }
+      }
+    },
+    "Telefon": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon"
+          }
+        }
+      }
+    },
+    "Telefon kilitli": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon kilitli"
+          }
+        }
+      }
+    },
+    "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonunda yer kalmamış. Biraz yer açıp yeniden kaydet; yazdıkların burada duruyor."
+          }
+        }
+      }
+    },
+    "Temettü dahil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temettü dahil"
+          }
+        }
+      }
+    },
+    "Toplam getiri": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam getiri"
+          }
+        }
+      }
+    },
+    "Toplam getiri, eksik": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam getiri, eksik"
+          }
+        }
+      }
+    },
+    "Toplam maliyet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam maliyet"
+          }
+        }
+      }
+    },
+    "Toplam taksit sayısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam taksit sayısı"
+          }
+        }
+      }
+    },
+    "Transfer": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer"
+          }
+        }
+      }
+    },
+    "Tutar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutar"
+          }
+        }
+      }
+    },
+    "Tutar sıfırdan büyük olmalı. Kaç lira?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutar sıfırdan büyük olmalı. Kaç lira?"
+          }
+        }
+      }
+    },
+    "Tüm kategoriler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm kategoriler"
+          }
+        }
+      }
+    },
+    "Tür": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
+        }
+      }
+    },
+    "Ulaşım ve araç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulaşım ve araç"
+          }
+        }
+      }
+    },
+    "Uygulama kilidi gizliyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama kilidi gizliyor"
+          }
+        }
+      }
+    },
+    "Uygulamayı açmadan gelir, gider ya da yatırım ekler.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı açmadan gelir, gider ya da yatırım ekler."
+          }
+        }
+      }
+    },
+    "Uygulamayı güncelle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı güncelle"
+          }
+        }
+      }
+    },
+    "Varlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık"
+          }
+        }
+      }
+    },
+    "Varlık başına hedef": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık başına hedef"
+          }
+        }
+      }
+    },
+    "Varlık ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık ekle"
+          }
+        }
+      }
+    },
+    "Varlık hedefi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık hedefi"
+          }
+        }
+      }
+    },
+    "Varlık hedeflerine ilerleme": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlık hedeflerine ilerleme"
+          }
+        }
+      }
+    },
+    "Varlıklar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlıklar"
+          }
+        }
+      }
+    },
+    "Varlıklarının toplamı %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlıklarının toplamı %@"
+          }
+        }
+      }
+    },
+    "Varlığı sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlığı sil"
+          }
+        }
+      }
+    },
+    "Varlığın kendisi Yatırım sekmesinde eklenir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varlığın kendisi Yatırım sekmesinde eklenir."
+          }
+        }
+      }
+    },
+    "Vazgeç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Vergi ve sigorta": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergi ve sigorta"
+          }
+        }
+      }
+    },
+    "Yatırım": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatırım"
+          }
+        }
+      }
+    },
+    "Yatırım hesabına aktarım": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatırım hesabına aktarım"
+          }
+        }
+      }
+    },
+    "Yatırım satışı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatırım satışı"
+          }
+        }
+      }
+    },
+    "Yatırımlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatırımlar"
+          }
+        }
+      }
+    },
+    "Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez.": {
+      "comment": "The second meaning of \"Evde\" in the name. True only while the app has no network and no account (ADR-0120).",
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazdıkların evde kalır: uygulama internete bağlanmaz, hesap istemez."
+          }
+        }
+      }
+    },
+    "Yazdıkların silinsin mi?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazdıkların silinsin mi?"
+          }
+        }
+      }
+    },
+    "Yazdığın %lld alım da silinir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazdığın %lld alım da silinir."
+          }
+        }
+      }
+    },
+    "Yazdığın alımların yerine tek bir alım geçer. Bu geri alınamaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazdığın alımların yerine tek bir alım geçer. Bu geri alınamaz."
+          }
+        }
+      }
+    },
+    "Yazmaya devam et": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazmaya devam et"
+          }
+        }
+      }
+    },
+    "Yedek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek"
+          }
+        }
+      }
+    },
+    "Yedek al": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek al"
+          }
+        }
+      }
+    },
+    "Yedek açılamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek açılamadı"
+          }
+        }
+      }
+    },
+    "Yedek kaydedildi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek kaydedildi."
+          }
+        }
+      }
+    },
+    "Yedek kaydedilemedi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek kaydedilemedi"
+          }
+        }
+      }
+    },
+    "Yedek okunuyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek okunuyor"
+          }
+        }
+      }
+    },
+    "Yedek yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek yükle"
+          }
+        }
+      }
+    },
+    "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek yüklenemedi, kayıtların değişmedi. Telefonunda yer olduğundan emin olup yeniden dene."
+          }
+        }
+      }
+    },
+    "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek, bütün kayıtlarını içeren bir dosyadır. Şifreli değildir; dosyayı alan herkes okuyabilir. Web uygulamasından aldığın yedek de açılır."
+          }
+        }
+      }
+    },
+    "Yedekte %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekte %@"
+          }
+        }
+      }
+    },
+    "Yedekteki %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekteki %lld alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et."
+          }
+        }
+      }
+    },
+    "Yedeği yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedeği yükle"
+          }
+        }
+      }
+    },
+    "Yeni bir dosyayla başlansın mı?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bir dosyayla başlansın mı?"
+          }
+        }
+      }
+    },
+    "Yeni borç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni borç"
+          }
+        }
+      }
+    },
+    "Yeni dosya açılamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni dosya açılamadı"
+          }
+        }
+      }
+    },
+    "Yeni kategori": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni kategori"
+          }
+        }
+      }
+    },
+    "Yeni kayıt": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni kayıt"
+          }
+        }
+      }
+    },
+    "Yeni ort. maliyet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ort. maliyet"
+          }
+        }
+      }
+    },
+    "Yeni varlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni varlık"
+          }
+        }
+      }
+    },
+    "Yeniden dene": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
+        }
+      }
+    },
+    "Yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yok"
+          }
+        }
+      }
+    },
+    "Yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükle"
+          }
+        }
+      }
+    },
+    "Yıllık karşılaştırma": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yıllık karşılaştırma"
+          }
+        }
+      }
+    },
+    "eklendi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eklendi"
+          }
+        }
+      }
+    },
+    "iOS ayarlarını aç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ayarlarını aç"
+          }
+        }
+      }
+    },
+    "kalan %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kalan %@"
+          }
+        }
+      }
+    },
+    "kur bilgisi yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kur bilgisi yok"
+          }
+        }
+      }
+    },
+    "kur bilgisi yok · dolar olarak %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kur bilgisi yok · dolar olarak %@"
+          }
+        }
+      }
+    },
+    "okunan %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "okunan %@"
+          }
+        }
+      }
+    },
+    "silindi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "silindi"
+          }
+        }
+      }
+    },
+    "ve %lld alan daha": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld alan daha"
+          }
+        }
+      }
+    },
+    "ve %lld kayıt daha": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld kayıt daha"
+          }
+        }
+      }
+    },
+    "ve %lld taksit daha": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld taksit daha"
+          }
+        }
+      }
+    },
+    "Önce telefonuna bir parola koy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce telefonuna bir parola koy."
+          }
+        }
+      }
+    },
+    "Önceki": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki"
+          }
+        }
+      }
+    },
+    "Önceki aydan devir": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki aydan devir"
+          }
+        }
+      }
+    },
+    "Örnek açıkken tablo kaydedilmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek açıkken tablo kaydedilmez."
+          }
+        }
+      }
+    },
+    "Örnek açıkken yedek alınmaz ve yüklenmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek açıkken yedek alınmaz ve yüklenmez."
+          }
+        }
+      }
+    },
+    "Örnek veriler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek veriler"
+          }
+        }
+      }
+    },
+    "Örnek veriler uydurmadır ve kaydedilmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek veriler uydurmadır ve kaydedilmez."
+          }
+        }
+      }
+    },
+    "Örnek veriler, kaydedilmez": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek veriler, kaydedilmez"
+          }
+        }
+      }
+    },
+    "Örnek verilerle gez": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek verilerle gez"
+          }
+        }
+      }
+    },
+    "Örneği kapat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örneği kapat"
+          }
+        }
+      }
+    },
+    "Özet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet"
+          }
+        }
+      }
+    },
+    "İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi."
+          }
+        }
+      }
+    },
+    "İlk kaydı ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk kaydı ekle"
+          }
+        }
+      }
+    },
+    "İlk ödeme tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk ödeme tarihi"
+          }
+        }
+      }
+    },
+    "İnternet ve TV": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternet ve TV"
+          }
+        }
+      }
+    },
+    "İsteğe bağlı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteğe bağlı"
+          }
+        }
+      }
+    },
+    "Şimdi %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi %@"
+          }
+        }
+      }
+    },
+    "“%@” ile eşleşen kayıt yok.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ile eşleşen kayıt yok."
+          }
+        }
+      }
+    },
+    "“%@” kategorisini ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” kategorisini ekle"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

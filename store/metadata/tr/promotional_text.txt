@@ -1,0 +1,1 @@
+Gelirini, giderini, taksitlerini ve birikimini kendin yaz. Hedefine ne kadar kaldığını bir gölün su seviyesinden gör.
