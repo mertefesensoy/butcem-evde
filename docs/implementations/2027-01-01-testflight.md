@@ -9,7 +9,7 @@ related: [CI, ADR-0002, IMPL-2026-12-30-moneycore]
 
 # 2027-01-01 — TestFlight without a Mac, and one name for the source of the rules
 
-**Status:** In progress: the workflow has been read against Apple's and GitHub's documentation, and has never run
+**Status:** In progress: it has sent build 1 for internal testing; its choice "App Store" has never run
 **Branch:** `agent/testflight`, `agent/table`
 
 ---
@@ -46,16 +46,17 @@ A Turkish page about the changes was deleted. Its rules are in the [requirements
 |----------|------------------------|--------------|
 | Apple's cloud-managed certificate | An own certificate and profile as secrets | Two secrets more, which expire, and the first of them needs a tool like the Mac's Keychain |
 | A team key with the role Admin | App Manager or Developer; an individual key | An individual key [can't use the provisioning endpoints](https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api). For the role Apple's pages give no answer; [developers report](https://developer.apple.com/forums/thread/698117) that lesser ones are refused |
-| Internal testing only | A build that could go to the App Store as well | Nothing can be submitted by mistake |
+| Internal testing unless the owner chooses otherwise | Internal testing only, as it was for build 1 | Nothing can be submitted by mistake, and the App Store still gets its build. Only the choice "App Store" leaves out `testFlightInternalTestingOnly`; a word the workflow doesn't know stops it |
 
 ## 6. Verification
 
 - [x] The bundle ids, the app group, the scheme, the path of Xcode and the answer about encryption agree with the project.
 - [x] `actions/checkout` is pinned to the commit of its tag v7.0.1.
 - [x] The repository's checks pass.
-- [ ] The workflow runs. It needs the owner's key.
-- [ ] That an upload accepts an API key, and that a build for internal testing can be exported with these options. Neither is written down on the pages of Apple that were read.
-- [ ] On an iPhone: the app from TestFlight opens, and its widgets show its figures.
+- [x] The workflow runs, an upload accepts the key, and a build for internal testing can be exported with these options ([run 53099116798](https://github.com/mertefesensoy/butcem-evde/actions/runs/53099116798), build 1).
+- [x] Both export options are valid files and differ only in that one key; tried on the PC with the workflow's own lines.
+- [ ] The choice "App Store" on GitHub. Only the owner starts it.
+- [ ] On an iPhone: the widgets show the app's figures. The owner wrote on 1 January 2027: "I tested build 1 on my own iPhone and everything works", and named no single function.
 
 ## 7. Related Docs
 

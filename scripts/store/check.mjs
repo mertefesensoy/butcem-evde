@@ -13,6 +13,8 @@
  *        - the name or the subtitle isn't the one the owner wrote (ADR-0120);
  *        - a text uses the old name or a wrong spelling of the new one, uses a forbidden word (FORBIDDEN),
  *          or repeats a word of the name or subtitle in the keywords, which wastes them;
+ *        - a text in SUBMIT.md, the sheet the owner pastes from, isn't the one in metadata/ or review-notes.md, or the
+ *          notes are longer than 4000 bytes;
  *        --final also fails on [PLACEHOLDERS], on the word "Taslak" (draft), and when a text in legal/ doesn't name
  *        the support address, or the policy its publisher and its date. CI runs it with --final.
  *        It first checks planted mistakes, so a guard that can't fail is noticed.
@@ -96,6 +98,17 @@ for (const file of legal) {
     open += gaps.length;
     if (FINAL) errors.push(...gaps.map((gap) => `legal/${file} ${gap}`));
 }
+
+/** The sheet: every text a person pastes from it stands in a block of its own, to the letter. */
+const blocks = (sheet) => [...sheet.matchAll(/^```text\n([\s\S]*?)\n```$/gm)].map((m) => m[1]);
+const notes = read('review-notes.md').split('\n---\n')[1]?.trim() ?? '';
+const pasted = [...Object.keys(LIMITS).map((field) => [`metadata/tr/${field}`, read('metadata', 'tr', field).trim()]), ['review-notes.md', notes]];
+const differing = (sheet) => { const there = new Set(blocks(sheet)); return pasted.filter(([, text]) => !there.has(text)).map(([file]) => file); };
+const sheet = read('SUBMIT.md');
+for (const [file, text] of pasted) if (text && !differing(sheet.replaceAll(text, `${text}.`)).includes(file)) { console.log(`✖ the check missed a changed text in SUBMIT.md: ${file}`); process.exit(1); }
+for (const file of differing(sheet)) errors.push(`SUBMIT.md doesn't have the text of ${file}`);
+if (!notes || Buffer.byteLength(notes) > 4000) errors.push(`review-notes.md: the notes are ${Buffer.byteLength(notes)} bytes, Apple takes 1 to 4000`);
+
 if (FINAL && open && !errors.length) errors.push(`${open} [placeholders] still to fill in`);
 
 if (errors.length) { console.log(errors.map((e) => `✖ ${e}`).join('\n')); process.exit(1); }

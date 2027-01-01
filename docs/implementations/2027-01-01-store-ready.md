@@ -15,10 +15,19 @@ Build 1 is in TestFlight ([run 53099116798](https://github.com/mertefesensoy/but
 
 ## 2. What Changed
 
-Filled in as the work lands.
-
 | File | Change |
 |------|--------|
+| `scripts/store/art/` | New: draws the six rooms, crops the pictures, and checks them. `rooms.mjs` is the drawing, `kit.mjs` its tools, `build.mjs` the builder and the check, `letters.json` Gabarito's outlines, `read.ps1` reads numbers back out of a picture |
+| `store/art/`, `store/captures/`, `store/numbers.json`, `store/screenshots/` | The drawing, the app's screens in it, every number in them, and the pictures in two sizes. The six plain captures are gone |
+| `Packages/MoneyCore/Tests/MoneyCoreTests/StorePictureTests.swift` | New: works out every one of those numbers from the sample |
+| `scripts/store/pages/`, `store/pages/` | New: the privacy and support pages, made from `store/legal/` |
+| `store/legal/*.tr.md`, `App/Settings/PrivacyPolicy.swift` | Support address, publisher, date; no longer a draft |
+| `App/Settings/SettingsScreen.swift`, `AppTests/SettingsTests.swift` | The row "Destek" shows the address and opens the Mail app |
+| `.github/workflows/testflight.yml` | A choice: internal test (default) or App Store |
+| `.github/workflows/ci.yml` | The store texts are checked with `--final`; the pictures and the pages are checked too |
+| `store/SUBMIT.md`, `scripts/store/check.mjs` | New: the sheet for App Store Connect, and the check that its texts are the ones in the files |
+| `store/review-notes.md`, `store/README.md`, `MORNING.md`, `DESIGN.md`, `CHANGELOG.md` | Brought up to date |
+| The date limit | Has its own [record](2027-01-01-date-limit.md) |
 
 ## 3. Implementation Approach
 
@@ -27,20 +36,30 @@ The plan, in order.
 1. **The pipeline first.** A throwaway strip proves that VectorCraft places a simulator capture in a drawing, crops panels at 1320 × 2868 and 1206 × 2622 without alpha, and gives the same bytes twice.
 2. **Three compositions** as VectorCraft drafts, each shown at full size and at search size (the first three panels at about 9%). One is "Damlaya damlaya", described by the owner. **Gate: the owner picks.**
 3. **Beside it, while the owner looks:** the date limit in `MoneyCore` with tests; support address, publisher and date in the app and the texts; `testflight.yml` with a choice; the two pages as HTML made from `store/legal`; `store/SUBMIT.md`.
-4. **The set.** Five or six panels from one drawing. A script checks contrast, overflow, seams, corners and every number. A reviewer who drew nothing scores it, and the findings are fixed or listed. **Gate: the owner approves the final set.**
+4. **The set.** The owner picked "Evin içi" on 1 January 2027, with nothing to change: a house cut open, one room per picture. Six panels from one drawing. A script checks contrast, overflow, seams, corners and every number. A reviewer who drew nothing scores it, and the findings are fixed or listed. **Gate: the owner approves the final set.**
 5. **The pages.** **Gate: the owner's yes before anything is published.** Then both addresses are opened without signing in.
 6. **Full CI** on the last commit, and a pull request into `main`. **Gate: the owner's yes before the merge.**
 
 ## 4. Mathematical / Statistical Details
 
-Filled in with the work: panel geometry, contrast, and the date limit.
+**Panels.** One drawing, 1320 units wide per panel with 60 between two of them, so panel *i* starts at 1380 · *i*. The 6.9-inch pictures are crops of 1320 × 2868 at scale 1. The 6.3-inch ones are 1206 × 2622 at scale 1206 / 1320 = 0.9136; they show the full width and 2622 / 0.9136 = 2869.9 units of height, 1 more at the top and bottom than a panel.
+
+**Contrast** is WCAG's: (L₁ + 0.05) / (L₂ + 0.05) with the relative luminance L of the two colours. It is measured in the finished picture: every pixel around a text has to be the text's colour, its ground, or a mix of the two. The lowest is 5.4 : 1.
+
+**Levels outside the screens.** A jar's water stands at paid / all of its inside height (4/9, 2/6, 11/24), the kitchen bowl's at 36.6% of its inside height. The lake beside the phone in picture 2 has the same water line as the screen: a row *r* of the capture lies at 800 + (*r* − 156) · 828 / 1320.
+
+**Numbers** are compared twice: with what MoneyCore calculates, and with what Windows' text recognition reads in the finished pictures at three sizes. A number counts as there when one reading has it, and as one too many when two agree on it.
 
 ## 5. Design Decisions
 
 | Decision | Alternatives considered | Why this one |
 |----------|------------------------|--------------|
 | Screens are simulator captures, placed in the drawing | Screens drawn again in VectorCraft, as Valentine has them | This app has captures of every screen from CI. They show the real type and the real numbers, and nothing can drift |
-| In store pictures the water may rise without being a number | Water only at true levels, as in the app | The owner asked for it in words: "the water rises from panel to panel until it is full". The rule of `DESIGN.md` stays for the app. Every lake inside a phone stands at its true level |
+| "Evin içi" | "Damlaya damlaya", one lake that rises through all panels; "Çamaşır ipi", the screens on a washing line over the lake ([drafts](../design/directions/store)) | The owner picked it. It says "home" fastest in a search result |
+| Picture 6 shows the list of months on a locked door | The app's lock screen, as in the first version | Guideline 2.3.3 wants the app in use, and a lock screen shows none of it. The reviewer found this |
+| The `.vectorcraft` file isn't kept | Keep it beside the SVG | It holds a dated copy of everything, so it is different every time. VectorCraft opens the SVG just as well |
+| The pages are made from `store/legal` by a script | Written by hand | The app, the repository and the web say the same, and a check notices when they don't |
+| No typeface, script or picture from another server on the pages | A font service | "No trackers" stays true. GitHub still sees visitors' addresses, and the footer says so |
 
 ## 6. Verification
 

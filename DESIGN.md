@@ -134,6 +134,16 @@ A second tap finishes it at once. Spending, losses and debt just move the level,
 - **Wordmark:** lower case **bütçem evde** in Gabarito SemiBold, as outlines, standing on the waterline. The ü's two dots and the ç's cedilla are round drops of one size. On the lake the ç's drop is under the water, in `sig`.
 - **Inside the app** the mark stays as it was, on a 100 grid: waterline y = 69; a column at x = 50 rising to y = 38, neck half-width 6.2, flaring to half-width 40 at the water; a bead at (50, 23), radius 8.6; two short ripple lines below. The signature moment moves it.
 
+## Store pictures
+
+One drawing, cropped into six pictures ([store pack](store/README.md#the-pictures)): a house cut open, one room per picture, and the app's screen is a thing in that room. They follow the rules above, with these of their own:
+
+- Only the colours of this page. Lines are `derin` in a light room and `kum` in a dark one. No gradient, no shadow.
+- A screen is a real capture with the sample data. A level that is drawn outside a screen shows the same true number.
+- Captions in Gabarito, two short lines and one below, at the same place in every picture, at least 4.5:1 on one plain colour.
+- Nothing that matters comes closer than 84 to a seam or a corner (a picture is 1320 wide).
+- No claims, ratings or advice. The wallet with its ₺ may appear, as in the icon.
+
 ## New record
 
 The amount first and large, the keypad up, frequent categories as chips, three taps after the digits.

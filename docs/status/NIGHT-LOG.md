@@ -123,5 +123,4 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 - [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
-- [Store pack](../../store/README.md)
 <!-- backlinks:end -->

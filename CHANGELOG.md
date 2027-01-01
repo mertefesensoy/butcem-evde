@@ -25,6 +25,9 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 - A preview before a backup is restored, and clear texts when a file can't be read or the phone is full.
 - Widgets for the goal, net worth and the next instalments; "Kayıt ekle" for Siri and Shortcuts; instalment reminders without amounts.
 
+- The privacy policy names its publisher and date, and Ayarlar has the row "Destek", which opens the Mail app.
+- A new record can't be dated more than a year ahead; records that already are stay as they are ([record](docs/implementations/2027-01-01-date-limit.md)).
+
 ### Fixed, compared with the demo
 - A dollar asset's cost uses the rate of its purchase day. Without that rate the app says "kur bilgisi yok" and never guesses ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)).
 - "12.345" is read by the keypad's own separator, or the app asks which number is meant ([ADR-0013](docs/architecture/adr/0013-reading-typed-numbers.md)).
