@@ -386,7 +386,7 @@ struct ModelTests {
     @Test func aRecordDatedAheadCountsWhenItsDayComes() async {
         let (model, _) = await openWithRecords()
         let tomorrow = Day("2026-12-30")!
-        model.change { $0.put(LedgerTransaction(day: tomorrow, category: TransactionCategory(.salary), amount: 1_000)) }
+        model.change { $0.put(LedgerTransaction(day: tomorrow, kind: .income, category: TransactionCategory(.salary), amount: 1_000)) }
         #expect(model.ledger.cashInHand(today: model.today) == 15_000)
         phone.today = tomorrow
         #expect(phone.snapshots.last?.netWorth(on: tomorrow) == model.ledger.netWorth(today: tomorrow).amount, "the widget before the app was opened")

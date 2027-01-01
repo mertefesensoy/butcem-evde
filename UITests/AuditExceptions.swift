@@ -41,10 +41,11 @@ struct AuditException {
             // One line of this style (49 points at the largest text) is 58.5 points high. The log rounds a frame outwards
             // and so says 59 or 60, depending on where the text stands (run 52826399575); compare the real frame.
             // The widths are what iOS gives the words when they have room: 219 and 235 in the log, and 195 for "Net varlık"
-            // in run 52946926683, whose pictures show it whole on the iPhone 17e and the 17 Pro Max.
+            // in run 52946926683, whose pictures show it whole on the iPhone 17e and the 17 Pro Max. The two about money in
+            // hand are in the same column: 228 and 256 in run 53124822667, and whole in its picture.
             AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
                 guard finding.type == .textClipped, page.isSummary, let text = finding.element else { return false }
-                let widths: [String: CGFloat] = ["Kalan borç": 218, "70.100 TL": 234, "Net varlık": 194]
+                let widths: [String: CGFloat] = ["Kalan borç": 218, "70.100 TL": 234, "Net varlık": 194, "Eldeki para": 227, "-12.400 TL": 255]
                 return widths[text.label].map { text.frame.width > $0 && text.frame.height > 58 } == true
             },
             // Run 52901273227: twice in 91 audits of this page. The picture of iOS 26.5 at the largest text has every
@@ -59,17 +60,24 @@ struct AuditException {
                 guard finding.type == .textClipped, page.screen.name == "yatirim", page.number == 1, let text = finding.element else { return false }
                 return text.label == "Toplam getiri" && text.frame.width > 286 && text.frame.height > 62
             },
-            // The sheet is as high as its content needs. Look at it again when that changes: this can't measure it.
-            AuditException(why: "the recording of run 52707617621 shows it whole at every text size, and the sheet grows with it") { finding, page in
-                finding.type == .textClipped && page.screen.name == "para-ekle"
-                    && finding.element?.label.hasPrefix("Hedef hesabına nakit olarak eklenir.") == true
+            // Run 53124822667: every letter in the picture. On the SE the same words take two lines.
+            AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
+                guard finding.type == .textClipped, page.screen.name == "eldeki-para", page.number == 1, let text = finding.element else { return false }
+                return text.label == "Şimdi görünen" && text.frame.width > 323 && text.frame.height > 62
+            },
+            // The sheet is as high as its content needs. Its text was another one until money in hand came; that one is
+            // whole at every text size in the recording of run 52707617621. This one is whole in the pictures of run
+            // 53124822667: two lines at the normal size, 45 points, and five at the largest, 267 points.
+            AuditException(why: "it is whole: it is as high as the two lines that it needs, or five at the largest text, and the sheet grows with it") { finding, page in
+                guard finding.type == .textClipped, page.screen.name == "para-ekle", let text = finding.element else { return false }
+                return text.label.hasPrefix("Eldeki parandan hedef hesabına geçer.") && text.frame.height > (page.size == "largest text" ? 265 : 43)
             },
             // The sheet is low, so the texts of Hedef can be read above it, and iOS keeps them from VoiceOver while the
             // sheet is open. The audit doesn't say which text it means, so this looks whether the sheet's own are there.
             // It wasn't the hidden "TL": Yeni kayıt hid one too, and run 52713515208 had no such finding there.
             AuditException(why: "every text of the sheet is there for VoiceOver; the others belong to the screen behind it, which iOS closes off while a sheet is open") { finding, page in
                 guard finding.type == .elementDetection, finding.element == nil, page.screen.name == "para-ekle" else { return false }
-                return ["Tutar", "TL"].allSatisfy({ page.labels.contains($0) }) && page.labels.contains { $0.hasPrefix("Hedef hesabına nakit olarak eklenir.") }
+                return ["Tutar", "TL"].allSatisfy({ page.labels.contains($0) }) && page.labels.contains { $0.hasPrefix("Eldeki parandan hedef hesabına geçer.") }
                     && ["Vazgeç", "Para ekle", "Ekle"].allSatisfy { name in page.inBars.contains { $0.label == name } }
             },
             // Run 52730900202, page 3 of Ayarlar; run 52697890007, page 3 of Kategori. Each run's own picture shows the
@@ -92,7 +100,7 @@ struct AuditException {
             // and the audit has nothing to say about them.
             AuditException(why: "its picture has at least the 4.5 to 1 that WCAG asks for, like every other footer with these colours") { finding, page in
                 finding.type == .contrast && page.screen.name == "para-ekle" && (finding.contrast?.ratio ?? 0) >= 4.5
-                    && finding.element?.label.hasPrefix("Hedef hesabına nakit olarak eklenir.") == true
+                    && finding.element?.label.hasPrefix("Eldeki parandan hedef hesabına geçer.") == true
             },
             // The audit goes through all text sizes at the top of a screen and doubts one text there without saying which.
             // The recording has every size on iOS 27.2; at the largest one, the pictures of iOS 26.5 were looked at too.
@@ -342,16 +350,22 @@ struct AuditedPage {
     }
 
     /// The contrast by WCAG between the most common colour in this element's part of the picture and the one that
-    /// differs most from it. A colour counts from a thousandth of the pixels, so a stray one doesn't. Nil when
-    /// another text lies there: then nobody can say whose colour was measured.
+    /// differs most from it. A colour counts from a thousandth of the pixels, so a stray one doesn't. A strip at the top
+    /// or the bottom that another text reaches into is left out: a field stands a few points into the line under it. Nil
+    /// when more than half is gone or another text lies in the middle: then nobody can say whose colour was measured.
     @MainActor
     func contrast(of element: Finding.Element) -> MeasuredContrast? {
         let hasColours: [XCUIElement.ElementType] = [.staticText, .button, .textField]
-        // Rows of a list touch, or overlap by less than a point. That isn't another text in the same place.
-        let isAlone = !(found + inBars).contains {
-            hasColours.contains($0.type) && $0.label != element.label && $0.frame.insetBy(dx: 1, dy: 1).intersects(element.frame)
+        var own = element.frame
+        for other in found + inBars where hasColours.contains(other.type) && other.label != element.label {
+            // Rows of a list touch, or overlap by less than a point. That isn't another text in the same place.
+            guard other.frame.insetBy(dx: 1, dy: 1).intersects(own) else { continue }
+            let top = other.frame.maxY - own.minY, bottom = own.maxY - other.frame.minY
+            if top < bottom { own.origin.y += top }
+            own.size.height -= min(top, bottom)
+            guard own.height >= element.frame.height / 2 else { return nil }
         }
-        return isAlone ? contrast(in: element.frame).map { MeasuredContrast(ratio: $0, page: number) } : nil
+        return contrast(in: own).map { MeasuredContrast(ratio: $0, page: number) }
     }
 
     @MainActor
