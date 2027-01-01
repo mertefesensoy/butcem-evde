@@ -15,6 +15,7 @@ M = {
     'stored-word-changed': (C + 'Words.swift', 'case crypto = "Kripto"', 'case crypto = "Kripto para"'),
     'due-today-unpaid': (C + 'Debts.swift', 'paymentDay($0) <= today', 'paymentDay($0) < today'),
     'investing-is-spending': (C + 'Months.swift', 'case .investment: investment += transaction.amount', 'case .investment: investment += transaction.amount; spending += transaction.amount'),
+    'new-field-forgotten': (F + '1.0/sample.json', '"id":"own-category",', '"id":"own-category","yeni":"x",'),
     'sample-edited': (F + 'build-1/sample.json', '"a":4250.5', '"a":4250.6'),
     'list-edited': (F + 'build-1/sample.txt', 'net worth = 2233168.3298148136', 'net worth = 2233168.3298148139'),
     'version-without-a-line': ('scripts/xcode/project.mjs', "const VERSION = '1.0';", "const VERSION = '1.1';"),
