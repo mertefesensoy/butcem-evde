@@ -19,6 +19,7 @@ owner: Mert Efe Şensoy
 | [Roadmap](roadmap/ROADMAP.md) | What comes when |
 | [Test strategy](testing/TEST-STRATEGY.md) · [Traceability](testing/TRACEABILITY.md) | How we know it works |
 | [CI](process/CI.md) | What runs where, and how to read it |
+| [Release checklist](process/RELEASE.md) | What has to be true before and after every release |
 | [Working in parallel](process/PARALLEL-WORK.md) | How several sessions share the repository |
 | [Reviews](reviews/2026-12-30-reviews.md) | What reviewers who built none of it found, and the scores |
 | [Night log](status/NIGHT-LOG.md) | What happened on the night of 2026-12-30 |
@@ -36,6 +37,7 @@ owner: Mert Efe Şensoy
 - [The night build, plan](implementations/2026-12-30-night-plan.md)
 - [Fixes after the design review and the attack with extreme data](implementations/2026-12-30-review-fixes.md)
 - [New records end a year ahead, old ones keep their date](implementations/2027-01-01-date-limit.md)
+- [Every release opens the files of all earlier ones](implementations/2027-01-01-release-files.md)
 
 ## Backlinks
 <!-- backlinks:start -->

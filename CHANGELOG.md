@@ -26,6 +26,7 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 - A skeleton of the page when reading takes long enough to notice.
 - Arrows and "Bitti" above the keyboard in the longer forms, and stronger colours with Increase Contrast.
 - An amount just added to a goal can be taken back, and "Para ekle" asks before it drops a typed amount.
+- Every release opens the files of all earlier ones: each leaves a sample file behind, and CI opens them all ([ADR-0029](docs/architecture/adr/0029-every-release-opens-older-files.md)).
 - A preview before a backup is restored, and clear texts when a file can't be read or the phone is full.
 - Widgets for the goal, net worth and the next instalments; "Kayıt ekle" for Siri and Shortcuts; instalment reminders without amounts.
 

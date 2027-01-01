@@ -15,6 +15,7 @@ There is no Mac on this project ([CON-001](../srs/SRS.md#con-001)), so GitHub Ac
 |----------|---------|--------------|
 | `ci.yml`, Checks | Linux | Project file, texts, documents, contrast, brand, no network |
 | `ci.yml`, MoneyCore | Linux, `swift:6.4-noble` | The core's tests, warnings as errors |
+| `ci.yml`, Files of earlier releases | Linux, `swift:6.4-noble` | Builds the core of every release from its own commit, lets it write its sample files, and compares them with the repository ([release checklist](RELEASE.md)). That today's code opens them is tested in MoneyCore and App |
 | `ci.yml`, App | `xcode-27` | Builds without warnings with the iOS 27 SDK, checks text coverage, runs the core's tests on the Mac, then on iOS 27.2 the unit and interface tests, and after them the audits |
 | `ci.yml`, Pictures | `macos-26` | Opens the app of that same build on iOS 26.5 and takes the pictures |
 | `baseline.yml` | Linux and `xcode-27` | The unchanged demo, only when it or the workflow changes |
@@ -91,6 +92,7 @@ A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApp
 - [Launch options, pictures, audits and the no-network check](../implementations/2026-12-30-ci-and-pictures.md)
 - [The unchanged demo on the iOS SDK](../implementations/2026-12-30-demo-baseline.md)
 - [2026-12-31 — Speed with many records, and what of a website's checklist an iPhone app needs](../implementations/2026-12-31-speed.md)
+- [Every release opens the files of all earlier ones](../implementations/2027-01-01-release-files.md)
 - [TestFlight without a Mac, and one name for the source of the rules](../implementations/2027-01-01-testflight.md)
 - [Night log, 2026-12-30](../status/NIGHT-LOG.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)

@@ -28,4 +28,6 @@ Merging into `main`, releases, signing, App Store Connect, accounts, repository 
 
 ## The app's limits
 
+Every release opens the files of all earlier ones without losing or silently changing anything ([release checklist](docs/process/RELEASE.md)).
+
 No network calls, analytics, ads or third-party packages. No real financial data in files, logs, tests or pictures.

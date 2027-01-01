@@ -82,6 +82,29 @@ jobs:
         if: ${{ !cancelled() && hashFiles('Packages/Speed/Package.swift') != '' }}
         run: swift run -c release --package-path Packages/Speed
 
+  # Each release writes its sample files again with its own code, so nobody can edit one by hand (FR-STO-007).
+  # That today's version opens them is a test in MoneyCore and one in the app.
+  releases:
+    name: Files of earlier releases
+    runs-on: ubuntu-latest
+    container: swift:6.4-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write them again
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash scripts/releases/samples.sh release-files
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: release-files
+          path: release-files
+          retention-days: 14
+          overwrite: true
+      - name: Compare with the repository
+        run: diff -r -x releases.txt release-files Packages/MoneyCore/Tests/MoneyCoreTests/Fixtures/releases && echo "the same bytes"
+
   ios:
     name: App (iOS)
     if: github.ref == 'refs/heads/night' || contains(github.event.head_commit.message, '[ios]') || contains(github.event.head_commit.message, '[pictures]') || contains(github.event.head_commit.message, '[audits]')
