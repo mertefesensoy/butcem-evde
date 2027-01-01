@@ -42,9 +42,10 @@ struct StorePictureTests {
                 "goalAccount": format.lira(worth.goalAccount ?? 0), "month": month.name(in: .turkish),
             ],
             "2": [
-                "statusBar": Self.statusBar, "goalPrice": format.lira(goal.goal.price), "goalShare": format.progress(goal.level),
+                "goalPrice": format.lira(goal.goal.price), "goalShare": format.progress(goal.level),
                 "goalMonth": try #require(goal.reachedMonth(today: today)).whenText(in: .turkish),
                 "goalTime": try #require(goal.timeLeft()).text(in: .turkish), "goalMonthly": format.lira(goal.goal.monthlySaving),
+                "saved": format.lira(goal.saved), "remaining": format.lira(goal.remaining),
             ],
             "3": [
                 "monthResult": format.signedLira(summary.left), "savingsRate": format.percent(try #require(summary.savingsRate)),
@@ -59,7 +60,7 @@ struct StorePictureTests {
                 "oldestPrice": try #require(ledger.portfolio.holdings.compactMap(\.asset.priceDay).min()).longText(in: .turkish),
                 "assetTarget": format.lira(ledger.settings.assetTarget),
             ],
-            "6": ["statusBar": Self.statusBar],
+            "6": ["year": String(month.year)],
         ]
         for (i, category) in spending.enumerated() { panels["3"]?["category\(i + 1)"] = format.lira(category.total) }
         for (i, plan) in plans.enumerated() {
@@ -71,6 +72,12 @@ struct StorePictureTests {
             panels["5"]?["asset\(i + 1)Value"] = format.lira(holding.value)
             panels["5"]?["asset\(i + 1)Gain"] = format.percent(try #require(holding.gainRatio), signed: true)
             panels["5"]?["asset\(i + 1)Share"] = format.percent(try #require(holding.targetShare))
+        }
+
+        for (i, listed) in ledger.monthsToList(today: today).reversed().prefix(7).enumerated() {
+            panels["6"]?["month\(i + 1)Result"] = format.signedLira(listed.left)
+            panels["6"]?["month\(i + 1)Income"] = format.lira(listed.income)
+            panels["6"]?["month\(i + 1)Spending"] = format.lira(listed.spending)
         }
 
         let written = try Self.written()

@@ -14,12 +14,13 @@
     "month": "Aralık 2026"
   },
   "2": {
-    "statusBar": "9:41",
     "goalPrice": "900.000 TL",
     "goalShare": "%48,9",
     "goalMonth": "2030 Mart'ta",
     "goalTime": "3 yıl 3 ay",
-    "goalMonthly": "12.000 TL"
+    "goalMonthly": "12.000 TL",
+    "saved": "440.300 TL",
+    "remaining": "459.700 TL"
   },
   "3": {
     "monthResult": "+30.940 TL",
@@ -66,6 +67,27 @@
     "asset4Share": "%43,8"
   },
   "6": {
-    "statusBar": "9:41"
+    "year": "2026",
+    "month1Result": "+30.940 TL",
+    "month1Income": "84.500 TL",
+    "month1Spending": "53.560 TL",
+    "month2Result": "+28.928 TL",
+    "month2Income": "84.736 TL",
+    "month2Spending": "55.808 TL",
+    "month3Result": "+26.964 TL",
+    "month3Income": "84.924 TL",
+    "month3Spending": "57.960 TL",
+    "month4Result": "+25.048 TL",
+    "month4Income": "85.064 TL",
+    "month4Spending": "60.016 TL",
+    "month5Result": "+27.572 TL",
+    "month5Income": "85.156 TL",
+    "month5Spending": "57.584 TL",
+    "month6Result": "+18.480 TL",
+    "month6Income": "78.000 TL",
+    "month6Spending": "59.520 TL",
+    "month7Result": "+27.376 TL",
+    "month7Income": "78.116 TL",
+    "month7Spending": "50.740 TL"
   }
 }
