@@ -29,6 +29,10 @@ related: [SRS, CI]
 
 [FR-SUM-003](../srs/SRS.md#fr-sum-003) lists them. They are the demo's results, and the web version's.
 
+### Files of earlier releases
+
+[FR-STO-007](../srs/SRS.md#fr-sto-007): each release leaves a ledger file and a list of what it said about it, both written by its own code. `ReleaseFilesTests` opens all of them and compares every line, in the core on Linux and the Mac, and through the app's start in the simulator. How a release is added: [release checklist](../process/RELEASE.md).
+
 ## 4. What can't be tested here
 
 Face ID, haptics, sound, notifications, file protection and Lock Screen widgets need a real iPhone. They stay "not verified on a device" until the owner's checklist is done.

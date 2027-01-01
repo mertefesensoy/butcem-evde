@@ -6,6 +6,7 @@ A personal budget, savings and instalment app for iPhone, in Turkish only. The r
 - **No Mac.** Every iOS build, test and picture comes from GitHub's `xcode-27` runner ([CI](docs/process/CI.md)).
 - **Nobody edits these by hand:** `Sip.xcodeproj` (`scripts/xcode/project.mjs`), `Shared/Localizable.xcstrings` (`Strings/*.json` and `scripts/strings/build.mjs`), backlinks and traceability (`scripts/docs/check-docs.mjs --write`), and whatever `scripts/brand` and `scripts/design` generate.
 - **Backup keys and stored Turkish words are a file format,** shared with the web version. Labels are separate.
+- **Permanent rule: every release opens the files of all earlier ones** without losing or silently changing anything ([ADR-0029](docs/architecture/adr/0029-every-release-opens-older-files.md)). Never edit `Fixtures/releases` by hand, never change the files of a release that is out, and follow the [release checklist](docs/process/RELEASE.md).
 - **The name is "Bütçem Evde",** never "Butcem Evde" where a person can see it. `scripts/brand/name.mjs` also refuses the old name "Şıp" outside its own list. A wallet or a ₺ only in the app icon and store pictures.
 - **Turkish only:** no English text in the app or the store. Code and documents are in English.
 - Never advice on what to buy or sell.

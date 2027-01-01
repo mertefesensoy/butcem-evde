@@ -188,6 +188,9 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 #### FR-STO-006
 **Statement:** When reading the records or a backup takes long enough to notice, the page shows its layout in grey until they are there; the app never waits longer than the reading does. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
+#### FR-STO-007
+**Statement:** Every released version opens the files of all earlier releases, and every record and total in them is what that release said it was. What it can't know, it asks. · **Pri:** Must · **Target:** every release · **Status:** implemented · **Verify:** T
+
 #### FR-CPY-001
 **Statement:** The main figure of a page and the line of a record, an asset or a debt can be copied as they are written on the screen, and the app says that it was done. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
