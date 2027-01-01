@@ -1088,18 +1088,6 @@
    "pd": "2026-12-29"
   },
   {
-   "id": "sample-asset-6",
-   "k": "Vadesiz hesap",
-   "s": "Nakit",
-   "cur": "TL",
-   "q": 15000,
-   "o": 1,
-   "f": 1,
-   "t": 0,
-   "h": false,
-   "pd": "2026-12-29"
-  },
-  {
    "id": "sample-asset-7",
    "k": "Örnek Hisse C",
    "s": "Hisse",

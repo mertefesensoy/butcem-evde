@@ -5,9 +5,22 @@ import MoneyCore
 struct LedgerTests {
     let sample = Ledger.sample(today: goldenDay)
 
-    // covers: FR-SUM-001, FR-SUM-002, FR-LAK-002
+    // covers: FR-SUM-001, FR-SUM-002, FR-LAK-002, FR-CSH-001
     @Test func whatNetWorthIsMadeOf() {
         let net = sample.netWorth(today: goldenDay)
+        #expect(net.assets == 269_500 && net.cash == 15_000 && net.debt == 70_100)
+        #expect(net.owned == 284_500 && net.owed == 70_100 && net.amount == 214_400)
+        #expect(net.parts.map(\.kind) == [.stock, .gold, .fund, .crypto])
+        #expect(net.goalAccount == 45_300)
+        #expect(net.parts.map(\.value).reduce(0, +) + 45_300 + 15_000 == net.owned)
+        guard case .water(let level) = net.lake else { Issue.record("no water"); return }
+        #expect(turkish.percent(level.ratio) == "%75,4")
+    }
+
+    /// The same with the current account as an asset, as the demo has it.
+    // covers: FR-SUM-001, FR-SUM-002, FR-LAK-002
+    @Test func whatTheDemosNetWorthIsMadeOf() throws {
+        let net = try Ledger.beforeCash().netWorth(today: goldenDay)
         #expect(net.owned == 284_500)
         #expect(net.owed == 70_100)
         #expect(net.parts.map(\.kind) == [.stock, .gold, .fund, .crypto, .cash])
@@ -164,7 +177,7 @@ struct LedgerTests {
         #expect(TransactionCategory(stored: "").builtIn == .other)
     }
 
-    // covers: FR-GOL-003
+    // covers: FR-GOL-003, FR-CSH-001
     @Test func addingToTheGoalNeedsOnlyAnAmount() {
         var ledger = sample
         ledger.addToGoal(amount: 1_500, today: goldenDay)
@@ -173,7 +186,8 @@ struct LedgerTests {
         #expect(ledger.assets.last?.name == "Birikim")
         #expect(ledger.assets.last?.quantity == n("1500.5"))
         #expect(ledger.goalProgress.saved == sample.goalProgress.saved + n("1500.5"))
-        #expect(ledger.netWorth(today: goldenDay).amount == 214_400 + n("1500.5"))
+        #expect(ledger.netWorth(today: goldenDay).amount == 214_400, "it only moved")
+        #expect(ledger.cashInHand(today: goldenDay) == 15_000 - n("1500.5"))
         ledger.addToGoal(amount: 0, today: goldenDay)
         #expect(ledger.goalProgress.saved == sample.goalProgress.saved + n("1500.5"))
         ledger.addToGoal("sample-goal-1", amount: 100, today: goldenDay)

@@ -37,8 +37,8 @@ struct StorePictureTests {
 
         var panels: [String: [String: String]] = [
             "1": [
-                "statusBar": Self.statusBar, "netWorth": format.lira(worth.amount), "owned": format.lira(worth.owned), "debt": format.lira(worth.owed),
-                "stocks": part(.stock), "gold": part(.gold), "funds": part(.fund), "crypto": part(.crypto), "cash": part(.cash),
+                "statusBar": Self.statusBar, "netWorth": format.lira(worth.amount), "owned": format.lira(worth.owned), "debt": format.lira(worth.debt),
+                "stocks": part(.stock), "gold": part(.gold), "funds": part(.fund), "crypto": part(.crypto), "cash": format.lira(try #require(worth.cash)),
                 "goalAccount": format.lira(worth.goalAccount ?? 0), "month": month.name(in: .turkish),
             ],
             "2": [

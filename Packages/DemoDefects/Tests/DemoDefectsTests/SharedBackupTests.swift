@@ -10,7 +10,10 @@ private let today = "2026-12-29"
 
 // covers: FR-BAK-001
 @Test @MainActor func theDemoOpensOurBackup() throws {
-    let ours = Ledger.sample(today: Day(today)!)
+    // With the current account as an asset, as in its own sample.
+    var ours = Ledger.sample(today: Day(today)!)
+    ours.put(Asset(id: "account", name: "Vadesiz hesap", kind: .cash, currency: .lira, quantity: 15_000, averageCost: 1, price: 1, priceDay: nil))
+    ours.settings.openingCash = nil
     let theirs = try Depo.coz(Backup.write(ours))
     #expect(theirs.netVarlik(bugun: today) == 214_400)
     #expect(theirs.kalanBorc(bugun: today) == 70_100)
@@ -18,6 +21,16 @@ private let today = "2026-12-29"
     #expect(theirs.ayar.dolar == 40)
     #expect(theirs.ayar.hedefAdi == "Örnek araç", "it reads the first entry, so the main goal must come first")
     #expect(theirs.varliklar[2].fiyat == 14.6)
+}
+
+// It doesn't know money in hand, and isn't disturbed by it: net worth there is assets less debt.
+// covers: FR-BAK-001, FR-CSH-001
+@Test @MainActor func theDemoOpensABackupWithMoneyInHand() throws {
+    let ours = Ledger.sample(today: Day(today)!), theirs = try Depo.coz(Backup.write(ours))
+    #expect(ours.netWorth(today: Day(today)!).amount == 214_400)
+    #expect(theirs.netVarlik(bugun: today) == 199_400)
+    #expect(theirs.kalanBorc(bugun: today) == 70_100)
+    #expect(theirs.islemler.count == 128 && theirs.varliklar.count == 6 && theirs.borclar.count == 3)
 }
 
 // covers: FR-BAK-001

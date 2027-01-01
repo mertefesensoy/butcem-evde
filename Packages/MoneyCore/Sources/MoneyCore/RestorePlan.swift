@@ -23,6 +23,8 @@ public struct RestorePlan: Hashable, Sendable {
         case goalPrice(old: Decimal, new: Decimal)
         case goalMonthlySaving(old: Decimal, new: Decimal)
         case goalSaved(old: Decimal, new: Decimal)
+        /// What money in hand was before the first record. Nil when nobody had said how it starts.
+        case openingCash(old: Decimal?, new: Decimal)
     }
 
     public let transactions: Changes<LedgerTransaction>
@@ -38,17 +40,29 @@ public struct RestorePlan: Hashable, Sendable {
     public var includesSettings = true
 
     private let backup: Backup
+    /// The ledger the plan was made for.
+    private let current: Ledger
 
     public init(_ backup: Backup, into ledger: Ledger) {
         self.backup = backup
+        current = ledger
         repairs = backup.repairs
+        let wasEmpty = ledger.isEmpty
         var ledger = ledger
         transactions = RestorePlan.merge(backup.ledger.transactions, into: &ledger.transactions)
         assets = RestorePlan.merge(RestorePlan.keepingLots(backup.ledger.assets, from: ledger.assets), into: &ledger.assets)
         debts = RestorePlan.merge(backup.ledger.debts, into: &ledger.debts)
         goals = RestorePlan.merge(backup.ledger.extraGoals, into: &ledger.extraGoals)
         settings = RestorePlan.mergeSettings(backup, into: &ledger)
+            + RestorePlan.mergeCash(backup, into: &ledger, wasEmpty: wasEmpty, includesSettings: true)
     }
+
+    /// Money in hand now and after restoring. It can change without a setting: records from the file count in it.
+    public func cashInHand(today: Day) -> (now: Decimal?, after: Decimal?) {
+        (current.cashInHand(today: today), applied(to: current).cashInHand(today: today))
+    }
+    /// What the file itself has, or nil when it is from before there was such a figure.
+    public func cashInBackup(today: Day) -> Decimal? { backup.ledger.cashInHand(today: today) }
 
     /// Nothing in the file differs from what is here.
     public var changesNothing: Bool {
@@ -57,12 +71,14 @@ public struct RestorePlan: Hashable, Sendable {
 
     /// The ledger after restoring. Saving it is one write, so a restore happens entirely or not at all.
     public func applied(to ledger: Ledger) -> Ledger {
+        let wasEmpty = ledger.isEmpty
         var ledger = ledger
         _ = RestorePlan.merge(backup.ledger.transactions, into: &ledger.transactions)
         _ = RestorePlan.merge(RestorePlan.keepingLots(backup.ledger.assets, from: ledger.assets), into: &ledger.assets)
         _ = RestorePlan.merge(backup.ledger.debts, into: &ledger.debts)
         _ = RestorePlan.merge(backup.ledger.extraGoals, into: &ledger.extraGoals)
         if includesSettings { _ = RestorePlan.mergeSettings(backup, into: &ledger) }
+        _ = RestorePlan.mergeCash(backup, into: &ledger, wasEmpty: wasEmpty, includesSettings: includesSettings)
         return ledger
     }
 
@@ -94,6 +110,23 @@ public struct RestorePlan: Hashable, Sendable {
     private static func keepingLots(_ incoming: [Asset], from current: [Asset]) -> [Asset] {
         let known = Dictionary(current.map { ($0.id, $0) }) { first, _ in first }
         return incoming.map { asset in known[asset.id].map(asset.keepingLots(of:)) ?? asset }
+    }
+
+    /// The opening amount belongs to the records it was worked out for (ADR-0019).
+    ///
+    /// - The file has one: it is taken like the other settings, and zero is an answer too.
+    /// - It has none, or the settings are left out: the one here stays. But an empty ledger has nothing that it could
+    ///   belong to, so after its first records come from a file the person is asked instead of counting from zero.
+    /// - A file without records has nothing to say.
+    private static func mergeCash(_ backup: Backup, into ledger: inout Ledger, wasEmpty: Bool, includesSettings: Bool) -> [SettingChange] {
+        guard !backup.ledger.isEmpty else { return [] }
+        if includesSettings, let new = backup.ledger.settings.openingCash {
+            let old = ledger.settings.openingCash
+            ledger.settings.openingCash = new
+            return old == new ? [] : [.openingCash(old: old, new: new)]
+        }
+        if wasEmpty { ledger.settings.openingCash = nil }
+        return []
     }
 
     private static func mergeSettings(_ backup: Backup, into ledger: inout Ledger) -> [SettingChange] {

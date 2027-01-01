@@ -33,6 +33,7 @@ Widgets can't read the ledger ([FR-STO-002](../../srs/SRS.md#fr-sto-002)). They 
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Income reaches net worth through "Eldeki para"](0019-money-in-hand.md)
 - [Architecture decision records](README.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)

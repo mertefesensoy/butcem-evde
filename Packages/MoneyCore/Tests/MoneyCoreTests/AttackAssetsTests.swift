@@ -98,9 +98,15 @@ struct AttackAssetsTests {
         #expect(ledger.portfolio.totalReturn == expected)
 
         let net = ledger.netWorth(today: goldenDay)
-        #expect(net.owned == total(ledger.assets))
-        #expect(net.parts.map(\.value).reduce(0, +) + (net.goalAccount ?? 0) == net.owned, "the parts make the whole")
-        #expect(net.amount == net.owned - ledger.debts.reduce(Decimal(0)) { $0 + $1.status(today: goldenDay).remainingAmount })
+        #expect(net.assets == total(ledger.assets))
+        #expect(net.parts.map(\.value).reduce(0, +) + (net.goalAccount ?? 0) == net.assets, "the parts make the whole")
+        // Money in hand, added up in another way than the app does.
+        func sum(_ kind: TransactionKind) -> Decimal {
+            ledger.transactions.filter { $0.kind == kind && $0.day <= goldenDay }.map(\.amount).reduce(0, +)
+        }
+        #expect(net.cash == ledger.settings.openingCash.map { $0 + sum(.income) + sum(.sale) - sum(.spending) - sum(.investment) })
+        #expect(net.owned - net.owed == net.amount && net.owned >= 0 && net.owed >= 0)
+        #expect(net.amount == net.assets + (net.cash ?? 0) - ledger.debts.reduce(Decimal(0)) { $0 + $1.status(today: goldenDay).remainingAmount })
         #expect(ledger.goalProgress.saved == ledger.goal.saved + total(ledger.assets.filter(\.inGoalAccount)))
         #expect(ledger.isDollarRateMissing == (rate == 0 && ledger.assets.contains { $0.currency == .dollar }))
     }

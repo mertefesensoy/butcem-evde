@@ -65,14 +65,16 @@ extension Ledger {
     public var extraGoalProgress: [GoalProgress] { extraGoals.map { GoalProgress(goal: $0, account: 0) } }
 
     /// Adds money to a goal with an amount alone (FR-GOL-003). For the main goal it goes into a lira cash
-    /// asset named "Birikim" in the goal account, made on first use, so it is part of net worth. For a
-    /// further goal it raises what is saved. Nothing happens for an amount of zero or less.
+    /// asset named "Birikim" in the goal account, made on first use, and leaves money in hand, so net worth
+    /// stays the same (ADR-0019). While money in hand hasn't been started, net worth rises by it as before. For a
+    /// further goal it raises what is saved, and nothing else. Nothing happens for an amount of zero or less.
     public mutating func addToGoal(_ id: String = Goal.mainID, amount: Decimal, today: Day) {
         guard amount > 0 else { return }
         if id != Goal.mainID {
             if let i = extraGoals.firstIndex(where: { $0.id == id }) { extraGoals[i].saved += amount }
             return
         }
+        if let opening = settings.openingCash { settings.openingCash = opening - amount }
         let existing = assets.first {
             $0.inGoalAccount && $0.kind == .cash && $0.currency == .lira && $0.name == Ledger.goalCashName && $0.price == 1
         }

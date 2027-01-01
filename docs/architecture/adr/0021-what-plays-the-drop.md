@@ -32,6 +32,8 @@ related: [SCREEN-HEDEF, SRS]
 <!-- backlinks:start -->
 - [Design system: Bütçem Evde](../../../DESIGN.md)
 - [Günaydın Mert](../../../MORNING.md)
+- [Income reaches net worth through "Eldeki para"](0019-money-in-hand.md)
+- [What "Eldeki para" does where the rule is silent](0028-money-in-hand-the-open-questions.md)
 - [Architecture decision records](README.md)
 - [Design, the rules every screen shares](../../design/README.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)

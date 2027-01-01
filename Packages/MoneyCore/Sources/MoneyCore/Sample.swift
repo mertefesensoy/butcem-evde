@@ -1,9 +1,9 @@
 import Foundation
 
 extension Ledger {
-    /// A made-up ledger for looking around, never written to a file. The same data as the demo's and the
-    /// web version's, so the same results (FR-SUM-003). Added here: the dollar asset has a purchase rate,
-    /// and there is one further goal. Neither changes a golden number.
+    /// A made-up ledger for looking around, never written to a file. The demo's and the web version's data, so
+    /// the same results (FR-SUM-003). Changed here: the dollar asset has a purchase rate, there is one further
+    /// goal, and the 15.000 of their current account are money in hand. None of it changes a golden number.
     public static func sample(today: Day, language: Language = .turkish) -> Ledger {
         func word(_ turkish: String, _ english: String) -> String { language == .turkish ? turkish : english }
         var ledger = Ledger()
@@ -40,7 +40,6 @@ extension Ledger {
             asset(3, word("Örnek Fon", "Sample Fund"), .fund, 3_000, cost: 12, price: 146 / Decimal(10)),
             asset(4, word("Gram altın", "Gold, grams"), .gold, 8, cost: 4_800, price: 5_900),
             asset(5, word("Örnek Coin", "Sample Coin"), .crypto, 120, cost: 9, price: 75 / Decimal(10), rate: 32),
-            asset(6, word("Vadesiz hesap", "Current account"), .cash, 15_000, cost: 1, price: 1),
             asset(7, word("Örnek Hisse C", "Sample Stock C"), .stock, 300, cost: 140, price: 151, inGoalAccount: true),
         ]
         func debt(_ number: Int, _ name: String, _ kind: DebtKind, _ count: Int, _ monthly: Decimal, startedMonthsAgo: Int) -> Debt {
@@ -52,6 +51,7 @@ extension Ledger {
             debt(3, word("İhtiyaç kredisi", "Personal loan"), .loan, 24, 3_900, startedMonthsAgo: 10),
         ]
         ledger.settings = LedgerSettings(dollarRate: 40, assetTarget: 100_000)
+        ledger.setCashInHand(15_000, today: today)
         ledger.goal = Goal(id: Goal.mainID, name: word("Örnek araç", "Sample car"), price: 900_000, monthlySaving: 12_000, saved: 350_000)
         ledger.extraGoals = [Goal(id: "sample-goal-1", name: word("Örnek tatil", "Sample holiday"), price: 60_000, monthlySaving: 3_000, saved: 21_000)]
         return ledger

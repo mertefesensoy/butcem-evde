@@ -77,10 +77,15 @@ public struct LedgerSettings: Hashable, Sendable {
     public var dollarRate: Decimal
     /// The amount each asset is measured against. Zero means that there is none.
     public var assetTarget: Decimal
+    /// What money in hand was before the first record (ADR-0019). Usually below zero in the middle of things,
+    /// because it is worked out backwards from what the person says they have. Nil in a ledger from before there
+    /// was such a figure, until the person has chosen how it starts: then net worth is what it always was.
+    public var openingCash: Decimal?
 
-    public init(dollarRate: Decimal = 0, assetTarget: Decimal = 0) {
+    public init(dollarRate: Decimal = 0, assetTarget: Decimal = 0, openingCash: Decimal? = 0) {
         self.dollarRate = dollarRate
         self.assetTarget = assetTarget
+        self.openingCash = openingCash
     }
 }
 
@@ -96,8 +101,8 @@ public struct Ledger: Hashable, Sendable {
 
     public init() {}
 
-    /// No transaction, asset or debt yet: the start screen.
-    public var isEmpty: Bool { transactions.isEmpty && assets.isEmpty && debts.isEmpty }
+    /// No transaction, asset or debt yet, and no money in hand either: the start screen.
+    public var isEmpty: Bool { transactions.isEmpty && assets.isEmpty && debts.isEmpty && (settings.openingCash ?? 0) == 0 }
     public var recordCount: Int { transactions.count + assets.count + debts.count }
 
     public static func newID() -> String { UUID().uuidString }

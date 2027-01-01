@@ -18,13 +18,17 @@ public struct WaterLevel: Hashable, Sendable {
     }
 }
 
-/// The summary's lake card (FR-LAK-002): full height is everything owned, water is net worth, sky is debt.
+/// The summary's lake card (FR-LAK-002): full height is everything owned, water is net worth, sky is what is missing:
+/// debt, and money in hand below zero.
 public enum SummaryLake: Hashable, Sendable {
     /// Nothing owned and nothing owed.
     case nothingYet
     case water(WaterLevel)
     /// More is owed than owned: the lake is empty, and the text says why.
     case debtIsLarger
+
+    /// How high the water stands.
+    public var level: WaterLevel { if case .water(let level) = self { level } else { WaterLevel(ratio: 0) } }
 }
 
 /// The savings-rate bowl.
@@ -51,13 +55,23 @@ public struct NetWorth: Hashable, Sendable {
         public var id: AssetKind { kind }
     }
     /// Every asset's value.
-    public let owned: Decimal
+    public let assets: Decimal
+    /// Money in hand, which may be below zero. Nil while nobody has said how it starts; then it doesn't count.
+    public let cash: Decimal?
     /// The instalments left.
-    public let owed: Decimal
+    public let debt: Decimal
     /// Kinds that have an asset outside the goal account, in the fixed order of `AssetKind`.
     public let parts: [Part]
     /// Nil when no asset belongs to the goal account.
     public let goalAccount: Decimal?
+
+    /// The lake's full height: the assets, and the money in hand when there is some.
+    public var owned: Decimal { assets + max(0, cash ?? 0) }
+    /// How far money in hand is below zero.
+    public var shortfall: Decimal { max(0, -(cash ?? 0)) }
+    /// The lake's sky: the instalments left, and what money in hand lacks. Both are taken off what is owned.
+    public var owed: Decimal { debt + shortfall }
+    /// Assets + money in hand - instalments left.
     public var amount: Decimal { owned - owed }
 
     public var lake: SummaryLake {
@@ -70,8 +84,9 @@ extension Ledger {
     public func netWorth(today: Day) -> NetWorth {
         let goal = goalAccount
         return NetWorth(
-            owned: allHoldings.value,
-            owed: remainingDebt(today: today),
+            assets: allHoldings.value,
+            cash: cashInHand(today: today),
+            debt: remainingDebt(today: today),
             parts: AssetKind.allCases.compactMap { kind in
                 let group = holdings(of: kind)
                 return group.isEmpty ? nil : NetWorth.Part(kind: kind, value: group.value)

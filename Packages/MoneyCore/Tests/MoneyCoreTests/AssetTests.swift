@@ -178,8 +178,8 @@ struct AssetTests {
     }
 
     // covers: FR-AST-001
-    @Test func thePortfolioLeavesOutCryptoCashAndTheGoalAccount() {
-        let ledger = Ledger.sample(today: goldenDay)
+    @Test func thePortfolioLeavesOutCryptoCashAndTheGoalAccount() throws {
+        let ledger = try Ledger.beforeCash()
         #expect(ledger.portfolio.holdings.map(\.value) == [51_200, 47_200, 46_000, 43_800])
         #expect(ledger.holdings(of: .crypto).value == 36_000)
         #expect(ledger.holdings(of: .cash).value == 15_000)
@@ -189,7 +189,7 @@ struct AssetTests {
         #expect(ledger.portfolio.holdings[0].targetShare == n("0.512"))
         #expect(ledger.goalAccount.gain == 3_300)
         // The sample's dollar asset lost 180 dollars and still gained 1.440 lira.
-        let coin = ledger.holdings(of: .crypto).holdings[0]
+        let coin = Ledger.sample(today: goldenDay).holdings(of: .crypto).holdings[0]
         #expect(coin.ownGain == -180)
         #expect(coin.gain == 1_440)
     }
@@ -201,6 +201,6 @@ struct AssetTests {
         #expect(ledger.settings.dollarRate == 41)
         #expect(ledger.assets[0].price == 130 && ledger.assets[0].priceDay == later)
         #expect(ledger.assets[1].priceDay == goldenDay)
-        #expect(ledger.assets.count == 7)
+        #expect(ledger.assets.count == 6)
     }
 }
