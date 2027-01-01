@@ -3,7 +3,7 @@ import MoneyCore
 
 /// A place in a form that can be wrong, or that can take the keyboard.
 enum FormField: Hashable {
-    case amount, category, note
+    case amount, category, day, note
     case name, quantity, cost, price, dividends, rate
     case monthly, count, saved, target
     case priceOf(Asset.ID)
@@ -25,6 +25,8 @@ struct FieldProblem: Error, Hashable {
         case noCategory
         /// An instalment count that isn't a whole number from 1 to 600.
         case notACount
+        /// More than a year ahead (FR-CAL-003).
+        case tooFarAhead
     }
 
     let field: FormField
@@ -43,6 +45,7 @@ extension FieldProblem.Reason {
         case .number(let problem): problem.text(format)
         case .noCategory: String(localized: "Bir kategori seç.")
         case .notACount: String(localized: "1 ile 600 arasında bir tam sayı yaz.")
+        case .tooFarAhead: String(localized: "En fazla bir yıl sonrasını seçebilirsin.")
         }
     }
 }
@@ -75,6 +78,15 @@ extension NumberField {
         }
     }
 
+    /// The number, which must be typed. Zero is an answer too.
+    func answered(_ field: FormField) throws(FieldProblem) -> Decimal {
+        do {
+            return try value.get()
+        } catch {
+            throw FieldProblem(field, .number(error))
+        }
+    }
+
     /// The number, or zero when nothing was typed.
     func orZero(_ field: FormField) throws(FieldProblem) -> Decimal {
         do {
@@ -86,6 +98,15 @@ extension NumberField {
 
     /// The number as far as it can be read while someone types. Nil when it is empty or can't be read.
     var readable: Decimal? { try? value.get() }
+}
+
+extension Day {
+    /// This day, unless it lies after the latest one its record may get (FR-CAL-003). The calendar doesn't offer
+    /// such a day, but the phone's clock can go back while the form is open.
+    func notAfter(_ latest: Day) throws(FieldProblem) -> Day {
+        if self > latest { throw FieldProblem(.day, .tooFarAhead) }
+        return self
+    }
 }
 
 extension String {

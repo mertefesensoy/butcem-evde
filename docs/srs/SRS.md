@@ -21,6 +21,7 @@ Bütçem Evde records what a person types: income, spending, investments, assets
 | Ledger | All of a person's records: transactions, assets, debts, goals and rates |
 | Lot | One purchase of an asset: day, quantity, unit price and, for a dollar asset, the lira rate on that day |
 | Goal account | Assets marked as belonging to the main savings goal |
+| Money in hand | "Eldeki para": the money that isn't in an asset, worked out from the opening amount and the records |
 | Portfolio | Assets outside the goal account that are neither crypto nor cash |
 | Lake, bowl | The two ways the app shows water; the level is always a true number ([DESIGN.md](../../DESIGN.md)) |
 | Backup | The JSON file shared with the web version, `surum` 1 |
@@ -69,6 +70,9 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 
 #### FR-CAL-002
 **Statement:** If the app stays open past midnight, or returns the next day, every figure is recalculated for the new day. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+
+#### FR-CAL-003
+**Statement:** A new record, purchase or instalment plan can't be dated more than one calendar year ahead, the last day included; a record that already exists keeps its day, however far ahead, unless the person changes it. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.3 Transactions and months
 
@@ -127,7 +131,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** The time left is the remaining amount divided by the monthly saving, rounded up to whole months, and the month it would be reached is shown. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-GOL-003
-**Statement:** Money can be added to the main goal from the lake with an amount alone. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+**Statement:** Money can be added to the main goal from the lake with an amount alone; it leaves money in hand, so net worth stays the same. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-GOL-004
 **Statement:** Further goals can be kept beside the main one, each with a name, a price and an amount saved, and they survive a trip through the web version. · **Pri:** Should · **Target:** 1.0 · **Status:** implemented · **Verify:** T
@@ -138,13 +142,31 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 ### 3.7 Summary
 
 #### FR-SUM-001
-**Statement:** Net worth is every asset's value minus the instalments left. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+**Statement:** Net worth is every asset's value plus money in hand, minus the instalments left, and is the same figure on the summary, in its lake, in copied text and in the widgets. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 #### FR-SUM-002
 **Statement:** The summary shows what net worth is made of, this month, the last twelve months and the last two years with records. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-SUM-003
-**Statement:** For the sample ledger on 2026-12-29 the app gives net worth 214.400, portfolio 188.200, return 25.100, debt 70.100, left to goal 504.700, "3 yıl 7 ay" at 12.000 a month, December income 84.500 and spending 53.560, and a card plan of 4250, 4250, 4250, 4250, 2400. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+**Statement:** For the demo's sample ledger on 2026-12-29, and for the app's own, in which the current account is money in hand, the app gives net worth 214.400, portfolio 188.200, return 25.100, debt 70.100, left to goal 504.700, "3 yıl 7 ay" at 12.000 a month, December income 84.500 and spending 53.560, and a card plan of 4250, 4250, 4250, 4250, 2400. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+
+#### FR-CSH-001
+**Statement:** Money in hand, "Eldeki para", is the opening amount plus income and investment sales, minus spending and investment records, for records dated up to today; transfers and carry-overs don't change it, and it is always worked out from the records. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+
+#### FR-CSH-002
+**Statement:** The summary shows money in hand among the parts of net worth; a tap asks how much the person has now and sets the opening amount so that the figure matches the answer; a new ledger starts at 0 without a question. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
+
+#### FR-CSH-003
+**Statement:** A file or backup without an opening amount keeps the net worth it had, and the summary offers to enter the amount or to calculate it from the records. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
+
+#### FR-CSH-004
+**Statement:** Money in hand may be below zero; the summary then says so and offers a way to correct it. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
+
+#### FR-CSH-005
+**Statement:** After an investment record the app says that the money left money in hand and offers to add the asset; the forms say that a salary account isn't also an asset and that a carry-over isn't needed. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
+
+#### FR-CSH-006
+**Statement:** Money put aside for the main goal can go back to money in hand at any later time: whoever lowers or deletes it is offered that, and net worth then stays the same. A restore neither creates nor loses such money. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
 ### 3.8 Storage and backup
 
@@ -190,7 +212,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 **Statement:** The goal lake fills the screen: the bottom is zero, a dotted line near the top is the goal price, and the water stands at the real percentage. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-LAK-002
-**Statement:** The summary's lake card is full at everything owned; the water is net worth and the sky is debt, and if debt is larger it is empty and says so. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
+**Statement:** The summary's lake card is full at everything owned, money in hand included; the water is net worth and the sky is what is missing, debt and money in hand below zero; if that is larger the card is empty and says so. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
 #### FR-LAK-003
 **Statement:** The bowl gauge fills to the percentage of its inside height, full always means done, and it is never used for spending against a limit. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
@@ -274,6 +296,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Changelog](../../CHANGELOG.md)
 - [Contributing](../../CONTRIBUTING.md)
 - [Bütçem Evde](../../PRODUCT.md)
 - [Documentation map](../README.md)
@@ -285,11 +308,13 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [One backup format for three apps, read forgivingly, restored by merging](../architecture/adr/0015-backup-and-restore.md)
 - [The ledger file is never overwritten unless it was read](../architecture/adr/0016-the-ledger-file.md)
 - [Widgets get a small file that follows the calendar](../architecture/adr/0017-the-widgets-snapshot.md)
+- [Income reaches net worth through "Eldeki para"](../architecture/adr/0019-money-in-hand.md)
 - [Our own secondary text colour, and a colour for text on göl](../architecture/adr/0020-two-more-colour-tokens.md)
 - [The drop plays only where water rises in front of the person](../architecture/adr/0021-what-plays-the-drop.md)
 - [Text on a lake stays where it is and changes colour at the waterline](../architecture/adr/0022-text-on-the-lake.md)
 - [Deleting a record doesn't ask, it can be undone](../architecture/adr/0023-delete-without-asking.md)
 - [The first version is portrait only](../architecture/adr/0024-portrait-only.md)
+- [What "Eldeki para" does where the rule is silent](../architecture/adr/0028-money-in-hand-the-open-questions.md)
 - [The drip starts softer than the sketch, and is on by default](../architecture/adr/0030-the-drip.md)
 - [The lock opens on a phone that has no passcode](../architecture/adr/0080-a-phone-without-a-passcode-opens.md)
 - [A locked phone hides widget amounts as far as iOS lets one extension do it](../architecture/adr/0090-what-a-locked-phone-shows.md)
@@ -312,6 +337,8 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Hedef, the lake and the signature moment](../implementations/2026-12-30-goal-lake.md)
 - [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
+- [New records end a year ahead, old ones keep their date](../implementations/2027-01-01-date-limit.md)
+- [Income reaches net worth through "Eldeki para"](../implementations/2027-01-01-eldeki-para.md)
 - [TestFlight without a Mac, and one name for the source of the rules](../implementations/2027-01-01-testflight.md)
 - [Continuous integration](../process/CI.md)
 - [Reviews of the first version](../reviews/2026-12-30-reviews.md)

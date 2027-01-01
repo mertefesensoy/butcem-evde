@@ -23,7 +23,7 @@ related: [DESIGN-RULES, SRS]
 - **An empty number field** has its hint as VoiceOver's value: "Alış kuru (TL), İsteğe bağlı".
 - `scrollDismissesKeyboard(.interactively)`. Text fields say what they are for with a prompt in `ikincil`; a field with its name beside it has no prompt, or it would say the name twice.
 - A choice is a `Picker` with `.menu` written out, so that its value is in `gol`. The style a form chooses by itself is iOS's light grey, 3.4:1. `ChoiceRow` stands it beside or under its name like every field, and takes away the 12 points by which iOS insets a menu's label.
-- A date stands on one line with its name, and under it only at accessibility sizes.
+- A date stands on one line with its name, and under it only at accessibility sizes. Its calendar ends one year after today ([FR-CAL-003](../../srs/SRS.md#fr-cal-003)). For a record that already lies further ahead it ends on that record's own day, because iOS shows a day outside the range as another one.
 
 ### The number field
 Name leading, number trailing, `.decimalPad`; at accessibility sizes the field goes under its name. It reads the keypad's own separator.
@@ -45,6 +45,7 @@ A field of money ends in TL or USD, a quantity in nothing. A message takes the p
 | Not a number | Bu, sayı olarak okunamadı. Silip yeniden yaz, 12345 gibi. |
 | Zero where an amount is needed | Sıfırdan büyük bir sayı yaz. |
 | 18 digits or more | Daha küçük bir sayı yaz. |
+| A date more than a year ahead. The calendar doesn't offer one; only a phone whose clock goes back while the form is open gets here | En fazla bir yıl sonrasını seçebilirsin. |
 
 **Needed:** the name, and above zero the amount of a record, an asset's quantity and price, a purchase's quantity and price, an instalment and its count, a goal's price. Everything else may stay empty.
 
@@ -54,15 +55,15 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 1. **Kind:** segmented, Gider · Gelir · Yatırım · Diğer. Starts at Gider.
 2. **Amount:** centred, 56 pt bold through `@ScaledMetric(relativeTo: .largeTitle)`, tabular, "TL" after it at half the size, prompt "0". One line, shrinks to half. Under it the understood value, centred.
 3. **Chips:** the first six of MoneyCore's list for this kind (the most used first; for Gider "Diğer" is always the third), wrapping over up to three rows, then "Tüm kategoriler". Sample: Elektrik · Kira · Diğer · Kredi kartı ödemesi · Market · Ulaşım ve araç · Tüm kategoriler. 44 pt tall, capsule, `.body`. Not chosen: primary text on `tertiarySystemFill`. Chosen: `golUstu` on `gol` with a leading `checkmark`.
-4. **Tarih:** compact `DatePicker`, today; from a past month in Aylar, that month's first day.
+4. **Tarih:** compact `DatePicker`, today; from another month in Aylar, that month's first day, or today when that is more than a year ahead.
 5. **Açıklama:** one line, prompt "İsteğe bağlı".
 
 **Taps after the digits:** chip, Kaydet: 2. Another kind: 3. From the full list: "Tüm kategoriler", the category, Kaydet: 3. A kind with only one built-in category (Yatırım satışı, Devir) has it chosen already.
 **More than three:** another kind and the full list, 4. Diğer with another type than Transfer, 4. Another kind at the largest text, where the menu is a tap of its own, 4.
 
 - **"Tüm kategoriler"** pushes a list: "Yeni kategori" on top, a text field with a plus and its prompt in `gol`, so that it looks like a way to add one (no plus in large text), then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
-- **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz."
-- **Yatırım** (kind) has a footer under the chips: "Varlığın kendisi Yatırım sekmesinde eklenir." The record is only the money that moved.
+- **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz." Once money in hand is counted, a second sentence says what the chosen type does to it: "Transfer, eldeki paranı değiştirmez.", "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil." or "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez."
+- **Yatırım** (kind) has a footer under the chips: "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir." (only the second sentence while money in hand isn't counted). The record is only the money that moved. After "Kaydet" [the bar](states.md#undo) offers to add the asset, also when an older record has just become one of this kind.
 - Each kind remembers its own chosen category while the form is open.
 - Every refused "Kaydet" brings the wrong field back into view, not only the first.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
@@ -71,15 +72,16 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 - "Kayıt" is the same form with the values filled in and the keypad down.
 
 ## Varlık
-"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ortalama maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle.
+"Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ortalama maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle, and the footer "Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır."
 
+- **Less in "Birikim"** ([FR-CSH-006](../../srs/SRS.md#fr-csh-006)): under the amount a toggle appears, already on: "Aradaki 2.000 TL eldeki parana eklensin". Only for the asset that "Para ekle" fills, and only when the amount gets smaller.
 - **Footer of the numbers:** "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır." The dividend is asked for Kripto too, because an old record may hold one.
 - Alış kuru, footer: "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir." It may stay empty, and never holds today's rate as a suggestion.
 - An old dollar asset opens with it empty and "kur bilgisi yok" as the prompt.
 - An asset with several purchases shows "3 alım" and its averages. Making only the quantity smaller keeps the purchases. Any other change to quantity, cost, currency or rate makes them one, and the footer then says "Alımlar tek alım olarak birleşir."
 
 ## Alım ekle
-Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
+Title "Alım ekle", the asset's name as the section's header. Alınan adet · Alış fiyatı (TL or USD) · Tarih · for a dollar asset Alış kuru (TL). Above the footer, once both numbers are there: "Yeni ort. maliyet" **101,60 TL** (sample: Örnek Hisse A, 400 at 95, plus 100 at 128). Footer: "Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle."; while money in hand isn't counted, "Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle."
 
 <a id="prices"></a>
 ## Fiyatlar
@@ -95,6 +97,10 @@ The main goal's last row is "Hedefi kaldır", red: it saves an empty goal, the a
 
 ## Varlık hedefi
 One field, "Hedef (TL)" 100.000. Footer: "Her hisse, altın, fon ve döviz bu tutara göre ölçülür. Kapatmak için boş bırak."
+
+<a id="eldeki-para"></a>
+## Eldeki para
+Opened from [Özet](ozet.md#eldeki-para). "Şu an elinde ne kadar var?" (`.headline`) over the amount field of Yeni kayıt, empty, keypad up. Under it "Şimdi görünen" **15.000 TL**, so that the two can be compared; it isn't in the field, because whoever comes here wants to write another one. Footer: "Cüzdanındaki ve banka hesabındaki paranın toplamını yaz. Sonrası kayıtlarınla kendiliğinden değişir." and, when there is a cash asset, "Nakit varlık olarak eklediklerini katma, onlar ayrıca sayılır." Zero is an answer; an empty field isn't. The answer itself isn't stored: it moves the opening amount ([ADR-0019](../../architecture/adr/0019-money-in-hand.md)).
 
 ## Not here
 No calculator, no camera, no currency symbol, no suggestion of an amount or a price, no progress dots, no praise after saving.
@@ -149,6 +155,17 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Alış fiyatı (USD) |
 | Yeni ort. maliyet |
 | Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle. |
+| Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle. |
+| Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir. |
+| Transfer, eldeki paranı değiştirmez. |
+| Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil. |
+| Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez. |
+| Aradaki %@ eldeki parana eklensin |
+| Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır. |
+| Şu an elinde ne kadar var? |
+| Şimdi görünen |
+| Cüzdanındaki ve banka hesabındaki paranın toplamını yaz. Sonrası kayıtlarınla kendiliğinden değişir. |
+| Nakit varlık olarak eklediklerini katma, onlar ayrıca sayılır. |
 | Dolar kuru (TL) |
 | Birim fiyatlar |
 | Fiyatları sen yazarsın; uygulama internete bağlanmaz. |
@@ -161,6 +178,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Kalan %@ |
 | Tarihi gelen taksitler ödenmiş sayılır. |
 | 1 ile 600 arasında bir tam sayı yaz. |
+| En fazla bir yıl sonrasını seçebilirsin. |
 | Hedef |
 | Hedefin adı |
 | Fiyatı (TL) |
@@ -182,5 +200,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
+- [New records end a year ahead, old ones keep their date](../../implementations/2027-01-01-date-limit.md)
+- [Income reaches net worth through "Eldeki para"](../../implementations/2027-01-01-eldeki-para.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

@@ -20,6 +20,7 @@ private struct OpenedForm: View {
         case debt(DebtDraft)
         case goal(GoalDraft)
         case assetTarget(NumberField)
+        case cashInHand(Ledger, today: Day)
         case settings
         /// Only for its picture: a restore starts in the settings, with a file.
         case restore(RestorePlan)
@@ -48,6 +49,8 @@ private struct OpenedForm: View {
             .prices(PricesDraft(ledger, input: input))
         case .assetGoal:
             .assetTarget(NumberField(ledger.settings.assetTarget, input: input))
+        case .cashInHand:
+            .cashInHand(ledger, today: today)
         case .newDebt:
             .debt(DebtDraft(newOn: today, input: input))
         case .editDebt(let id):
@@ -88,6 +91,8 @@ private struct OpenedForm: View {
             GoalForm(draft).ready(.goalForm)
         case .assetTarget(let target):
             AssetTargetForm(target).ready(.assetGoal)
+        case .cashInHand(let ledger, today: let today):
+            CashInHandForm(ledger, today: today).ready(.cashInHand)
         case .settings:
             SettingsScreen().ready(.settings)
         case .restore(let plan):

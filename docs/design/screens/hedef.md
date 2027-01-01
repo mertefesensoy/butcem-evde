@@ -60,7 +60,7 @@ The scene is as bright in dark mode, so white bar text would be 1.7:1. `toolbarB
 `ScenePage`, on the normal background: the empty bowl, "Henüz hedef yok", "Fiyatını yaz; ne kadarının tamam olduğunu ve ne kadar süreceğini gör.", `FilledButton` "Hedef belirle". If the goal account or further goals have something in them, show the details list instead, with "Hedef belirle" as its first row.
 
 ## Adding money
-"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", the amount field of "Yeni kayıt" with the keypad up and the value it understood, "Vazgeç" and "Ekle", black like in every form. A typed amount isn't dropped without the question every form asks ([forms](forms.md)). Footer: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür."
+"Para ekle" opens a sheet as tall as its content (`.height`, scaled with the text; `.large` at accessibility sizes), on an opaque `systemGroupedBackground`, because on iOS 26 a sheet that isn't full height is glass and the lake shows through: title "Para ekle", the amount field of "Yeni kayıt" with the keypad up and the value it understood, "Vazgeç" and "Ekle", black like in every form. A typed amount isn't dropped without the question every form asks ([forms](forms.md)). Footer: "Eldeki parandan hedef hesabına geçer. Net varlığın değişmez."; for a further goal "Bu hedef net varlığına katılmaz, eldeki paran da değişmez." ([FR-GOL-003](../../srs/SRS.md#fr-gol-003)). While money in hand isn't counted: "Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür.", and nothing for a further goal.
 When the drop lands, the [undo bar](states.md#undo) offers "**5.000 TL** **eklendi**", "Geri al". Taking it back only lets the water fall: no drop, no sound. For those ten seconds the bar lies over "Para ekle"; scrolling brings the button above it.
 It is saved first. Then the sheet closes, and when it is gone the moment starts: the old level and numbers stay until the drop lands at 380 ms.
 
@@ -101,6 +101,8 @@ No chart, bowl, icon or picture of the goal on the lake, no edit controls, no pr
 | Hedef belirle |
 | Hedefi düzenle |
 | Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür. |
+| Eldeki parandan hedef hesabına geçer. Net varlığın değişmez. |
+| Bu hedef net varlığına katılmaz, eldeki paran da değişmez. |
 | Fiyatı |
 | Elindeki katkı |
 | Hedef hesabı |

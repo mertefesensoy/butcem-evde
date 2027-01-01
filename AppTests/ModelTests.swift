@@ -163,7 +163,7 @@ struct ModelTests {
         #expect(model.deleteAsset(before.assets[0].id))
         #expect(model.deleteGoal(Goal.mainID))
         #expect(model.deletions == [.asset(before.assets[2], at: 2), .asset(before.assets[0], at: 0), .goal(before.goal, at: 0)])
-        #expect(phone.savedLedger?.assets.count == 5 && !model.ledger.goalProgress.isSet)
+        #expect(phone.savedLedger?.assets.count == 4 && !model.ledger.goalProgress.isSet)
         // The bar offers each of them, the last one first.
         #expect(model.offeredDeletion == .goal(before.goal, at: 0) && model.undoDeletion())
         #expect(model.offeredDeletion == .asset(before.assets[0], at: 0) && model.undoDeletion())
@@ -381,6 +381,20 @@ struct ModelTests {
         #expect(phone.snapshots.last?.netWorth(on: phone.today) == model.ledger.netWorth(today: phone.today).amount)
     }
 
+    /// The app stays open over midnight, and a salary was written down for the next day.
+    // covers: FR-CSH-001, FR-CAL-002
+    @Test func aRecordDatedAheadCountsWhenItsDayComes() async {
+        let (model, _) = await openWithRecords()
+        let tomorrow = Day("2026-12-30")!
+        model.change { $0.put(LedgerTransaction(day: tomorrow, kind: .income, category: TransactionCategory(.salary), amount: 1_000)) }
+        #expect(model.ledger.cashInHand(today: model.today) == 15_000)
+        phone.today = tomorrow
+        #expect(phone.snapshots.last?.netWorth(on: tomorrow) == model.ledger.netWorth(today: tomorrow).amount, "the widget before the app was opened")
+        model.refresh()
+        #expect(model.today == tomorrow && model.ledger.cashInHand(today: model.today) == 16_000)
+        #expect(phone.snapshots.last?.netWorth(on: tomorrow) == model.ledger.netWorth(today: tomorrow).amount)
+    }
+
     // covers: FR-STO-002
     @Test func widgetsHearOfTheLockAndOnlyOfWhatChanged() async {
         let model = await phone.open()
@@ -429,11 +443,27 @@ struct ModelTests {
         #expect(model.ledger.recordCount == 1)
         phone.files.writeError = nil
         #expect(model.restore(plan))
-        #expect(model.ledger.recordCount == 139 && phone.savedLedger == model.ledger)
+        #expect(model.ledger.recordCount == 138 && phone.savedLedger == model.ledger)
         #expect(model.backupFileName == "Bütçem Evde yedek 2026-12-29.json")
         #expect(throws: AppModel.RestoreProblem.notABackup) { try model.restorePlan(from: Data("{}".utf8)) }
         #expect(throws: AppModel.RestoreProblem.unknownVersion) { try model.restorePlan(from: Data(#"{"surum":2}"#.utf8)) }
         #expect(throws: AppModel.RestoreProblem.self) { try model.restorePlan(from: phone.files.folder.appendingPathComponent("yok.json")) }
+    }
+
+    /// The limit is for new records. What comes back from a backup, from the disk or from "Geri al" existed already.
+    // covers: FR-CAL-003, FR-STO-004, FR-BAK-001
+    @Test func whatComesBackKeepsAnyDay() async throws {
+        let far = Day("2062-12-29")!, model = await phone.open()
+        var old = Ledger()
+        old.put(LedgerTransaction(id: "far", day: far, amount: 5))
+        old.put(Debt(id: "plan", name: "Plan", count: 3, monthly: 5, firstPayment: far))
+        let plan = try model.restorePlan(from: Backup.write(old))
+        #expect(model.restore(plan))
+        #expect(model.ledger == old && phone.savedLedger == old)
+        #expect(model.deleteTransaction("far") && model.deleteDebt("plan") && model.ledger.isEmpty)
+        #expect(model.undoLast() && model.undoLast())
+        #expect(model.ledger == old)
+        #expect(await phone.open().ledger == old)
     }
 
     // covers: FR-SEC-001, FR-LAK-005

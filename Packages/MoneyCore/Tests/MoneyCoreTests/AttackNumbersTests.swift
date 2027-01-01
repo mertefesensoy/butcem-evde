@@ -82,12 +82,12 @@ struct AttackNumbersTests {
                                        lots: [Lot(day: goldenDay, quantity: quantity, unitPrice: cost, rate: dice.pick(extremes))], price: dice.pick(extremes),
                                        priceDay: nil, dividends: dice.pick(extremes), inGoalAccount: dice.int(0...2) == 0))
         }
-        ledger.settings = LedgerSettings(dollarRate: dice.pick(extremes), assetTarget: dice.pick(extremes))
+        ledger.settings = LedgerSettings(dollarRate: dice.pick(extremes), assetTarget: dice.pick(extremes), openingCash: dice.int(0...4) == 0 ? nil : dice.pick(extremes))
         ledger.goal = Goal(price: dice.pick(extremes), monthlySaving: dice.pick(extremes), saved: dice.pick(extremes))
 
         let net = ledger.netWorth(today: goldenDay), goal = ledger.goalProgress, debts = ledger.debtOverview(today: goldenDay)
         let month = ledger.thisMonth(today: goldenDay), year = ledger.years(today: goldenDay)[0], all = ledger.allHoldings
-        var figures: [Decimal] = [net.owned, net.owed, net.amount, goal.saved, goal.remaining, goal.ratio, goal.trial.start, debts.total, debts.cardTotal,
+        var figures: [Decimal] = [net.owned, net.owed, net.amount, net.cash ?? 0, net.shortfall, goal.saved, goal.remaining, goal.ratio, goal.trial.start, debts.total, debts.cardTotal,
                                   month.left, month.savingsRate ?? 0, year.averageIncome, year.averageSpending, year.averageInvestment, year.savingsRate ?? 0,
                                   all.value, all.cost, all.gain, all.totalReturn, all.gainRatio ?? 0, all.targetShare ?? 0]
         for holding in all.holdings {

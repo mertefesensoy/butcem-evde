@@ -1,10 +1,10 @@
-Damlaya damlaya göl olur. Bütçem Evde, gelirini, giderini, yatırımlarını ve taksitlerini kendin yazdığın bir defterdir. Yazdıklarını toplar ve üç soruya cevap verir: Taksitlerim bitince neyim kalıyor? Bu ay elimde ne kaldı? Hedefime ne kadar var?
+Damlaya damlaya göl olur. Bütçem Evde, gelirini, giderini, yatırımlarını ve taksitlerini kendin yazdığın bir defterdir. Yazdıklarını toplar ve üç soruya cevap verir: Taksitlerim bitince neyim kalıyor? Bu ay ne kaldı? Hedefime ne kadar var?
 
 HEDEF
 Tek bir büyük hedef seç. Ekran bir göldür: dibi sıfır, üstteki çizgi hedefin fiyatı, su da biriktirdiğin kadar. Her ay ne kadar ayırdığını yazarsan hedefe hangi ayda ulaşacağını hesaplar.
 
 ÖZET VE AYLAR
-Net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Yatırım gider sayılmaz. Satış, transfer ve devreden para toplamlara karışmaz.
+Eldeki paran, net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Gelirin eldeki parana eklenir, giderin ve yatırımın ondan düşer. Yatırım gider sayılmaz. Satış, transfer ve devreden para gelir ve gider toplamlarına karışmaz.
 
 BORÇ
 Kart taksitlerinin hangi ay ne kadar tutacağını, her borçta kaç taksit kaldığını gör. Kart taksitlerini ayrıca gider olarak yazma; kart ödemesinin içindedir.

@@ -3,8 +3,8 @@
   "Borç yok": {},
   "Net varlık, eksik": {},
   "Net varlık": {},
-  "Borcun, varlıklarından %@ fazla.": {},
-  "Varlıklarının toplamı %@": {},
+  "Borcun, sahip olduklarından %@ fazla.": {},
+  "Sahip olduklarının toplamı %@": {},
   "Su seviyesi %@": {},
   "İlk kaydı ekle": {},
   "Varlık ekle": {},
@@ -34,5 +34,13 @@
   "%@ bin": {},
   "Aylık ort. gelir": {},
   "Aylık ort. gider": {},
-  "Aylık ort. yatırım": {}
+  "Aylık ort. yatırım": {},
+  "Eldeki para": {},
+  "Elindeki tutarı yaz": {},
+  "Kayıtlarından hesapla": {},
+  "Net varlığın şimdilik yalnızca varlıklarını ve borçlarını sayar. Birini seçene kadar hiçbir tutar değişmez.": {},
+  "Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır.": {},
+  "Hedefe ayırdığın %@ bu tutardan düşüldü.": {},
+  "Maaş hesabını Nakit varlık olarak eklediysen, kayıtlarından hesaplamadan önce onu sil; yoksa iki kez sayılır.": {},
+  "Elinde olandan fazlası çıkmış görünüyor. Başlangıçtaki paranı ya da bir gelirini yazmamış olabilirsin.": {}
 }

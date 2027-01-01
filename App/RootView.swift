@@ -40,8 +40,7 @@ struct RootView: View {
                 .sheet(item: $form) { FormSheet(route: $0) }
                 .task {
                     guard let sheet = LaunchOptions.current.sheet else { return }
-                    // Only in the sample, which is never written.
-                    if sheet.isEmptyTab, model.isSample { model.change { $0 = Ledger() } }
+                    sheet.prepare(model)
                     form = FormRoute(sheet, in: model.ledger)
                 }
         }

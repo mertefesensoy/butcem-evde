@@ -8,6 +8,8 @@ struct DeleteQuestion {
     let message: String
     /// "Kaydı sil", never only "Sil": the button that opened the question says that already.
     let button: String
+    /// For goal money, a second button that also gives the money back to money in hand (FR-CSH-006).
+    private(set) var returnButton: String?
 
     init(_ record: LedgerTransaction, language: Language) {
         let amount = NumberFormat(language: language).price(record.amount, in: .lira)
@@ -16,8 +18,17 @@ struct DeleteQuestion {
         button = String(localized: "Kaydı sil")
     }
 
-    init(_ asset: Asset) {
+    /// - Parameter countsCash: money in hand has been started, so goal money can go back to it.
+    init(_ asset: Asset, countsCash: Bool, language: Language) {
         title = Self.title(Ledger.Deletion.name(of: asset))
+        if asset.isGoalCash, countsCash {
+            // As exact as it was typed.
+            let amount = NumberFormat(language: language).quantity(asset.quantity) + " TL"
+            message = [String(localized: "\(amount) hedef hesabından çıkar."), Self.wayBack].joined(separator: " ")
+            button = String(localized: "Yalnızca varlığı sil")
+            returnButton = String(localized: "Eldeki paraya ekle ve sil")
+            return
+        }
         message = asset.lots.count > 1
             ? [String(localized: "Yazdığın \(asset.lots.count) alım da silinir."), Self.wayBack].joined(separator: " ")
             : Self.wayBack
@@ -43,8 +54,11 @@ struct DeleteQuestion {
 
 extension View {
     /// iOS's own question, on the view that was tapped. Nothing happens until its button is tapped.
-    func asks(_ question: DeleteQuestion, isPresented: Binding<Bool>, delete: @escaping @MainActor () -> Void) -> some View {
+    /// - Parameter deleteReturningMoney: what the question's second button does, if it has one.
+    func asks(_ question: DeleteQuestion, isPresented: Binding<Bool>, deleteReturningMoney: (@MainActor () -> Void)? = nil,
+              delete: @escaping @MainActor () -> Void) -> some View {
         confirmationDialog(Text(verbatim: question.title), isPresented: isPresented, titleVisibility: .visible) {
+            if let name = question.returnButton, let deleteReturningMoney { Button(name, role: .destructive, action: deleteReturningMoney) }
             Button(question.button, role: .destructive, action: delete)
             Button("Vazgeç", role: .cancel) {}
         } message: {

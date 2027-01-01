@@ -44,6 +44,9 @@
   "%lld taksitlik plan silinir.": {},
   "Kaydı sil": {},
   "Varlığı sil": {},
+  "Yalnızca varlığı sil": {},
+  "Eldeki paraya ekle ve sil": {},
+  "%@ hedef hesabından çıkar.": {},
   "Borcu sil": {},
   "Hedefi sil": {},
   "Kopyala": {},
@@ -52,5 +55,8 @@
   "Dosya hâlâ okunamıyor.": {},
   "kalan %@": {},
   "Yedek okunuyor": {},
-  "Kayıtların açılıyor": {}
+  "Kayıtların açılıyor": {},
+  "eldeki parandan çıktı": {},
+  "%@ eldeki parandan çıktı": {},
+  "%@ lira eldeki parandan çıktı. Aldığın varlığı ekleyebilirsin.": {}
 }

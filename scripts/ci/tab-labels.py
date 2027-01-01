@@ -19,7 +19,8 @@ from pathlib import Path
 from PIL import Image
 
 # Which tab is selected on which screen, from the left.
-TABS = {"ozet": 0, "bos-ozet": 0, "aylar": 1, "aylar-ara": 1, "ay": 1, "bos-aylar": 1, "yatirim": 2, "bos-yatirim": 2,
+TABS = {"ozet": 0, "bos-ozet": 0, "eldeki-para-sor": 0, "eldeki-para-eksi": 0, "yatirim-kaydi": 0,
+        "aylar": 1, "aylar-ara": 1, "ay": 1, "bos-aylar": 1, "yatirim": 2, "bos-yatirim": 2,
         "hedef": 3, "ayrintilar": 3, "bos-hedef": 3, "borc": 4, "bos-borc": 4}
 NAME = re.compile(r"^(.+)-(small|large|se)-(light|dark)-tr(-xxl)?\.png$")
 # Points: the width of the display and the distance of two tabs. The label's middle is UP points above the lower edge.

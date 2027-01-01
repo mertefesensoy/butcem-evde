@@ -93,6 +93,22 @@ struct DemoTests {
         #expect(ledger.debtOverview(today: goldenDay).cardPlan.map(\.amount) == [4250, 4250, 4250, 4250, 2400])
     }
 
+    /// The demo's own data, in which the current account is an asset: what it gave before there was money in hand.
+    // covers: FR-SUM-003, FR-CSH-003
+    @Test func goldenNumbersOfTheDemosOwnData() throws {
+        let ledger = try Ledger.beforeCash(), goal = ledger.goalProgress
+        #expect(ledger.netWorth(today: goldenDay).amount == 214_400)
+        #expect(ledger.portfolio.value == 188_200)
+        #expect(ledger.portfolio.totalReturn == 25_100)
+        #expect(ledger.remainingDebt(today: goldenDay) == 70_100)
+        #expect(goal.remaining == 504_700)
+        #expect(goal.timeLeft(saving: 12_000)?.text(in: .turkish) == "3 yıl 7 ay")
+        let december = try #require(ledger.months(today: goldenDay).last)
+        #expect(december.income == 84_500)
+        #expect(december.spending == 53_560)
+        #expect(ledger.debtOverview(today: goldenDay).cardPlan.map(\.amount) == [4250, 4250, 4250, 4250, 2400])
+    }
+
     // testKategoriOnerileri. covers: FR-TRX-005
     @Test func categorySuggestions() {
         #expect(Ledger().suggestedCategories(for: .spending).prefix(3).map(\.stored) == ["Market", "Kira", "Diğer"])

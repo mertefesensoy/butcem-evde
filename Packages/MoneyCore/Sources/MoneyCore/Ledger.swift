@@ -77,10 +77,15 @@ public struct LedgerSettings: Hashable, Sendable {
     public var dollarRate: Decimal
     /// The amount each asset is measured against. Zero means that there is none.
     public var assetTarget: Decimal
+    /// What money in hand was before the first record (ADR-0019). Usually below zero in the middle of things,
+    /// because it is worked out backwards from what the person says they have. Nil in a ledger from before there
+    /// was such a figure, until the person has chosen how it starts: then net worth is what it always was.
+    public var openingCash: Decimal?
 
-    public init(dollarRate: Decimal = 0, assetTarget: Decimal = 0) {
+    public init(dollarRate: Decimal = 0, assetTarget: Decimal = 0, openingCash: Decimal? = 0) {
         self.dollarRate = dollarRate
         self.assetTarget = assetTarget
+        self.openingCash = openingCash
     }
 }
 
@@ -96,8 +101,8 @@ public struct Ledger: Hashable, Sendable {
 
     public init() {}
 
-    /// No transaction, asset or debt yet: the start screen.
-    public var isEmpty: Bool { transactions.isEmpty && assets.isEmpty && debts.isEmpty }
+    /// No transaction, asset or debt yet, and no money in hand either: the start screen.
+    public var isEmpty: Bool { transactions.isEmpty && assets.isEmpty && debts.isEmpty && (settings.openingCash ?? 0) == 0 }
     public var recordCount: Int { transactions.count + assets.count + debts.count }
 
     public static func newID() -> String { UUID().uuidString }
@@ -118,7 +123,8 @@ extension Ledger {
     /// What was deleted and where it stood, so it can be put back (FR-STO-004).
     public enum Deletion: Hashable, Sendable {
         case transaction(LedgerTransaction, at: Int)
-        case asset(Asset, at: Int)
+        /// `returned` is the goal money that went back to money in hand with it.
+        case asset(Asset, at: Int, returned: Decimal = 0)
         case debt(Debt, at: Int)
         case goal(Goal, at: Int)
     }
@@ -129,6 +135,15 @@ extension Ledger {
     }
     @discardableResult
     public mutating func deleteAsset(_ id: String) -> Deletion? { assets.take(id).map { .asset($0, at: $1) } }
+    /// Deletes what was put aside for the goal and gives the money back to money in hand (FR-CSH-006). Any other asset
+    /// is only deleted: nobody knows where its money went.
+    @discardableResult
+    public mutating func deleteAssetReturningMoney(_ id: String) -> Deletion? {
+        guard let (asset, index) = assets.take(id) else { return nil }
+        let returned = asset.isGoalCash && settings.openingCash != nil ? asset.quantity : 0
+        returnToHand(returned)
+        return .asset(asset, at: index, returned: returned)
+    }
     @discardableResult
     public mutating func deleteDebt(_ id: String) -> Deletion? { debts.take(id).map { .debt($0, at: $1) } }
     /// The main goal is always there; deleting it empties it. The assets in its account stay.
@@ -145,7 +160,10 @@ extension Ledger {
     public mutating func undo(_ deletion: Deletion) {
         switch deletion {
         case .transaction(let record, let index): transactions.putBack(record, at: index)
-        case .asset(let record, let index): assets.putBack(record, at: index)
+        case .asset(let record, let index, let returned):
+            // A backup that brought the asset back has balanced its money already.
+            if !assets.contains(where: { $0.id == record.id }) { returnToHand(-returned) }
+            assets.putBack(record, at: index)
         case .debt(let record, let index): debts.putBack(record, at: index)
         case .goal(let record, _) where record.id == Goal.mainID: goal = record
         case .goal(let record, let index): extraGoals.putBack(record, at: index)

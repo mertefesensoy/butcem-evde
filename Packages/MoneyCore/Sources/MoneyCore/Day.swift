@@ -102,6 +102,20 @@ public struct Day: Hashable, Comparable, Sendable, CustomStringConvertible {
     }
 }
 
+extension Day {
+    /// The latest day a record may get from a person (FR-CAL-003): the same calendar day one year after `today`, and
+    /// 28 February when `today` is a 29th. That day is still allowed, the next one isn't.
+    ///
+    /// The only place for this rule. The forms' calendars end here, and "Kaydet" asks here once more. Whatever reads a
+    /// file, restores or undoes must not ask: those records exist already and keep their days.
+    /// - Parameter saved: the day the record already has in the ledger, nil for a new record. The result is never
+    ///   before it, so a record from before this rule can be edited without losing its day.
+    public static func latest(today: Day, saved: Day?) -> Day {
+        let limit = Month(today).adding(12).day(today.day)
+        return max(limit, saved ?? limit)
+    }
+}
+
 /// A calendar month.
 public struct Month: Hashable, Comparable, Sendable, Identifiable {
     /// Years × 12 + months, so months can be counted.

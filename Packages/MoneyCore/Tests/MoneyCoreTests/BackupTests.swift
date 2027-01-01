@@ -56,7 +56,7 @@ struct BackupTests {
     // MARK: The contract
 
     // The expected file was built by a separate script, not by this code, and the web version's code opens
-    // it with a net worth of 214.400.
+    // it with assets of 269.500: it doesn't know the 15.000 of money in hand.
     // covers: FR-BAK-001
     @Test func theFileIsExactlyThis() throws {
         let written = String(decoding: Backup.write(Self.sample), as: UTF8.self).split(separator: "\n", omittingEmptySubsequences: false)
@@ -138,17 +138,19 @@ struct BackupTests {
         #expect(try Backup.read(Backup.write(ledger), today: goldenDay).ledger == ledger)
     }
 
-    // Our own sample, opened and written again by the web version: the purchases are gone, nothing else is.
-    // covers: FR-BAK-001, FR-AST-003, FR-GOL-004
-    @Test func aTripThroughTheWebVersionLosesOnlyThePurchases() throws {
+    // Our own sample, opened and written again by the web version: the purchases and the opening amount are gone,
+    // nothing else is.
+    // covers: FR-BAK-001, FR-AST-003, FR-GOL-004, FR-CSH-003
+    @Test func aTripThroughTheWebVersionLosesOnlyWhatItDoesNotKnow() throws {
         let backup = try Backup.read(fixture("sample-through-web"), today: goldenDay)
         #expect(backup.repairs == 0)
         #expect(backup.ledger.assets[4].lots.isEmpty)
         #expect(backup.ledger.assets[4].liraCost == nil)
         #expect(backup.ledger.extraGoals == Self.sample.extraGoals)
         #expect(backup.ledger.transactions == Self.sample.transactions)
-        #expect(backup.ledger.netWorth(today: goldenDay) == Self.sample.netWorth(today: goldenDay))
-        // Restored on the phone it came from, even the purchases stay.
+        #expect(backup.ledger.settings.openingCash == nil)
+        #expect(backup.ledger.netWorth(today: goldenDay).amount == 199_400)
+        // Restored on the phone it came from, even these stay.
         let plan = RestorePlan(backup, into: Self.sample)
         #expect(plan.changesNothing)
         #expect(plan.applied(to: Self.sample) == Self.sample)
@@ -333,8 +335,24 @@ struct BackupTests {
     // covers: FR-BAK-002
     @Test func restoringOnANewPhoneGivesTheSameLedger() throws {
         let plan = RestorePlan(try Backup.read(Backup.write(Self.sample), today: goldenDay), into: Ledger())
-        #expect(plan.transactions.added.count == 128 && plan.assets.added.count == 7 && plan.debts.added.count == 3)
+        #expect(plan.transactions.added.count == 128 && plan.assets.added.count == 6 && plan.debts.added.count == 3)
         #expect(plan.applied(to: Ledger()) == Self.sample)
+    }
+
+    // A new record ends one year ahead. What is in a file exists already, whatever day it has.
+    // covers: FR-CAL-003, FR-BAK-001
+    @Test func aFileMayHoldAnyDay() throws {
+        let far = day("2062-12-29")
+        var ledger = Ledger()
+        ledger.transactions = [LedgerTransaction(id: "t", day: far, amount: 1), LedgerTransaction(id: "u", day: day("2027-12-30"), amount: 2)]
+        ledger.assets = [Asset(id: "a", name: "A", kind: .stock, currency: .dollar, quantity: 2, averageCost: 3,
+                               lots: [Lot(day: far, quantity: 2, unitPrice: 3, rate: 40)], price: 4, priceDay: far)]
+        ledger.debts = [Debt(id: "d", name: "D", count: 3, monthly: 5, firstPayment: far)]
+        for isLedgerFile in [false, true] {
+            let read = try Backup.read(Backup.write(ledger), today: goldenDay, isLedgerFile: isLedgerFile)
+            #expect(read.ledger == ledger && read.repairs == 0)
+            #expect(RestorePlan(read, into: Ledger()).applied(to: Ledger()) == ledger)
+        }
     }
 
     // Between the preview and "restore" a record may have been added.

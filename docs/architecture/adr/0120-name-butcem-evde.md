@@ -27,7 +27,9 @@ Decided by the owner on 2026-12-30. It supersedes [ADR-0004](0004-identifiers.md
 - **"Evde" has two meanings:** the budget of a home, and data that stays at home on the phone. The second is said once on the first page and once in the store text, only while there are no network calls and no account.
 - **If "Bütçem Evde" is cut off on the smallest iPhone,** the label under the icon becomes "Bütçem", and only that label.
 
-**What keeps the first name:** the repository `sip`, `MoneyCore`, the Xcode targets and types, the `sip:` link from a widget, and the backup's JSON keys. "Şıp" may stay as the name of the drop's sound.
+**What keeps the first name:** `MoneyCore`, the Xcode targets and types, the `sip:` link from a widget, and the backup's JSON keys. "Şıp" may stay as the name of the drop's sound.
+
+**The repository** kept its first name, `sip`, until 1 January 2027. That day the owner had it renamed to `butcem-evde`; an address on GitHub can't hold ü or ç. Older documents link to the old address, and GitHub sends those links on as long as nobody on this account creates a new repository called `sip`.
 
 ## Consequences
 

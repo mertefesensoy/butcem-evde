@@ -17,9 +17,14 @@ struct PurchaseDraft: Equatable {
         day = today
     }
 
+    /// Where its calendar ends, and the latest day "Kaydet" takes (FR-CAL-003). A purchase is always a new record, also
+    /// of an asset that has been there for long.
+    func latestDay(today: Day) -> Day { .latest(today: today, saved: nil) }
+
     /// The asset after the purchase, or the first field that is wrong.
-    func bought() throws(FieldProblem) -> Asset {
+    func bought(today: Day) throws(FieldProblem) -> Asset {
         let quantity = try quantity.needed(.quantity), price = try price.needed(.price)
+        let day = try day.notAfter(latestDay(today: today))
         let rate = asset.currency == .dollar ? try rate.orZero(.rate) : 0
         return asset.adding(Lot(day: day, quantity: quantity, unitPrice: price, rate: rate))
     }
@@ -30,8 +35,8 @@ struct PurchaseDraft: Equatable {
         return asset.adding(Lot(day: day, quantity: quantity, unitPrice: price)).averageCost
     }
 
-    func change() throws(FieldProblem) -> (inout Ledger) -> Void {
-        let asset = try bought()
+    func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
+        let asset = try bought(today: today)
         return { $0.put(asset) }
     }
 }
@@ -55,7 +60,7 @@ struct PurchaseForm: View {
                     NumberRow(name: Text("Alınan adet"), number: $draft.quantity, field: .quantity)
                     NumberRow(name: currency == .dollar ? Text("Alış fiyatı (USD)") : Text("Alış fiyatı (TL)"),
                               number: $draft.price, field: .price, unit: currency)
-                    DayRow(name: "Tarih", day: $draft.day)
+                    DayRow(name: "Tarih", day: $draft.day, latest: draft.latestDay(today: model.today))
                 } header: {
                     Text(verbatim: draft.asset.name).quiet()
                 }
@@ -67,11 +72,16 @@ struct PurchaseForm: View {
                         AmountRow(Text("Yeni ort. maliyet"), NumberFormat(language: model.language).price(average, in: currency))
                     }
                 } footer: {
-                    Text("Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.").quiet()
+                    if model.ledger.cashInHand(today: model.today) == nil {
+                        Text("Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.").quiet()
+                    } else {
+                        Text("Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle.").quiet()
+                    }
                 }
             }
             .formPage("Alım ekle", hasChanges: draft != start, startsAt: .quantity,
-                      fields: [.quantity, .price] + (currency == .dollar ? [.rate] : []), edit: draft.change)
+                      fields: [.quantity, .price] + (currency == .dollar ? [.rate] : []),
+                      edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }
 }

@@ -56,6 +56,7 @@
   "Kalan %@": {},
   "Tarihi gelen taksitler ödenmiş sayılır.": {},
   "1 ile 600 arasında bir tam sayı yaz.": {},
+  "En fazla bir yıl sonrasını seçebilirsin.": {},
   "Hedef": {},
   "Hedefin adı": {},
   "Fiyatı (TL)": {},
@@ -82,5 +83,16 @@
   "kur bilgisi yok": {},
   "Alımlar birleştirilsin mi?": {},
   "Yazdığın alımların yerine tek bir alım geçer. Bu geri alınamaz.": {},
-  "Birleştir ve kaydet": {}
+  "Birleştir ve kaydet": {},
+  "Şu an elinde ne kadar var?": {},
+  "Şimdi görünen": {},
+  "Cüzdanındaki ve banka hesabındaki paranın toplamını yaz. Sonrası kayıtlarınla kendiliğinden değişir.": {},
+  "Nakit varlık olarak eklediklerini katma, onlar ayrıca sayılır.": {},
+  "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil.": {},
+  "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez.": {},
+  "Transfer, eldeki paranı değiştirmez.": {},
+  "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir.": {},
+  "Aradaki %@ eldeki parana eklensin": {},
+  "Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır.": {},
+  "Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle.": {}
 }

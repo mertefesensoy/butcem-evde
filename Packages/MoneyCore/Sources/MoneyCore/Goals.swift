@@ -57,6 +57,11 @@ public struct SavingTrial: Hashable, Sendable {
     }
 }
 
+extension Asset {
+    /// The lira that "add to the goal" fills: the cash asset "Birikim" in the goal account.
+    public var isGoalCash: Bool { inGoalAccount && kind == .cash && currency == .lira && name == Ledger.goalCashName && price == 1 }
+}
+
 extension Ledger {
     /// The name of the cash asset that "add to the goal" fills. A stored word, not a label.
     static let goalCashName = "Birikim"
@@ -64,19 +69,28 @@ extension Ledger {
     public var goalProgress: GoalProgress { GoalProgress(goal: goal, account: goalAccount.value) }
     public var extraGoalProgress: [GoalProgress] { extraGoals.map { GoalProgress(goal: $0, account: 0) } }
 
+    /// The lira that "add to the goal" has put aside. Each of them left money in hand, so the opening amount and this
+    /// belong together: whatever changes one from outside has to balance the other (`RestorePlan`).
+    public var goalCash: Decimal { assets.reduce(0) { $1.isGoalCash ? $0 + $1.quantity : $0 } }
+
+    /// Goal money goes back to money in hand, so net worth stays the same (ADR-0019, FR-CSH-006). Nothing happens while
+    /// money in hand hasn't been started.
+    public mutating func returnToHand(_ amount: Decimal) {
+        if let opening = settings.openingCash { settings.openingCash = opening + amount }
+    }
+
     /// Adds money to a goal with an amount alone (FR-GOL-003). For the main goal it goes into a lira cash
-    /// asset named "Birikim" in the goal account, made on first use, so it is part of net worth. For a
-    /// further goal it raises what is saved. Nothing happens for an amount of zero or less.
+    /// asset named "Birikim" in the goal account, made on first use, and leaves money in hand, so net worth
+    /// stays the same (ADR-0019). While money in hand hasn't been started, net worth rises by it as before. For a
+    /// further goal it raises what is saved, and nothing else. Nothing happens for an amount of zero or less.
     public mutating func addToGoal(_ id: String = Goal.mainID, amount: Decimal, today: Day) {
         guard amount > 0 else { return }
         if id != Goal.mainID {
             if let i = extraGoals.firstIndex(where: { $0.id == id }) { extraGoals[i].saved += amount }
             return
         }
-        let existing = assets.first {
-            $0.inGoalAccount && $0.kind == .cash && $0.currency == .lira && $0.name == Ledger.goalCashName && $0.price == 1
-        }
-        if let existing {
+        returnToHand(-amount)
+        if let existing = assets.first(where: \.isGoalCash) {
             var edit = AssetEdit(existing)
             edit.quantity += amount
             put(existing.applying(edit, today: today))

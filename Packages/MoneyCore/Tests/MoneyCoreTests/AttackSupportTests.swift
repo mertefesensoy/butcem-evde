@@ -63,7 +63,9 @@ extension Ledger {
             ledger.debts.append(Debt(id: "d\(i)", name: dice.pick(["Telefon", "Kredi", "Eşya"]), kind: dice.pick(DebtKind.allCases), count: count,
                                      monthly: dice.amount(9_000, places: 2), firstPayment: first))
         }
-        ledger.settings = LedgerSettings(dollarRate: dice.pick([0, 40, n("41.2575")]), assetTarget: dice.pick([0, 100_000]))
+        // Nil only where there are records: a file without any starts at 0.
+        let opening = ledger.isEmpty ? 0 : dice.pick([nil, 0, dice.amount(90_000, places: 2), -dice.amount(900_000, places: 2)] as [Decimal?])
+        ledger.settings = LedgerSettings(dollarRate: dice.pick([0, 40, n("41.2575")]), assetTarget: dice.pick([0, 100_000]), openingCash: opening)
         ledger.goal = Goal(id: Goal.mainID, name: dice.pick(["", "Araç"]), price: dice.pick([0, n("0.01"), 900_000]),
                            monthlySaving: dice.amount(12_000, places: 2), saved: dice.amount(400_000, places: 2))
         for i in 0..<dice.int(0...2) {

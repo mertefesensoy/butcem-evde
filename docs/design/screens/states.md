@@ -61,6 +61,7 @@ Every deletion asks first, from a swipe, a long press and a form ([ADR-0025](../
 |---|---|---|---|
 | A record | "Market kaydı silinsin mi?" | "15 Aralık 2026, 11.700,00 TL." | "Kaydı sil" |
 | An asset | its name and "silinsin mi?" | "Yazdığın 3 alım da silinir." when there are several | "Varlığı sil" |
+| "Birikim", filled by "Para ekle" | the same | "5.000 TL hedef hesabından çıkar." | "Eldeki paraya ekle ve sil", then "Yalnızca varlığı sil" |
 | A debt | the same | "12 taksitlik plan silinir." | "Borcu sil" |
 | A goal | the same | | "Hedefi sil" |
 
@@ -79,6 +80,7 @@ After any deletion and after money went into a goal, on every tab: a bar above t
 - **Only the bar has a time:** 10 seconds, or until the next change. With VoiceOver or Switch Control on it stays until the next change.
 - **Every deletion since the app opened can be undone,** the last one first, by shaking the phone or with the three-finger swipe (`UndoManager`), also when the bar is gone and after other changes. After "Geri al" the bar offers the deletion before, if its bar would still be there: two wrong swipes take two taps.
 - **Money added to a goal:** "**5.000 TL** **eklendi**", from the moment the drop lands. Taking it back restores all records as they were, so any other saved change ends the offer, for the shake too. VoiceOver hears "%44,5. Biriken 400.300 lira. Geri alabilirsin." instead of a second announcement.
+- **After a record of the kind Yatırım,** a new one or one that was of another kind before ([FR-CSH-005](../../srs/SRS.md#fr-csh-005)): "**10.000 TL**" over "eldeki parandan çıktı", and "Varlık ekle", which opens the asset form with the kind of the category. The words stand in two lines, because beside the button they don't fit in one. Same ten seconds, gone at the next change, never for a record dated ahead and never while money in hand isn't counted. It asks nothing and blocks nothing, so it isn't an alert. VoiceOver: "10.000 lira eldeki parandan çıktı. Aldığın varlığı ekleyebilirsin."
 - The list is emptied after a restore, after "Hepsini sil", and when the sample opens or closes. A main goal that was removed can't come back once a new one is typed, because it would overwrite it.
 - "Geri al" puts the record back in its place and shows it. VoiceOver hears "Market kaydı silindi. Geri alabilirsin." and then "Geri alındı."
 - **Largest text:** the name on one line, which shrinks a little before it is cut, "silindi" under it, then the button.

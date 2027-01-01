@@ -5,7 +5,6 @@
   {"cur":"TL","f":14.6,"h":false,"id":"sample-asset-3","k":"Örnek Fon","o":12,"pd":"2026-12-29","q":3000,"s":"Fon","t":0},
   {"cur":"TL","f":5900,"h":false,"id":"sample-asset-4","k":"Gram altın","o":4800,"pd":"2026-12-29","q":8,"s":"Altın","t":0},
   {"cur":"USD","f":7.5,"h":false,"id":"sample-asset-5","k":"Örnek Coin","lots":[{"d":"2026-04-03","o":9,"q":120,"usd":32}],"o":9,"pd":"2026-12-29","q":120,"s":"Kripto","t":0},
-  {"cur":"TL","f":1,"h":false,"id":"sample-asset-6","k":"Vadesiz hesap","o":1,"pd":"2026-12-29","q":15000,"s":"Nakit","t":0},
   {"cur":"TL","f":151,"h":true,"id":"sample-asset-7","k":"Örnek Hisse C","o":140,"pd":"2026-12-29","q":300,"s":"Hisse","t":0}
  ],
  "ay":[
@@ -17,6 +16,7 @@
   {"a":1850,"d":"2026-11-10","id":"sample-debt-2","k":"Beyaz eşya","n":6,"o":"Kredi kartı"},
   {"a":3900,"d":"2026-02-10","id":"sample-debt-3","k":"İhtiyaç kredisi","n":24,"o":"Kredi"}
  ],
+ "ep":-203060,
  "surum":1,
  "tx":[
   {"a":60000,"d":"2025-09-01","id":"sample-1","kat":"Maaş","not":"","tur":"Gelir"},

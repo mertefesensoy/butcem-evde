@@ -1,6 +1,8 @@
 # Günaydın Mert
 
-> The whole app is on `night`, with the new design you asked for on 31 December, and [the pull request](https://github.com/mertefesensoy/sip/pull/1) is open and not merged. **Every screen reaches your design gate of 16.** **The last full run on `night` is green** ([run](https://github.com/mertefesensoy/sip/actions/runs/53030831375), commit `f69ecc0`); later commits change no code of the app.
+> The whole app is on `main`, with the new design you asked for on 31 December: [the pull request](https://github.com/mertefesensoy/butcem-evde/pull/1) was merged on 1 January, and the repository is called `butcem-evde` since then. **Every screen reaches your design gate of 16.** **What was merged then is green** ([run](https://github.com/mertefesensoy/butcem-evde/actions/runs/53047995021), commit `7f8d6d4`).
+>
+> **New since then, on the branch `agent/eldeki-para`:** "Eldeki para", a limit for dates, the App Store pictures, both web pages, a build for the store and [the sheet for App Store Connect](store/SUBMIT.md). It waits for your yes to go into `main`; its [pull request](https://github.com/mertefesensoy/butcem-evde/pulls) names the full test run of its last commit. The table below is about 30 and 31 December, and its numbers are from those days.
 
 ## What works
 
@@ -40,22 +42,24 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 
 **The name under the icon:** "Bütçem Evde" fits on the iPhone SE, the smallest one, and on a 390 pt iPhone, light and dark ([picture](docs/pictures/after/home-screen-se.png)). So it needs no shorter label. At 29 pixels the ₺ in the icon is only a dark knot, but iPhones draw that size with 58 or 87 pixels, where it can be read ([sizes](docs/pictures/icon-small-sizes.png)).
 
+**On 1 January 2027:** the app is free and offered in all countries, you publish it as Mert Efe Şensoy, the support address is public, the two pages go to GitHub Pages of this repository, the App Store pictures follow your pick "Evin içi", and new records can't be dated more than a year ahead ([record](docs/implementations/2027-01-01-date-limit.md)). You approved all six pictures as the final set and the publishing of both pages, which are online now: [Gizlilik](https://mertefesensoy.github.io/butcem-evde/gizlilik/), [Destek](https://mertefesensoy.github.io/butcem-evde/destek/). The rest is in the [record of this day](docs/implementations/2027-01-01-store-ready.md).
+
+**On the same day, after your test of build 1:** income reaches net worth through "Eldeki para" ([your rule](docs/architecture/adr/0019-money-in-hand.md), [what was built](docs/implementations/2027-01-01-eldeki-para.md)). You test it in an internal build before the one for the store. An AI reviewer who built none of it found ten faults, one of them serious: loading a backup could make or lose the money put aside for the goal. All ten are repaired, each with its reason in the record.
+
 ## Waiting for your decision
 
 | Question | My recommendation |
 |---|---|
 | Licence. The repository is public without one, and part of the code and all the rules come from the original demo | Settle the rights to the original demo first. Until then "all rights reserved" stays, which is what no licence means |
-| **Where to sell it.** The app is in Turkish only, but that doesn't require a Turkey-only store | All storefronts, so that Turks abroad can download it. The page says that the app is in Turkish |
-| **Is the name free?** Several "Bütçem" apps and an "Ev Bütçem" already exist | Before the first upload, search the App Store and the trademark registers (TÜRKPATENT, and EUIPO if you sell in Europe) for "Bütçem Evde", and reserve the name in App Store Connect. I haven't searched the registers, and I'm no lawyer |
-| Who publishes the app (see App Review below) | You, as an individual, with the notes below; a company account if Apple refuses |
+| **Is the name free?** Several "Bütçem" apps and an "Ev Bütçem" already exist | The app exists in App Store Connect since 1 January; check that it has exactly this name there. Search the trademark registers too (TÜRKPATENT, and EUIPO, because the app is offered in Europe). I haven't, and I'm no lawyer |
+| **EU trader status.** Apple asks for it before you can submit | Yours alone; [the sheet](store/SUBMIT.md#trader-status-in-the-eu) explains both answers |
+| What "Eldeki para" does where your rule is silent ([ADR-0028](docs/architecture/adr/0028-money-in-hand-the-open-questions.md)): eight small questions. The two that matter most: an instalment lowers it only when you record the payment; and money put aside for the goal can go back to it later, when you lower or delete "Birikim" and say so | Keep |
 | What plays the drop ([ADR-0021](docs/architecture/adr/0021-what-plays-the-drop.md)): only "Para ekle", not an investment record | Keep |
 | You asked for a question before anything is deleted. How it asks ([ADR-0025](docs/architecture/adr/0025-ask-before-deleting.md)): iOS's own dialog, which names the record, and "Geri al" stays as well | Keep |
 | You asked for buttons that copy. What is copied stays on this iPhone and expires after ten minutes ([ADR-0026](docs/architecture/adr/0026-what-is-copied-stays-and-expires.md)) | Keep: it is about money, and other apps can ask for the clipboard |
 | A search over all records on Aylar, which you didn't ask for. Its reviewer missed it most there ([ADR-0027](docs/architecture/adr/0027-search-on-aylar.md)) | Keep. It stores nothing and can be taken out again |
-| **The privacy text says more now.** Under "Yalnızca sen istersen bir şey dışarı çıkar" it also names the table, the shared file and copied amounts, because the app can do that since 31 December ([text](store/legal/privacy-policy.tr.md)) | Read it once before you publish it. I checked each sentence against the code |
 | You asked for a loading skeleton. The app now reads its file while the screen is already up ([ADR-0018](docs/architecture/adr/0018-the-first-reading.md)). With a normal number of records you will practically never see the skeleton | Keep |
 | **Three bolder ideas for the look,** drawn but not built: the whole app in the lake, a sky that follows the time of day, a trace on the shore for every goal that fills ([drawings](docs/design/directions/README.md#bolder-ideas-for-mert-to-decide)). Each breaks a rule of your brief | None for 1.0. The third is my favourite for later |
-| **Dates have no limit.** A record can be dated 2062 by mistake | Refuse new dates more than a year ahead, and leave old records alone. Nothing is built, because a simple limit in the date picker would silently change old records outside it |
 | How the App Store page describes the app ([ADR-0110](docs/architecture/adr/0110-a-notebook-not-a-financial-service.md)) | A notebook, in the Finance category |
 | Widgets on a locked phone ([ADR-0090](docs/architecture/adr/0090-what-a-locked-phone-shows.md)): iOS hides amounts only if the person turned off access, or the app's own lock is on | Keep for 1.0; a second extension closes the gap if you want it closed |
 | Restoring a backup adds and replaces, but never deletes what isn't in the file ([ADR-0015](docs/architecture/adr/0015-backup-and-restore.md)). It can't be undone; the preview protects you, and a second question before anything of yours is replaced | Keep |
@@ -76,11 +80,11 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 | A damaged file can be shared from the page that reports it. After "Boş başla" or a restore it is still kept, but the app no longer offers it | Not started |
 | From your list of 31 December: code in chunks, minified JS and CSS, deferred scripts, a load balancer, N+1 queries, Lighthouse | They are for websites; this app has no web page, no server and no database. What does apply is built and [measured](docs/implementations/2026-12-31-speed.md): with 10,000 records a save takes 21 ms instead of 58 on a Mac runner |
 
-**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Twenty-two kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run. The pictures are taken when the screen has stopped changing, and now and then that is before the keypad of a form is up, once on Yeni kayıt and once on Varlık hedefi. The test that types on Yeni kayıt without tapping first has passed every time, so I take it that those pictures came too early.
+**What the automatic checks don't see.** Apple's accessibility audit runs with the keyboard closed, so a form with an open keyboard is checked only by the form tests and by eye. Whether a text is cut off is asked only on the first page of a screen; further down I looked at the pictures. Twenty-three kinds of findings are accepted: mistakes of the audit, things that iOS draws itself, or texts that VoiceOver gets another way. Each is named with its reason in [AuditExceptions.swift](UITests/AuditExceptions.swift), and anything else fails. The tests for the undo bar skip themselves if the machine is so slow that the bar is gone after its ten seconds, so look for "skipped" in a green run. The pictures are taken when the screen has stopped changing, and now and then that is before the keypad of a form is up, once on Yeni kayıt and once on Varlık hedefi. The test that types on Yeni kayıt without tapping first has passed every time, so I take it that those pictures came too early.
 
 ## Not verified
 
-Nothing ran on a real iPhone, and nobody has heard the sound. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. On your iPhone: hold a finger on the Home Screen, "Edit", "Customize". iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
+**Your statement of 1 January 2027:** "I tested build 1 on my own iPhone and everything works." You didn't name what you tried, so the list below stays as it is. Apart from your test, nothing ran on a real iPhone. The dark and tinted icons are drawn, but I haven't seen them on a Home Screen: the simulator keeps showing the light one. On your iPhone: hold a finger on the Home Screen, "Edit", "Customize". iOS 17 and 18 are checked by the compiler only: the runners have simulators for iOS 26 and 27.
 
 Two things were only read in the code, because no test and no picture shows them: the sentence in Ayarlar when the change of the lock is refused, and "Dosya hâlâ okunamıyor." after a second try with a damaged file.
 
@@ -95,7 +99,7 @@ Two things were only read in the code, because no test and no picture shows them
 
 ## To TestFlight
 
-No Mac needed: GitHub builds, signs and uploads ([testflight.yml](.github/workflows/testflight.yml)). **That workflow has never run**, because it needs your key. Everything here works in a browser on Windows.
+No Mac needed: GitHub builds, signs and uploads ([testflight.yml](.github/workflows/testflight.yml)). It ran for the first time on 1 January and sent build 1 ([run](https://github.com/mertefesensoy/butcem-evde/actions/runs/53099116798)), so steps 1 to 5 are done. Everything here works in a browser on Windows.
 
 1. **Membership.** On [developer.apple.com/account](https://developer.apple.com/account): active, and all agreements accepted. Copy the Team ID from "Membership details".
 2. **Identifiers.** Under "Certificates, Identifiers & Profiles", "Identifiers", in this order:
@@ -104,7 +108,7 @@ No Mac needed: GitHub builds, signs and uploads ([testflight.yml](.github/workfl
    - App ID (explicit) `com.mertefesensoy.butcemevde.widgets`, with the same capability and group
 3. **The app.** In App Store Connect, "Apps", "+", "New App": iOS, name `Bütçem Evde`, language Turkish, bundle id `com.mertefesensoy.butcemevde`, SKU `butcemevde-ios`. If the name is taken, it says so there. After the first upload the bundle id can't change.
 4. **The key.** App Store Connect, "Users and Access", "Integrations", "App Store Connect API", "Team Keys", "+", role Admin. The first time, "Request Access" stands there instead; only the Account Holder can click it. An individual key can't sign, and people report that a lesser role can't either. The `.p8` file can be downloaded once.
-5. **GitHub.** Merge the pull request first: the workflow can only be started once it is on `main`. Then "Settings", "Environments", new environment `testflight`: yourself as required reviewer, "Prevent self-review" off (otherwise nobody can approve a run that you started), only the branch `main`, and these environment secrets:
+5. **GitHub.** The workflow is on `main` since the merge. In the repository `butcem-evde`: "Settings", "Environments", new environment `testflight`: yourself as required reviewer, "Prevent self-review" off (otherwise nobody can approve a run that you started), only the branch `main`, and these environment secrets:
 
    | Secret | Value |
    |---|---|
@@ -114,16 +118,16 @@ No Mac needed: GitHub builds, signs and uploads ([testflight.yml](.github/workfl
    | `APPLE_TEAM_ID` | the ten characters from step 1 |
 
    This key can do almost anything in your Apple account. Never put it into a file here, a chat or an issue, and revoke it in App Store Connect if it gets out.
-6. **Upload.** "Actions", "TestFlight", "Run workflow" on `main`, then approve it.
+6. **Upload.** "Actions", "TestFlight", "Run workflow" on `main`, choose the purpose, then approve it.
 7. **Tester.** In App Store Connect, open the app, "TestFlight", and add yourself to an internal group. Internal testing needs no review. On the iPhone, install Apple's TestFlight app. Add nobody else: internal testers are users of your developer account.
 
-These builds are for internal testing only. The one for the App Store needs `testFlightInternalTestingOnly` taken out of the workflow.
+The purpose "internal test" makes a build that can never be submitted by mistake; build 1 is one. **"App Store"** makes the one to submit, and it can be tested in TestFlight as well. That choice has never run. What comes after it is in [the sheet for App Store Connect](store/SUBMIT.md).
 
 ## App Review risk
 
 Guideline 3.2.1(viii) says money management apps "should be submitted by the financial institution performing such services". 5.1.1(ix) says apps in regulated fields such as financial services should come from "a legal entity that provides the services, and not by an individual developer". (Guidelines of 16 October 2026.)
 
-Bütçem Evde performs no financial service: it is a notebook that adds up what you type. It could still be refused. The [review notes](store/review-notes.md) and the [store text](store/metadata/tr/description.txt) say so, as drafts; nothing was sent to Apple. **Apple asks for two things only you can give, and refuses the app without them:** an address where people reach you (1.5), and a public web page with the privacy policy (5.1.1(i)). Put the address into `Support.address` in [PrivacyPolicy.swift](App/Settings/PrivacyPolicy.swift); then Ayarlar shows the row "Destek". Fill in `[TARİH]`, `[AD]` and `[DESTEK E-POSTASI]` in the two texts in [store/legal](store/README.md), and copy the policy into `PrivacyPolicy.swift` as well; a test compares the two. I published nothing.
+Bütçem Evde performs no financial service: it is a notebook that adds up what you type. It could still be refused. The [review notes](store/review-notes.md) and the [store text](store/metadata/tr/description.txt) say so; nothing was sent to Apple. If Apple refuses it anyway, the notes say what to answer.
 
 ## What went wrong
 

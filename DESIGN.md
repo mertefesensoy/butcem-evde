@@ -81,7 +81,7 @@ The level is always a true number. There are two ways to show it.
 ### The lake, a scene used twice
 
 - **Hedef** is a full-screen lake. The bottom is 0, a dotted line near the top is the goal price, and the water stands at the real percentage (sample: 43,9%). The percentage is large in the sky, with "2030 Temmuz'da olur" under it. Saved, remaining and the add button sit in the water. Text turns white where water covers it. At 100% it says "Göl doldu".
-- **Özet** has one lake card. Its full height is everything owned, the water is net worth, the sky is debt (sample: 284.500 owned, 70.100 owed, 75,4% water). If debt exceeds assets it is empty, and the text says so. The small net worth widget is the same card (proposed).
+- **Özet** has one lake card. Its full height is everything owned, money in hand included, the water is net worth, the sky is debt (sample: 284.500 owned, 70.100 owed, 75,4% water). Money in hand below zero is sky too. If more is missing than owned it is empty, and the text says so. The small net worth widget is the same card (proposed).
 - **The shore (proposed):** a far bank stands behind the water and two steps of depth lie under it. All of them are measured from the surface, the bank stays in the lowest third of the sky, and none has a straight edge, so the one straight line is always the level.
 
 ### The bowl, a small round gauge
@@ -133,6 +133,16 @@ A second tap finishes it at once. Spending, losses and debt just move the level,
 
 - **Wordmark:** lower case **bütçem evde** in Gabarito SemiBold, as outlines, standing on the waterline. The ü's two dots and the ç's cedilla are round drops of one size. On the lake the ç's drop is under the water, in `sig`.
 - **Inside the app** the mark stays as it was, on a 100 grid: waterline y = 69; a column at x = 50 rising to y = 38, neck half-width 6.2, flaring to half-width 40 at the water; a bead at (50, 23), radius 8.6; two short ripple lines below. The signature moment moves it.
+
+## Store pictures
+
+One drawing, cropped into six pictures ([store pack](store/README.md#the-pictures)): a house cut open, one room per picture, and the app's screen is a thing in that room. They follow the rules above, with these of their own:
+
+- Only the colours of this page. Lines are `derin` in a light room and `kum` in a dark one. No gradient, no shadow.
+- A screen is a real capture with the sample data. A level that is drawn outside a screen shows the same true number.
+- Captions in Gabarito, two short lines and one below, at the same place in every picture, at least 4.5:1 on one plain colour.
+- Nothing that matters comes closer than 84 to a seam or a corner (a picture is 1320 wide).
+- No claims, ratings or advice. The wallet with its ₺ may appear, as in the icon.
 
 ## New record
 

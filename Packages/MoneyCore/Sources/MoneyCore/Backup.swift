@@ -17,10 +17,14 @@ public enum BackupProblem: Error, Hashable, Sendable {
 /// | `as` | assets | `id`, `k` name, `s` kind, `cur` currency, `q` quantity, `o` average cost, `f` price, `t` dividends, `h` in the goal account, `pd` price day, and ours: `lots` |
 /// | `de` | debts | `id`, `k` name, `o` kind, `n` count, `a` monthly, `d` first payment |
 /// | `ay` | settings and goals | `id`, `usd` dollar rate, `vh` target per asset, `hk` name, `hf` price, `hm` monthly, `ha` saved |
+/// | `ep` | ours, optional: what money in hand was before the first record (ADR-0019) | |
 ///
-/// `lots` is optional: `d` day, `q` quantity, `o` unit price, `usd` rate. The web version drops it. The entry
-/// of `ay` whose id is `genel` holds the settings and the main goal, and comes first, because the demo reads
-/// the first one; every other entry is a further goal.
+/// `lots` is optional: `d` day, `q` quantity, `o` unit price, `usd` rate. The web version drops it, and `ep` too.
+/// The entry of `ay` whose id is `genel` holds the settings and the main goal, and comes first, because the demo
+/// reads the first one; every other entry is a further goal.
+///
+/// `ep` isn't in `genel`, because that entry is only written when there are settings or a goal: the web version
+/// replaces its own with it, and a backup that has nothing but records would empty them there.
 public struct Backup: Hashable, Sendable {
     public let ledger: Ledger
     /// The file has settings and a main goal. Without them a restore leaves the current ones alone.
@@ -39,14 +43,17 @@ public struct Backup: Hashable, Sendable {
     public static func write(_ ledger: Ledger) -> Data {
         var entries: [JSONValue] = []
         // The demo reads the first entry, so a further goal must never be the first one.
-        if ledger.settings != LedgerSettings() || ledger.goal != Goal(id: Goal.mainID) || !ledger.extraGoals.isEmpty {
-            entries.append(json(ledger.goal, ledger.settings))
+        let settings = ledger.settings
+        if settings.dollarRate != 0 || settings.assetTarget != 0 || ledger.goal != Goal(id: Goal.mainID) || !ledger.extraGoals.isEmpty {
+            entries.append(json(ledger.goal, settings))
         }
         entries += ledger.extraGoals.map { json($0, LedgerSettings()) }
-        return JSONValue.object([
+        var fields: [String: JSONValue] = [
             "surum": .number(version), "tx": .array(ledger.transactions.map(json)), "as": .array(ledger.assets.map(json)),
             "de": .array(ledger.debts.map(json)), "ay": .array(entries),
-        ]).data
+        ]
+        if let opening = settings.openingCash { fields["ep"] = .number(opening) }
+        return JSONValue.object(fields).data
     }
 
     private static func short(_ text: String) -> JSONValue { .string(text.limited(to: TextLimit.short)) }
@@ -143,6 +150,8 @@ public struct Backup: Hashable, Sendable {
             }
         }
         ledger.extraGoals = reader.unique(goals)
+        // Without it the person is asked, unless there is no record yet: then it starts at 0, as on a new phone.
+        ledger.settings.openingCash = reader.sum(fields, "ep") ?? (ledger.isEmpty ? 0 : nil)
         return Backup(ledger: ledger, hasSettings: hasSettings, repairs: reader.repairs)
     }
 }
@@ -185,6 +194,19 @@ private struct BackupReader {
         let found = number(fields, key, isRequired: false)
         if found < 0 { repairs += 1 }
         return max(0, found)
+    }
+
+    /// A sum that this app wrote, of any sign and larger than what can be typed. Nil when it isn't there, which isn't
+    /// damage, or when it can't be read, which is.
+    mutating func sum(_ fields: Fields, _ key: String) -> Decimal? {
+        switch fields[key] {
+        case nil, .null: return nil
+        case .number(let text):
+            if let sum = Decimal(exact: text, wholeDigits: 30) { return sum }
+        default: break
+        }
+        repairs += 1
+        return nil
     }
 
     /// Empty when missing. Too long is cut and counted.

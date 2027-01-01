@@ -1,6 +1,6 @@
 # Bütçem Evde: read this first
 
-A personal budget, savings and instalment app for iPhone, in Turkish only. The repository, the Xcode targets and the code keep the first name, "sip". The night build of 2026-12-30 is over and its last full run is green: read [MORNING.md](MORNING.md) first, then the [night log](docs/status/NIGHT-LOG.md).
+A personal budget, savings and instalment app for iPhone, in Turkish only. The repository is `mertefesensoy/butcem-evde`, called `sip` until 1 January 2027. The Xcode targets, the code and the folder on the owner's computer keep that first name. The night build of 2026-12-30 is over and its last full run is green: read [MORNING.md](MORNING.md) first, then the [night log](docs/status/NIGHT-LOG.md).
 
 - **The rules come from `demo/`,** the original demo. It is kept exactly as received; never edit it.
 - **No Mac.** Every iOS build, test and picture comes from GitHub's `xcode-27` runner ([CI](docs/process/CI.md)).

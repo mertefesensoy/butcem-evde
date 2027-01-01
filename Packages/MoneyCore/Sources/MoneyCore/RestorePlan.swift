@@ -23,6 +23,8 @@ public struct RestorePlan: Hashable, Sendable {
         case goalPrice(old: Decimal, new: Decimal)
         case goalMonthlySaving(old: Decimal, new: Decimal)
         case goalSaved(old: Decimal, new: Decimal)
+        /// What money in hand was before the first record. Nil when nobody had said how it starts.
+        case openingCash(old: Decimal?, new: Decimal)
     }
 
     public let transactions: Changes<LedgerTransaction>
@@ -38,17 +40,29 @@ public struct RestorePlan: Hashable, Sendable {
     public var includesSettings = true
 
     private let backup: Backup
+    /// The ledger the plan was made for.
+    private let current: Ledger
 
     public init(_ backup: Backup, into ledger: Ledger) {
         self.backup = backup
+        current = ledger
         repairs = backup.repairs
+        let before = ledger
         var ledger = ledger
         transactions = RestorePlan.merge(backup.ledger.transactions, into: &ledger.transactions)
         assets = RestorePlan.merge(RestorePlan.keepingLots(backup.ledger.assets, from: ledger.assets), into: &ledger.assets)
         debts = RestorePlan.merge(backup.ledger.debts, into: &ledger.debts)
         goals = RestorePlan.merge(backup.ledger.extraGoals, into: &ledger.extraGoals)
         settings = RestorePlan.mergeSettings(backup, into: &ledger)
+            + RestorePlan.mergeCash(backup, into: &ledger, before: before, includesSettings: true)
     }
+
+    /// Money in hand now and after restoring. It can change without a setting: records from the file count in it.
+    public func cashInHand(today: Day) -> (now: Decimal?, after: Decimal?) {
+        (current.cashInHand(today: today), applied(to: current).cashInHand(today: today))
+    }
+    /// What the file itself has, or nil when it is from before there was such a figure.
+    public func cashInBackup(today: Day) -> Decimal? { backup.ledger.cashInHand(today: today) }
 
     /// Nothing in the file differs from what is here.
     public var changesNothing: Bool {
@@ -57,12 +71,14 @@ public struct RestorePlan: Hashable, Sendable {
 
     /// The ledger after restoring. Saving it is one write, so a restore happens entirely or not at all.
     public func applied(to ledger: Ledger) -> Ledger {
+        let before = ledger
         var ledger = ledger
         _ = RestorePlan.merge(backup.ledger.transactions, into: &ledger.transactions)
         _ = RestorePlan.merge(RestorePlan.keepingLots(backup.ledger.assets, from: ledger.assets), into: &ledger.assets)
         _ = RestorePlan.merge(backup.ledger.debts, into: &ledger.debts)
         _ = RestorePlan.merge(backup.ledger.extraGoals, into: &ledger.extraGoals)
         if includesSettings { _ = RestorePlan.mergeSettings(backup, into: &ledger) }
+        _ = RestorePlan.mergeCash(backup, into: &ledger, before: before, includesSettings: includesSettings)
         return ledger
     }
 
@@ -94,6 +110,45 @@ public struct RestorePlan: Hashable, Sendable {
     private static func keepingLots(_ incoming: [Asset], from current: [Asset]) -> [Asset] {
         let known = Dictionary(current.map { ($0.id, $0) }) { first, _ in first }
         return incoming.map { asset in known[asset.id].map(asset.keepingLots(of:)) ?? asset }
+    }
+
+    /// The opening amount belongs to the records it was worked out for (ADR-0019).
+    ///
+    /// - The file has one: it is taken like the other settings, and zero is an answer too.
+    /// - It has none, or the settings are left out: the one here stays if the file is about the same records, as after a
+    ///   round trip through the web version. When no record of the file is here yet, the one here knows nothing about
+    ///   them, so the person is asked instead of counting them on top of it.
+    /// - A file without records has nothing to say.
+    ///
+    /// Whoever it comes from, it goes with that side's goal money: "add to the goal" lowers the one by what it puts into
+    /// the other. Assets are merged on their own, so goal money can stay, come or change without it. The difference is
+    /// taken from the opening amount, or the same lira would count twice or not at all.
+    /// - Parameter ledger: with the file's assets in it already.
+    private static func mergeCash(_ backup: Backup, into ledger: inout Ledger, before: Ledger, includesSettings: Bool) -> [SettingChange] {
+        let file = backup.ledger, old = before.settings.openingCash
+        guard !file.isEmpty else { return [] }
+        if includesSettings, let opening = file.settings.openingCash {
+            let new = opening - goalMoneyAdded(to: file, in: ledger)
+            ledger.settings.openingCash = new
+            return old == new ? [] : [.openingCash(old: old, new: new)]
+        }
+        let known = Set(before.transactions.map(\.id))
+        if before.isEmpty || (!file.transactions.isEmpty && !file.transactions.contains { known.contains($0.id) }) {
+            ledger.settings.openingCash = nil
+        } else if let old {
+            ledger.settings.openingCash = old - goalMoneyAdded(to: before, in: ledger)
+        }
+        return []
+    }
+
+    /// How much more goal money `merged` holds than `side`. Compared asset by asset: whoever gave "Birikim" another name on
+    /// one of the two has still put the same money aside.
+    private static func goalMoneyAdded(to side: Ledger, in merged: Ledger) -> Decimal {
+        let ids = Set((side.assets + merged.assets).filter(\.isGoalCash).map(\.id))
+        func held(_ ledger: Ledger) -> Decimal {
+            ledger.assets.reduce(0) { ids.contains($1.id) && $1.kind == .cash && $1.currency == .lira ? $0 + $1.quantity : $0 }
+        }
+        return held(merged) - held(side)
     }
 
     private static func mergeSettings(_ backup: Backup, into ledger: inout Ledger) -> [SettingChange] {

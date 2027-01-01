@@ -20,6 +20,7 @@ struct AttackWidgetTests {
         for offset in 0...62 {
             let date = today.adding(days: offset), expected = ledger.payments(after: date, through: snapshot.lastDay)
             #expect(snapshot.netWorth(on: date) == ledger.netWorth(today: date).amount, "day \(offset)")
+            #expect(snapshot.lake(on: date) == ledger.netWorth(today: date).lake, "day \(offset)")
             #expect(snapshot.remainingDebt(on: date) == ledger.remainingDebt(today: date), "day \(offset)")
             #expect(snapshot.nextPayments(on: date) == expected, "day \(offset)")
             #expect(hidden.nextPayments(on: date).map(\.day) == expected.map(\.day), "day \(offset)")
@@ -60,6 +61,10 @@ struct AttackWidgetTests {
             }
         }
         let payment = try #require(fields["payments"]?.array?.first?.object)
+        #expect(fields["cash"] != nil && fields["cashChanges"] != nil, "the loop above took each of them away")
+        var halfADay = fields
+        halfADay["cashChanges"] = .array([.object(["day": .string("2026-12-30")])])
+        #expect(WidgetSnapshot(data: JSONValue.object(halfADay).data) == nil)
         for key in payment.keys {
             var changed = fields, changedPayment = payment
             changedPayment[key] = nil

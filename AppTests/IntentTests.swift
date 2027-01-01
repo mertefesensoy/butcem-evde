@@ -65,6 +65,15 @@ struct IntentTests {
         #expect(model.ledger.transactions == [record])
     }
 
+    /// Siri never asks for a day, and the records that are there don't say one either.
+    // covers: FR-INT-001, FR-CAL-003
+    @Test func aSpokenRecordIsFromToday() async throws {
+        let model = await model(), rent = TransactionCategory(.rent)
+        model.change { $0.put(LedgerTransaction(day: Day("2062-12-29")!, category: rent, amount: 5)) }
+        let record = try model.addRecord(250, category: CategoryEntity(rent))
+        #expect(record.day == today && model.ledger.transactions.map(\.day) == [Day("2062-12-29")!, today])
+    }
+
     /// The person said 0.1, not 0.1000000000000000055.
     // covers: FR-INT-001
     @Test func aSpokenNumberStaysExact() {

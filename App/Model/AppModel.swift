@@ -35,6 +35,8 @@ final class AppModel {
     private(set) var addition: Addition?
     /// What the undo bar offers to take back. Never together with a deletion.
     var offeredAddition: Addition? { offersAddition ? addition : nil }
+    /// The new investment record whose money the bar says has left, until its time is over or something else changes.
+    private(set) var offeredInvestment: Investment?
     /// Another number whenever there is something else to undo, and after an undo that couldn't be saved.
     private(set) var undoRound = 0
     /// The tab that a widget or a reminder asks for. `RootView` goes there and sets it back to nil. It waits here,
@@ -51,6 +53,14 @@ final class AppModel {
         let amount: Decimal
         /// All records as they were. Nothing else has changed since, or this would be gone.
         fileprivate let before: Ledger
+    }
+
+    /// Money that a new record of the kind "Yatırım" took out of money in hand.
+    struct Investment: Identifiable, Equatable {
+        let id = UUID()
+        let amount: Decimal
+        /// What was probably bought, for the form that the bar opens.
+        let asset: AssetKind
     }
 
     /// Reads a widget's link. Any other link asks for nothing.
@@ -153,10 +163,27 @@ final class AppModel {
         undoRound += 1
     }
 
+    /// Whether this investment record took its amount out of money in hand. Not when it is dated ahead and not while money
+    /// in hand isn't counted.
+    func leftMoneyInHand(_ record: LedgerTransaction) -> Bool {
+        record.kind == .investment && record.day <= today && ledger.cashInHand(today: today) != nil
+    }
+
+    /// After a record has become an investment the bar says that its amount left money in hand, and offers to add the
+    /// asset (FR-CSH-005).
+    func offerAsset(for record: LedgerTransaction) {
+        guard leftMoneyInHand(record) else { return }
+        offeredInvestment = Investment(amount: record.amount, asset: record.category.builtIn?.boughtAsset ?? .stock)
+        undoRound += 1
+    }
+
     @discardableResult
     func deleteTransaction(_ id: String) -> Bool { delete { $0.deleteTransaction(id) } }
     @discardableResult
     func deleteAsset(_ id: String) -> Bool { delete { $0.deleteAsset(id) } }
+    /// For goal money: it goes back to money in hand (FR-CSH-006).
+    @discardableResult
+    func deleteAssetReturningMoney(_ id: String) -> Bool { delete { $0.deleteAssetReturningMoney(id) } }
     @discardableResult
     func deleteDebt(_ id: String) -> Bool { delete { $0.deleteDebt(id) } }
     /// `Goal.mainID` empties the main goal; the assets in its account stay.
@@ -191,10 +218,11 @@ final class AppModel {
         undoRound += 1
         return isSaved
     }
-    /// The undo bar has been there long enough. Shaking the phone still undoes.
+    /// The bar has been there long enough. Shaking the phone still undoes.
     func stopOfferingUndo() {
         offered = 0
         offersAddition = false
+        offeredInvestment = nil
     }
     /// Other records are shown now. What was deleted or added has no place among them.
     private func forgetUndo() {
@@ -219,7 +247,9 @@ final class AppModel {
         return true
     }
 
+    /// Something else has changed, or other records are shown.
     private func forgetAddition() {
+        offeredInvestment = nil
         guard addition != nil else { return }
         addition = nil
         offersAddition = false
@@ -405,13 +435,26 @@ final class AppModel {
     }
 }
 
+private extension BuiltInCategory {
+    /// What a record of this category bought. Nil when the category doesn't say it.
+    var boughtAsset: AssetKind? {
+        switch self {
+        case .stockPurchase: .stock
+        case .goldPurchase: .gold
+        case .currencyPurchase: .currency
+        case .otherInvestment: .other
+        default: nil
+        }
+    }
+}
+
 private extension Ledger.Deletion {
     /// A record with its id is there, so putting this one back would overwrite it. The main goal is always there;
     /// for that one it means that it was set again.
     func isBack(in ledger: Ledger) -> Bool {
         switch self {
         case .transaction(let record, at: _): ledger.transactions.contains { $0.id == record.id }
-        case .asset(let asset, at: _): ledger.assets.contains { $0.id == asset.id }
+        case .asset(let asset, at: _, returned: _): ledger.assets.contains { $0.id == asset.id }
         case .debt(let debt, at: _): ledger.debts.contains { $0.id == debt.id }
         case .goal(let goal, at: _) where goal.id == Goal.mainID: ledger.goal != Goal(id: Goal.mainID)
         case .goal(let goal, at: _): ledger.extraGoals.contains { $0.id == goal.id }

@@ -11,7 +11,7 @@ related: [IMPL-2026-12-30-night-plan]
 
 Times are Istanbul. Read this first after a pause, then the [plan](../implementations/2026-12-30-night-plan.md).
 
-**Now:** finished. The whole app with the new design is on `night`, and its last full run is green ([53030831375](https://github.com/mertefesensoy/sip/actions/runs/53030831375)). What waits for the owner is in [MORNING.md](../../MORNING.md).
+**Now:** finished. The whole app with the new design is on `main`, and the last full run before the merge is green ([53047995021](https://github.com/mertefesensoy/butcem-evde/actions/runs/53047995021)). What waits for the owner is in [MORNING.md](../../MORNING.md).
 
 | Time | What landed | CI | Next |
 |------|-------------|----|------|
@@ -98,6 +98,7 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 | 23:08 | That rule and a missing test are on `night` (f69ecc0). The test: 15 safeguards of the app were switched off one at a time, and nobody noticed one of them, in the sample data ([run](https://github.com/mertefesensoy/sip/actions/runs/53022210311)) | [Run](https://github.com/mertefesensoy/sip/actions/runs/53030831375) | The full run |
 | 23:46 | Both are proven on a throwaway branch: Kayıt passes as it is and fails with one text made too pale, and the new test notices the missing safeguard | [Run](https://github.com/mertefesensoy/sip/actions/runs/53027589710) | Final numbers |
 | 00:35, 1 January | **`night` is green with the new design:** 196 core tests with the golden numbers, 165 app tests, 41 interface tests, none skipped, 32 screens audited at both text sizes, 307 pictures | [green](https://github.com/mertefesensoy/sip/actions/runs/53030831375) | The owner's decisions |
+| 02:39, 1 January | The TestFlight workflow, which has never run, and one name for the source of the rules. The owner approved the merge: pull request 1 is in `main` (3df9ed1), and the repository is renamed to `butcem-evde` | [green](https://github.com/mertefesensoy/butcem-evde/actions/runs/53047995021) | The owner's decisions |
 
 ## Deviations
 
@@ -122,5 +123,4 @@ Times are Istanbul. Read this first after a pause, then the [plan](../implementa
 - [Günaydın Mert](../../MORNING.md)
 - [Documentation map](../README.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
-- [Store pack](../../store/README.md)
 <!-- backlinks:end -->

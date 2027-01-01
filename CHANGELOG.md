@@ -9,9 +9,13 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 - The name is Bütçem Evde, the app icon is the lake with a ₺ wallet in front, and the app is in Turkish only ([ADR-0120](docs/architecture/adr/0120-name-butcem-evde.md), [ADR-0121](docs/architecture/adr/0121-lake-and-wallet-icon.md), [ADR-0122](docs/architecture/adr/0122-turkish-only.md)).
 
 ### Added
+- **Eldeki para:** income reaches net worth. Money in hand is a starting amount plus income and investment sales, minus spending and investment records up to today. A tap on Özet sets it to what the person has now; older files and backups keep their net worth until the person chooses ([ADR-0019](docs/architecture/adr/0019-money-in-hand.md)).
+- "Para ekle" on the main goal takes the money from Eldeki para, so net worth stays the same. Whoever later lowers or deletes it can give it back, and restoring a backup neither makes nor loses it. After an investment record a bar offers to add the asset.
+- Forms open with their keypad on iOS 26 too. Sometimes it was missing until the field was tapped.
 - Özet, Aylar, Yatırım, Hedef and Borç in a new design for light and dark, up to the largest text size.
 - Hedef is a lake whose water stands at the real percentage. Money put into the goal falls as one drop, with a sound and a tap in the hand. Özet shows net worth as water; plans, savings rate and further goals are small bowls.
 - New records take an amount, a category chip and "Kaydet"; the form shows how it read the number while you type.
+- A new record, purchase or instalment plan can be dated at most one year ahead. Records that are already there keep their date ([FR-CAL-003](docs/srs/SRS.md#fr-cal-003)).
 - A Face ID lock, off by default, and a cover in the app switcher.
 - The app asks before it deletes or replaces something, by name, and undo still brings a deletion back ([ADR-0025](docs/architecture/adr/0025-ask-before-deleting.md)).
 - Amounts and records can be copied; a copy stays on this iPhone and expires after ten minutes ([ADR-0026](docs/architecture/adr/0026-what-is-copied-stays-and-expires.md)).
@@ -24,6 +28,8 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 - An amount just added to a goal can be taken back, and "Para ekle" asks before it drops a typed amount.
 - A preview before a backup is restored, and clear texts when a file can't be read or the phone is full.
 - Widgets for the goal, net worth and the next instalments; "Kayıt ekle" for Siri and Shortcuts; instalment reminders without amounts.
+
+- The privacy policy names its publisher and date, and Ayarlar has the row "Destek", which opens the Mail app.
 
 ### Fixed, compared with the demo
 - A dollar asset's cost uses the rate of its purchase day. Without that rate the app says "kur bilgisi yok" and never guesses ([ADR-0014](docs/architecture/adr/0014-purchases-keep-their-rate.md)).

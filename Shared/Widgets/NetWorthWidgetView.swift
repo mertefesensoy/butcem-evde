@@ -2,7 +2,8 @@ import MoneyCore
 import SwiftUI
 import WidgetKit
 
-/// Net worth on the day of the entry, as the lake card of Özet: water is what is owned free of debt, sky is debt. No
+/// Net worth on the day of the entry, as the lake card of Özet: water is what is owned free of debt, sky is what is
+/// missing. No
 /// bowl: nothing here is ever "done". It reaches the widget's edges, so its configuration turns iOS's margins off.
 ///
 /// iOS draws a widget in one colour on a tinted Home Screen and without its background in StandBy. There it is text.
@@ -18,17 +19,35 @@ struct NetWorthWidgetView: View {
 
     var body: some View {
         if renderingMode == .fullColor, hasBackground, let snapshot = entry.snapshot, !snapshot.isEmpty,
-           !redaction.contains(.privacy), let amount = snapshot.netWorth(on: entry.day),
-           let owed = snapshot.remainingDebt(on: entry.day) {
-            lake(amount, owed: owed, isPartial: snapshot.isDollarRateMissing)
+           !redaction.contains(.privacy), let amount = snapshot.netWorth(on: entry.day), let level = snapshot.lake(on: entry.day)?.level {
+            lake(amount, level: level.fraction, missing: Missing(snapshot, on: entry.day), isPartial: snapshot.isDollarRateMissing)
         } else {
             words.padding(Self.margin)
         }
     }
 
-    /// The same level as on Özet: what is left of everything owned once the debt is taken off.
-    nonisolated static func level(_ amount: Decimal, owed: Decimal) -> WaterLevel {
-        WaterLevel(max(0, amount), of: amount + max(0, owed))
+    /// The line in the sky. Money in hand below zero comes first, because that is what has to be put right, and there is
+    /// room for one line; Özet has both.
+    struct Missing: Equatable {
+        let name: String
+        /// When the name doesn't fit beside its amount.
+        let shortName: String
+        let amount: Decimal
+
+        /// Nil when nothing is missing.
+        init?(_ snapshot: WidgetSnapshot, on day: Day) {
+            if let shortfall = snapshot.shortfall(on: day), shortfall > 0 {
+                name = String(localized: "Eldeki para")
+                shortName = name
+                amount = -shortfall
+            } else if let debt = snapshot.remainingDebt(on: day), debt > 0 {
+                name = String(localized: "Kalan borç")
+                shortName = String(localized: "Borç")
+                amount = debt
+            } else {
+                return nil
+            }
+        }
     }
 
     /// A figure under its name. A long figure gets smaller until it fits, and then its name is the smaller kind too:
@@ -50,23 +69,25 @@ struct NetWorthWidgetView: View {
 
     /// The debt stands in one line, so that a small widget has room for it beside the surface. Where the surface would
     /// cut through a text even so, the debt goes: Özet has it.
-    private func lake(_ amount: Decimal, owed: Decimal, isPartial: Bool) -> some View {
-        let format = NumberFormat(language: .ofApp), level = Self.level(amount, owed: owed).fraction
-        func line(_ name: LocalizedStringKey) -> some View {
+    private func lake(_ amount: Decimal, level: Double, missing: Missing?, isPartial: Bool) -> some View {
+        let format = NumberFormat(language: .ofApp)
+        func line(_ name: KeyPath<Missing, String>) -> some View {
             HStack(alignment: .firstTextBaseline, spacing: Space.tight) {
-                Text(owed > 0 ? name : "Borç yok")
-                if owed > 0 {
-                    Text(verbatim: format.lira(owed)).fontWeight(.semibold).monospacedDigit()
-                        .accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
+                if let missing {
+                    Text(verbatim: missing[keyPath: name])
+                    Text(verbatim: format.lira(missing.amount)).fontWeight(.semibold).monospacedDigit()
+                        .accessibilityLabel(Text(verbatim: format.lira(missing.amount).spoken))
                         .isPrivate()
+                } else {
+                    Text("Borç yok")
                 }
             }
         }
         // Smaller, then shorter, then not at all: nothing under 11 points, and no amount without its end.
         let debt = ViewThatFits(in: .horizontal) {
-            line("Kalan borç").font(.caption)
-            line("Kalan borç").font(.caption2).dynamicTypeSize(...DynamicTypeSize.large)
-            line("Borç").font(.caption2).dynamicTypeSize(...DynamicTypeSize.large)
+            line(\.name).font(.caption)
+            line(\.name).font(.caption2).dynamicTypeSize(...DynamicTypeSize.large)
+            line(\.shortName).font(.caption2).dynamicTypeSize(...DynamicTypeSize.large)
             Color.clear.frame(width: 0, height: 0)
         }
         let figure = Self.named(isPartial ? Text("Net varlık, eksik") : Text("Net varlık"), spacing: 0) {
@@ -92,9 +113,8 @@ struct NetWorthWidgetView: View {
         if let snapshot = entry.snapshot {
             if snapshot.isEmpty {
                 WidgetMessage("Henüz kayıt yok")
-            } else if !redaction.contains(.privacy), let amount = snapshot.netWorth(on: entry.day),
-                      let owed = snapshot.remainingDebt(on: entry.day) {
-                open(amount, owed: owed, isPartial: snapshot.isDollarRateMissing)
+            } else if !redaction.contains(.privacy), let amount = snapshot.netWorth(on: entry.day) {
+                open(amount, missing: Missing(snapshot, on: entry.day), isPartial: snapshot.isDollarRateMissing)
             } else {
                 hidden(Self.whyHidden(byApp: snapshot.hidesAmounts))
             }
@@ -119,7 +139,7 @@ struct NetWorthWidgetView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func open(_ amount: Decimal, owed: Decimal, isPartial: Bool) -> some View {
+    private func open(_ amount: Decimal, missing: Missing?, isPartial: Bool) -> some View {
         let format = NumberFormat(language: .ofApp)
         func page(debt: Bool) -> some View {
             VStack(alignment: .leading, spacing: Space.tight) {
@@ -130,10 +150,11 @@ struct NetWorthWidgetView: View {
                         .isPrivate()
                 }
                 Spacer(minLength: 0)
-                if debt && owed > 0 {
+                if debt, let missing {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("Kalan borç")
-                        Text(verbatim: format.lira(owed)).monospacedDigit().accessibilityLabel(Text(verbatim: format.lira(owed).spoken))
+                        Text(verbatim: missing.name)
+                        Text(verbatim: format.lira(missing.amount)).monospacedDigit()
+                            .accessibilityLabel(Text(verbatim: format.lira(missing.amount).spoken))
                     }
                     .font(.footnote)
                     .lineLimit(1)

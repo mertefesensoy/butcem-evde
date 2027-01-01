@@ -1,6 +1,7 @@
 import MoneyCore
 import SwiftUI
 import Testing
+import UIKit
 @testable import Sip
 
 private let comma = NumberInput(separator: ","), point = NumberInput(separator: ".")
@@ -56,16 +57,16 @@ struct TransactionDraftTests {
         draft.choose(TransactionCategory(.groceries))
         draft.note = "  pazar  "
         var ledger = Ledger()
-        try draft.change()(&ledger)
+        try draft.change(today: today)(&ledger)
         let record = try #require(ledger.transactions.first)
         #expect(record.amount == Decimal(exact: "1250.5") && record.kind == .spending && record.day == today)
         #expect(record.category == TransactionCategory(.groceries) && record.note == "pazar")
     }
 
     @Test func theFirstWrongFieldIsNamed() {
-        #expect(throws: FieldProblem(.amount, .number(.empty))) { try draft().change() }
-        #expect(throws: FieldProblem(.amount, .number(.zero))) { try draft(amount: "0").change() }
-        #expect(throws: FieldProblem(.category, .noCategory)) { try draft(amount: "5").change() }
+        #expect(throws: FieldProblem(.amount, .number(.empty))) { try draft().change(today: today) }
+        #expect(throws: FieldProblem(.amount, .number(.zero))) { try draft(amount: "0").change(today: today) }
+        #expect(throws: FieldProblem(.category, .noCategory)) { try draft(amount: "5").change(today: today) }
     }
 
     // covers: FR-NUM-004
@@ -79,7 +80,7 @@ struct TransactionDraftTests {
             let before = ledger
             let draft = TransactionDraft(record, input: input)
             #expect(!draft.differs(from: draft))
-            try draft.change()(&ledger)
+            try draft.change(today: today)(&ledger)
             #expect(ledger == before)
         }
     }
@@ -230,8 +231,8 @@ struct AssetDraftTests {
         #expect(draft.newAverage == nil)
         draft.price.text = "128"
         #expect(draft.newAverage == Decimal(exact: "101.6"))
-        #expect(try draft.bought().averageCost == Decimal(exact: "101.6"))
-        #expect(try draft.bought().quantity == 500)
+        #expect(try draft.bought(today: today).averageCost == Decimal(exact: "101.6"))
+        #expect(try draft.bought(today: today).quantity == 500)
     }
 
     // covers: FR-AST-003
@@ -239,9 +240,163 @@ struct AssetDraftTests {
         var draft = PurchaseDraft(coin, today: today, input: comma)
         draft.quantity.text = "10"
         draft.price.text = "8"
-        #expect(try draft.bought().purchaseRate == nil)
+        #expect(try draft.bought(today: today).purchaseRate == nil)
         draft.rate.text = "40"
-        #expect(try draft.bought().purchaseRate != nil)
+        #expect(try draft.bought(today: today).purchaseRate != nil)
+    }
+}
+
+/// How far ahead a form lets a record be dated. The arithmetic of the year is tested in MoneyCore.
+struct DateLimitTests {
+    private let limit = Day("2027-12-29")!, beyond = Day("2027-12-30")!, far = Day("2062-12-29")!
+    private let tooFar = FieldProblem(.day, .tooFarAhead)
+
+    private func plan(from day: Day) -> Debt { Debt(id: "d", name: "Plan", count: 3, monthly: 5, firstPayment: day) }
+    private func record(on day: Day) -> LedgerTransaction {
+        LedgerTransaction(id: "a", day: day, category: TransactionCategory(.rent), amount: 5)
+    }
+
+    // covers: FR-CAL-003
+    @Test func aNewRecordCanBeOneYearAheadAndNoMore() throws {
+        var draft = TransactionDraft(new: .spending, day: today, input: comma), ledger = Ledger()
+        draft.amount.text = "5"
+        draft.choose(TransactionCategory(.rent))
+        #expect(draft.latestDay(today: today) == limit)
+        draft.day = beyond
+        #expect(throws: tooFar) { try draft.change(today: today) }
+        draft.day = limit
+        try draft.change(today: today)(&ledger)
+        #expect(ledger.transactions.map(\.day) == [limit])
+    }
+
+    /// The asset is old, the purchase is new.
+    // covers: FR-CAL-003, FR-AST-004
+    @Test func aPurchaseCanBeOneYearAheadAndNoMore() throws {
+        let asset = Ledger.sample(today: today).assets[0].adding(Lot(day: far, quantity: 1, unitPrice: 95))
+        var draft = PurchaseDraft(asset, today: today, input: comma)
+        draft.quantity.text = "1"
+        draft.price.text = "95"
+        #expect(draft.latestDay(today: today) == limit)
+        draft.day = beyond
+        #expect(throws: tooFar) { try draft.bought(today: today) }
+        draft.day = limit
+        #expect(try draft.bought(today: today).lots.suffix(2).map(\.day) == [far, limit])
+    }
+
+    // covers: FR-CAL-003
+    @Test func aNewPlanCanStartOneYearAheadAndNoLater() throws {
+        var draft = DebtDraft(newOn: today, input: comma)
+        draft.name = "Plan"
+        draft.monthly.text = "5"
+        draft.count.text = "24"
+        #expect(draft.latestFirstPayment(today: today) == limit)
+        draft.firstPayment = beyond
+        #expect(throws: tooFar) { try draft.debt(today: today) }
+        draft.firstPayment = limit
+        #expect(try draft.debt(today: today).paymentDay(23).text == "2029-11-29", "the later instalments have no limit")
+    }
+
+    /// Editing something else about an old record leaves its day alone.
+    // covers: FR-CAL-003
+    @Test func anOldRecordFarAheadKeepsItsDay() throws {
+        var ledger = Ledger()
+        ledger.put(record(on: far))
+        var draft = TransactionDraft(ledger.transactions[0], input: comma)
+        #expect(draft.latestDay(today: today) == far, "its calendar reaches it")
+        draft.amount.text = "7"
+        try draft.change(today: today)(&ledger)
+        #expect(ledger.transactions.map(\.day) == [far] && ledger.transactions.map(\.amount) == [7])
+        draft.day = far.adding(days: 1)
+        #expect(throws: tooFar) { try draft.change(today: today) }
+        draft.day = today
+        try draft.change(today: today)(&ledger)
+        #expect(ledger.transactions.map(\.day) == [today], "a wrong year can be put right")
+    }
+
+    // covers: FR-CAL-003
+    @Test func anOldPlanFarAheadKeepsItsFirstPayment() throws {
+        var ledger = Ledger()
+        ledger.put(plan(from: far))
+        var draft = DebtDraft(ledger.debts[0], input: comma)
+        #expect(draft.latestFirstPayment(today: today) == far)
+        draft.monthly.text = "7"
+        try draft.change(today: today)(&ledger)
+        #expect(ledger.debts.map(\.firstPayment) == [far] && ledger.debts.map(\.monthly) == [7])
+        draft.firstPayment = far.adding(days: 1)
+        #expect(throws: tooFar) { try draft.debt(today: today) }
+    }
+
+    /// Otherwise a second look would be the way around the limit.
+    // covers: FR-CAL-003
+    @Test func anOldRecordOfTodayCannotMoveBeyondTheYear() {
+        var draft = TransactionDraft(record(on: today), input: comma), debt = DebtDraft(plan(from: today), input: comma)
+        #expect(draft.latestDay(today: today) == limit && debt.latestFirstPayment(today: today) == limit)
+        draft.day = beyond
+        debt.firstPayment = beyond
+        #expect(throws: tooFar) { try draft.change(today: today) }
+        #expect(throws: tooFar) { try debt.debt(today: today) }
+    }
+
+    /// Past midnight the year ends a day later. When the clock goes back, a day that was fine is refused, not moved.
+    // covers: FR-CAL-003, FR-CAL-002
+    @Test func theYearFollowsTheClock() throws {
+        var draft = TransactionDraft(new: .spending, day: limit, input: comma)
+        draft.amount.text = "5"
+        draft.choose(TransactionCategory(.rent))
+        #expect(draft.latestDay(today: today.adding(days: 1)) == beyond)
+        #expect(throws: Never.self) { try draft.change(today: today) }
+        #expect(throws: tooFar) { try draft.change(today: today.adding(days: -1)) }
+    }
+}
+
+/// The calendar that iOS draws for a date. It shows a day outside its range as another one and doesn't say so.
+@MainActor
+struct DayRowTests {
+    @MainActor @Observable
+    final class Chosen {
+        var day: Day
+        init(_ day: Day) { self.day = day }
+    }
+
+    private func calendar(in view: UIView) -> UIDatePicker? {
+        if let picker = view as? UIDatePicker { return picker }
+        for child in view.subviews {
+            if let picker = calendar(in: child) { return picker }
+        }
+        return nil
+    }
+
+    /// Asks until there is an answer, for ten seconds at most: a window fills itself in its own time.
+    private func wait<Found>(for look: () -> Found?) async throws -> Found? {
+        for _ in 0..<100 {
+            if let found = look() { return found }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        return nil
+    }
+
+    // covers: FR-CAL-003
+    @Test(arguments: [
+        ("2026-12-29", "2027-12-29", "2027-12-29"), // a new record
+        ("2062-12-29", "2062-12-29", "2062-12-29"), // an old one far ahead
+        ("2027-12-29", "2027-12-28", "2027-12-29"), // the phone's clock went back
+    ])
+    func itEndsAtTheLatestDayAndMovesNone(dayText: String, latestText: String, endText: String) async throws {
+        let day = Day(dayText)!, latest = Day(latestText)!, end = Day(endText)!, chosen = Chosen(day)
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let model = AppModel(store: LedgerStore(folder: folder), defaults: UserDefaults(suiteName: UUID().uuidString)!,
+                             clock: { today }, publish: { _ in true })
+        let row = DayRow(name: "Tarih", day: Bindable(chosen).day, latest: latest).environment(model).environment(FormFocus())
+        let scene = try await wait { UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first }
+        let window = UIWindow(windowScene: try #require(scene))
+        window.rootViewController = UIHostingController(rootView: row)
+        window.isHidden = false
+        defer { window.isHidden = true }
+        let found = try await wait { calendar(in: window) }
+        let picker = try #require(found, "the row has no UIDatePicker any more")
+        #expect(picker.maximumDate.map { Day($0) } == end)
+        #expect((picker.minimumDate ?? .distantPast) < Day("1990-01-01")!.date(), "the past stays open")
+        #expect(Day(picker.date) == day && chosen.day == day)
     }
 }
 
@@ -253,7 +408,13 @@ struct OtherDraftTests {
     @Test func onlyAChangedPriceGetsTodaysDate() throws {
         let later = Day("2027-01-05")!
         var draft = PricesDraft(sample, input: comma), ledger = sample
-        #expect(draft.rows.count == 6 && !draft.rows.contains { $0.asset.kind == .cash })
+        #expect(draft.rows.count == 6)
+        // Cash has no price.
+        var withCash = sample, account = AssetEdit()
+        account.kind = .cash
+        account.quantity = 5
+        withCash.assets.append(Asset(account, today: today))
+        #expect(PricesDraft(withCash, input: comma).rows.map(\.id) == draft.rows.map(\.id))
         let i = try #require(draft.rows.firstIndex { $0.id == "sample-asset-1" })
         draft.rows[i].price.text = "130"
         try draft.change(today: later)(&ledger)
@@ -272,16 +433,16 @@ struct OtherDraftTests {
 
     @Test func aDebtShowsHowFarItIs() throws {
         var draft = DebtDraft(sample.debts[0], input: comma)
-        #expect(try draft.debt() == sample.debts[0])
+        #expect(try draft.debt(today: today) == sample.debts[0])
         let status = try #require(draft.status(today: today))
         #expect(status.paid == 4 && status.remainingAmount == 12_000)
         for count in ["0", "601", "2,5", "abc"] {
             draft.count.text = count
-            #expect(throws: FieldProblem(.count, .notACount)) { try draft.debt() }
+            #expect(throws: FieldProblem(.count, .notACount)) { try draft.debt(today: today) }
             #expect(draft.status(today: today) == nil)
         }
         draft.count.text = "600"
-        #expect(try draft.debt().count == 600)
+        #expect(try draft.debt(today: today).count == 600)
     }
 
     @Test func aGoalNeedsANameAndAPrice() throws {

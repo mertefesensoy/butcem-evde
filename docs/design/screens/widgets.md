@@ -27,7 +27,7 @@ Three widgets, read from the snapshot only. `containerBackground` is the system 
 At 100%: "Göl doldu" instead of the last line.
 
 ## Net varlık (small)
-"Net varlık" (`.subheadline`, `ikincil`) · **214.400 TL** (`.title2`, bold, on one line up to 999 billion) · at the bottom "Kalan borç 70.100 TL" (`.footnote`). No bowl. A partial total says "Net varlık, eksik".
+"Net varlık" (`.subheadline`, `ikincil`) · **214.400 TL** (`.title2`, bold, on one line up to 999 billion) · at the bottom "Kalan borç 70.100 TL" (`.footnote`). When money in hand is below zero that line says so instead, "Eldeki para -12.400 TL": there is room for one line, and this is the one to put right. No bowl. A record dated ahead counts from its day, without the app being opened. A partial total says "Net varlık, eksik".
 
 ## Taksitler (small, medium, rectangular)
 The next payment day and what falls on it. Sample: **10 Ocak 2027**.

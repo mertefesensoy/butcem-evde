@@ -11,14 +11,9 @@ enum PrivacyPolicy {
     static let parts: [Part] = read(document)
 
     /// Reads the few signs of Markdown that the document uses; `**bold**` stays in the texts.
-    ///
-    /// The owner still has to fill in what stands in square brackets. Until then a sentence with a gap is left out,
-    /// and so is the note that this is a draft.
     static func read(_ document: String) -> [Part] {
-        document.split(separator: "\n").compactMap { line -> Part? in
-            if line.hasPrefix("**Taslak.**") { return nil }
-            let text = line.contains("[") ? withoutGaps(line) : String(line)
-            if text.isEmpty { return nil }
+        document.split(separator: "\n").map { line in
+            let text = String(line)
             if text.hasPrefix("# ") { return .title(String(text.dropFirst(2))) }
             if text.hasPrefix("## ") { return .heading(String(text.dropFirst(3))) }
             if text.hasPrefix("- ") { return .point(String(text.dropFirst(2))) }
@@ -26,18 +21,11 @@ enum PrivacyPolicy {
         }
     }
 
-    private static func withoutGaps(_ line: Substring) -> String {
-        let whole = line.components(separatedBy: ". ").filter { !$0.contains("[") }.joined(separator: ". ")
-        // The full stop went with the sentence after it.
-        return whole.isEmpty || whole.hasSuffix(".") ? whole : whole + "."
-    }
-
     /// Letter for letter `store/legal/privacy-policy.tr.md`. A test compares the two, so change both.
     static let document = #"""
 # Bütçem Evde gizlilik politikası
 
-**Taslak.** Yayımlamadan önce köşeli parantezli yerler doldurulmalı.
-Yürürlük tarihi: [TARİH] · Yayımlayan: [AD]
+Yürürlük tarihi: 1 Ocak 2027 · Yayımlayan: Mert Efe Şensoy
 
 **Kısaca:** Bütçem Evde senden hiçbir bilgi toplamaz. Yazdıkların telefonunda kalır.
 
@@ -48,7 +36,7 @@ Gelir, gider, yatırım, borç ve hedef kayıtları, bunların notları ve ayarl
 ## Nerede durur
 
 - Kayıtların, telefonunun içinde, uygulamanın kendi klasöründe durur. Telefonunda parola varsa, telefon kilitliyken bu dosya okunamaz.
-- Araç takımları (widget) için küçük, ayrı bir dosya vardır. İçinde hedefin, net varlığın ve gelecek 62 günün taksitleri bulunur. Uygulama kilidi ayarı açıkken bu dosyada tutar ve ad olmaz.
+- Araç takımları (widget) için küçük, ayrı bir dosya vardır. İçinde hedefin, net varlığın, eldeki paran, gelecek 62 günün taksitleri ve o günlere yazdığın kayıtların günlük toplamı bulunur. Uygulama kilidi ayarı açıkken bu dosyada tutar ve ad olmaz.
 - iPhone'un kendi yedeği (iCloud ya da bilgisayar) açıksa, bu dosyalar başka uygulamalarınki gibi o yedeğe girebilir. O yedeği Apple ve sen yönetirsiniz.
 
 ## Kiminle paylaşılır
@@ -62,6 +50,7 @@ Yalnızca sen istersen bir şey dışarı çıkar:
 - **Dosyayı paylaş** düğmesi yalnızca kayıtların açılamadığında çıkar. Kayıtlarının durduğu dosyayı olduğu gibi, şifrelemeden, seçtiğin kişiye ya da uygulamaya verir.
 - **Kopyala** dediğinde seçtiğin tutar ya da satır iPhone'unun panosuna yazılır. Diğer cihazlarına gitmez ve on dakika sonra silinir. O sürede, yapıştırdığın uygulama onu okuyabilir.
 - **Siri ya da Kestirmeler** ile kayıt eklersen, söylediğini Apple kendi gizlilik kurallarıyla işler. Siri kategorileri tanısın diye uygulama kategori adlarını iPhone'una bildirir; tutarları bildirmez.
+- **Destek** satırına dokunduğunda posta uygulaman açılır. Bize yazarsan e-posta adresin ve yazdıkların yalnızca sana cevap vermek için kullanılır.
 
 ## İzinler
 
@@ -78,15 +67,16 @@ Uygulama kimseden bilgi toplamadığı için çocuklardan da toplamaz.
 
 ## Değişiklikler ve iletişim
 
-Bu metin değişirse yeni tarihiyle aynı adreste yayımlanır. Soruların için: [DESTEK E-POSTASI]
+Bu metin değişirse yeni tarihiyle aynı adreste yayımlanır. Soruların için: sensoymertefe@gmail.com
 """#
 }
 
 /// Where people can ask for help.
 enum Support {
-    /// The owner's page, or a mail address with `mailto:`. While it is nil, "Hakkında" has no row "Destek". A web
-    /// address needs `// network: opens in Safari` at the end of its line (check-no-network.mjs).
-    static let address: URL? = nil
+    /// The publisher's public address, the same as in the privacy policy and on the support page.
+    static let email = "sensoymertefe@gmail.com"
+    /// Opens the mail app. Not the support page: this way the app holds no web address at all.
+    static let address = URL(string: "mailto:\(email)")
 }
 
 /// "Gizlilik politikası", a page of the settings.

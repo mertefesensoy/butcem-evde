@@ -31,7 +31,7 @@ struct FasterFileTests {
                     "id": .string("x" + text), "d": .string("2026-12-29"), "tur": .string(TransactionKind.sale.rawValue),
                     "kat": .string("k" + text), "not": .string(text), "a": .number(amount),
                 ])
-                let file = JSONValue.object(["surum": .number(Backup.version), "tx": .array([former]), "as": .array([]), "de": .array([]), "ay": .array([])])
+                let file = JSONValue.object(["surum": .number(Backup.version), "tx": .array([former]), "as": .array([]), "de": .array([]), "ay": .array([]), "ep": .number("0")])
                 #expect(Backup.write(ledger) == file.formerData)
             }
         }
