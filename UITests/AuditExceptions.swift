@@ -361,9 +361,11 @@ struct AuditedPage {
             // Rows of a list touch, or overlap by less than a point. That isn't another text in the same place.
             guard other.frame.insetBy(dx: 1, dy: 1).intersects(own) else { continue }
             let top = other.frame.maxY - own.minY, bottom = own.maxY - other.frame.minY
+            // Asked before cutting: a text over the whole element would leave a height below zero, `CGRect.height` makes
+            // that positive, and then a place beside the element is measured (run 53133133442: 1.2 to 1 for "Kaydet").
+            guard own.height - min(top, bottom) >= element.frame.height / 2 else { return nil }
             if top < bottom { own.origin.y += top }
             own.size.height -= min(top, bottom)
-            guard own.height >= element.frame.height / 2 else { return nil }
         }
         return contrast(in: own).map { MeasuredContrast(ratio: $0, page: number) }
     }
