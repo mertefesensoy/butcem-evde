@@ -23,7 +23,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 6. **"Örnek veriler":** "Örnek verilerle gez" or "Örneği kapat". Footer as in [texts](../texts.md#sample-ledger).
 7. **"Gizlilik":** "Kayıtların bu telefonda durur ve hiçbir sunucuya gönderilmez. Telefonunun iCloud yedeği açıksa o yedeğin içindedir." Under it the row "Gizlilik politikası", which opens the whole policy from the [store pack](../../../store/README.md) as a page inside the app. Apple asks for it there, and this way it needs no network and no address. A sentence with a gap that the owner has to fill in is left out until then.
 8. **"Bütün verilerimi sil",** red. Not shown with the sample.
-9. **"Hakkında":** Sürüm 1.0 (1). "Destek" opens the owner's address; the row isn't there until `Support.address` holds one.
+9. **"Hakkında":** Sürüm 1.0 (1). "Destek" opens the mail app; the address stands under it, so that it can be read without one.
 
 - **Yedek al** opens the system's `fileExporter`. File name `Bütçem Evde yedek 2026-12-30.json`. After saving, a line under the button: "Yedek kaydedildi." Cancelling says nothing. If it fails, an alert "Yedek kaydedilemedi", "Dosya yazılamadı. Başka bir yer seçip yeniden dene."
 - **Deleting everything** asks: "Bütün verilerin silinsin mi?", "Bu geri alınamaz. Yedeğin yoksa önce yedek al.", "Hepsini sil" (destructive), "Vazgeç". It is the only question of its kind in the app, because it is the only deletion without undo. Afterwards the sheet closes and Özet shows its [empty state](ozet.md#empty-ledger).

@@ -27,7 +27,15 @@ struct SettingsScreen: View {
                 if !model.isSample { EraseSection(close: { dismiss() }) }
                 Section {
                     AmountRow(Text("Sürüm"), Bundle.main.versionText)
-                    if let address = Support.address { Link("Destek", destination: address) }
+                    if let address = Support.address {
+                        Link(destination: address) {
+                            // The address itself too: somebody without a mail app can still read it.
+                            VStack(alignment: .leading, spacing: Space.tight) {
+                                Text("Destek")
+                                Text(verbatim: Support.email).font(.subheadline).quiet()
+                            }
+                        }
+                    }
                 } header: {
                     Text("Hakkında").quiet()
                 }

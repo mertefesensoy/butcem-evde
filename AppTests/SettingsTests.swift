@@ -102,12 +102,17 @@ struct PrivacyPolicyTests {
     }
 
     // covers: FR-SHP-001
-    @Test func onlyASentenceWithAGapIsLeftOut() {
-        let draft = "# Ad\n**Taslak.** Not.\nTarih: [TARİH]\n\nBir. İki. Soru: [ADRES]\n- madde"
-        #expect(PrivacyPolicy.read(draft) == [.title("Ad"), .paragraph("Bir. İki."), .point("madde")])
-        let filled = draft.replacingOccurrences(of: "[TARİH]", with: "1 Ocak 2027").replacingOccurrences(of: "[ADRES]", with: "a@b.example")
-        #expect(PrivacyPolicy.read(filled) == [
-            .title("Ad"), .paragraph("Tarih: 1 Ocak 2027"), .paragraph("Bir. İki. Soru: a@b.example"), .point("madde"),
+    @Test func itsFewSignsOfMarkdownAreRead() {
+        #expect(PrivacyPolicy.read("# Ad\n\n## Bölüm\nBir. **İki.**\n- madde") == [
+            .title("Ad"), .heading("Bölüm"), .paragraph("Bir. **İki.**"), .point("madde"),
         ])
+    }
+
+    /// The row "Destek" opens the mail app with the address that the policy names.
+    // covers: FR-SHP-001
+    @Test func theSupportAddressIsTheOneInThePolicy() throws {
+        let address = try #require(Support.address)
+        #expect(address.scheme == "mailto" && address.absoluteString == "mailto:" + Support.email)
+        #expect(PrivacyPolicy.document.contains(Support.email))
     }
 }

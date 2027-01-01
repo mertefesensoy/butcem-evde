@@ -1,6 +1,6 @@
 # Bütçem Evde destek
 
-**Taslak.** Sorunu [DESTEK E-POSTASI] adresine yaz. Tutarlarını ya da yedek dosyanı gönderme; gerek olmaz.
+Sorunu sensoymertefe@gmail.com adresine yaz. Tutarlarını ya da yedek dosyanı gönderme; gerek olmaz.
 
 **Kayıtlarım nerede?** Telefonunda; iPhone yedeğin açıksa o yedekte de. Bizde bir kopyası yok, bu yüzden silinen bir kaydı biz geri getiremeyiz.
 

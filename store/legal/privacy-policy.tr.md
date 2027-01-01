@@ -1,7 +1,6 @@
 # Bütçem Evde gizlilik politikası
 
-**Taslak.** Yayımlamadan önce köşeli parantezli yerler doldurulmalı.
-Yürürlük tarihi: [TARİH] · Yayımlayan: [AD]
+Yürürlük tarihi: 1 Ocak 2027 · Yayımlayan: Mert Efe Şensoy
 
 **Kısaca:** Bütçem Evde senden hiçbir bilgi toplamaz. Yazdıkların telefonunda kalır.
 
@@ -26,6 +25,7 @@ Yalnızca sen istersen bir şey dışarı çıkar:
 - **Dosyayı paylaş** düğmesi yalnızca kayıtların açılamadığında çıkar. Kayıtlarının durduğu dosyayı olduğu gibi, şifrelemeden, seçtiğin kişiye ya da uygulamaya verir.
 - **Kopyala** dediğinde seçtiğin tutar ya da satır iPhone'unun panosuna yazılır. Diğer cihazlarına gitmez ve on dakika sonra silinir. O sürede, yapıştırdığın uygulama onu okuyabilir.
 - **Siri ya da Kestirmeler** ile kayıt eklersen, söylediğini Apple kendi gizlilik kurallarıyla işler. Siri kategorileri tanısın diye uygulama kategori adlarını iPhone'una bildirir; tutarları bildirmez.
+- **Destek** satırına dokunduğunda posta uygulaman açılır. Bize yazarsan e-posta adresin ve yazdıkların yalnızca sana cevap vermek için kullanılır.
 
 ## İzinler
 
@@ -42,4 +42,4 @@ Uygulama kimseden bilgi toplamadığı için çocuklardan da toplamaz.
 
 ## Değişiklikler ve iletişim
 
-Bu metin değişirse yeni tarihiyle aynı adreste yayımlanır. Soruların için: [DESTEK E-POSTASI]
+Bu metin değişirse yeni tarihiyle aynı adreste yayımlanır. Soruların için: sensoymertefe@gmail.com
