@@ -21,7 +21,7 @@ extension Ledger.Deletion {
     var name: String {
         switch self {
         case .transaction(let record, at: _): Self.name(of: record)
-        case .asset(let asset, at: _): Self.name(of: asset)
+        case .asset(let asset, at: _, returned: _): Self.name(of: asset)
         case .debt(let debt, at: _): Self.name(of: debt)
         case .goal(let goal, at: _): Self.name(of: goal)
         }

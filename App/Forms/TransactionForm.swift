@@ -42,7 +42,8 @@ struct TransactionForm: View {
                       startsAt: draft.isNew && path.isEmpty ? .amount : nil) { model throws(FieldProblem) in
                 let record = try draft.record(today: model.today)
                 guard model.change({ $0.put(record) }) else { return false }
-                if draft.isNew { model.offerAsset(for: record) }
+                // One that was an investment before has had its offer.
+                if draft.isNew || start.kind != .investment { model.offerAsset(for: record) }
                 return true
             }
             .navigationDestination(for: Pushed.self) { _ in

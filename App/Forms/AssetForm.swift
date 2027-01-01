@@ -16,6 +16,8 @@ struct AssetDraft: Equatable {
     /// Lira per dollar on the day of the purchase. Empty when unknown, and never filled in by itself.
     var rate: NumberField
     var inGoalAccount: Bool
+    /// For goal money that gets less: whether the difference goes back to money in hand (FR-CSH-006).
+    var returnsMoney = true
 
     var isNew: Bool { original == nil }
     var purchases: Int { original?.lots.count ?? 0 }
@@ -75,8 +77,18 @@ struct AssetDraft: Equatable {
     }
 
     func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
-        let asset = try asset(today: today)
-        return { $0.put(asset) }
+        let asset = try asset(today: today), returned = returnsMoney ? takenFromGoal ?? 0 : 0
+        return {
+            $0.put(asset)
+            $0.returnToHand(returned)
+        }
+    }
+
+    /// What saving would take out of the money put aside for the goal. Nil when it isn't that, or doesn't get less.
+    var takenFromGoal: Decimal? {
+        guard let original, original.isGoalCash, kind == .cash, currency == .lira, inGoalAccount,
+              let now = try? quantity.needed(.quantity), now < original.quantity else { return nil }
+        return original.quantity - now
     }
 
     /// Whether saving would make several recorded purchases one.
@@ -117,9 +129,12 @@ struct AssetForm: View {
                     }
                     if draft.kind == .cash {
                         NumberRow(name: Text("Tutar"), number: $draft.quantity, field: .quantity, unit: draft.currency)
+                        if countsCash, let taken = draft.takenFromGoal {
+                            Toggle("Aradaki \(NumberFormat(language: model.language).quantity(taken) + " TL") eldeki parana eklensin", isOn: $draft.returnsMoney)
+                        }
                     }
                 } footer: {
-                    if draft.kind == .cash, model.ledger.cashInHand(today: model.today) != nil {
+                    if draft.kind == .cash, countsCash {
                         Text("Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır.").quiet()
                     }
                 }
@@ -129,7 +144,8 @@ struct AssetForm: View {
                 }
                 Section { Toggle("Hedef hesabına ait", isOn: $draft.inGoalAccount) }
                 if let id, let asset = model.ledger.assets.first(where: { $0.id == id }) {
-                    DeleteRow(question: DeleteQuestion(asset)) { $0.deleteAsset(id) }
+                    DeleteRow(question: DeleteQuestion(asset, countsCash: countsCash, language: model.language),
+                              deleteReturningMoney: { $0.deleteAssetReturningMoney(id) }) { $0.deleteAsset(id) }
                 }
             }
             .formPage(start.isNew ? "Yeni varlık" : "Varlık", hasChanges: draft != start, startsAt: field, warning: draft.joinsPurchases(today: model.today) ? Self.joining : nil,
@@ -137,6 +153,8 @@ struct AssetForm: View {
                       edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }
+
+    private var countsCash: Bool { model.ledger.cashInHand(today: model.today) != nil }
 
     /// What can be typed in now, from top to bottom.
     private var fields: [FormField] {

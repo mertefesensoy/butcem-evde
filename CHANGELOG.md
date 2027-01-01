@@ -10,7 +10,7 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 
 ### Added
 - **Eldeki para:** income reaches net worth. Money in hand is a starting amount plus income and investment sales, minus spending and investment records up to today. A tap on Özet sets it to what the person has now; older files and backups keep their net worth until the person chooses ([ADR-0019](docs/architecture/adr/0019-money-in-hand.md)).
-- "Para ekle" on the main goal takes the money from Eldeki para, so net worth stays the same. After an investment record a bar offers to add the asset.
+- "Para ekle" on the main goal takes the money from Eldeki para, so net worth stays the same. Whoever later lowers or deletes it can give it back, and restoring a backup neither makes nor loses it. After an investment record a bar offers to add the asset.
 - Forms open with their keypad on iOS 26 too. Sometimes it was missing until the field was tapped.
 - Özet, Aylar, Yatırım, Hedef and Borç in a new design for light and dark, up to the largest text size.
 - Hedef is a lake whose water stands at the real percentage. Money put into the goal falls as one drop, with a sound and a tap in the hand. Özet shows net worth as water; plans, savings rate and further goals are small bowls.

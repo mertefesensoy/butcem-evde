@@ -165,6 +165,9 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 #### FR-CSH-005
 **Statement:** After an investment record the app says that the money left money in hand and offers to add the asset; the forms say that a salary account isn't also an asset and that a carry-over isn't needed. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T, S
 
+#### FR-CSH-006
+**Statement:** Money put aside for the main goal can go back to money in hand at any later time: whoever lowers or deletes it is offered that, and net worth then stays the same. A restore neither creates nor loses such money. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+
 ### 3.8 Storage and backup
 
 #### FR-STO-001
@@ -335,6 +338,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
 - [New records end a year ahead, old ones keep their date](../implementations/2027-01-01-date-limit.md)
+- [Income reaches net worth through "Eldeki para"](../implementations/2027-01-01-eldeki-para.md)
 - [TestFlight without a Mac, and one name for the source of the rules](../implementations/2027-01-01-testflight.md)
 - [Continuous integration](../process/CI.md)
 - [Reviews of the first version](../reviews/2026-12-30-reviews.md)

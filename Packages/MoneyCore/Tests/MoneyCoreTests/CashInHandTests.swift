@@ -83,16 +83,13 @@ struct CashInHandTests {
     // covers: FR-CSH-001, FR-GOL-003, FR-GOL-005
     @Test func moneyForTheGoalOnlyMoves() {
         var ledger = example
-        let before = ledger
         ledger.addToGoal(amount: 20_000, today: today)
         #expect(ledger.cashInHand(today: today) == 78_000)
         #expect(ledger.goalAccount.value == 20_000)
         #expect(ledger.netWorth(today: today).amount == 101_200)
         ledger.addToGoal(amount: n("0.5"), today: today)
         #expect(ledger.cashInHand(today: today) == n("77999.5") && ledger.netWorth(today: today).amount == 101_200)
-        // "Geri al" puts the whole ledger back.
-        ledger = before
-        #expect(ledger.cashInHand(today: today) == 98_000 && ledger.goalAccount.isEmpty)
+        ledger = example
         // A further goal isn't part of net worth, so nothing leaves.
         ledger.extraGoals = [Goal(id: "trip", name: "Tatil", price: 60_000)]
         ledger.addToGoal("trip", amount: 5_000, today: today)
@@ -101,6 +98,39 @@ struct CashInHandTests {
         ledger.addToGoal(amount: 0, today: today)
         ledger.addToGoal(amount: -5, today: today)
         #expect(ledger.cashInHand(today: today) == 98_000)
+    }
+
+    /// Long after "Geri al" is gone, the money put aside can still come back.
+    // covers: FR-CSH-006, FR-STO-004
+    @Test func goalMoneyGoesBackToTheHand() throws {
+        var ledger = example
+        ledger.addToGoal(amount: 20_000, today: today)
+        ledger.put(record("bread", .spending, 100))
+        let before = ledger, birikim = try #require(ledger.assets.first(where: \.isGoalCash))
+        #expect(birikim.name == "Birikim" && before.goalCash == 20_000)
+        let taken = ledger.deleteAssetReturningMoney(birikim.id), deletion = try #require(taken)
+        #expect(ledger.cashInHand(today: today) == 97_900 && ledger.goalCash == 0 && ledger.netWorth(today: today).amount == 101_100)
+        ledger.undo(deletion)
+        #expect(ledger == before, "and the undo takes it out of the hand again")
+        // The other choice: the money is gone, and so is its part of net worth.
+        ledger.deleteAsset(birikim.id)
+        #expect(ledger.cashInHand(today: today) == 77_900 && ledger.netWorth(today: today).amount == 81_100)
+        // Nobody knows where the money of another asset went.
+        ledger = before
+        ledger.deleteAssetReturningMoney("stock")
+        #expect(ledger.cashInHand(today: today) == 77_900 && ledger.goalCash == 20_000)
+        // While money in hand hasn't been started there is nothing it could go back to.
+        ledger = before
+        ledger.settings.openingCash = nil
+        let nothing = ledger.deleteAssetReturningMoney(birikim.id)
+        #expect(nothing == .asset(birikim, at: 1) && ledger.settings.openingCash == nil)
+        // A backup brought the asset back and took its money from the hand. Undoing the deletion then must not do it twice.
+        ledger = before
+        let again = ledger.deleteAssetReturningMoney(birikim.id)
+        ledger = RestorePlan(try Backup.read(Backup.write(before), today: today), into: ledger).applied(to: ledger)
+        #expect(ledger.cashInHand(today: today) == 77_900)
+        ledger.undo(try #require(again))
+        #expect(ledger.cashInHand(today: today) == 77_900 && ledger.netWorth(today: today).amount == 101_100)
     }
 
     // MARK: The answer
@@ -180,13 +210,27 @@ struct CashInHandTests {
     @Test func theTwoChoices() throws {
         var ledger = try Ledger.beforeCash()
         // 1.237.040 came in, 844.180 was spent and 174.800 invested, added up outside the app.
-        #expect(ledger.recordedCash(through: today) == 218_060)
+        #expect(ledger.recordedCash(through: today) == 218_060 && ledger.cashFromRecords(today: today) == 218_060)
         ledger.countCashFromRecords()
         #expect(ledger.cashInHand(today: today) == 218_060 && ledger.netWorth(today: today).amount == 432_460)
         ledger = try .beforeCash()
         ledger.setCashInHand(15_000, today: today)
         #expect(ledger.settings.openingCash == -203_060)
         #expect(ledger.cashInHand(today: today) == 15_000 && ledger.netWorth(today: today).amount == 229_400)
+    }
+
+    /// "Nothing was there before the first record" is also true of what is put aside for the goal: it came out of them.
+    // covers: FR-CSH-003, FR-GOL-003
+    @Test func countingFromTheRecordsDoesNotCountGoalMoneyTwice() {
+        var ledger = Ledger()
+        ledger.put(record("i", .income, 50_000))
+        ledger.settings.openingCash = nil
+        ledger.addToGoal(amount: 20_000, today: today)
+        #expect(ledger.netWorth(today: today).amount == 20_000)
+        let shown = ledger.cashFromRecords(today: today)
+        ledger.countCashFromRecords()
+        #expect(shown == 30_000 && ledger.cashInHand(today: today) == shown, "what was shown is what comes")
+        #expect(ledger.netWorth(today: today).amount == 50_000)
     }
 
     // Our own file from before, without a record in it, is as good as new: there is nothing to ask about.
@@ -253,13 +297,84 @@ struct CashInHandTests {
     }
 
     // covers: FR-BAK-002, FR-CSH-003
-    @Test func anOlderBackupKeepsWhatThePhoneKnows() throws {
-        let plan = RestorePlan(try Backup.read(fixture("sample-before-cash"), today: today), into: example)
+    @Test func anOlderBackupOfTheSameRecordsKeepsWhatThePhoneKnows() throws {
+        let file = try Backup.read(fixture("sample-before-cash"), today: today)
+        var phone = file.ledger
+        phone.setCashInHand(15_000, today: today)
+        let gone = try #require(phone.transactions.first { $0.kind == .spending && $0.day <= today })
+        phone.deleteTransaction(gone.id)
+        let plan = RestorePlan(file, into: phone)
         #expect(!plan.settings.contains { if case .openingCash = $0 { true } else { false } })
-        #expect(plan.applied(to: example).settings.openingCash == 0)
+        #expect(plan.applied(to: phone).settings.openingCash == -203_060)
         // The file's records count from now on, and the preview can say so.
         let cash = plan.cashInHand(today: today)
-        #expect(cash.now == 98_000 && cash.after == 316_060)
+        #expect(cash.now == 15_000 + gone.amount && cash.after == 15_000)
+    }
+
+    /// One coffee on a new phone, then the old backup. Counted on top of the coffee's opening amount of 0, its records would
+    /// add 218.060 to net worth without a word.
+    // covers: FR-BAK-002, FR-CSH-003
+    @Test func anOlderBackupOfOtherRecordsIsAskedAbout() throws {
+        var phone = Ledger()
+        phone.put(record("coffee", .spending, 50))
+        var plan = RestorePlan(try Backup.read(fixture("sample-before-cash"), today: today), into: phone)
+        let restored = plan.applied(to: phone), cash = plan.cashInHand(today: today)
+        #expect(restored.settings.openingCash == nil && restored.netWorth(today: today).amount == 214_400)
+        #expect(cash.now == -50 && cash.after == nil)
+        // A backup that knows its opening amount, and the person leaves the settings out: the same question.
+        plan = RestorePlan(try Backup.read(Backup.write(example), today: today), into: phone)
+        #expect(plan.cashInHand(today: today).after == 97_950)
+        plan.includesSettings = false
+        #expect(plan.cashInHand(today: today).after == nil)
+        // A file without a record of income or spending says nothing about it.
+        var assets = Ledger()
+        assets.put(stock(3_200))
+        assets.settings.openingCash = nil
+        plan = RestorePlan(try Backup.read(Backup.write(assets), today: today), into: phone)
+        #expect(plan.cashInHand(today: today).after == -50)
+    }
+
+    /// "Para ekle" lowers the opening amount by what it puts into "Birikim", and a restore merges the two on their own.
+    // covers: FR-BAK-002, FR-CSH-001, FR-GOL-003
+    @Test func aRestoreNeitherMakesNorLosesGoalMoney() throws {
+        func file(_ ledger: Ledger) throws -> Backup { try Backup.read(Backup.write(ledger), today: today) }
+        func worth(_ ledger: Ledger) -> Decimal { ledger.netWorth(today: today).amount }
+        var start = Ledger()
+        start.put(record("i", .income, 50_000))
+        var saved = start
+        saved.addToGoal(amount: 20_000, today: today)
+        // The backup is from before the money was put aside. Nothing is deleted by a restore, so "Birikim" stays.
+        var plan = RestorePlan(try file(start), into: saved)
+        #expect(plan.changesNothing && worth(plan.applied(to: saved)) == 50_000)
+        // The backup is from after it, and the settings are left out.
+        plan = RestorePlan(try file(saved), into: start)
+        for includesSettings in [true, false] {
+            plan.includesSettings = includesSettings
+            let after = plan.applied(to: start)
+            #expect(worth(after) == 50_000 && after.cashInHand(today: today) == 30_000 && after.goalCash == 20_000, "\(includesSettings)")
+            #expect(RestorePlan(try file(saved), into: after).applied(to: after) == after, "the same file twice")
+        }
+        // Through the web version, which drops the opening amount, and 10.000 more was put aside meanwhile.
+        var web = try file(saved).ledger
+        web.settings.openingCash = nil
+        var more = saved
+        more.addToGoal(amount: 10_000, today: today)
+        plan = RestorePlan(try file(web), into: more)
+        #expect(worth(more) == 50_000 && worth(plan.applied(to: more)) == 50_000)
+        let cash = plan.cashInHand(today: today)
+        #expect(cash.now == 20_000 && cash.after == 30_000)
+        // Two phones put money aside on their own: two assets, and neither counts for nothing.
+        var other = start
+        other.addToGoal(amount: 5_000, today: today)
+        let both = RestorePlan(try file(other), into: saved).applied(to: saved)
+        #expect(both.goalCash == 25_000 && both.cashInHand(today: today) == 25_000 && worth(both) == 50_000)
+        // "Birikim" got another name here, and an older file gives it the old one back. It is the same money.
+        var renamed = saved
+        renamed.assets[0].name = "Vadeli hesap"
+        plan = RestorePlan(try file(web), into: renamed)
+        #expect(plan.applied(to: renamed).goalCash == 20_000 && worth(plan.applied(to: renamed)) == 50_000)
+        // A new phone.
+        #expect(RestorePlan(try file(saved), into: Ledger()).applied(to: Ledger()) == saved)
     }
 
     // covers: FR-BAK-002, FR-CSH-001

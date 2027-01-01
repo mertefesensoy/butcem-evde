@@ -69,7 +69,8 @@ struct SummaryScreen: View {
         let years = months.lastTwoYears
         let uncounted = ledger.allHoldings.holdings.filter { $0.missingRate == .today }.count
 
-        if net.lake != .nothingYet || uncounted > 0 {
+        // Once money in hand is counted, also at exactly 0: the widget says "0 TL" then too.
+        if net.cash != nil || net.lake != .nothingYet || uncounted > 0 {
             Section {
                 NetWorthLake(net: net, isPartial: uncounted > 0, language: model.language)
                     .listRowInsets(EdgeInsets())
@@ -123,21 +124,22 @@ extension SummaryScreen {
     /// For records from before there was "Eldeki para" (FR-CSH-003). Net worth stays as it was until one is chosen, and
     /// the second choice shows first what it would lead to.
     private var choices: some View {
-        let recorded = NumberFormat(language: model.language).lira(model.ledger.recordedCash(through: model.today))
+        let format = NumberFormat(language: model.language), ledger = model.ledger
         return Section {
             Button("Elindeki tutarı yaz") { openForm(.cashInHand) }
             Button { model.change { $0.countCashFromRecords() } } label: {
-                AmountRow(Text("Kayıtlarından hesapla").foregroundStyle(Palette.gol), recorded).contentShape(Rectangle())
+                AmountRow(Text("Kayıtlarından hesapla").foregroundStyle(Palette.gol), format.lira(ledger.cashFromRecords(today: model.today))).contentShape(Rectangle())
             }
             .foregroundStyle(Color.primary)
         } header: {
             Text("Eldeki para").quiet()
         } footer: {
             VStack(alignment: .leading, spacing: Space.small) {
-                Text("Elindeki para net varlığına henüz katılmıyor. Birini seçene kadar hiçbir tutar değişmez.").quiet()
+                Text("Net varlığın şimdilik yalnızca varlıklarını ve borçlarını sayar. Birini seçene kadar hiçbir tutar değişmez.").quiet()
                 Text("Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır.").quiet()
-                if model.ledger.assets.contains(where: { $0.kind == .cash && !$0.inGoalAccount }) {
-                    Text("Maaş hesabını Nakit varlık olarak eklediysen onu sil; yoksa iki kez sayılır.").quiet()
+                if ledger.goalCash > 0 { Text("Hedefe ayırdığın \(format.lira(ledger.goalCash)) bu tutardan düşüldü.").quiet() }
+                if ledger.assets.contains(where: { $0.kind == .cash && !$0.inGoalAccount }) {
+                    Text("Maaş hesabını Nakit varlık olarak eklediysen, kayıtlarından hesaplamadan önce onu sil; yoksa iki kez sayılır.").quiet()
                 }
             }
         }
@@ -163,7 +165,7 @@ private struct NetWorthParts: View {
             }
             .foregroundStyle(Color.primary)
             if cash < 0 {
-                MissingNote(Text("Kayıtlarına göre elinde olandan fazlası çıkmış. Yazmadığın bir gelir olabilir."))
+                MissingNote(Text("Elinde olandan fazlası çıkmış görünüyor. Başlangıçtaki paranı ya da bir gelirini yazmamış olabilirsin."))
                 Button("Elindeki tutarı yaz", action: writeCash)
             }
         }

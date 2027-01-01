@@ -171,6 +171,8 @@ private struct FormPage: ViewModifier {
 struct DeleteRow: View {
     var title: LocalizedStringKey = "Sil"
     let question: DeleteQuestion
+    /// What the question's second button does, if it has one.
+    var deleteReturningMoney: (@MainActor (AppModel) -> Bool)?
     /// Returns whether it was deleted.
     let delete: @MainActor (AppModel) -> Bool
     @State private var asks = false
@@ -184,12 +186,12 @@ struct DeleteRow: View {
             Button(role: .destructive) { asks = true } label: {
                 Text(title).foregroundStyle(Palette.kotu).frame(maxWidth: .infinity)
             }
-            .asks(question, isPresented: $asks, delete: deleteAndClose)
+            .asks(question, isPresented: $asks, deleteReturningMoney: { close(after: deleteReturningMoney ?? delete) }) { close(after: delete) }
             .saveProblemAlert($failure)
         }
     }
 
-    private func deleteAndClose() {
+    private func close(after delete: @MainActor (AppModel) -> Bool) {
         if focus.isDone { return }
         if delete(model) {
             focus.isDone = true

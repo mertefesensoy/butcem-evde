@@ -79,15 +79,18 @@ struct DeleteAndEdit: ViewModifier {
     let question: DeleteQuestion
     /// What "Kopyala" puts on the clipboard, or nil for no such button.
     let copy: String?
+    /// What the question's second button does, if it has one.
+    let deleteReturningMoney: (@MainActor () -> Void)?
     let delete: @MainActor () -> Void
     @State private var asks = false
     @State private var copies = 0
 
     init(edit: @escaping @MainActor () -> Void, question: DeleteQuestion, copy: String? = nil,
-         delete: @escaping @MainActor () -> Void) {
+         deleteReturningMoney: (@MainActor () -> Void)? = nil, delete: @escaping @MainActor () -> Void) {
         self.edit = edit
         self.question = question
         self.copy = copy
+        self.deleteReturningMoney = deleteReturningMoney
         self.delete = delete
     }
 
@@ -104,7 +107,7 @@ struct DeleteAndEdit: ViewModifier {
             }
             .accessibilityAction(named: Text("Düzenle")) { edit() }
             .accessibilityActions { if copy != nil { Button("Kopyala", action: copyRow) } }
-            .asks(question, isPresented: $asks) { delete() }
+            .asks(question, isPresented: $asks, deleteReturningMoney: deleteReturningMoney) { delete() }
             .sensoryFeedback(.success, trigger: copies)
     }
 

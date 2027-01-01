@@ -140,7 +140,9 @@ struct GoalDetails: View {
             .contentShape(Rectangle())
         }
         .foregroundStyle(Color.primary)
-        .modifier(DeleteAndEdit(edit: edit, question: DeleteQuestion(asset), copy: RowText.holding(holding, language: model.language)) {
+        .modifier(DeleteAndEdit(edit: edit, question: DeleteQuestion(asset, countsCash: model.ledger.cashInHand(today: model.today) != nil, language: model.language),
+                                copy: RowText.holding(holding, language: model.language),
+                                deleteReturningMoney: { model.deleteAssetReturningMoney(asset.id) }) {
             model.deleteAsset(asset.id)
         })
     }

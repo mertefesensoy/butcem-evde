@@ -47,14 +47,14 @@ public struct RestorePlan: Hashable, Sendable {
         self.backup = backup
         current = ledger
         repairs = backup.repairs
-        let wasEmpty = ledger.isEmpty
+        let before = ledger
         var ledger = ledger
         transactions = RestorePlan.merge(backup.ledger.transactions, into: &ledger.transactions)
         assets = RestorePlan.merge(RestorePlan.keepingLots(backup.ledger.assets, from: ledger.assets), into: &ledger.assets)
         debts = RestorePlan.merge(backup.ledger.debts, into: &ledger.debts)
         goals = RestorePlan.merge(backup.ledger.extraGoals, into: &ledger.extraGoals)
         settings = RestorePlan.mergeSettings(backup, into: &ledger)
-            + RestorePlan.mergeCash(backup, into: &ledger, wasEmpty: wasEmpty, includesSettings: true)
+            + RestorePlan.mergeCash(backup, into: &ledger, before: before, includesSettings: true)
     }
 
     /// Money in hand now and after restoring. It can change without a setting: records from the file count in it.
@@ -71,14 +71,14 @@ public struct RestorePlan: Hashable, Sendable {
 
     /// The ledger after restoring. Saving it is one write, so a restore happens entirely or not at all.
     public func applied(to ledger: Ledger) -> Ledger {
-        let wasEmpty = ledger.isEmpty
+        let before = ledger
         var ledger = ledger
         _ = RestorePlan.merge(backup.ledger.transactions, into: &ledger.transactions)
         _ = RestorePlan.merge(RestorePlan.keepingLots(backup.ledger.assets, from: ledger.assets), into: &ledger.assets)
         _ = RestorePlan.merge(backup.ledger.debts, into: &ledger.debts)
         _ = RestorePlan.merge(backup.ledger.extraGoals, into: &ledger.extraGoals)
         if includesSettings { _ = RestorePlan.mergeSettings(backup, into: &ledger) }
-        _ = RestorePlan.mergeCash(backup, into: &ledger, wasEmpty: wasEmpty, includesSettings: includesSettings)
+        _ = RestorePlan.mergeCash(backup, into: &ledger, before: before, includesSettings: includesSettings)
         return ledger
     }
 
@@ -115,18 +115,40 @@ public struct RestorePlan: Hashable, Sendable {
     /// The opening amount belongs to the records it was worked out for (ADR-0019).
     ///
     /// - The file has one: it is taken like the other settings, and zero is an answer too.
-    /// - It has none, or the settings are left out: the one here stays. But an empty ledger has nothing that it could
-    ///   belong to, so after its first records come from a file the person is asked instead of counting from zero.
+    /// - It has none, or the settings are left out: the one here stays if the file is about the same records, as after a
+    ///   round trip through the web version. When no record of the file is here yet, the one here knows nothing about
+    ///   them, so the person is asked instead of counting them on top of it.
     /// - A file without records has nothing to say.
-    private static func mergeCash(_ backup: Backup, into ledger: inout Ledger, wasEmpty: Bool, includesSettings: Bool) -> [SettingChange] {
-        guard !backup.ledger.isEmpty else { return [] }
-        if includesSettings, let new = backup.ledger.settings.openingCash {
-            let old = ledger.settings.openingCash
+    ///
+    /// Whoever it comes from, it goes with that side's goal money: "add to the goal" lowers the one by what it puts into
+    /// the other. Assets are merged on their own, so goal money can stay, come or change without it. The difference is
+    /// taken from the opening amount, or the same lira would count twice or not at all.
+    /// - Parameter ledger: with the file's assets in it already.
+    private static func mergeCash(_ backup: Backup, into ledger: inout Ledger, before: Ledger, includesSettings: Bool) -> [SettingChange] {
+        let file = backup.ledger, old = before.settings.openingCash
+        guard !file.isEmpty else { return [] }
+        if includesSettings, let opening = file.settings.openingCash {
+            let new = opening - goalMoneyAdded(to: file, in: ledger)
             ledger.settings.openingCash = new
             return old == new ? [] : [.openingCash(old: old, new: new)]
         }
-        if wasEmpty { ledger.settings.openingCash = nil }
+        let known = Set(before.transactions.map(\.id))
+        if before.isEmpty || (!file.transactions.isEmpty && !file.transactions.contains { known.contains($0.id) }) {
+            ledger.settings.openingCash = nil
+        } else if let old {
+            ledger.settings.openingCash = old - goalMoneyAdded(to: before, in: ledger)
+        }
         return []
+    }
+
+    /// How much more goal money `merged` holds than `side`. Compared asset by asset: whoever gave "Birikim" another name on
+    /// one of the two has still put the same money aside.
+    private static func goalMoneyAdded(to side: Ledger, in merged: Ledger) -> Decimal {
+        let ids = Set((side.assets + merged.assets).filter(\.isGoalCash).map(\.id))
+        func held(_ ledger: Ledger) -> Decimal {
+            ledger.assets.reduce(0) { ids.contains($1.id) && $1.kind == .cash && $1.currency == .lira ? $0 + $1.quantity : $0 }
+        }
+        return held(merged) - held(side)
     }
 
     private static func mergeSettings(_ backup: Backup, into ledger: inout Ledger) -> [SettingChange] {

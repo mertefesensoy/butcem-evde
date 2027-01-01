@@ -163,10 +163,16 @@ final class AppModel {
         undoRound += 1
     }
 
-    /// After a new investment record the bar says that its amount left money in hand, and offers to add the asset
-    /// (FR-CSH-005). Not for a record of a later day and not while money in hand isn't counted: nothing left it then.
+    /// Whether this investment record took its amount out of money in hand. Not when it is dated ahead and not while money
+    /// in hand isn't counted.
+    func leftMoneyInHand(_ record: LedgerTransaction) -> Bool {
+        record.kind == .investment && record.day <= today && ledger.cashInHand(today: today) != nil
+    }
+
+    /// After a record has become an investment the bar says that its amount left money in hand, and offers to add the
+    /// asset (FR-CSH-005).
     func offerAsset(for record: LedgerTransaction) {
-        guard record.kind == .investment, record.day <= today, ledger.cashInHand(today: today) != nil else { return }
+        guard leftMoneyInHand(record) else { return }
         offeredInvestment = Investment(amount: record.amount, asset: record.category.builtIn?.boughtAsset ?? .stock)
         undoRound += 1
     }
@@ -175,6 +181,9 @@ final class AppModel {
     func deleteTransaction(_ id: String) -> Bool { delete { $0.deleteTransaction(id) } }
     @discardableResult
     func deleteAsset(_ id: String) -> Bool { delete { $0.deleteAsset(id) } }
+    /// For goal money: it goes back to money in hand (FR-CSH-006).
+    @discardableResult
+    func deleteAssetReturningMoney(_ id: String) -> Bool { delete { $0.deleteAssetReturningMoney(id) } }
     @discardableResult
     func deleteDebt(_ id: String) -> Bool { delete { $0.deleteDebt(id) } }
     /// `Goal.mainID` empties the main goal; the assets in its account stay.
@@ -445,7 +454,7 @@ private extension Ledger.Deletion {
     func isBack(in ledger: Ledger) -> Bool {
         switch self {
         case .transaction(let record, at: _): ledger.transactions.contains { $0.id == record.id }
-        case .asset(let asset, at: _): ledger.assets.contains { $0.id == asset.id }
+        case .asset(let asset, at: _, returned: _): ledger.assets.contains { $0.id == asset.id }
         case .debt(let debt, at: _): ledger.debts.contains { $0.id == debt.id }
         case .goal(let goal, at: _) where goal.id == Goal.mainID: ledger.goal != Goal(id: Goal.mainID)
         case .goal(let goal, at: _): ledger.extraGoals.contains { $0.id == goal.id }

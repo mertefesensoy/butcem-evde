@@ -18,6 +18,8 @@ Sorunu sensoymertefe@gmail.com adresine yaz. Tutarlarını ya da yedek dosyanı 
 
 **Yatırım yazdım, net varlığım azaldı. Neden?** Yatırım kaydı parayı eldeki parandan çıkarır. Aldığın varlığı Yatırım ekranında ekleyince net varlığına geri gelir.
 
+**Hedefe ayırdığım parayı nasıl geri alırım?** Hedef ekranında Ayrıntılar'ı aç ve "Birikim"e dokun. Tutarı azaltır ya da varlığı silersen, parayı eldeki parana ekleyebilirsin; net varlığın o zaman değişmez.
+
 **Net varlığım neden taksit günü değişti?** Bir taksit, günü geldiğinde ödenmiş sayılır; kalan borcun azalır, net varlığın artar. Ödemeyi gider olarak yazınca eldeki paran azalır, net varlığın da geri iner.
 
 **Face ID çalışmıyor.** Telefonunun parolasıyla da açabilirsin.

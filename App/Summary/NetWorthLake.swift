@@ -41,8 +41,11 @@ struct NetWorthLake: View {
         .confirmsCopy(copies, isDone: $isCopied)
     }
 
-    private func copy(_ format: NumberFormat) {
-        Clipboard.copy(format.lira(net.amount))
+    /// What "Kopyala" puts on the clipboard: the figure as the card shows it.
+    static func copied(_ net: NetWorth, language: Language) -> String { NumberFormat(language: language).lira(net.amount) }
+
+    private func copy() {
+        Clipboard.copy(Self.copied(net, language: language))
         copies += 1
     }
 
@@ -59,7 +62,7 @@ struct NetWorthLake: View {
         .accessibilityHidden(true)
         // Beside the name, over the figure's empty end. It has no colour of its own, so it reads on sky and in water.
         .overlay(alignment: .topTrailing) {
-            Button { copy(format) } label: { CopySymbol(isDone: isCopied) }
+            Button { copy() } label: { CopySymbol(isDone: isCopied) }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Kopyala, \(Text(name))"))
                 .offset(x: CopySymbol.reach, y: -Space.medium)
@@ -110,11 +113,11 @@ struct NetWorthLake: View {
         let amount = format.lira(isDebtLarger ? -net.amount : net.owned)
         let text = spoken ? amount.spoken : amount.unbroken
         return isDebtLarger
-            ? String(localized: "Borcun, varlıklarından \(text) fazla.")
-            : String(localized: "Varlıklarının toplamı \(text)")
+            ? String(localized: "Borcun, sahip olduklarından \(text) fazla.")
+            : String(localized: "Sahip olduklarının toplamı \(text)")
     }
 
-    /// "Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su %75,4."
+    /// "Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Sahip olduklarının toplamı 284.500 lira. Su %75,4."
     private func spoken(_ format: NumberFormat) -> Text {
         var parts = ["\(name), \(format.lira(net.amount).spoken)"]
         if net.shortfall > 0 { parts.append("\(String(localized: "Eldeki para")), \(format.lira(-net.shortfall).spoken)") }

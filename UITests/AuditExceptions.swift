@@ -86,7 +86,7 @@ struct AuditException {
             // open. The run before it, 52962035795, had nothing to say about the same page.
             AuditException(why: "white on the water, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
                 finding.type == .contrast && page.screen.name == "ozet" && (finding.contrast?.ratio ?? 0) >= 4.5
-                    && finding.element?.label.hasPrefix("Varlıklarının toplamı") == true
+                    && finding.element?.label.hasPrefix("Sahip olduklarının toplamı") == true
             },
             // Run 52730900202, at the largest text: 5.3 to 1. The other footers have the same grey on the same ground,
             // and the audit has nothing to say about them.

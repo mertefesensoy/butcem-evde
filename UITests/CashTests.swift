@@ -56,16 +56,48 @@ final class CashTests: XCTestCase {
     @MainActor
     func testBelowZeroIsSaidAndCanBeCorrected() {
         let app = open("-sheet", "eldeki-para-eksi")
-        let card = "Net varlık, 187.000 lira. Eldeki para, -12.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 269.500 lira. Su seviyesi %69,4."
+        let card = "Net varlık, 187.000 lira. Eldeki para, -12.400 lira. Kalan borç, 70.100 lira. Sahip olduklarının toplamı 269.500 lira. Su seviyesi %69,4."
         XCTAssertTrue(element(app, saying: card).waitForExistence(timeout: 30))
-        XCTAssertTrue(element(app, saying: "elinde olandan fazlası çıkmış").exists)
+        XCTAssertTrue(element(app, saying: "Elinde olandan fazlası çıkmış görünüyor").exists)
         app.buttons["Elindeki tutarı yaz"].firstMatch.tap()
         let amount = app.textFields["Tutar"]
         XCTAssertTrue(amount.waitForExistence(timeout: 30))
         amount.typeText("0")
         app.buttons["Kaydet"].tap()
         XCTAssertTrue(element(app, saying: "Net varlık, 199.400 lira. Kalan borç, 70.100 lira.").waitForExistence(timeout: 30))
-        XCTAssertFalse(element(app, saying: "elinde olandan fazlası çıkmış").exists)
+        XCTAssertFalse(element(app, saying: "Elinde olandan fazlası çıkmış görünüyor").exists)
+    }
+
+    /// Long after the bar is gone, what was put aside goes back to the hand, and net worth never moves.
+    // covers: FR-CSH-006, FR-GOL-003
+    @MainActor
+    func testGoalMoneyGoesBackToTheHand() {
+        let app = open("-tab", "hedef"), amount = app.textFields.firstMatch
+        app.buttons["Para ekle"].tap()
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("5000")
+        app.buttons["Ekle"].tap()
+        XCTAssertTrue(element(app, saying: "400.300").waitForExistence(timeout: 30))
+        app.tabBars.buttons["Özet"].tap()
+        XCTAssertTrue(element(app, saying: "Net varlık, 214.400 lira").waitForExistence(timeout: 30))
+        XCTAssertTrue(button(app, saying: "Eldeki para, 10.000 lira").exists)
+        app.tabBars.buttons["Hedef"].tap()
+        app.buttons["Ayrıntılar"].tap()
+        let row = button(app, saying: "Birikim, 5.000 lira")
+        XCTAssertTrue(app.navigationBars["Ayrıntılar"].waitForExistence(timeout: 30))
+        for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp() }
+        row.swipeLeft()
+        app.buttons["Sil"].firstMatch.tap()
+        XCTAssertTrue(element(app, saying: "5.000 TL hedef hesabından çıkar.").waitForExistence(timeout: 8))
+        let picture = XCTAttachment(screenshot: app.screenshot())
+        picture.name = "birikim-silme-sorusu"
+        picture.lifetime = .keepAlways
+        add(picture)
+        app.answer("Eldeki paraya ekle ve sil")
+        XCTAssertTrue(row.waitForNonExistence(timeout: 10))
+        app.tabBars.buttons["Özet"].tap()
+        XCTAssertTrue(button(app, saying: "Eldeki para, 15.000 lira").waitForExistence(timeout: 30))
+        XCTAssertTrue(element(app, saying: "Net varlık, 214.400 lira").exists)
     }
 
     // covers: FR-CSH-005

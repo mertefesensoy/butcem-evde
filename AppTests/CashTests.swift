@@ -44,6 +44,7 @@ struct CashTests {
         #expect(model.change { $0.put(bought) })
         let round = model.undoRound
         model.offerAsset(for: bought)
+        #expect(model.leftMoneyInHand(bought), "Siri says it too")
         #expect(model.offeredInvestment?.amount == 10_000 && model.offeredInvestment?.asset == asset)
         #expect(model.undoRound > round, "its time starts")
         #expect(model.ledger.cashInHand(today: today) == 5_000)
@@ -57,7 +58,9 @@ struct CashTests {
         let model = app()
         model.offerAsset(for: record(5, .groceries, kind: .spending))
         model.offerAsset(for: record(5, .investmentSale, kind: .sale))
-        model.offerAsset(for: record(5, .stockPurchase, on: Day("2026-12-30")!))
+        let ahead = record(5, .stockPurchase, on: Day("2026-12-30")!)
+        model.offerAsset(for: ahead)
+        #expect(!model.leftMoneyInHand(ahead))
         #expect(model.offeredInvestment == nil)
         model.change { $0.settings.openingCash = nil }
         model.offerAsset(for: record(5, .stockPurchase))
@@ -93,6 +96,62 @@ struct CashTests {
         let trip = try #require(model.ledger.extraGoals.first)
         #expect(model.addMoney(5_000, to: trip.id))
         #expect(model.ledger.cashInHand(today: today) == 15_000, "a further goal isn't part of net worth")
+    }
+
+    /// The sample with 5.000 put aside, and the asset that holds it.
+    private func withGoalMoney() throws -> (model: AppModel, asset: Asset) {
+        let model = app()
+        #expect(model.addMoney(5_000, to: Goal.mainID))
+        return (model, try #require(model.ledger.assets.first(where: \.isGoalCash)))
+    }
+
+    // covers: FR-CSH-006, FR-STO-004, FR-STO-005
+    @Test func deletingGoalMoneyAsksWhereItGoes() throws {
+        let (model, asset) = try withGoalMoney(), before = model.ledger
+        let question = DeleteQuestion(asset, countsCash: true, language: .turkish)
+        #expect(question.title == "Birikim silinsin mi?" && question.returnButton == "Eldeki paraya ekle ve sil" && question.button == "Yalnızca varlığı sil")
+        #expect(question.message == "5.000 TL hedef hesabından çıkar. Sildikten hemen sonra geri alabilirsin.")
+        #expect(model.deleteAssetReturningMoney(asset.id))
+        #expect(model.ledger.cashInHand(today: today) == 15_000 && model.ledger.netWorth(today: today).amount == 214_400)
+        #expect(model.undoDeletion() && model.ledger == before)
+        #expect(model.deleteAsset(asset.id) && model.ledger.netWorth(today: today).amount == 209_400)
+        // Nowhere to go, or not goal money: the question has one button.
+        #expect(DeleteQuestion(asset, countsCash: false, language: .turkish).returnButton == nil)
+        #expect(DeleteQuestion(before.assets[0], countsCash: true, language: .turkish).returnButton == nil)
+    }
+
+    // covers: FR-CSH-006
+    @Test func lessGoalMoneyGoesBackUnlessThePersonSaysNo() throws {
+        let (model, asset) = try withGoalMoney(), input = NumberInput(separator: ",")
+        func lowered(to text: String, returnsMoney: Bool) throws -> (cash: Decimal?, worth: Decimal) {
+            var draft = AssetDraft(asset, input: input), ledger = model.ledger
+            draft.quantity.text = text
+            draft.returnsMoney = returnsMoney
+            try draft.change(today: today)(&ledger)
+            return (ledger.cashInHand(today: today), ledger.netWorth(today: today).amount)
+        }
+        let back = try lowered(to: "3000", returnsMoney: true), gone = try lowered(to: "3000", returnsMoney: false)
+        #expect(back.cash == 12_000 && back.worth == 214_400)
+        #expect(gone.cash == 10_000 && gone.worth == 212_400)
+        // More than before is a correction: nobody said where it came from.
+        let more = try lowered(to: "6000", returnsMoney: true)
+        #expect(more.cash == 10_000 && more.worth == 215_400)
+        var draft = AssetDraft(asset, input: input)
+        #expect(draft.takenFromGoal == nil)
+        draft.quantity.text = "3000"
+        #expect(draft.takenFromGoal == 2_000)
+        draft.inGoalAccount = false
+        #expect(draft.takenFromGoal == nil, "it only moves to another account")
+    }
+
+    /// One function gives the card its figure and the clipboard its text.
+    // covers: FR-CPY-001, FR-CSH-001
+    @Test func theCopiedFigureIsNetWorth() {
+        let model = app()
+        func copied() -> String { NetWorthLake.copied(model.ledger.netWorth(today: today), language: .turkish) }
+        #expect(copied() == "214.400 TL")
+        model.change { $0.setCashInHand(-12_400, today: today) }
+        #expect(copied() == "187.000 TL")
     }
 
     // MARK: A restore

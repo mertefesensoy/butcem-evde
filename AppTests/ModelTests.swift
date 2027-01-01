@@ -381,6 +381,20 @@ struct ModelTests {
         #expect(phone.snapshots.last?.netWorth(on: phone.today) == model.ledger.netWorth(today: phone.today).amount)
     }
 
+    /// The app stays open over midnight, and a salary was written down for the next day.
+    // covers: FR-CSH-001, FR-CAL-002
+    @Test func aRecordDatedAheadCountsWhenItsDayComes() async {
+        let (model, _) = await openWithRecords()
+        let tomorrow = Day("2026-12-30")!
+        model.change { $0.put(LedgerTransaction(day: tomorrow, category: TransactionCategory(.salary), amount: 1_000)) }
+        #expect(model.ledger.cashInHand(today: model.today) == 15_000)
+        phone.today = tomorrow
+        #expect(phone.snapshots.last?.netWorth(on: tomorrow) == model.ledger.netWorth(today: tomorrow).amount, "the widget before the app was opened")
+        model.refresh()
+        #expect(model.today == tomorrow && model.ledger.cashInHand(today: model.today) == 16_000)
+        #expect(phone.snapshots.last?.netWorth(on: tomorrow) == model.ledger.netWorth(today: tomorrow).amount)
+    }
+
     // covers: FR-STO-002
     @Test func widgetsHearOfTheLockAndOnlyOfWhatChanged() async {
         let model = await phone.open()

@@ -44,6 +44,10 @@ struct AddRecordIntent: AppIntent {
         await model.loaded()
         let record = try model.addRecord(exact, category: category, kind: kind?.stored)
         let written = NumberFormat(language: model.language).price(record.amount, in: .lira)
+        // What the bar says in the app (FR-CSH-005).
+        if model.leftMoneyInHand(record) {
+            return .result(dialog: "\(record.kind.label): \(record.category.label), \(written) eklendi. Tutar eldeki parandan çıktı; aldığın varlığı uygulamada ekleyebilirsin.")
+        }
         return .result(dialog: "\(record.kind.label): \(record.category.label), \(written) eklendi.")
     }
 

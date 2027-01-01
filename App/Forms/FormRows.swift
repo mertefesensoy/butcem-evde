@@ -274,6 +274,7 @@ private struct TakesFocus: ViewModifier {
             .focused(isFocused)
             .task(id: focus.wanted) {
                 guard focus.wanted == field else { return }
+                let before = focus.current
                 isFocused.wrappedValue = true
                 // While the sheet is still opening, iOS 26 sometimes forgets this, and the form stood there without its
                 // keypad (pictures of run 53114925250). So look again, for a good second at most.
@@ -281,6 +282,8 @@ private struct TakesFocus: ViewModifier {
                     try? await Task.sleep(for: .milliseconds(150))
                     if Task.isCancelled { return }
                     if isFocused.wrappedValue { break }
+                    // The person has gone to another field meanwhile: what they type belongs there.
+                    if let now = focus.current, now != before { break }
                     isFocused.wrappedValue = true
                 }
                 _ = focus.take(field)

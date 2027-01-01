@@ -63,7 +63,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 
 - **"Tüm kategoriler"** pushes a list: "Yeni kategori" on top, a text field with a plus and its prompt in `gol`, so that it looks like a way to add one (no plus in large text), then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
 - **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz." Once money in hand is counted, a second sentence says what the chosen type does to it: "Transfer, eldeki paranı değiştirmez.", "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil." or "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez."
-- **Yatırım** (kind) has a footer under the chips: "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir." (only the second sentence while money in hand isn't counted). The record is only the money that moved. After "Kaydet" [the bar](states.md#undo) offers to add the asset.
+- **Yatırım** (kind) has a footer under the chips: "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir." (only the second sentence while money in hand isn't counted). The record is only the money that moved. After "Kaydet" [the bar](states.md#undo) offers to add the asset, also when an older record has just become one of this kind.
 - Each kind remembers its own chosen category while the form is open.
 - Every refused "Kaydet" brings the wrong field back into view, not only the first.
 - No category on "Kaydet": "Bir kategori seç." under the chips.
@@ -74,6 +74,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 ## Varlık
 "Yeni varlık" / "Varlık". Tür (menu) · Ad veya kod · Para birimi (TL, Dolar) · Adet · Ortalama maliyet · Güncel birim fiyat · Alınan temettü · for a dollar asset **Alış kuru (TL)** · "Hedef hesabına ait" (toggle; already on when opened from Hedef). Nakit has only Ad, Para birimi, Tutar and the toggle, and the footer "Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır."
 
+- **Less in "Birikim"** ([FR-CSH-006](../../srs/SRS.md#fr-csh-006)): under the amount a toggle appears, already on: "Aradaki 2.000 TL eldeki parana eklensin". Only for the asset that "Para ekle" fills, and only when the amount gets smaller.
 - **Footer of the numbers:** "Ortalama maliyet, bir adet için ödediğin ortalama tutardır. Temettü, bugüne kadar aldıklarının toplamıdır." The dividend is asked for Kripto too, because an old record may hold one.
 - Alış kuru, footer: "Alış günündeki dolar kuru. Bilmiyorsan boş bırak: kâr yalnızca dolar olarak gösterilir." It may stay empty, and never holds today's rate as a suggestion.
 - An old dollar asset opens with it empty and "kur bilgisi yok" as the prompt.
@@ -159,6 +160,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Transfer, eldeki paranı değiştirmez. |
 | Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil. |
 | Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez. |
+| Aradaki %@ eldeki parana eklensin |
 | Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır. |
 | Şu an elinde ne kadar var? |
 | Şimdi görünen |

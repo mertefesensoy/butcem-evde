@@ -33,7 +33,9 @@ Recorded income never reached net worth. The owner found it while testing the fi
 | `MoneyCore/CashInHand.swift` (new) | The figure, the answer to "Şu an elinde ne kadar var?", the sum from the records, and what coming days will change |
 | `MoneyCore/Water.swift`, `Ledger.swift` | Net worth has three parts: assets, money in hand, debt. What is below zero is missing, like debt |
 | `MoneyCore/Goals.swift`, `Sample.swift` | "Para ekle" on the main goal lowers the opening amount. In the sample "Vadesiz hesap" became Eldeki para, 15.000 |
-| `MoneyCore/Backup.swift`, `RestorePlan.swift` | The optional key `ep`, and what a restore does to it |
+| `MoneyCore/Backup.swift`, `RestorePlan.swift` | The optional key `ep`, and what a restore does to it. Goal money and the opening amount are balanced against each other |
+| `MoneyCore/Ledger.swift`, `App/States/DeleteQuestion.swift`, `App/Forms/AssetForm.swift`, `FormPage.swift`, `App/Navigation/TabParts.swift`, `App/Goal/GoalDetails.swift` | Goal money goes back to money in hand when it is lowered or deleted, if the person wants that ([FR-CSH-006](../srs/SRS.md#fr-csh-006)) |
+| `App/Intents/AddRecordIntent.swift` | Siri says that an investment left money in hand, as the bar in the app does |
 | `MoneyCore/WidgetSnapshot.swift` | Money in hand, and one sum for each of the next 62 days on which a record falls |
 | `App/Summary/SummaryScreen.swift`, `NetWorthLake.swift` | The row, the two choices, the sentence below zero, the lake's words |
 | `App/Forms/FormRows.swift` | A form asks for its keyboard again until it is there (see 5) |
@@ -67,17 +69,38 @@ Net worth(t) = assets + Eldeki para(t) − debt(t).
 
 - **The answer x on day t** sets e = x − Σ s(r) · a(r). Records up to t are in that sum, so the figure is x at once, and later records go on from there. A record that is added afterwards with an earlier day changes the figure, as it should.
 - **The lake.** Owned = assets + max(0, Eldeki para). Missing = debt + max(0, −Eldeki para). Water = (owned − missing) ÷ owned, and owned − missing is net worth in every case. Sample: owned 284.500, missing 70.100, water 75,4%. With Eldeki para at −12.400: owned 269.500, missing 82.500, net worth 187.000, water 69,4%.
+- **Goal money.** "Para ekle" with an amount *m* sets e → e − m and "Birikim" → b + m, so e + b stays the same, and with it net worth. A restore takes *e* from one side and merges the assets one by one. With *b* as that side has it and *b'* as it is afterwards, the opening amount becomes e − (b' − b): e + b is again the same. Compared asset by asset, by id, so a "Birikim" with another name is still the same money.
 - **The owner's example:** 203.000 − 5.000 − 100.000 = 98.000, and with a stock of 3.200 net worth is 101.200.
 - All of it in `Decimal`, so there is no rounding.
 
 ## 5. Design Decisions
 
+- **Goal money is offered back, not given back.** Somebody who lowers "Birikim" has either moved the money to their account or spent it. The app can't know which, so the first is chosen already and the other is one tap away.
 - **The owner's rule** is [ADR-0019](../architecture/adr/0019-money-in-hand.md). **My answers where it is silent** are in [ADR-0028](../architecture/adr/0028-money-in-hand-the-open-questions.md), marked `proposed`.
 - **A bar, not a question, after an investment record.** An alert would stop everybody who only wants to write the record down. The bar is the one that undo uses, goes after ten seconds and never covers a button.
 - **The field starts empty** and today's figure stands under it. A filled field would have to be cleared first.
 - **A form asks for its keypad more than once.** The pictures on iOS 26.5 showed "Şu an elinde ne kadar var?" without its keypad, every time in two runs ([53114925250](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114925250), [53116569823](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116569823)), and "Yeni borç" once at the largest text. The field asks while the sheet is still opening, and iOS 26 can forget that. Now the form looks every 150 ms, eight times at most, and stops as soon as the field has the keyboard. A fixed delay would be simpler, but every form would open later for it. In the pictures with the repair every form has its keyboard ([53119786065](https://github.com/mertefesensoy/butcem-evde/actions/runs/53119786065)). No test watches this: it only shows on iOS 26, and the interface tests run on iOS 27, so the pictures are the check.
 - **The widget has one line in its sky.** Below zero, that line names Eldeki para and not the debt, because it is the one to put right. Özet has both.
 - **"Kayıtlarından hesapla" shows its result first,** on the button. With years of records and no opening amount it can be far from the truth, and nobody should find that out afterwards.
+
+### What a fresh review found
+
+An agent that had built none of it read the code against the owner's rule. It ran nothing. All ten findings were right, and all ten are repaired:
+
+| # | Finding | Repair |
+|---|---|---|
+| 1 | **Critical.** A restore made or lost goal money. Income 50.000, 20.000 of it put aside, then the backup from before that: net worth 70.000 | The balance in section 4, and `aRestoreNeitherMakesNorLosesGoalMoney` |
+| 2 | Once "Geri al" was gone, goal money couldn't go back to the hand | A second button in the question before "Birikim" is deleted, and a toggle when its amount gets smaller |
+| 3 | An old backup wasn't asked about when the phone had as little as one record. Its records then counted on top of an opening amount of 0 | It is asked about unless the two share a record |
+| 4 | "Kayıtlarından hesapla" counted goal money twice | It starts at 0 less "Birikim", and says so |
+| 5 | Two texts on Özet contradicted the form: whether a cash asset is kept or deleted | The advice to delete a salary account now belongs to "Kayıtlarından hesapla" alone |
+| 6 | Siri said nothing about the money that left, and a record changed to Yatırım got no offer | Both do now |
+| 7 | Below zero the text only thought of a missing income | It names the starting amount too, which is the likelier reason in a new ledger |
+| 8 | "Varlıklarının toplamı" also holds Eldeki para, which isn't a Varlık in the app's own words | "Sahip olduklarının toplamı" |
+| 9 | At exactly 0 TL the card on Özet was gone, while the widget said "0 TL" | The card stays once money in hand is counted |
+| 10 | The repaired keypad could be pulled back from a field that the person had just tapped | It stops when another field has it |
+
+It also named tests that could hardly fail. They now delete and undo for real, compare the copied text with a written figure, and let the app stand open over midnight.
 
 ## 6. Verification
 
