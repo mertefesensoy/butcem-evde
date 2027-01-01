@@ -1,0 +1,5 @@
+# Every release, the oldest first. A line is: name | commit | flags for ReleaseSample.swift | what it was
+# The commit is the one the build was made from; its files never change again. "-" is for the release that isn't out
+# yet: its files are written with the code of this branch. Only the last line may have it.
+build-1 | 3df9ed19d1233a2805682996fed9a8274603d00b | BEFORE_CASH | TestFlight, 1 January 2027, only for the owner's own iPhone
+1.0 | - | | the first version in the App Store
