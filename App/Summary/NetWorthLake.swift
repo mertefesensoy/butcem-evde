@@ -1,7 +1,8 @@
 import MoneyCore
 import SwiftUI
 
-/// The lake card (FR-LAK-002). Its full height is everything owned: water is net worth, sky is debt.
+/// The lake card (FR-LAK-002). Its full height is everything owned: water is net worth, sky is what is missing, which is
+/// debt and, when it is below zero, money in hand.
 /// The level moves when a figure changes, never with a drop: only the goal plays that (ADR-0021).
 struct NetWorthLake: View {
     let net: NetWorth
@@ -18,13 +19,13 @@ struct NetWorthLake: View {
         Lake(level: level.fraction, minHeight: 220, hasShore: true) {
             if typeSize.isAccessibilitySize {
                 ClearOfTheWaterline(level: level.fraction) {
-                    debt(format).accessibilityHidden(true)
+                    sky(format).accessibilityHidden(true)
                     figure(format)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 0) {
                     // `fixedSize`: an amount may shrink to fit the width, never to save height.
-                    debt(format).fixedSize(horizontal: false, vertical: true).accessibilityHidden(true)
+                    sky(format).fixedSize(horizontal: false, vertical: true).accessibilityHidden(true)
                     Spacer(minLength: Space.large)
                     figure(format).fixedSize(horizontal: false, vertical: true)
                 }
@@ -65,23 +66,31 @@ struct NetWorthLake: View {
         }
     }
 
-    @ViewBuilder private func debt(_ format: NumberFormat) -> some View {
-        if net.owed > 0 {
-            let layout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
-                : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
-            layout {
-                Text("Kalan borç").frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: format.lira(net.owed))
-                    .fontWeight(.semibold)
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
+    /// What is missing, line by line.
+    private func sky(_ format: NumberFormat) -> some View {
+        VStack(alignment: .leading, spacing: Space.tight) {
+            if net.shortfall > 0 { line(Text("Eldeki para"), format.lira(-net.shortfall)) }
+            if net.debt > 0 {
+                line(Text("Kalan borç"), format.lira(net.debt))
+            } else if net.shortfall == 0 {
+                Text("Borç yok").font(.subheadline)
             }
-            .font(.subheadline)
-        } else {
-            Text("Borç yok").font(.subheadline)
         }
+    }
+
+    private func line(_ name: Text, _ amount: String) -> some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.tight))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Space.medium))
+        return layout {
+            name.frame(maxWidth: .infinity, alignment: .leading)
+            Text(verbatim: amount)
+                .fontWeight(.semibold)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+        }
+        .font(.subheadline)
     }
 
     private var level: WaterLevel {
@@ -93,10 +102,14 @@ struct NetWorthLake: View {
         isPartial ? String(localized: "Net varlık, eksik") : String(localized: "Net varlık")
     }
 
+    /// Debt alone is more than everything owned. With money in hand below zero the sky says what is missing, and "your
+    /// debt" would be the wrong reason.
+    private var isDebtLarger: Bool { net.lake == .debtIsLarger && net.shortfall == 0 }
+
     private func lastLine(_ format: NumberFormat, spoken: Bool) -> String {
-        let amount = format.lira(net.lake == .debtIsLarger ? -net.amount : net.owned)
+        let amount = format.lira(isDebtLarger ? -net.amount : net.owned)
         let text = spoken ? amount.spoken : amount.unbroken
-        return net.lake == .debtIsLarger
+        return isDebtLarger
             ? String(localized: "Borcun, varlıklarından \(text) fazla.")
             : String(localized: "Varlıklarının toplamı \(text)")
     }
@@ -104,8 +117,11 @@ struct NetWorthLake: View {
     /// "Net varlık, 214.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 284.500 lira. Su %75,4."
     private func spoken(_ format: NumberFormat) -> Text {
         var parts = ["\(name), \(format.lira(net.amount).spoken)"]
-        if net.lake != .debtIsLarger {
-            parts.append(net.owed > 0 ? "\(String(localized: "Kalan borç")), \(format.lira(net.owed).spoken)" : String(localized: "Borç yok"))
+        if net.shortfall > 0 { parts.append("\(String(localized: "Eldeki para")), \(format.lira(-net.shortfall).spoken)") }
+        if net.debt > 0, !isDebtLarger {
+            parts.append("\(String(localized: "Kalan borç")), \(format.lira(net.debt).spoken)")
+        } else if net.owed == 0 {
+            parts.append(String(localized: "Borç yok"))
         }
         parts.append(lastLine(format, spoken: true))
         if case .water(let level) = net.lake { parts.append(String(localized: "Su seviyesi \(format.progress(level))")) }

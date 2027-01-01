@@ -38,9 +38,13 @@ struct TransactionForm: View {
                 }
             }
             .listSectionSpacing(.compact)
-            .formPage(draft.isNew ? "Yeni kayıt" : "Kayıt", hasChanges: draft.differs(from: start),
-                      startsAt: draft.isNew && path.isEmpty ? .amount : nil,
-                      edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
+            .formPage(draft.isNew ? "Yeni kayıt" : "Kayıt", button: "Kaydet", hasChanges: draft.differs(from: start),
+                      startsAt: draft.isNew && path.isEmpty ? .amount : nil) { model throws(FieldProblem) in
+                let record = try draft.record(today: model.today)
+                guard model.change({ $0.put(record) }) else { return false }
+                if draft.isNew { model.offerAsset(for: record) }
+                return true
+            }
             .navigationDestination(for: Pushed.self) { _ in
                 CategoryPage(kind: draft.kind, own: draft.ownCategories(in: model.ledger), chosen: draft.category) {
                     draft.chooseFromList($0)
@@ -63,13 +67,29 @@ struct TransactionForm: View {
         }
     }
 
+    private var countsCash: Bool { model.ledger.cashInHand(today: model.today) != nil }
+
     private var otherKind: some View {
         Section {
             ChoiceRow(name: "Hareket türü", selection: $draft.kind) {
                 ForEach(TransactionKind.uncounted) { Text(verbatim: $0.label).tag($0) }
             }
         } footer: {
-            Text("Bunlar gelir, gider ve yatırım toplamlarına katılmaz.").quiet()
+            VStack(alignment: .leading, spacing: Space.small) {
+                Text("Bunlar gelir, gider ve yatırım toplamlarına katılmaz.").quiet()
+                if countsCash { Text(draft.kind.effectOnCash).quiet() }
+            }
+        }
+    }
+}
+
+private extension TransactionKind {
+    /// What a record of a kind outside the totals does to money in hand (FR-CSH-001).
+    var effectOnCash: LocalizedStringKey {
+        switch self {
+        case .sale: "Satış, eldeki parana eklenir."
+        case .carryOver: "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez."
+        case .transfer, .spending, .income, .investment: "Transfer, eldeki paranı değiştirmez."
         }
     }
 }
@@ -94,7 +114,13 @@ private struct CategorySection: View {
                     .id(FormField.category)
             }
         } footer: {
-            if draft.isNew, draft.group == .investment { Text("Varlığın kendisi Yatırım sekmesinde eklenir.").quiet() }
+            if draft.isNew, draft.group == .investment {
+                if model.ledger.cashInHand(today: model.today) == nil {
+                    Text("Varlığın kendisi Yatırım sekmesinde eklenir.").quiet()
+                } else {
+                    Text("Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir.").quiet()
+                }
+            }
         }
         .listRowSeparator(isLarge ? .automatic : .hidden)
         .onChange(of: draft.category) { focus.edited(.category) }

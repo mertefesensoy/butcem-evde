@@ -117,12 +117,16 @@ struct TransactionDraft: Equatable {
             || (!isNew && kind != start.kind)
     }
 
-    /// The change to the ledger, or the first field that is wrong.
-    func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
+    /// The record, or the first field that is wrong.
+    func record(today: Day) throws(FieldProblem) -> LedgerTransaction {
         let amount = try amount.needed(.amount)
         guard let category else { throw FieldProblem(.category, .noCategory) }
         let day = try day.notAfter(latestDay(today: today))
-        let record = LedgerTransaction(id: id, day: day, kind: kind, category: category, note: note.withoutEdges, amount: amount)
+        return LedgerTransaction(id: id, day: day, kind: kind, category: category, note: note.withoutEdges, amount: amount)
+    }
+
+    func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
+        let record = try record(today: today)
         return { $0.put(record) }
     }
 }

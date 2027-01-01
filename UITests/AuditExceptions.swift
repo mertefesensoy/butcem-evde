@@ -110,7 +110,7 @@ struct AuditException {
             // shorter name at the sizes between the normal and the largest one.
             AuditException(why: "every text at the top of this screen is whole at the normal and the largest text on three iPhones (pictures of run 52946926683), and only the counts of one or two digits are held to one line; the others get more lines") { finding, page in
                 guard finding.type == .textClipped, finding.element == nil, page.number == 1, page.screen.name == "yedek-yukle" else { return false }
-                return ["Bütçem Evde yedek 2026-12-29", "139 kayıt", "Ne olacak?", "Eklenecek", "Değişecek"].allSatisfy { page.labels.contains($0) }
+                return ["Bütçem Evde yedek 2026-12-29", "138 kayıt", "Ne olacak?", "Eklenecek", "Değişecek"].allSatisfy { page.labels.contains($0) }
             },
             // Seen on iOS 27.2 only, on page 7 of Ayarlar (runs 52926076486 and 52946926683). The title is black. The darkest
             // spot in a row above or below its letters gives 11 to 1. `contrast(of:)` can't say that: it wants to be alone.

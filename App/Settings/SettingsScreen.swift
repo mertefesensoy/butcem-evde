@@ -41,7 +41,7 @@ struct SettingsScreen: View {
                 }
             }
             // A goal can be removed from here, and the bar of the tab below is covered.
-            .showsUndoBar()
+            .showsUndoBar(offersAsset: false)
             .navigationTitle("Ayarlar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

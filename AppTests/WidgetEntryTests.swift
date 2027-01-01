@@ -33,6 +33,18 @@ struct WidgetEntryTests {
         #expect(snapshot.netWorth(on: today) == 214_400)
     }
 
+    /// A salary that is entered ahead reaches the widget on its day, without the app being opened.
+    // covers: FR-WID-001, FR-CSH-001
+    @Test func aRecordDatedAheadCountsFromItsDay() throws {
+        let payday = Day(year: 2027, month: 1, day: 15)!
+        var ledger = Ledger.sample(today: today)
+        ledger.put(LedgerTransaction(day: payday, kind: .income, category: TransactionCategory(.salary), amount: 60_000))
+        let snapshot = WidgetSnapshot(ledger, today: today)
+        #expect(SnapshotEntry.timeline(for: snapshot, from: now).contains { $0.day == payday && $0.snapshot != nil })
+        let before = try #require(snapshot.netWorth(on: Day(year: 2027, month: 1, day: 14)!)), after = try #require(snapshot.netWorth(on: payday))
+        #expect(after - before == 60_000)
+    }
+
     // covers: FR-WID-001
     @Test func withoutASnapshotItAsksToOpenTheApp() {
         #expect(SnapshotEntry.timeline(for: nil, from: now).map(\.snapshot) == [nil])
@@ -120,15 +132,26 @@ struct WidgetTextTests {
         #expect(NetWorthWidgetView.whyHidden(byApp: false) == "Kilidi açınca görünür")
     }
 
-    /// The widget's lake stands where the one on Özet does.
-    // covers: FR-LAK-002
-    @Test func theNetWorthWidgetHasTheLevelOfOzet() throws {
-        let day = Day("2026-12-29")!, ledger = Ledger.sample(today: day), net = ledger.netWorth(today: day)
-        guard case .water(let level) = net.lake else { throw Expected() }
-        #expect(NetWorthWidgetView.level(net.amount, owed: net.owed) == level)
-        #expect(NetWorthWidgetView.level(-5, owed: 10) == WaterLevel(ratio: 0))
-        #expect(NetWorthWidgetView.level(10, owed: 0) == WaterLevel(ratio: 1))
+    /// The widget's lake stands where the one on Özet does, also when money in hand is below zero or more than
+    /// everything owned is missing, and the line in its sky says what is missing.
+    // covers: FR-LAK-002, FR-CSH-004
+    @Test(arguments: [15_000, 0, -12_400, -500_000] as [Decimal])
+    func theNetWorthWidgetHasTheLakeOfOzet(cash: Decimal) throws {
+        let day = Day("2026-12-29")!
+        var ledger = Ledger.sample(today: day)
+        ledger.setCashInHand(cash, today: day)
+        let net = ledger.netWorth(today: day), snapshot = WidgetSnapshot(ledger, today: day)
+        #expect(snapshot.netWorth(on: day) == net.amount && snapshot.lake(on: day) == net.lake)
+        let missing = try #require(NetWorthWidgetView.Missing(snapshot, on: day))
+        #expect(missing.name == (cash < 0 ? "Eldeki para" : "Kalan borç"))
+        #expect(missing.amount == (cash < 0 ? cash : net.debt))
     }
 
-    private struct Expected: Error {}
+    // covers: FR-LAK-002
+    @Test func withoutDebtNothingIsMissing() {
+        let day = Day("2026-12-29")!
+        var ledger = Ledger()
+        ledger.setCashInHand(10, today: day)
+        #expect(NetWorthWidgetView.Missing(WidgetSnapshot(ledger, today: day), on: day) == nil)
+    }
 }

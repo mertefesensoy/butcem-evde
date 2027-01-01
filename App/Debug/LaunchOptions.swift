@@ -29,6 +29,10 @@ enum AppSheet: String, CaseIterable, Sendable {
     case editDebt = "borc-kaydi"
     case goalForm = "hedef-formu"
     case assetGoal = "varlik-hedefi"
+    case cashInHand = "eldeki-para"
+    case undecidedCash = "eldeki-para-sor"
+    case cashBelowZero = "eldeki-para-eksi"
+    case investedMoney = "yatirim-kaydi"
     case addMoney = "para-ekle"
     case goalDetails = "ayrintilar"
     case settings = "ayarlar"
@@ -45,13 +49,11 @@ enum AppSheet: String, CaseIterable, Sendable {
     case emptyGoal = "bos-hedef"
     case emptyDebts = "bos-borc"
 
-    /// A tab without records.
-    var isEmptyTab: Bool { [.emptySummary, .emptyMonths, .emptyInvesting, .emptyGoal, .emptyDebts].contains(self) }
-
     /// The tab behind it.
     var tab: AppTab {
         switch self {
-        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets, .emptySummary, .loading: .summary
+        case .newRecord, .categories, .settings, .restore, .lock, .cover, .damagedFile, .lockedPhone, .widgets, .emptySummary, .loading,
+             .cashInHand, .undecidedCash, .cashBelowZero, .investedMoney: .summary
         case .editRecord, .month, .search, .emptyMonths: .months
         case .newAsset, .editAsset, .purchase, .prices, .assetGoal, .emptyInvesting: .investing
         case .goalForm, .addMoney, .goalDetails, .emptyGoal: .goal

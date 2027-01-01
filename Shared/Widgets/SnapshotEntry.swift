@@ -7,7 +7,7 @@ import WidgetKit
 // told to put a widget on its Home Screen, and pictures are how they are checked (App/Debug/WidgetGallery).
 
 /// What a widget draws on one day. The days when an instalment comes due have an entry of their own, because
-/// it counts as paid on its day (FR-DBT-001).
+/// it counts as paid on its day (FR-DBT-001), and so have the days of records that are dated ahead (FR-CSH-001).
 struct SnapshotEntry: TimelineEntry {
     let date: Date
     let day: Day
@@ -20,11 +20,11 @@ struct SnapshotEntry: TimelineEntry {
         self.snapshot = snapshot.flatMap { day <= $0.lastDay ? $0 : nil }
     }
 
-    /// Today, every day an instalment comes due, and the day after the last one that the snapshot knows.
+    /// Today, every day a figure changes by itself, and the day after the last one that the snapshot knows.
     static func timeline(for snapshot: WidgetSnapshot?, from now: Date = .now) -> [SnapshotEntry] {
         let today = Day(now), first = SnapshotEntry(day: today, snapshot: snapshot, date: now)
         guard let snapshot, today <= snapshot.lastDay else { return [first] }
-        let days = Set(snapshot.nextPayments(on: today).map(\.day)).union([snapshot.lastDay.adding(days: 1)])
+        let days = Set(snapshot.nextPayments(on: today).map(\.day) + snapshot.cashDays(after: today)).union([snapshot.lastDay.adding(days: 1)])
         return [first] + days.sorted().map { SnapshotEntry(day: $0, snapshot: snapshot) }
     }
 

@@ -35,5 +35,7 @@
   "Bir varlık eklerken “Hedef hesabına ait”i açarsan burada birikir.": {},
   "Diğer hedefler": {},
   "%@: para ekle": {},
-  "Hedef ekle": {}
+  "Hedef ekle": {},
+  "Eldeki parandan hedef hesabına geçer. Net varlığın değişmez.": {},
+  "Bu hedef net varlığına katılmaz, eldeki paran da değişmez.": {}
 }

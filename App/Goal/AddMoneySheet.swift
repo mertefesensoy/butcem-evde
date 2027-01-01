@@ -7,6 +7,7 @@ struct AddMoneySheet: View {
     /// Saves the amount and returns whether that worked.
     let save: @MainActor (Decimal) -> Bool
 
+    @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Room for the bar, the amount and three lines of explanation. What doesn't fit scrolls.
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 300
@@ -20,9 +21,7 @@ struct AddMoneySheet: View {
                 } header: {
                     if goal.id != Goal.mainID { Text(goal.name).quiet().textCase(nil) }
                 } footer: {
-                    if goal.id == Goal.mainID {
-                        Text("Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür.").quiet()
-                    }
+                    if let explanation { explanation.quiet() }
                 }
             }
             .formPage("Para ekle", button: "Ekle", hasChanges: !amount.isEmpty, startsAt: .amount) { _ throws(FieldProblem) in
@@ -34,5 +33,16 @@ struct AddMoneySheet: View {
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(height)])
         // A sheet that isn't full height is glass on iOS 26, and the lake under it made the grey text unreadable.
         .presentationBackground(Color(.systemGroupedBackground))
+    }
+
+    /// Where the money comes from (FR-GOL-003).
+    private var explanation: Text? {
+        if model.ledger.cashInHand(today: model.today) == nil {
+            goal.id == Goal.mainID ? Text("Hedef hesabına nakit olarak eklenir. Başka bir hesabından aldıysan oradaki tutarı da düşür.") : nil
+        } else if goal.id == Goal.mainID {
+            Text("Eldeki parandan hedef hesabına geçer. Net varlığın değişmez.")
+        } else {
+            Text("Bu hedef net varlığına katılmaz, eldeki paran da değişmez.")
+        }
     }
 }

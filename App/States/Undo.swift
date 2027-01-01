@@ -10,7 +10,10 @@ extension View {
     /// after money went into a goal (FR-GOL-005). On the list itself: around the
     /// `NavigationStack` the inset doesn't reach the list, so its last row stays under the bar, and around the
     /// `TabView` the bar would cover the tab bar.
-    func showsUndoBar() -> some View { modifier(ShowsUndoBar()) }
+    ///
+    /// After a new investment record it says "10.000 TL eldeki parandan çıktı" and offers to add the asset (FR-CSH-005).
+    /// - Parameter offersAsset: off inside a sheet, where `openForm` leads nowhere.
+    func showsUndoBar(offersAsset: Bool = true) -> some View { modifier(ShowsUndoBar(offersAsset: offersAsset)) }
 }
 
 extension Ledger.Deletion {
@@ -65,7 +68,14 @@ private struct UndoAndSaveProblems: ViewModifier {
         if let undoManager { model.registerUndo(with: undoManager) }
         // An addition is announced with the goal's new percentage, by its page.
         if isNew, let deletion = model.offeredDeletion { AccessibilityNotification.Announcement(String(localized: "\(deletion.name) silindi. Geri alabilirsin.")).post() }
-        guard model.offeredDeletion != nil || model.offeredAddition != nil else { return }
+        // First, because the form is closing at this moment.
+        if let investment = model.offeredInvestment {
+            let amount = NumberFormat(language: model.language).quantity(investment.amount)
+            Announcement.first(String(localized: "\(amount) lira eldeki parandan çıktı. Aldığın varlığı ekleyebilirsin."))
+        }
+        guard model.offeredDeletion != nil || model.offeredAddition != nil || model.offeredInvestment != nil else { return }
+        // In a picture nothing goes away by itself.
+        if LaunchOptions.current.still { return }
         // Whoever needs longer to reach the bar gets as long as they need.
         if isVoiceOverOn || isSwitchControlOn { return }
         do {
@@ -97,7 +107,9 @@ extension AppModel {
 }
 
 private struct ShowsUndoBar: ViewModifier {
+    let offersAsset: Bool
     @Environment(AppModel.self) private var model
+    @Environment(\.openForm) private var openForm
 
     func body(content: Content) -> some View {
         content.safeAreaInset(edge: .bottom, spacing: 0) {
@@ -109,6 +121,12 @@ private struct ShowsUndoBar: ViewModifier {
                 } else if let deletion = model.offeredDeletion {
                     UndoBar(name: deletion.name, happened: "silindi", label: Text("\(deletion.name) silindi")) { model.undoAloud() }
                         .transition(.opacity)
+                } else if offersAsset, let investment = model.offeredInvestment {
+                    InvestedBar(amount: NumberFormat(language: model.language).quantity(investment.amount) + " TL") {
+                        model.stopOfferingUndo()
+                        openForm(.newAsset(investment.asset))
+                    }
+                    .transition(.opacity)
                 } else if CopyNotice.shared.isShown {
                     CopiedBar().transition(.opacity)
                 }
@@ -116,6 +134,7 @@ private struct ShowsUndoBar: ViewModifier {
             // Only the bar fades: the list behind it moves as it always does.
             .animation(.easeOut(duration: 0.2), value: model.offeredDeletion)
             .animation(.easeOut(duration: 0.2), value: model.offeredAddition?.id)
+            .animation(.easeOut(duration: 0.2), value: model.offeredInvestment)
             .animation(.easeOut(duration: 0.2), value: CopyNotice.shared.isShown)
         }
     }
@@ -145,7 +164,6 @@ private struct UndoBar: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
         let isLarge = typeSize.isAccessibilitySize
         let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: Space.medium))
         let words = isLarge
@@ -167,12 +185,52 @@ private struct UndoBar: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, Space.standard)
-        .padding(.vertical, isLarge ? Space.small : 3)
-        .frame(minHeight: 50)
-        .background(Color(.secondarySystemGroupedBackground), in: shape)
-        .overlay { shape.strokeBorder(Color(.separator), lineWidth: 0.5) }
-        .padding(.horizontal, Space.standard)
-        .padding(.bottom, Space.small)
+        .modifier(BarShape(air: isLarge ? Space.small : 3))
+    }
+}
+
+/// "10.000 TL / eldeki parandan çıktı", with "Varlık ekle". The words stand under each other, because in one line they
+/// don't fit beside the button on any iPhone.
+private struct InvestedBar: View {
+    let amount: String
+    let addAsset: @MainActor () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let isLarge = typeSize.isAccessibilitySize
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: Space.medium))
+        layout {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(verbatim: amount).fontWeight(.semibold).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                Text("eldeki parandan çıktı").font(.subheadline)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("\(amount.spoken) eldeki parandan çıktı"))
+            .accessibilityAddTraits(.isStaticText)
+            Button(action: addAsset) {
+                Text("Varlık ekle").fontWeight(.semibold).foregroundStyle(Palette.gol).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .modifier(BarShape(air: Space.small))
+    }
+}
+
+/// The ground that a bar with a button stands on.
+private struct BarShape: ViewModifier {
+    /// Above and below what is in it.
+    let air: CGFloat
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        content
+            .padding(.horizontal, Space.standard)
+            .padding(.vertical, air)
+            .frame(minHeight: 50)
+            .background(Color(.secondarySystemGroupedBackground), in: shape)
+            .overlay { shape.strokeBorder(Color(.separator), lineWidth: 0.5) }
+            .padding(.horizontal, Space.standard)
+            .padding(.bottom, Space.small)
     }
 }

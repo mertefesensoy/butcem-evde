@@ -52,5 +52,8 @@
   "Dosya hâlâ okunamıyor.": {},
   "kalan %@": {},
   "Yedek okunuyor": {},
-  "Kayıtların açılıyor": {}
+  "Kayıtların açılıyor": {},
+  "eldeki parandan çıktı": {},
+  "%@ eldeki parandan çıktı": {},
+  "%@ lira eldeki parandan çıktı. Aldığın varlığı ekleyebilirsin.": {}
 }

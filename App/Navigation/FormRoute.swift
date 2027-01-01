@@ -15,6 +15,8 @@ enum FormRoute: Hashable, Identifiable {
     case purchase(assetID: String)
     case prices
     case assetGoal
+    /// "Şu an elinde ne kadar var?"
+    case cashInHand
     case newDebt
     case editDebt(id: String)
     /// The main goal or a further one; nil for a new further goal.
@@ -41,6 +43,7 @@ enum FormRoute: Hashable, Identifiable {
             self = .purchase(assetID: asset.id)
         case .prices: self = .prices
         case .assetGoal: self = .assetGoal
+        case .cashInHand: self = .cashInHand
         case .newDebt: self = .newDebt
         case .editDebt:
             guard let debt = ledger.debts.first else { return nil }
@@ -49,7 +52,8 @@ enum FormRoute: Hashable, Identifiable {
         case .settings: self = .settings
         case .restore: self = .restore
         case .month, .search, .addMoney, .goalDetails, .lock, .cover, .damagedFile, .lockedPhone, .widgets,
-             .emptySummary, .emptyMonths, .emptyInvesting, .emptyGoal, .emptyDebts, .loading: return nil
+             .undecidedCash, .cashBelowZero, .investedMoney, .emptySummary, .emptyMonths, .emptyInvesting, .emptyGoal,
+             .emptyDebts, .loading: return nil
         }
     }
 }

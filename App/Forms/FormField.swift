@@ -78,6 +78,15 @@ extension NumberField {
         }
     }
 
+    /// The number, which must be typed. Zero is an answer too.
+    func answered(_ field: FormField) throws(FieldProblem) -> Decimal {
+        do {
+            return try value.get()
+        } catch {
+            throw FieldProblem(field, .number(error))
+        }
+    }
+
     /// The number, or zero when nothing was typed.
     func orZero(_ field: FormField) throws(FieldProblem) -> Decimal {
         do {

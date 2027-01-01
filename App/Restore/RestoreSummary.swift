@@ -92,6 +92,12 @@ struct RestoreSummary: Equatable {
             ])
         }
 
+        /// The opening amount of money in hand. Zero is an answer, and nothing is none.
+        private func opening(_ amount: Decimal?) -> String {
+            guard let amount else { return String(localized: "Yok") }
+            return amount == 0 ? format.lira(0) : money(amount)
+        }
+
         func line(_ change: RestorePlan.SettingChange) -> Line {
             switch change {
             case .dollarRate(let old, let new): line("rate", String(localized: "Dolar kuru"), [pair(old, new) { money($0) }])
@@ -100,6 +106,8 @@ struct RestoreSummary: Equatable {
             case .goalPrice(let old, let new): line("price", String(localized: "Birikim hedefi"), [pair(old, new) { money($0) }])
             case .goalMonthlySaving(let old, let new): line("monthly", String(localized: "Aylık birikim (TL)"), [pair(old, new) { money($0) }])
             case .goalSaved(let old, let new): line("saved", String(localized: "Elindeki katkı (TL)"), [pair(old, new) { money($0) }])
+            case .openingCash(let old, let new):
+                line("cash", String(localized: "Eldeki paranın başlangıcı"), [(opening(old), opening(new))])
             }
         }
     }

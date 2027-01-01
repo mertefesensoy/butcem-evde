@@ -35,6 +35,8 @@ final class AppModel {
     private(set) var addition: Addition?
     /// What the undo bar offers to take back. Never together with a deletion.
     var offeredAddition: Addition? { offersAddition ? addition : nil }
+    /// The new investment record whose money the bar says has left, until its time is over or something else changes.
+    private(set) var offeredInvestment: Investment?
     /// Another number whenever there is something else to undo, and after an undo that couldn't be saved.
     private(set) var undoRound = 0
     /// The tab that a widget or a reminder asks for. `RootView` goes there and sets it back to nil. It waits here,
@@ -51,6 +53,14 @@ final class AppModel {
         let amount: Decimal
         /// All records as they were. Nothing else has changed since, or this would be gone.
         fileprivate let before: Ledger
+    }
+
+    /// Money that a new record of the kind "Yatırım" took out of money in hand.
+    struct Investment: Identifiable, Equatable {
+        let id = UUID()
+        let amount: Decimal
+        /// What was probably bought, for the form that the bar opens.
+        let asset: AssetKind
     }
 
     /// Reads a widget's link. Any other link asks for nothing.
@@ -153,6 +163,14 @@ final class AppModel {
         undoRound += 1
     }
 
+    /// After a new investment record the bar says that its amount left money in hand, and offers to add the asset
+    /// (FR-CSH-005). Not for a record of a later day and not while money in hand isn't counted: nothing left it then.
+    func offerAsset(for record: LedgerTransaction) {
+        guard record.kind == .investment, record.day <= today, ledger.cashInHand(today: today) != nil else { return }
+        offeredInvestment = Investment(amount: record.amount, asset: record.category.builtIn?.boughtAsset ?? .stock)
+        undoRound += 1
+    }
+
     @discardableResult
     func deleteTransaction(_ id: String) -> Bool { delete { $0.deleteTransaction(id) } }
     @discardableResult
@@ -191,10 +209,11 @@ final class AppModel {
         undoRound += 1
         return isSaved
     }
-    /// The undo bar has been there long enough. Shaking the phone still undoes.
+    /// The bar has been there long enough. Shaking the phone still undoes.
     func stopOfferingUndo() {
         offered = 0
         offersAddition = false
+        offeredInvestment = nil
     }
     /// Other records are shown now. What was deleted or added has no place among them.
     private func forgetUndo() {
@@ -219,7 +238,9 @@ final class AppModel {
         return true
     }
 
+    /// Something else has changed, or other records are shown.
     private func forgetAddition() {
+        offeredInvestment = nil
         guard addition != nil else { return }
         addition = nil
         offersAddition = false
@@ -402,6 +423,19 @@ final class AppModel {
         }
         WidgetCenter.shared.reloadAllTimelines()
         return true
+    }
+}
+
+private extension BuiltInCategory {
+    /// What a record of this category bought. Nil when the category doesn't say it.
+    var boughtAsset: AssetKind? {
+        switch self {
+        case .stockPurchase: .stock
+        case .goldPurchase: .gold
+        case .currencyPurchase: .currency
+        case .otherInvestment: .other
+        default: nil
+        }
     }
 }
 

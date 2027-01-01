@@ -118,6 +118,10 @@ struct AssetForm: View {
                     if draft.kind == .cash {
                         NumberRow(name: Text("Tutar"), number: $draft.quantity, field: .quantity, unit: draft.currency)
                     }
+                } footer: {
+                    if draft.kind == .cash, model.ledger.cashInHand(today: model.today) != nil {
+                        Text("Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır.").quiet()
+                    }
                 }
                 if draft.kind != .cash {
                     numbers

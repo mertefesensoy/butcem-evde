@@ -34,5 +34,12 @@
   "%@ bin": {},
   "Aylık ort. gelir": {},
   "Aylık ort. gider": {},
-  "Aylık ort. yatırım": {}
+  "Aylık ort. yatırım": {},
+  "Eldeki para": {},
+  "Elindeki tutarı yaz": {},
+  "Kayıtlarından hesapla": {},
+  "Elindeki para net varlığına henüz katılmıyor. Birini seçene kadar hiçbir tutar değişmez.": {},
+  "Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır.": {},
+  "Maaş hesabını Nakit varlık olarak eklediysen onu sil; yoksa iki kez sayılır.": {},
+  "Kayıtlarına göre elinde olandan fazlası çıkmış. Yazmadığın bir gelir olabilir.": {}
 }

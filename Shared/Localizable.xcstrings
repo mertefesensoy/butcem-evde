@@ -45,6 +45,17 @@
         }
       }
     },
+    "%@ eldeki parandan çıktı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eldeki parandan çıktı"
+          }
+        }
+      }
+    },
     "%@ hesabı": {
       "extractionState": "manual",
       "localizations": {
@@ -85,6 +96,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kaydı"
+          }
+        }
+      }
+    },
+    "%@ lira eldeki parandan çıktı. Aldığın varlığı ekleyebilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ lira eldeki parandan çıktı. Aldığın varlığı ekleyebilirsin."
           }
         }
       }
@@ -1167,6 +1189,17 @@
         }
       }
     },
+    "Bu hedef net varlığına katılmaz, eldeki paran da değişmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hedef net varlığına katılmaz, eldeki paran da değişmez."
+          }
+        }
+      }
+    },
     "Bu sayı çok büyük. Kaç lira?": {
       "extractionState": "manual",
       "localizations": {
@@ -1185,6 +1218,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu taksitleri ayrıca gider olarak girme; kredi kartı ödemesinin içindedir."
+          }
+        }
+      }
+    },
+    "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir."
           }
         }
       }
@@ -1295,6 +1339,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bütün verilerin silinsin mi?"
+          }
+        }
+      }
+    },
+    "Cüzdanındaki ve banka hesabındaki paranın toplamını yaz. Sonrası kayıtlarınla kendiliğinden değişir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cüzdanındaki ve banka hesabındaki paranın toplamını yaz. Sonrası kayıtlarınla kendiliğinden değişir."
           }
         }
       }
@@ -1651,6 +1706,61 @@
         }
       }
     },
+    "Eldeki para": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eldeki para"
+          }
+        }
+      }
+    },
+    "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez."
+          }
+        }
+      }
+    },
+    "Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle."
+          }
+        }
+      }
+    },
+    "Eldeki parandan hedef hesabına geçer. Net varlığın değişmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eldeki parandan hedef hesabına geçer. Net varlığın değişmez."
+          }
+        }
+      }
+    },
+    "Eldeki paranın başlangıcı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eldeki paranın başlangıcı"
+          }
+        }
+      }
+    },
     "Elektrik": {
       "extractionState": "manual",
       "localizations": {
@@ -1680,6 +1790,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elindeki katkı (TL)"
+          }
+        }
+      }
+    },
+    "Elindeki para net varlığına henüz katılmıyor. Birini seçene kadar hiçbir tutar değişmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elindeki para net varlığına henüz katılmıyor. Birini seçene kadar hiçbir tutar değişmez."
+          }
+        }
+      }
+    },
+    "Elindeki tutarı yaz": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elindeki tutarı yaz"
           }
         }
       }
@@ -2641,6 +2773,39 @@
         }
       }
     },
+    "Kayıtlarına göre elinde olandan fazlası çıkmış. Yazmadığın bir gelir olabilir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarına göre elinde olandan fazlası çıkmış. Yazmadığın bir gelir olabilir."
+          }
+        }
+      }
+    },
+    "Kayıtlarından hesapla": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarından hesapla"
+          }
+        }
+      }
+    },
+    "Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır."
+          }
+        }
+      }
+    },
     "Kayıtlarını göstermek için.": {
       "extractionState": "manual",
       "localizations": {
@@ -2916,6 +3081,28 @@
         }
       }
     },
+    "Maaş hesabını Nakit varlık olarak eklediysen onu sil; yoksa iki kez sayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maaş hesabını Nakit varlık olarak eklediysen onu sil; yoksa iki kez sayılır."
+          }
+        }
+      }
+    },
+    "Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır."
+          }
+        }
+      }
+    },
     "Market": {
       "extractionState": "manual",
       "localizations": {
@@ -2945,6 +3132,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nakit harcama"
+          }
+        }
+      }
+    },
+    "Nakit varlık olarak eklediklerini katma, onlar ayrıca sayılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakit varlık olarak eklediklerini katma, onlar ayrıca sayılır."
           }
         }
       }
@@ -3154,6 +3352,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Portföy, eksik"
+          }
+        }
+      }
+    },
+    "Satış, eldeki parana eklenir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satış, eldeki parana eklenir."
           }
         }
       }
@@ -3605,6 +3814,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transfer"
+          }
+        }
+      }
+    },
+    "Transfer, eldeki paranı değiştirmez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer, eldeki paranı değiştirmez."
           }
         }
       }
@@ -4160,6 +4380,17 @@
         }
       }
     },
+    "Yükledikten sonra": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükledikten sonra"
+          }
+        }
+      }
+    },
     "Yıllık karşılaştırma": {
       "extractionState": "manual",
       "localizations": {
@@ -4178,6 +4409,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "eklendi"
+          }
+        }
+      }
+    },
+    "eldeki parandan çıktı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "eldeki parandan çıktı"
           }
         }
       }
@@ -4402,6 +4644,17 @@
         }
       }
     },
+    "Özet'te sorulur": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet'te sorulur"
+          }
+        }
+      }
+    },
     "İki türlü okunabiliyor: %@ ya da %@. Binleri ayırmadan yaz, 12345 gibi.": {
       "extractionState": "manual",
       "localizations": {
@@ -4457,6 +4710,17 @@
         }
       }
     },
+    "Şimdi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi"
+          }
+        }
+      }
+    },
     "Şimdi %@": {
       "extractionState": "manual",
       "localizations": {
@@ -4464,6 +4728,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi %@"
+          }
+        }
+      }
+    },
+    "Şimdi görünen": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi görünen"
+          }
+        }
+      }
+    },
+    "Şu an elinde ne kadar var?": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu an elinde ne kadar var?"
           }
         }
       }

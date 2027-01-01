@@ -408,7 +408,13 @@ struct OtherDraftTests {
     @Test func onlyAChangedPriceGetsTodaysDate() throws {
         let later = Day("2027-01-05")!
         var draft = PricesDraft(sample, input: comma), ledger = sample
-        #expect(draft.rows.count == 6 && !draft.rows.contains { $0.asset.kind == .cash })
+        #expect(draft.rows.count == 6)
+        // Cash has no price.
+        var withCash = sample, account = AssetEdit()
+        account.kind = .cash
+        account.quantity = 5
+        withCash.assets.append(Asset(account, today: today))
+        #expect(PricesDraft(withCash, input: comma).rows.map(\.id) == draft.rows.map(\.id))
         let i = try #require(draft.rows.firstIndex { $0.id == "sample-asset-1" })
         draft.rows[i].price.text = "130"
         try draft.change(today: later)(&ledger)

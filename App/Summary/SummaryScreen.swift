@@ -19,9 +19,14 @@ struct SummaryScreen: View {
         }
         .ready(.summary)
         .ready(.emptySummary, when: model.ledger.isEmpty)
+        .ready(.undecidedCash, when: cash == nil)
+        .ready(.cashBelowZero, when: (cash ?? 0) < 0)
+        .ready(.investedMoney, when: model.offeredInvestment != nil)
         // The tab view's tint is only for the tab's label: `AppTab.labelTint`.
         .tint(Palette.gol)
     }
+
+    private var cash: Decimal? { model.ledger.cashInHand(today: model.today) }
 
     // MARK: Empty
 
@@ -70,15 +75,16 @@ struct SummaryScreen: View {
                     .listRowInsets(EdgeInsets())
             }
         }
+        if net.cash == nil { choices }
         if uncounted > 0 {
             Section {
                 MissingNote(Text("Dolarla tuttuğun \(uncounted) varlık sayılmadı: dolar kuru yazılmamış."))
                 Button("Dolar kurunu yaz") { openForm(.prices) }
             }
         }
-        if !net.parts.isEmpty || net.goalAccount != nil || net.owed > 0 {
+        if net.cash != nil || !net.parts.isEmpty || net.goalAccount != nil || net.debt > 0 {
             Section {
-                NetWorthParts(net: net, goalName: ledger.goal.name, language: model.language)
+                NetWorthParts(net: net, goalName: ledger.goal.name, language: model.language) { openForm(.cashInHand) }
             } header: {
                 Text("Nelerden oluşuyor?").quiet()
             }
@@ -113,22 +119,62 @@ struct SummaryScreen: View {
     }
 }
 
+extension SummaryScreen {
+    /// For records from before there was "Eldeki para" (FR-CSH-003). Net worth stays as it was until one is chosen, and
+    /// the second choice shows first what it would lead to.
+    private var choices: some View {
+        let recorded = NumberFormat(language: model.language).lira(model.ledger.recordedCash(through: model.today))
+        return Section {
+            Button("Elindeki tutarı yaz") { openForm(.cashInHand) }
+            Button { model.change { $0.countCashFromRecords() } } label: {
+                AmountRow(Text("Kayıtlarından hesapla").foregroundStyle(Palette.gol), recorded).contentShape(Rectangle())
+            }
+            .foregroundStyle(Color.primary)
+        } header: {
+            Text("Eldeki para").quiet()
+        } footer: {
+            VStack(alignment: .leading, spacing: Space.small) {
+                Text("Elindeki para net varlığına henüz katılmıyor. Birini seçene kadar hiçbir tutar değişmez.").quiet()
+                Text("Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır.").quiet()
+                if model.ledger.assets.contains(where: { $0.kind == .cash && !$0.inGoalAccount }) {
+                    Text("Maaş hesabını Nakit varlık olarak eklediysen onu sil; yoksa iki kez sayılır.").quiet()
+                }
+            }
+        }
+    }
+}
+
 /// The groups that add up to net worth, and the debt that is taken off.
 private struct NetWorthParts: View {
     let net: NetWorth
     let goalName: String
     let language: Language
+    let writeCash: @MainActor () -> Void
 
     var body: some View {
         let format = NumberFormat(language: language)
+        if let cash = net.cash {
+            Button(action: writeCash) {
+                // A tap opens the question, so the name has the colour of a button.
+                SymbolRow(.pocketMoney) {
+                    AmountRow(Text("Eldeki para").foregroundStyle(Palette.gol), format.lira(cash), tone: cash < 0 ? Palette.kotu : .primary)
+                }
+                .contentShape(Rectangle())
+            }
+            .foregroundStyle(Color.primary)
+            if cash < 0 {
+                MissingNote(Text("Kayıtlarına göre elinde olandan fazlası çıkmış. Yazmadığın bir gelir olabilir."))
+                Button("Elindeki tutarı yaz", action: writeCash)
+            }
+        }
         ForEach(net.parts) { part in
             SymbolRow(part.kind.drawing, bead: part.kind.bead) { AmountRow(Text(verbatim: part.kind.label), format.lira(part.value)) }
         }
         if let goalAccount = net.goalAccount {
             SymbolRow(.goal) { AmountRow(goalName.isEmpty ? Text("Hedef hesabı") : Text("\(goalName) hesabı"), format.lira(goalAccount)) }
         }
-        if net.owed > 0 {
-            SymbolRow(.cardPayment, bead: Palette.kotu) { AmountRow(Text("Kalan borç"), format.lira(-net.owed), tone: Palette.kotu) }
+        if net.debt > 0 {
+            SymbolRow(.cardPayment, bead: Palette.kotu) { AmountRow(Text("Kalan borç"), format.lira(-net.debt), tone: Palette.kotu) }
         }
     }
 }

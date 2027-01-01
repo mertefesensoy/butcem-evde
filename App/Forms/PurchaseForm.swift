@@ -72,7 +72,11 @@ struct PurchaseForm: View {
                         AmountRow(Text("Yeni ort. maliyet"), NumberFormat(language: model.language).price(average, in: currency))
                     }
                 } footer: {
-                    Text("Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.").quiet()
+                    if model.ledger.cashInHand(today: model.today) == nil {
+                        Text("Aylık yatırım toplamına eklemek için Aylar'da ayrıca kayıt ekle.").quiet()
+                    } else {
+                        Text("Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle.").quiet()
+                    }
                 }
             }
             .formPage("Alım ekle", hasChanges: draft != start, startsAt: .quantity,

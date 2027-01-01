@@ -33,6 +33,7 @@ struct RestoreSheet: View {
                 }
                 if !summary.isEmpty {
                     counts
+                    moneyInHand
                     if !summary.records.isEmpty { records }
                     if !summary.settings.isEmpty { settings }
                 }
@@ -86,6 +87,19 @@ struct RestoreSheet: View {
                 Text("Sende olup yedekte olmayan kayıtlar silinmez.").quiet()
                 // While the records can't be read there is nothing to back up.
                 if model.loadProblem == nil { Text("Bu geri alınamaz. Önce yedek alabilirsin.").quiet() }
+            }
+        }
+    }
+
+    /// Records from the file count in it too, so it can change without any setting (FR-CSH-003).
+    @ViewBuilder private var moneyInHand: some View {
+        let cash = plan.cashInHand(today: model.today), format = NumberFormat(language: model.language)
+        if cash.now != cash.after {
+            Section {
+                AmountRow(Text("Şimdi"), cash.now.map(format.lira) ?? String(localized: "Yok"))
+                AmountRow(Text("Yükledikten sonra"), cash.after.map(format.lira) ?? String(localized: "Özet'te sorulur"))
+            } header: {
+                Text("Eldeki para").quiet()
             }
         }
     }

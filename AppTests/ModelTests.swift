@@ -163,7 +163,7 @@ struct ModelTests {
         #expect(model.deleteAsset(before.assets[0].id))
         #expect(model.deleteGoal(Goal.mainID))
         #expect(model.deletions == [.asset(before.assets[2], at: 2), .asset(before.assets[0], at: 0), .goal(before.goal, at: 0)])
-        #expect(phone.savedLedger?.assets.count == 5 && !model.ledger.goalProgress.isSet)
+        #expect(phone.savedLedger?.assets.count == 4 && !model.ledger.goalProgress.isSet)
         // The bar offers each of them, the last one first.
         #expect(model.offeredDeletion == .goal(before.goal, at: 0) && model.undoDeletion())
         #expect(model.offeredDeletion == .asset(before.assets[0], at: 0) && model.undoDeletion())
@@ -429,7 +429,7 @@ struct ModelTests {
         #expect(model.ledger.recordCount == 1)
         phone.files.writeError = nil
         #expect(model.restore(plan))
-        #expect(model.ledger.recordCount == 139 && phone.savedLedger == model.ledger)
+        #expect(model.ledger.recordCount == 138 && phone.savedLedger == model.ledger)
         #expect(model.backupFileName == "Bütçem Evde yedek 2026-12-29.json")
         #expect(throws: AppModel.RestoreProblem.notABackup) { try model.restorePlan(from: Data("{}".utf8)) }
         #expect(throws: AppModel.RestoreProblem.unknownVersion) { try model.restorePlan(from: Data(#"{"surum":2}"#.utf8)) }
