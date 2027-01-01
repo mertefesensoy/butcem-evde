@@ -81,7 +81,7 @@ Net worth(t) = assets + Eldeki para(t) − debt(t).
 
 - [x] MoneyCore on Linux: 222 tests passed, 19 of them in `CashInHandTests` ([run 53114288619](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114288619))
 - [x] A backup written here, sent through the real web version and read back: the same bytes as the fixture `sample-through-web.json`
-- [ ] The app's tests and the new interface tests
+- [x] The app's tests on iOS 27.2: 185 app tests and 44 interface tests, among them `CashTests` in both, none failed ([run 53114925250](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114925250), commit `d0b77fb`). Its audit covered the five tabs, not yet the new screens
 - [ ] Audits and pictures of the four new screens
 - [x] Mutation check of the core: three broken versions on branches of their own, never merged. Each break failed the tests meant for it:
 
