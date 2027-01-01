@@ -95,7 +95,7 @@ struct RestoreSummary: Equatable {
         /// The opening amount of money in hand. Zero is an answer, and nothing is none.
         private func opening(_ amount: Decimal?) -> String {
             guard let amount else { return String(localized: "Yok") }
-            return amount == 0 ? format.lira(0) : money(amount)
+            return money(amount)
         }
 
         func line(_ change: RestorePlan.SettingChange) -> Line {

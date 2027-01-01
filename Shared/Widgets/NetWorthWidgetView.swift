@@ -36,7 +36,7 @@ struct NetWorthWidgetView: View {
 
         /// Nil when nothing is missing.
         init?(_ snapshot: WidgetSnapshot, on day: Day) {
-            if let shortfall = snapshot.shortfall(on: day), shortfall > 0 {
+            if let shortfall = snapshot.shortfall(on: day), shortfall < 0 {
                 name = String(localized: "Eldeki para")
                 shortName = name
                 amount = -shortfall

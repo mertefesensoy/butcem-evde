@@ -121,7 +121,7 @@ struct TransactionDraft: Equatable {
     func record(today: Day) throws(FieldProblem) -> LedgerTransaction {
         let amount = try amount.needed(.amount)
         guard let category else { throw FieldProblem(.category, .noCategory) }
-        let day = try day.notAfter(latestDay(today: today))
+        let day = day
         return LedgerTransaction(id: id, day: day, kind: kind, category: category, note: note.withoutEdges, amount: amount)
     }
 

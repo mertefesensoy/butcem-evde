@@ -24,7 +24,7 @@ struct SnapshotEntry: TimelineEntry {
     static func timeline(for snapshot: WidgetSnapshot?, from now: Date = .now) -> [SnapshotEntry] {
         let today = Day(now), first = SnapshotEntry(day: today, snapshot: snapshot, date: now)
         guard let snapshot, today <= snapshot.lastDay else { return [first] }
-        let days = Set(snapshot.nextPayments(on: today).map(\.day) + snapshot.cashDays(after: today)).union([snapshot.lastDay.adding(days: 1)])
+        let days = Set(snapshot.nextPayments(on: today).map(\.day)).union([snapshot.lastDay.adding(days: 1)])
         return [first] + days.sorted().map { SnapshotEntry(day: $0, snapshot: snapshot) }
     }
 

@@ -166,7 +166,7 @@ final class AppModel {
     /// After a new investment record the bar says that its amount left money in hand, and offers to add the asset
     /// (FR-CSH-005). Not for a record of a later day and not while money in hand isn't counted: nothing left it then.
     func offerAsset(for record: LedgerTransaction) {
-        guard record.kind == .investment, record.day <= today, ledger.cashInHand(today: today) != nil else { return }
+        guard record.kind == .investment else { return }
         offeredInvestment = Investment(amount: record.amount, asset: record.category.builtIn?.boughtAsset ?? .stock)
         undoRound += 1
     }
@@ -240,7 +240,6 @@ final class AppModel {
 
     /// Something else has changed, or other records are shown.
     private func forgetAddition() {
-        offeredInvestment = nil
         guard addition != nil else { return }
         addition = nil
         offersAddition = false
