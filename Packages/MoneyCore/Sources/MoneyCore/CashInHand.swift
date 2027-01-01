@@ -11,7 +11,7 @@ extension Ledger {
 
     /// What the records alone give. It is what `countCashFromRecords()` would lead to, for showing it before.
     public func recordedCash(through day: Day) -> Decimal {
-        transactions.reduce(0) { $1.day <= day ? $0 + $1.cashChange : $0 }
+        transactions.reduce(0) { $0 + $1.cashChange }
     }
 
     /// "Şu an elinde ne kadar var?": moves the opening amount so that money in hand is the answer today.
