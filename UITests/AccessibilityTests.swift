@@ -27,12 +27,13 @@ final class AccessibilityTests: XCTestCase {
         // next swipe starts far above. So it is asked at the top only, and on every other page the texts themselves
         // are measured.
         let growing: XCUIAccessibilityAuditType = [.dynamicType, .textClipped]
-        for screen in try Screen.built() {
+        for screen in try Screen.built().flatMap({ [$0, $0, $0, $0] }) {
             XCTContext.runActivity(named: screen.name) { _ in
                 let started = Date.now
                 let findings = Findings()
                 let pages = eachPage(of: screen, largestText: largestText) { app, page in
                     findings.measureButtons(page)
+                    page.probe()
                     keep(page.picture, as: "\(screen.name)\(largestText ? "-xxl" : "")-page\(page.number)")
                     audit(app, page, for: page.number == 1 ? types : types.subtracting(growing), findings)
                     if page.number > 1 && !largestText { findings.measure(page) }

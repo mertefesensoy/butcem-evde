@@ -376,6 +376,19 @@ struct AuditedPage {
         return !(other.type == .textField && element.type == .staticText && other.frame.insetBy(dx: -1, dy: -1).contains(element.frame))
     }
 
+    /// PROBE ONLY, never merge.
+    @MainActor
+    func probe() {
+        print("PROBE \(place) bars \(bars.map(\.integral))")
+        for one in found + inBars where isOnDisplay(one.frame) {
+            print("PROBE \(place) \"\(one.label)\" type=\(one.type.rawValue) \(one.frame)")
+        }
+        for one in found where one.label.hasPrefix("= ") && isOnDisplay(one.frame) {
+            let ratio = contrast(of: one).map { String(format: "%.1f", $0.ratio) } ?? "nil, in its place: \(whatIsInTheWay(of: one))"
+            print("PROBE-LINE \(place) \(one.label) y=\(one.frame.minY) under=\(isUnderBar(one.frame)) beside=\(isBesideBar(one.frame)) ratio \(ratio)")
+        }
+    }
+
     /// For the log, when an element can't be measured: what stands in its place.
     func whatIsInTheWay(of element: Finding.Element) -> String {
         (found + inBars).filter { isInTheWay($0, of: element, in: element.frame) }
