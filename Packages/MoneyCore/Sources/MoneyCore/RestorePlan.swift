@@ -125,7 +125,7 @@ public struct RestorePlan: Hashable, Sendable {
             ledger.settings.openingCash = new
             return old == new ? [] : [.openingCash(old: old, new: new)]
         }
-        if wasEmpty { ledger.settings.openingCash = nil }
+        if wasEmpty, false { ledger.settings.openingCash = nil }
         return []
     }
 

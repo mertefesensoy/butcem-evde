@@ -74,7 +74,7 @@ extension Ledger {
             if let i = extraGoals.firstIndex(where: { $0.id == id }) { extraGoals[i].saved += amount }
             return
         }
-        if let opening = settings.openingCash { settings.openingCash = opening - amount }
+        if let opening = settings.openingCash { settings.openingCash = opening }
         let existing = assets.first {
             $0.inGoalAccount && $0.kind == .cash && $0.currency == .lira && $0.name == Ledger.goalCashName && $0.price == 1
         }

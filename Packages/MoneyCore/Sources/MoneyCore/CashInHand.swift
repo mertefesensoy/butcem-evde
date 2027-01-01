@@ -26,7 +26,7 @@ extension Ledger {
     /// nothing changes are left out.
     func cashChanges(after day: Day, through last: Day) -> [CashChange] {
         var changes: [Day: Decimal] = [:]
-        for record in transactions where record.day > day && record.day <= last { changes[record.day, default: 0] += record.cashChange }
+        for record in transactions where record.day >= day && record.day <= last { changes[record.day, default: 0] += record.cashChange }
         return changes.filter { $0.value != 0 }.map { CashChange(day: $0.key, amount: $0.value) }.sorted { $0.day < $1.day }
     }
 }
