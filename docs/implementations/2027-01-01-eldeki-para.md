@@ -83,7 +83,17 @@ Net worth(t) = assets + Eldeki para(t) − debt(t).
 - [x] A backup written here, sent through the real web version and read back: the same bytes as the fixture `sample-through-web.json`
 - [ ] The app's tests and the new interface tests
 - [ ] Audits and pictures of the four new screens
-- [ ] Mutation check
+- [x] Mutation check of the core: three broken versions on branches of their own, never merged. Each break failed the tests meant for it:
+
+  | What was broken | Tests that failed, among others | Run |
+  |---|---|---|
+  | An older file starts at 0 instead of asking | `anOlderFileChangesNothingUntilThePersonChooses`, `goldenNumbersOfTheDemosOwnData`, `weOpenTheDemosBackup` | [53116155758](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116155758) |
+  | Records dated ahead count at once | `aRecordCountsFromItsDayOn`, `theFigureIsWhatThePersonSaid` | [53116159623](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116159623) |
+  | The widget counts today's records twice | `theWidgetFollowsRecordsDatedAhead`, `theWidgetAgreesWithTheLedgerForItsWholeLife` | [53116163700](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116163700) |
+  | An older backup on an empty phone isn't asked about | `anOlderBackupOnANewPhoneIsAskedAbout` | same run |
+  | "Para ekle" doesn't lower Eldeki para | `moneyForTheGoalOnlyMoves`, `addingToTheGoalNeedsOnlyAnAmount` | same run |
+
+- [ ] Mutation check of the app
 - [ ] On an iPhone: the owner's internal build
 
 ## 7. Related Docs
