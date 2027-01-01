@@ -96,7 +96,7 @@ A day is a calendar day without a time ([FR-CAL-001](../srs/SRS.md#fr-cal-001)).
 - [x] MoneyCore's tests on Linux ([run 53107781760](https://github.com/mertefesensoy/butcem-evde/actions/runs/53107781760)): `aNewRecordEndsOneYearAhead`, `oneYearAgreesWithTheCalendar` (1,600 days compared with Foundation's calendar), `anOldRecordReachesItsOwnDay`, `aNewRecordNeverStartsBeyondTheLimit`, `aFileMayHoldAnyDay`
 - [x] The app's tests on iOS 27.2 ([run 53108045294](https://github.com/mertefesensoy/butcem-evde/actions/runs/53108045294), commit `7c514b9`): `DateLimitTests` (7), `DayRowTests`, `whatComesBackKeepsAnyDay`, `aSpokenRecordIsFromToday`. In the same run: 175 unit tests, 41 interface tests, and the audits of Yeni kayıt, Alım ekle and Yeni borç at normal and largest text
 - [x] The pictures of that run: the date row in Kayıt, Alım ekle, Yeni borç and Borç, and Yeni kayıt at both text sizes, have the same layout as before
-- [x] Mutation check, on the separate branch `agent/date-limit-mutants` that is never merged. Every break was noticed by the tests meant for it:
+- [x] Mutation check, on the separate branch `agent/date-limit-mutants` that is never merged. Every break was noticed by tests meant for it:
 
   | What was broken | Tests that failed | Run |
   |---|---|---|
@@ -111,6 +111,9 @@ A day is a calendar day without a time ([FR-CAL-001](../srs/SRS.md#fr-cal-001)).
   | A restore moves far days | `whatComesBackKeepsAnyDay` | same run |
 
   The last run shows "cancelled": it was stopped after the unit tests, to give the Mac back.
+  Its six breaks (the last six rows) were in one commit; each failure was matched to its break by the code it goes through.
+
+  Two tests passed but were never seen failing: `aNewRecordCanBeOneYearAheadAndNoMore` and `theYearFollowsTheClock`. The check on "Kaydet" was taken out of the debt form only, not out of the form of a record.
 - [ ] The message under the date has not been seen in a picture. It needs a clock that goes back while a form is open; its logic and its text are tested
 - [ ] On an iPhone: the calendar in Yeni kayıt is grey after the limit
 
