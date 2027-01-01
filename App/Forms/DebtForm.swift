@@ -38,7 +38,7 @@ struct DebtDraft: Equatable {
 
     /// Where its calendar ends, and the latest first payment "Kaydet" takes (FR-CAL-003). The instalments after it
     /// follow from it, however far ahead they are.
-    func latestFirstPayment(today: Day) -> Day { .latest(today: today, saved: savedFirstPayment) }
+    func latestFirstPayment(today: Day) -> Day { .latest(today: today, saved: nil) }
 
     /// What was typed, or the first field that is wrong.
     func debt(today: Day) throws(FieldProblem) -> Debt {

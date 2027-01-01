@@ -24,7 +24,7 @@ struct PurchaseDraft: Equatable {
     /// The asset after the purchase, or the first field that is wrong.
     func bought(today: Day) throws(FieldProblem) -> Asset {
         let quantity = try quantity.needed(.quantity), price = try price.needed(.price)
-        let day = try day.notAfter(latestDay(today: today))
+        let day = self.day
         let rate = asset.currency == .dollar ? try rate.orZero(.rate) : 0
         return asset.adding(Lot(day: day, quantity: quantity, unitPrice: price, rate: rate))
     }

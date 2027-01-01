@@ -109,7 +109,7 @@ struct TransactionDraft: Equatable {
     // MARK: Saving
 
     /// Where its calendar ends, and the latest day "Kaydet" takes (FR-CAL-003).
-    func latestDay(today: Day) -> Day { .latest(today: today, saved: savedDay) }
+    func latestDay(today: Day) -> Day { .latest(today: today, saved: nil) }
 
     /// Whether closing the form would lose something. Another kind alone is nothing yet in a new record.
     func differs(from start: TransactionDraft) -> Bool {
