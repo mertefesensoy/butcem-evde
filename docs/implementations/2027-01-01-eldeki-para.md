@@ -93,7 +93,18 @@ Net worth(t) = assets + Eldeki para(t) − debt(t).
   | An older backup on an empty phone isn't asked about | `anOlderBackupOnANewPhoneIsAskedAbout` | same run |
   | "Para ekle" doesn't lower Eldeki para | `moneyForTheGoalOnlyMoves`, `addingToTheGoalNeedsOnlyAnAmount` | same run |
 
-- [ ] Mutation check of the app
+- [x] Mutation check of the app: seven breaks at once on the branch `agent/cash-app-mutants`, never merged ([run 53116569823](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116569823)). Ten tests failed, and every break is among them. The run shows "cancelled": I stopped it after its tests, to give the Mac back:
+
+  | What was broken | Tests that failed |
+  |---|---|
+  | The offer to add the asset comes although no money left | `theBarSaysNothingWhenNothingLeft` |
+  | The offer stays after another change | `anotherChangeTakesTheOfferAway` |
+  | An empty answer to "Şu an elinde ne kadar var?" counts as 0 | `theQuestionTakesZeroButNotNothing` |
+  | The restore preview says "Yok" for an opening amount of 0 | `thePreviewNamesTheOpeningAmount` |
+  | The widget doesn't wake up on the day of a record dated ahead | `aRecordDatedAheadCountsFromItsDay` |
+  | The widget leaves out an Eldeki para below zero | `theNetWorthWidgetHasTheLakeOfOzet`, for both amounts below zero |
+  | The record form takes any day (FR-CAL-003) | `aNewRecordCanBeOneYearAheadAndNoMore`, `theYearFollowsTheClock`, `anOldRecordFarAheadKeepsItsDay`, `anOldRecordOfTodayCannotMoveBeyondTheYear` |
+
 - [ ] On an iPhone: the owner's internal build
 
 ## 7. Related Docs
