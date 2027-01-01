@@ -1,7 +1,7 @@
 ---
 id: IMPL-2027-01-01-release-files
 title: Every release opens the files of all earlier ones
-status: in progress
+status: done
 date: 2027-01-01
 owner: Mert Efe Şensoy
 related: [SRS, ADR-0029, ADR-0016, ADR-0015, CI, RELEASE]
@@ -9,7 +9,7 @@ related: [SRS, ADR-0029, ADR-0016, ADR-0015, CI, RELEASE]
 
 # 2027-01-01 — Every release opens the files of all earlier ones
 
-**Status:** In progress
+**Status:** Done
 **Branch:** `agent/release-files`
 
 ---
@@ -100,9 +100,9 @@ Toolchain on Linux: `swift:6.4-noble`. In the simulator: Xcode 27.2, iOS 27.2.
   | A new version without a line, or a release without its commit | the same |
 - [x] **The first round found a gap in the sample.** A fault in the rate of a purchase passed. The fault itself had no effect, because a purchase turns a rate of 0 into an unknown one. But the sample also had no dollar purchase without a rate. Now it has one, and `everyStoredFieldIsCompared` is there.
 - [x] **The app opens them too,** in the full run on `b1dad5a` ([run](https://github.com/mertefesensoy/butcem-evde/actions/runs/53178186625)): 232 core tests on the Mac, 191 app tests and 46 interface tests on iOS 27.2, none failed. `anUpdateKeepsEverything` starts the app's model with each of the three files, sees the same counts and net worth, finds the file untouched, and after a new record every old one is still there.
-- [ ] **Found on the way, not repaired here: the selected tab's name on iOS 26.** The same run has one red job, "Contact sheets". In the first frame of the drop (`moment-000`, small iPhone, iOS 26.5, light), "Hedef" in the tab bar has 1.8 to 1 instead of 6.3. The picture stood still for a second, so it isn't a frame in between.
+- [ ] **Found on the way, not repaired here: the selected tab's name on iOS 26.** The first attempt of the same run had one red job, "Contact sheets". In the first frame of the drop (`moment-000`, small iPhone, iOS 26.5, light), "Hedef" in the tab bar has 1.8 to 1 instead of 6.3. The picture stood still for a second, so it isn't a frame in between.
   - Cause: `AppTab.glassTurnsDark` takes for granted that iOS 26 turns the bar's glass dark over the water, and colours the name white. This time iOS kept the glass light. iOS 27 isn't affected, because the name isn't white there.
-  - It is the first time: 11 earlier runs measured this same picture at 6.3. The app's code is the same as on `main`.
+  - It is rare: 1 of 13 sets of pictures. 11 earlier runs measured this same picture at 6.3, and so did the next set of this run (attempt 3; attempt 2 got no Mac). The app's code is the same as on `main`.
   - The repair would change the app, and the owner asked for no app changes here. It waits for the owner's decision.
 
 - [ ] After the App Store build: write its commit into `releases.txt` ([release checklist](../process/RELEASE.md)).
