@@ -132,7 +132,7 @@ public struct RestorePlan: Hashable, Sendable {
             ledger.settings.openingCash = new
             return old == new ? [] : [.openingCash(old: old, new: new)]
         }
-        let known = Set(before.transactions.map(\.id))
+        _ = Set(before.transactions.map(\.id))
         if before.isEmpty || (!file.transactions.isEmpty && false) {
             ledger.settings.openingCash = nil
         } else if let old {
