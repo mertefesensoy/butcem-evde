@@ -1,44 +1,19 @@
 name: Mutants
-# Throw-away branch, never merged: a job is green when the tests notice the fault.
+# Throw-away branch, never merged. This push only writes the samples again.
 on:
   push:
     branches: [agent/release-files-mutants]
 permissions:
   contents: read
 jobs:
-  mutant:
-    name: ${{ matrix.fault }}
+  write:
     runs-on: ubuntu-latest
     container: swift:6.4-noble
     timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        by: [test]
-        fault: [lots-dropped, opening-cash-guessed, opening-cash-not-written, note-cut, rate-guessed, stored-word-changed, due-today-unpaid, investing-is-spending]
-        include:
-          - { by: files, fault: sample-edited }
-          - { by: files, fault: list-edited }
-          - { by: files, fault: version-without-a-line }
-          - { by: files, fault: commit-not-written-down }
     steps:
       - uses: actions/checkout@v7
-      - name: Put the fault in
-        run: |
+      - run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          command -v python3 || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null)
-          python3 .github/mutants/mutate.py ${{ matrix.fault }}
-          git diff --stat
-      - name: Is it caught
-        shell: bash
-        run: |
-          if [ "${{ matrix.by }}" = test ]; then
-            swift build --build-tests --package-path Packages/MoneyCore
-            if swift test --skip-build --package-path Packages/MoneyCore --filter ReleaseFilesTests > out.log 2>&1; then echo "SURVIVED"; exit 1; fi
-            grep -E "recorded an issue" out.log | cut -c1-420 | head -12
-            grep -q "ReleaseFilesTests.swift.*Expectation failed" out.log || { tail -20 out.log; echo "failed for another reason"; exit 1; }
-          else
-            if (bash scripts/releases/samples.sh out && diff -r -x releases.txt out Packages/MoneyCore/Tests/MoneyCoreTests/Fixtures/releases) > out.log 2>&1; then echo "SURVIVED"; exit 1; fi
-            tail -12 out.log | cut -c1-300
-          fi
-          echo "CAUGHT ${{ matrix.fault }}"
+          bash scripts/releases/samples.sh release-files
+      - uses: actions/upload-artifact@v7
+        with: { name: release-files, path: release-files }

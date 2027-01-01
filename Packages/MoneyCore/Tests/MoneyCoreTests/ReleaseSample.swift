@@ -97,6 +97,9 @@ enum ReleaseSample {
             .adding(Lot(day: Day("2025-02-28"), quantity: number("0.5"), unitPrice: number("61250.75"), rate: number("36.45")))
             .adding(Lot(day: Day("2026-06-30"), quantity: number("0.125"), unitPrice: 71_000, rate: number("40.9")))
         all.append(dollarLots)
+        // One purchase with its rate and one without: what was paid in lira stays unknown, and isn't counted as nothing.
+        all.append(asset("dollar-mixed", "Örnek Coin 3", .crypto, "4", cost: "150", price: "180", currency: .dollar)
+            .adding(Lot(day: Day("2026-09-30"), quantity: 2, unitPrice: 165, rate: number("42.1"))))
         // 32 ÷ 3: an average that no decimal holds exactly.
         let liraLots = asset("lira-lots", "Örnek Fon", .fund, "0", cost: "0", price: "12.345")
             .adding(Lot(day: Day("2026-01-31"), quantity: 1, unitPrice: 10))
