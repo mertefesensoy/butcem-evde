@@ -12,6 +12,12 @@ Sorunu sensoymertefe@gmail.com adresine yaz. Tutarlarını ya da yedek dosyanı 
 
 **Taksitleri gider olarak da yazmalı mıyım?** Kart taksitlerini yazma: kredi kartı ödemesini gider olarak yazarsın, taksitler onun içindedir. Kredi taksitini ise ödediğinde "Kredi taksiti" gideri olarak yaz; Borç ekranı aylık giderine bir şey eklemez.
 
-**Net varlığım neden taksit günü değişti?** Bir taksit, günü geldiğinde ödenmiş sayılır; kalan borcun azalır, net varlığın artar.
+**Eldeki para nasıl hesaplanır?** Başlangıç tutarına gelirlerin ve yatırım satışların eklenir, giderlerin ve yatırım kayıtların ondan düşer. Yalnızca bugüne kadarki kayıtlar sayılır; transfer ve devir onu değiştirmez. Tutar doğru değilse ya da eksi görünüyorsa Özet ekranında "Eldeki para"ya dokun ve şu an elinde ne kadar olduğunu yaz.
+
+**Maaş hesabımı varlık olarak eklemeli miyim?** Hayır. Oradaki para Eldeki para içinde sayılır; varlık olarak da eklersen iki kez sayılır.
+
+**Yatırım yazdım, net varlığım azaldı. Neden?** Yatırım kaydı parayı eldeki parandan çıkarır. Aldığın varlığı Yatırım ekranında ekleyince net varlığına geri gelir.
+
+**Net varlığım neden taksit günü değişti?** Bir taksit, günü geldiğinde ödenmiş sayılır; kalan borcun azalır, net varlığın artar. Ödemeyi gider olarak yazınca eldeki paran azalır, net varlığın da geri iner.
 
 **Face ID çalışmıyor.** Telefonunun parolasıyla da açabilirsin.

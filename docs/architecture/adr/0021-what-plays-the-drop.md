@@ -25,7 +25,7 @@ related: [SCREEN-HEDEF, SRS]
 
 ## Alternatives considered
 
-- **Also for records of the kind Yatırım.** Such a record raises no level: net worth comes from assets, and the savings rate from income and spending. The drop would land and nothing would rise, which breaks "water always means a real number".
+- **Also for records of the kind Yatırım.** Such a record raises no level: it takes money out of money in hand, so net worth falls until the asset is added ([ADR-0019](0019-money-in-hand.md)), and the savings rate comes from income and spending. The drop would land and nothing would rise, which breaks "water always means a real number".
 - **Also for a cash asset in the goal account.** It does raise the lake, but from a form over another screen; the person would have to be taken to Hedef to see it.
 
 ## Backlinks

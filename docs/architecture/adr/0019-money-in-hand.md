@@ -66,8 +66,13 @@ The demo's own data has no opening amount, so its golden numbers are what they w
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Changelog](../../../CHANGELOG.md)
+- [Günaydın Mert](../../../MORNING.md)
+- [Widgets get a small file that follows the calendar](0017-the-widgets-snapshot.md)
+- [The drop plays only where water rises in front of the person](0021-what-plays-the-drop.md)
 - [What "Eldeki para" does where the rule is silent](0028-money-in-hand-the-open-questions.md)
 - [Architecture decision records](README.md)
+- [Forms, new record to goal](../../design/screens/forms.md)
 - [Income reaches net worth through "Eldeki para"](../../implementations/2027-01-01-eldeki-para.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

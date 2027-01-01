@@ -9,9 +9,10 @@ Every field of App Store Connect, with the exact text to paste. Everything here 
 ## Before you start
 
 1. The branch is merged into `main`, and the two addresses below open in a private browser window.
-2. **A new build.** Build 1 is for internal testing only, and Apple doesn't accept such a build for the store. On GitHub: "Actions", "TestFlight", "Run workflow", branch `main`, purpose **App Store**, then approve it. When the run is green, wait until App Store Connect has processed the build.
-3. Install that build from TestFlight and open it once. It is the one people will get.
-4. In App Store Connect, [no agreement may be waiting](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/). A free app needs no Paid Apps Agreement, no bank details and no tax forms.
+2. **An internal build first.** Build 1 is older than "Eldeki para". On GitHub: "Actions", "TestFlight", "Run workflow", branch `main`, purpose **internal test** (the default), then approve it. Install it from TestFlight over build 1 and try it with your own records.
+3. **Then the build for the store.** Apple doesn't accept an internal build there. The same again with the purpose **App Store**. When the run is green, wait until App Store Connect has processed the build.
+4. Install that build from TestFlight and open it once. It is the one people will get.
+5. In App Store Connect, [no agreement may be waiting](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/). A free app needs no Paid Apps Agreement, no bank details and no tax forms.
 
 ## 1. The version: "iOS App", 1.0
 
@@ -30,7 +31,7 @@ Upload all six of a folder at once and check that they stand in the order 1 to 6
 
 | Picture | Caption | Screen in it |
 |---|---|---|
-| 1 | Evinin bütçesi bir arada | Özet |
+| 1 | Ev bütçen tek yerde | Özet |
 | 2 | Damlaya damlaya göl olur | Hedef |
 | 3 | Bu ay elinde ne kaldı? | Aylar, one month |
 | 4 | Kaç taksit kaldı? | Borç |
@@ -56,7 +57,7 @@ HEDEF
 Tek bir büyük hedef seç. Ekran bir göldür: dibi sıfır, üstteki çizgi hedefin fiyatı, su da biriktirdiğin kadar. Her ay ne kadar ayırdığını yazarsan hedefe hangi ayda ulaşacağını hesaplar.
 
 ÖZET VE AYLAR
-Net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Yatırım gider sayılmaz. Satış, transfer ve devreden para toplamlara karışmaz.
+Eldeki paran, net varlığın, bu ayın geliri ve gideri, ay ay ve yıl yıl karşılaştırma. Gelirin eldeki parana eklenir, giderin ve yatırımın ondan düşer. Yatırım gider sayılmaz. Satış, transfer ve devreden para gelir ve gider toplamlarına karışmaz.
 
 BORÇ
 Kart taksitlerinin hangi ay ne kadar tutacağını, her borçta kaç taksit kaldığını gör. Kart taksitlerini ayrıca gider olarak yazma; kart ödemesinin içindedir.

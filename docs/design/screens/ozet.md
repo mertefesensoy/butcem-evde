@@ -17,7 +17,7 @@ Large title "Özet", "Ayarlar" leading, "Kayıt ekle" trailing. An inset grouped
 
 ## 1. The lake card (first section, zero insets)
 
-At least 220 pt tall, the width of the section. **Its full height is everything owned: water is net worth, sky is debt.** Sample: 214.400 of 284.500 is 75,4% water.
+At least 220 pt tall, the width of the section. **Its full height is everything owned, money in hand included: water is net worth, sky is what is missing.** That is debt and, when it is below zero, money in hand. Sample: 214.400 of 284.500 is 75,4% water.
 
 | | What | How |
 |---|---|---|
@@ -35,14 +35,21 @@ At least 220 pt tall, the width of the section. **Its full height is everything 
 | No debt | Full. The top row says "Borç yok" |
 | Debt larger than assets | Empty: all sky. Net varlık **-12.300 TL**, and the last line says "Borcun, varlıklarından 12.300 TL fazla." |
 | Debt, nothing owned | The same |
+| Money in hand below zero | The sky has a line more, "Eldeki para **-12.400 TL**", above the debt. The height is what is owned without it, so the water is still net worth. The last line always says "Varlıklarının toplamı", because "Borcun fazla" would name the wrong reason |
 | Dollar assets, no rate today | "Net varlık, eksik". The next section says why |
 | Nothing owned, nothing owed, but records exist | No card. The list starts with this month |
 
 ## 2. What is missing (only when something is)
 "Dolarla tuttuğun %lld varlık sayılmadı: dolar kuru yazılmamış." with symbol `exclamationmark.circle` in `ikincil`, and the button "Dolar kurunu yaz", which opens [the price form](forms.md#prices). The number counts the assets whose `missingRate` is `.today`, wherever they are kept.
 
+<a id="eldeki-para"></a>
+## 2b. "Eldeki para" (only for records from before there was one)
+Shown while the ledger has no opening amount ([FR-CSH-003](../../srs/SRS.md#fr-csh-003)), right under the card. Two rows: "Elindeki tutarı yaz" opens [the question](forms.md#eldeki-para); "Kayıtlarından hesapla" has the amount it would lead to at its end and chooses it. Footer: "Elindeki para net varlığına henüz katılmıyor. Birini seçene kadar hiçbir tutar değişmez.", "Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır." and, when there is a cash asset outside the goal account, "Maaş hesabını Nakit varlık olarak eklediysen onu sil; yoksa iki kez sayılır." Nothing else on the page changes until then.
+
 ## 3. "Nelerden oluşuyor?"
-`AmountRow`s in the demo's order, empty groups left out: Hisse 97.200 TL · Altın 47.200 TL · Fon 43.800 TL · Döviz · Kripto 36.000 TL · Nakit 15.000 TL · Diğer · Örnek araç hesabı 45.300 TL · **Kalan borç -70.100 TL**, the only one in red. They add up to net worth. Without a goal name the account is "Hedef hesabı".
+First **Eldeki para 15.000 TL**, with the pocket symbol and its name in `gol`, because a tap opens [the question](forms.md#eldeki-para). Always there once it is counted, also at 0. Below zero the amount is in `kotu` with its sign, and under it stand "Kayıtlarına göre elinde olandan fazlası çıkmış. Yazmadığın bir gelir olabilir." and the button "Elindeki tutarı yaz".
+
+Then `AmountRow`s in the demo's order, empty groups left out: Hisse 97.200 TL · Altın 47.200 TL · Fon 43.800 TL · Döviz · Kripto 36.000 TL · Nakit · Diğer · Örnek araç hesabı 45.300 TL · **Kalan borç -70.100 TL**, the only one in red. They add up to net worth. Without a goal name the account is "Hedef hesabı".
 
 ## 4. "Aralık 2026"
 1. `GaugeRow`: bowl at 36,6%, Tasarruf oranı **%36,6**
@@ -88,6 +95,13 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 | Net varlık, eksik |
 | Varlıklarının toplamı %@ |
 | Borç yok |
+| Eldeki para |
+| Elindeki tutarı yaz |
+| Kayıtlarından hesapla |
+| Elindeki para net varlığına henüz katılmıyor. Birini seçene kadar hiçbir tutar değişmez. |
+| Kayıtlarından hesaplarsan, ilk kaydından önce elinde para olmadığı varsayılır. |
+| Maaş hesabını Nakit varlık olarak eklediysen onu sil; yoksa iki kez sayılır. |
+| Kayıtlarına göre elinde olandan fazlası çıkmış. Yazmadığın bir gelir olabilir. |
 | Borcun, varlıklarından %@ fazla. |
 | Su seviyesi %@ |
 | Nelerden oluşuyor? |
@@ -112,6 +126,7 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 <!-- backlinks:start -->
 - [Design, the rules every screen shares](../README.md)
 - [Aylar, the months](aylar.md)
+- [Forms, new record to goal](forms.md)
 - [Settings, backup, restore and the lock](settings-restore-lock.md)
 - [Empty, sample, problems and undo](states.md)
 - [Yatırım, the investments](yatirim.md)

@@ -31,7 +31,7 @@ Large title "Yatırım", "Ayarlar" leading, "Varlık ekle" trailing. A native li
    Without a target the note is the kind: "+%34,7 · Hisse". The gain is `gelir` or `kotu`, the rest `ikincil`.
    **Open:** Adet 400 · Fiyat 128,00 TL, note "29 Aralık 2026" · Ortalama maliyet 95,00 TL · Toplam maliyet 38.000 TL · Kâr / zarar **+13.200 TL** · Alınan temettü 1.800 TL · "Alım ekle" · "Düzenle".
 5. **"Kripto":** the same rows. Örnek Coin **36.000 TL**, note "+%4,2" and nothing about the target, which doesn't cover crypto · open: Adet 120 · Fiyat 7,50 USD.
-6. **"Nakit":** Vadesiz hesap **15.000 TL**; a tap edits. Its name is `gol`, like every row that opens a form.
+6. **"Nakit",** when there is any: name and value, for example "Yabancı para 15.000 TL"; a tap edits. Its name is `gol`, like every row that opens a form. The sample has none: its current account is [Eldeki para](ozet.md#eldeki-para).
 7. Footer of the last section, when the goal account has something: "Hedef hesabındaki varlıklar Hedef sekmesinde."
 
 A swipe deletes with [undo](states.md#undo).

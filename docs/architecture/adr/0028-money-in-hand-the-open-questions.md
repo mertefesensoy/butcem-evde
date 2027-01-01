@@ -37,6 +37,7 @@ related: [ADR-0019, SRS]
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Günaydın Mert](../../../MORNING.md)
 - [Architecture decision records](README.md)
 - [Income reaches net worth through "Eldeki para"](../../implementations/2027-01-01-eldeki-para.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)

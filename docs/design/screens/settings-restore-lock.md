@@ -34,6 +34,7 @@ A sheet from every tab: `Form`, inline title, "Bitti" trailing. Changes apply at
 
 1. The file's name and "243 kayıt".
 2. **"Ne olacak?":** Eklenecek **12** · Değişecek **3** · Aynı kalacak **228**. Footer "Sende olup yedekte olmayan kayıtlar silinmez." and, unless the records can't be read, "Bu geri alınamaz. Önce yedek alabilirsin."
+   Then, whenever it would change, **"Eldeki para":** "Şimdi" and "Yükledikten sonra". Records from the file count in it, so it can change without any setting. When neither the file nor the phone has an opening amount: "Özet'te sorulur".
 3. **"Değişecek kayıtlar",** when there are any: each with its name, a transaction also with its day, "Şimdi 11.700,00 TL" and "Yedekte 12.100,00 TL". Further goals are in this list too. More than 20: the first 20, then "ve 14 kayıt daha".
 4. **"Değişecek ayarlar":** the name, "Şimdi 40,00 TL", "Yedekte 41,20 TL". Also the main goal's name, price, monthly saving and contribution. A toggle "Bunları da yükle", on (`includesSettings`); off, they stay listed, in `ikincil`.
 5. **"Onarılanlar",** when there are any: "Yedekteki 2 alan okunamadı; yerine sıfır, boş ya da bugünün tarihi gelebilir. Yükledikten sonra kayıtlarını kontrol et."
@@ -111,6 +112,10 @@ No account, no appearance or language setting (iOS has them), no app rating, no 
 | Yükle |
 | %lld kayıt |
 | Ne olacak? |
+| Şimdi |
+| Yükledikten sonra |
+| Özet'te sorulur |
+| Eldeki paranın başlangıcı |
 | Eklenecek |
 | Değişecek |
 | Aynı kalacak |

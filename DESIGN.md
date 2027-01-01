@@ -81,7 +81,7 @@ The level is always a true number. There are two ways to show it.
 ### The lake, a scene used twice
 
 - **Hedef** is a full-screen lake. The bottom is 0, a dotted line near the top is the goal price, and the water stands at the real percentage (sample: 43,9%). The percentage is large in the sky, with "2030 Temmuz'da olur" under it. Saved, remaining and the add button sit in the water. Text turns white where water covers it. At 100% it says "Göl doldu".
-- **Özet** has one lake card. Its full height is everything owned, the water is net worth, the sky is debt (sample: 284.500 owned, 70.100 owed, 75,4% water). If debt exceeds assets it is empty, and the text says so. The small net worth widget is the same card (proposed).
+- **Özet** has one lake card. Its full height is everything owned, money in hand included, the water is net worth, the sky is debt (sample: 284.500 owned, 70.100 owed, 75,4% water). Money in hand below zero is sky too. If more is missing than owned it is empty, and the text says so. The small net worth widget is the same card (proposed).
 - **The shore (proposed):** a far bank stands behind the water and two steps of depth lie under it. All of them are measured from the surface, the bank stays in the lowest third of the sky, and none has a straight edge, so the one straight line is always the level.
 
 ### The bowl, a small round gauge
