@@ -63,8 +63,10 @@ The plan, in order.
 
 ## 6. Verification
 
-- [ ] `node scripts/store/check.mjs --final`
-- [ ] The store pictures' own check, with planted mistakes
+- [x] `node scripts/store/check.mjs --final`: 7 Turkish texts fit, 10 planted mistakes were found, nothing left to fill in
+- [x] `node scripts/store/art/build.mjs`: 12 files in 2 sizes, 23 texts at 5.4 : 1 or better, 10 things clear of the seams, 81 numbers read back. Each run first tries planted mistakes and stops if one gets through
+- [x] `node scripts/store/art/build.mjs --rebuild`: drawn twice from nothing, the same bytes as the files here
+- [x] Picture 1 was made again after "Eldeki para": the capture of Özet comes from [run 53124822667](https://github.com/mertefesensoy/butcem-evde/actions/runs/53124822667). That run's captures for pictures 2 to 6 are the same as before, pixel for pixel
 - [ ] Full CI on the last commit
 
 ## 7. Related Docs
