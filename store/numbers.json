@@ -40,12 +40,15 @@
     "nextMonthAmount": "4.250,00 TL",
     "debt1Left": "12.000,00 TL",
     "debt1Paid": "4/9",
+    "debt1ToPay": "5",
     "debt1Monthly": "2.400,00 TL",
     "debt2Left": "7.400,00 TL",
     "debt2Paid": "2/6",
+    "debt2ToPay": "4",
     "debt2Monthly": "1.850,00 TL",
     "debt3Left": "50.700,00 TL",
     "debt3Paid": "11/24",
+    "debt3ToPay": "13",
     "debt3Monthly": "3.900,00 TL"
   },
   "5": {

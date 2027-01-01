@@ -26,7 +26,7 @@ const plant = (x, y, k = 1, pot = 'su', leaf = 'uzak') => group(
     + drawn('M-66 -122H66L50 0H-50Z', pot) + drawn('M-82 -156H82V-116H-82Z', pot), { x, y, size: k });
 /** A glass of tea on its saucer, with a spoon: wide rim, slim waist, round belly. */
 const GLASS = 'M-50 -176C-50 -142 -31 -132 -31 -108C-31 -88 -47 -80 -47 -54C-47 -30 -36 -18 -22 -18H22C36 -18 47 -30 47 -54C47 -80 31 -88 31 -108C31 -132 50 -142 50 -176Z';
-const tea = (id, x, y, k = 1) => group(line('M26 -24L84 -196', 'derin', 11) + fill(GLASS, 'white') + clip(id, `<path d="${GLASS}"/>`, rect(-60, -146, 120, 140, 'su')) + line(GLASS, 'derin', 11)
+const tea = (id, x, y, k = 1) => group(line('M8 -70L70 -236', 'derin', 11) + fill(GLASS, 'white') + clip(id, `<path d="${GLASS}"/>`, rect(-60, -146, 120, 140, 'su')) + line(GLASS, 'derin', 11)
     + drawn('M-88 -18H88L66 6H-66Z', 'white', 11), { x, y: y - 6, size: k });
 /** The cat, from behind. Its seat is at y = 0; its tail hangs over an edge or lies on the floor. */
 const HANGS = 'M70 -30C132 -36 158 14 140 66C130 98 138 124 160 130', LIES = 'M70 -32H168C226 -32 236 -84 204 -112';
@@ -67,14 +67,14 @@ function front() {
     a += box(274, 1092, 772, FLOOR - 1092 + 10, 'su', 54, 18) + screen('ozet', 334, 1140, 652, { frame: 14 });
     a += box(260, 1390, 30, 96, 'kum', 8, 11) + box(260, 1960, 30, 96, 'kum', 8, 11) + ring(1017, 1850, 20, 'derin', 11, 'kum');
     // the lantern on its bracket
-    a += box(56, 1236, 34, 110, 'su', 8, 12) + line('M90 1290H166V1330M90 1326L126 1290', 'derin', 14) + drawn('M110 1398H222L200 1534H132Z', 'sig') + drawn('M94 1398L166 1340L238 1398Z', 'su') + box(136, 1534, 60, 22, 'su', 8, 12);
+    a += group(box(56, 1236, 34, 110, 'su', 8, 12) + line('M90 1290H166V1330M90 1326L126 1290', 'derin', 14) + drawn('M110 1398H222L200 1534H132Z', 'sig') + drawn('M94 1398L166 1340L238 1398Z', 'su') + box(136, 1534, 60, 22, 'su', 8, 12), { x: -18 });
     // the letter box, with a letter
-    a += group(box(-62, -108, 124, 112, 'white', 4, 11) + line('M-58 -102L0 -50L58 -102', 'derin', 9), { x: 1164, y: 1470, turn: -5 }) + box(1078, 1440, 172, 150, 'su', 18, 14) + box(1066, 1424, 196, 46, 'su', 14, 14) + line('M1120 1524h88', 'derin', 12);
+    a += group(box(-62, -108, 124, 112, 'white', 4, 11) + line('M-58 -102L0 -50L58 -102', 'derin', 9), { x: 1172, y: 1470, turn: -5 }) + box(1090, 1440, 164, 150, 'su', 18, 14) + box(1078, 1424, 188, 46, 'su', 14, 14) + line('M1130 1524h84', 'derin', 12);
     // two steps; the pot and the wallet stand on the lower one
     a += box(206, FLOOR - 28, 908, 58, 'white', 12) + box(56, FLOOR + 26, 1208, 72, 'white', 12);
-    a += plant(196, FLOOR + 22, 0.96) + keep('wallet', 950, FLOOR - 250, 284, 276, wallet(1092, FLOOR - 82, 5.6, 6));
+    a += plant(168, FLOOR + 22, 0.92) + keep('wallet', 950, FLOOR - 250, 284, 276, wallet(1092, FLOOR - 82, 5.6, 6));
     a = clip('outside', `<rect x="-60" y="-60" width="${W + 60 + GAP / 2}" height="${H + 120}"/>`, a);
-    return a + caption('Evinin bütçesi|bir arada', 'Gelir, gider, borç ve yatırım');
+    return a + caption('Ev bütçen|tek yerde', 'Gelir, gider, borç ve yatırım');
 }
 
 /** 2. The window over the lake: the phone is its middle part, and the lake goes on beside it. Rows of the capture. */
@@ -82,24 +82,23 @@ const LAKE = { x: 246, y: 800, w: 828, from: 156, goal: 453, water: 1597, to: 26
 function livingRoom() {
     const k = LAKE.w / W, at = (row) => LAKE.y + (row - LAKE.from) * k, water = at(LAKE.water), sill = at(LAKE.to);
     const far = (x, s) => group(fill('M-20 20V-60C30 -110 90 -104 150 -44V20Z', 'uzak'), { x, y: water, sx: s });
-    let a = box(84, LAKE.y - 24, 1152, sill - LAKE.y + 40, 'su', 12, 18);
-    a += clip('lake', `<rect x="112" y="${LAKE.y}" width="1096" height="${n(sill - LAKE.y)}"/>`, rect(100, LAKE.y, 1120, 1700, 'sig') + far(112, 1) + far(1208, -1) + rect(100, water, 1120, 1000, 'derin')
-        + line(`M112 ${n(at(LAKE.goal + 1))}H1208`, 'derin', 6, ' stroke-dasharray="0.1 15"')
-        + fill(`M100 ${n(water + 262)}C160 ${n(water + 232)} 200 ${n(water + 236)} 250 ${n(water + 256)}V2500H100Z`, 'dip') + fill(`M1060 ${n(water + 250)}C1120 ${n(water + 240)} 1170 ${n(water + 262)} 1220 ${n(water + 300)}V2500H1060Z`, 'dip'));
+    let a = box(112, LAKE.y - 24, 1096, sill - LAKE.y + 40, 'su', 12, 18);
+    a += clip('lake', `<rect x="138" y="${LAKE.y}" width="1044" height="${n(sill - LAKE.y)}"/>`, rect(100, LAKE.y, 1120, 1700, 'sig') + far(112, 1) + far(1208, -1) + rect(100, water, 1120, 1000, 'derin')
+        + line(`M112 ${n(at(LAKE.goal + 1))}H1208`, 'derin', 6, ' stroke-dasharray="0.1 15"'));
     a += screen('damla', LAKE.x, LAKE.y, LAKE.w, { window: [0, LAKE.from, W, LAKE.to - LAKE.from], r: 4, frame: 16, edge: 'su' }) + line(`M${LAKE.x - 20} ${LAKE.y}V${n(sill)}M${LAKE.x + LAKE.w + 20} ${LAKE.y}V${n(sill)}`, 'derin', 9);
     const curtain = (x, s) => group(drawn('M0 0H170C166 330 150 640 74 900H-16Z', 'uzak') + line('M56 22C54 340 40 644 16 880M114 22C110 340 90 620 46 880', 'derin', 9)
         + drawn('M-16 930H74C100 1140 112 1370 116 1580H-26Z', 'uzak') + line('M18 960C24 1160 30 1380 32 1564M48 960C62 1160 72 1380 76 1564', 'derin', 9) + box(-32, 888, 122, 54, 'white', 24), { x, y: 748, sx: s });
     a += curtain(90, 1) + curtain(1230, -1) + line('M90 738H1230', 'derin', 30) + line('M90 738H1230', 'su', 8) + dot(90, 738, 27) + dot(1230, 738, 27);
     // the radiator under the sill, fed by the pipe
     const warm = sill + 92;
-    a += line(`M1060 ${n(warm + 74)}H1160V${PIPE - 70}`, 'derin', 46) + line(`M1060 ${n(warm + 74)}H1160V${PIPE - 70}`, 'kum', 19) + box(1128, PIPE - 78, 64, 40, 'su', 10, 14);
-    a += Array.from({ length: 11 }, (_, i) => box(224 + i * 76, warm, 76, 142, 'white', 28)).join('');
-    a += box(60, sill, 1200, 58, 'white', 12) + keep('wallet', 88, sill - 184, 196, 186, wallet(186, sill - 70, 3.7, -6)) + keep('cat', 930, sill - 316, 290, 440, cat(1118, sill + 4, 0.9, { sx: -1 }));
+    a += line(`M1060 ${n(warm + 74)}H1146V${PIPE - 70}`, 'derin', 46) + line(`M1060 ${n(warm + 74)}H1146V${PIPE - 70}`, 'kum', 19) + box(1114, PIPE - 78, 64, 40, 'su', 10, 14);
+    a += Array.from({ length: 11 }, (_, i) => box(224 + i * 76, warm, 76, 142, 'uzak', 28)).join('');
+    a += box(60, sill, 1200, 58, 'white', 12) + keep('wallet', 88, sill - 166, 176, 168, wallet(174, sill - 63, 3.3, -6)) + keep('cat', 984, sill - 290, 246, 400, cat(1144, sill + 4, 0.82, { sx: -1 }));
     return a + caption('Damlaya damlaya|göl olur', 'Hedefine para ekledikçe su yükselir');
 }
 
 /** 3. The kitchen: the month hangs on the fridge, and the tap drips into the bowl of the savings rate. */
-const SINK = 1128;
+const SINK = 1128, PAPER = '#F2F2F7'; // the page of iOS lists, so that the sheet is the screen's own ground
 function kitchen() {
     let a = '';
     for (let y = 690; y < FLOOR - 20; y += 150) a += line(`M-30 ${y}H${W + 30}`, 'uzak', 8);
@@ -107,8 +106,8 @@ function kitchen() {
     a += box(140, FLOOR - 40, 120, 40, 'derin', 8) + box(712, FLOOR - 40, 120, 40, 'derin', 8);
     a += box(56, 744, 860, FLOOR - 744 - 28, 'white', 72, 20) + line('M56 956H916', 'derin', 18) + line('M862 824v72M862 1016v240', 'derin', 22);
     // the page under two magnets
-    const page = { x: 112, y: 1100, w: 690, turn: -1.4 }, high = page.w * 1962 / 1248;
-    a += group(box(-26, -84, page.w + 52, high + 112, 'white', 10, 13), page) + screen('ay', page.x, page.y, page.w, { window: [36, 424, 1248, 1962], r: 6, frame: 0, turn: page.turn });
+    const page = { x: 124, y: 1104, w: 676, turn: -1.4 }, high = page.w * 1962 / 1248, sheet = `x="-26" y="-88" width="${page.w + 52}" height="${n(high + 88)}" rx="10"`;
+    a += group(`<rect ${sheet} fill="${PAPER}"/>`, page) + screen('ay', page.x, page.y, page.w, { window: [36, 424, 1248, 1962], r: 1, frame: 0, turn: page.turn }) + group(`<rect ${sheet} fill="none" stroke="${color('derin')}" stroke-width="13"/>`, page);
     a += ring(290, 1048, 32, 'derin', 11, 'su') + ring(634, 1040, 32, 'derin', 11, 'su');
     // a child's picture of the house
     a += group(box(0, 0, 206, 176, 'kum', 6, 10) + line('M44 92L102 42L160 92M62 86V144H142V86M92 144V112h22v32', 'su', 9) + line('M20 150h166', 'su', 7) + dot(168, 38, 11, 'su'), { x: 600, y: 2342, turn: 5 }) + ring(716, 2350, 24, 'derin', 10, 'gol');
@@ -119,9 +118,9 @@ function kitchen() {
     // the bowl: open at the top, its water at the savings rate of its inside
     const r = 136, inner = r - 20, lip = -84, level = inner - (inner - lip) * FIGURES.savings / 100, half = Math.sqrt(inner * inner - level * level), side = Math.sqrt(r * r - lip * lip), y = 1986;
     const glass = `M${n(-side)} ${lip}A${r} ${r} 0 1 0 ${n(side)} ${lip}Z`;
-    a += group(fill(glass, 'derin') + clip('bowl', `<circle r="${inner}"/>`, rect(-r, lip, 2 * r, 2 * r, 'white') + rect(-r, level, 2 * r, 2 * r, 'su')) + box(-side - 22, lip - 20, 2 * side + 44, 32, 'white', 14, 13), { x: SINK, y });
+    a += group(fill(glass, 'derin') + clip('bowl', `<circle r="${inner}"/>`, rect(-r, lip, 2 * r, 2 * r, 'white') + rect(-r, level, 2 * r, 2 * r, 'su')) + line(`M${n(-side - 16)} ${lip}H${n(-side + 6)}M${n(side - 6)} ${lip}H${n(side + 16)}`, 'derin', 24), { x: SINK, y });
     a += box(964, 2158, 360, FLOOR - 2158, 'su', 8, 18) + box(944, 2122, 400, 56, 'white', 12, 18);
-    a += box(SINK - 108, 2228, 216, 116, 'kum', 14, 13) + label(`%${String(FIGURES.savings).replace('.', ',')}`, SINK, 2309, 66, 216) + line(`M${SINK - 62} 2424h124`, 'derin', 18);
+    a += box(SINK - 128, 2222, 256, 156, 'kum', 14, 13) + label('Tasarruf', SINK, 2284, 48, 256) + label(`%${String(FIGURES.savings).replace('.', ',')}`, SINK, 2356, 72, 256) + line(`M${SINK - 62} 2452h124`, 'derin', 18);
     return a + caption('Bu ay elinde|ne kaldı?', 'Gelirden gider çıkınca kalan');
 }
 
@@ -129,10 +128,11 @@ function kitchen() {
 function pantry() {
     let a = line('M1092 -80V700', 'kum', 12) + drawn('M984 788C984 720 1030 690 1092 690S1200 720 1200 788Z', 'su', 14, 'kum') + dot(1092, 820, 26, 'kum');
     a += box(124, FLOOR - 46, 72, 44, 'dip', 8, 13, 'kum') + box(734, FLOOR - 46, 72, 44, 'dip', 8, 13, 'kum') + box(72, 812, 786, FLOOR - 812 - 46, 'su', 16, 14, 'kum') + box(44, 770, 842, 60, 'su', 12, 14, 'kum');
-    a += screen('borc', 115, 876, 700, { frame: 14 }) + box(115, 2434, 700, 88, 'su', 10, 12, 'derin') + dot(465, 2478, 17, 'derin');
+    // the phone stands in the open drawer
+    a += screen('borc', 115, 876, 700, { frame: 14, window: [0, 0, W, 2640] }) + box(84, 2212, 762, 156, 'su', 12, 13, 'derin') + box(115, 2388, 700, 134, 'su', 10, 12, 'derin') + line('M395 2290h140M395 2455h140', 'derin', 24);
     FIGURES.paid.forEach(([paid, all], i) => {
         const y = 1420 + i * 500;
-        a += jar(`jar${i}`, 1092, y - 7, paid / all) + box(924, y, 336, 84, 'kum', 10, 13, 'kum') + label(`${paid}/${all} ödendi`, 1092, y + 60, 50, 336);
+        a += jar(`jar${i}`, 1092, y - 14, paid / all) + box(916, y, 352, 88, 'sig', 10, 14, 'derin') + label(`${all - paid} taksit kaldı`, 1092, y + 60, 46, 352);
     });
     return a + caption('Kaç taksit|kaldı?', 'Her borçta ödenen ve kalan', 'white');
 }
@@ -151,26 +151,26 @@ function study() {
 
 /** 6. Night: the door is locked, the months hang on it, and the modem's cable lies on the floor. */
 function night() {
-    let a = box(72, 770, 836, FLOOR - 770 + 8, 'enDip', 8, 14, 'kum') + box(108, 806, 764, FLOOR - 806 + 8, 'su', 4, 14, 'kum');
+    let a = box(72, 770, 836, FLOOR - 770, 'enDip', 8, 14, 'kum') + box(108, 806, 764, FLOOR - 806, 'su', 4, 14, 'kum') + line(`M40 ${FLOOR}H940`, 'derin', 15);
     a += box(92, 1010, 32, 104, 'kum', 8, 11) + box(92, 2290, 32, 104, 'kum', 8, 11) + box(168, 2442, 644, 108, 'su', 10, 13, 'derin');
     // the calendar
     const w = 652, window = [44, 806, 1232, 1646], high = w * window[3] / window[2], x = 490 - w / 2, y = 1030;
     a += line(`M330 934L490 860L650 934`, 'derin', 11) + dot(490, 860, 17);
     a += box(x + 22, y + 60, w - 44, high - 16, 'white', 8, 11) + box(x + 8, y + 40, w - 16, high - 18, 'white', 8, 11) + screen('aylar', x, y, w, { window, r: 8, frame: 12 }) + box(x - 12, 928, w + 24, 104, 'sig', 16, 13);
     a += Array.from({ length: 9 }, (_, i) => line(`M${n(x + 46 + i * (w - 92) / 8)} 996v64`, 'derin', 24) + line(`M${n(x + 46 + i * (w - 92) / 8)} 996v64`, 'white', 9)).join('');
-    // the lock, with the key in it
-    a += box(764, 1976, 84, 250, 'kum', 18, 13, 'derin') + box(622, 2010, 196, 44, 'kum', 22, 13, 'derin') + dot(806, 2032, 12);
-    a += line('M806 2130v36', 'derin', 30) + ring(806, 2196, 36, 'derin', 34) + ring(806, 2196, 36, 'white', 13) + line('M806 2236v50', 'derin', 9) + drawn('M766 2322L806 2286L846 2322V2376H766Z', 'sig', 12);
+    // the lock, and the key on its hook: nobody comes in
+    a += box(764, 1976, 84, 236, 'kum', 18, 13, 'derin') + box(614, 2010, 196, 44, 'kum', 22, 13, 'derin') + dot(806, 2122, 17) + fill('M797 2126h18l7 46h-32z', 'derin');
+    a += ring(502, 2068, 34, 'derin', 34) + ring(502, 2068, 34, 'kum', 15) + line('M502 2106V2228M502 2182h32M502 2218h32', 'derin', 36) + line('M502 2106V2228M502 2182h32M502 2218h32', 'kum', 16) + dot(502, 2046, 15);
     // the cat waits there as well
     a += keep('cat', 196, FLOOR - 366, 380, 366, cat(304, FLOOR - 4, 1.04, { tail: LIES }));
     // the window
-    a += box(952, 800, 284, 350, 'enDip', 16, 16, 'kum') + line('M1094 808V1142M960 956H1228', 'kum', 11) + dot(1162, 882, 32, 'kum') + line('M1012 868h0.1M1040 1040h0.1M1152 1020h0.1M1186 1092h0.1', 'kum', 13) + box(930, 1142, 328, 38, 'su', 10, 13, 'kum');
+    a += box(966, 800, 264, 350, 'enDip', 16, 16, 'kum') + line('M1098 808V1142M974 956H1222', 'kum', 11) + dot(1160, 882, 30, 'kum') + line('M1022 868h0.1M1046 1040h0.1M1152 1020h0.1M1182 1092h0.1', 'kum', 13) + box(946, 1142, 304, 38, 'su', 10, 13, 'kum');
     // everybody is home: a coat and an umbrella
-    a += box(940, 1290, 308, 40, 'su', 12, 13, 'kum') + line('M1024 1330v30M1184 1330v22', 'kum', 15);
-    a += drawn('M984 1386C1006 1352 1042 1352 1064 1386L1120 1424L1108 1640H1072V1750H976V1640H940L928 1424Z', 'gol', 13, 'kum') + line('M976 1640V1484M1072 1640V1484M1024 1390V1746M1002 1380L1024 1414L1046 1380', 'kum', 10) + dot(1042, 1508, 8, 'kum') + dot(1042, 1580, 8, 'kum');
-    a += line('M1196 1712V1400a20 20 0 0 0 -40 0v8', 'kum', 13) + drawn('M1164 1470Q1196 1440 1228 1470L1206 1700H1186Z', 'sig', 13, 'kum');
+    a += box(946, 1290, 304, 40, 'su', 12, 13, 'kum') + line('M1034 1330v30M1190 1330v22', 'kum', 15);
+    a += group(drawn('M984 1386C1006 1352 1042 1352 1064 1386L1120 1424L1108 1640H1072V1750H976V1640H940L928 1424Z', 'gol', 13, 'kum') + line('M976 1640V1484M1072 1640V1484M1024 1390V1746M1002 1380L1024 1414L1046 1380', 'kum', 10) + dot(1042, 1508, 8, 'kum') + dot(1042, 1580, 8, 'kum'), { x: 18, y: 0 });
+    a += line('M1210 1680V1360a20 20 0 0 0 -40 0v14', 'kum', 13) + drawn('M1178 1438Q1210 1408 1242 1438L1220 1668H1200Z', 'sig', 13, 'kum');
     // the modem; its cable isn't in the wall
-    a += line('M1002 2130C960 2230 1060 2300 1000 2420C960 2500 980 2572 1066 2570', 'kum', 15) + box(930, 2096, 316, 42, 'su', 10, 13, 'kum') + line('M998 1994V1896M1178 1994V1896', 'kum', 16) + box(962, 1992, 252, 98, 'enDip', 24, 14, 'kum') + [1046, 1088, 1130].map((v) => ring(v, 2042, 11, 'kum', 8)).join('');
+    a += line('M1012 2130C970 2230 1066 2300 1008 2420C970 2500 990 2572 1066 2570', 'kum', 15) + box(946, 2096, 304, 42, 'su', 10, 13, 'kum') + line('M1006 1994V1896M1182 1994V1896', 'kum', 16) + box(970, 1992, 250, 98, 'enDip', 24, 14, 'kum') + [1052, 1095, 1138].map((v) => ring(v, 2042, 11, 'kum', 8)).join('');
     a += line('M1080 2552L1124 2530', 'kum', 12) + box(1062, 2548, 96, 44, 'white', 8, 11, 'derin') + line('M1120 2560v20M1133 2560v20M1146 2560v20', 'derin', 6) + box(1112, 2290, 124, 124, 'kum', 22, 13, 'derin') + fill('M1140 2326h68v40h-17v18h-34v-18h-17z', 'derin');
     return a + caption('Yazdıkların|evde kalır', 'Uygulama internete bağlanmaz', 'white');
 }
@@ -193,5 +193,6 @@ export default function rooms() {
     a += [front, livingRoom, kitchen, pantry, study, night].map((room, i) => inPanel(i, room)).join('');
     // the walls, cut through, from the ceiling to the floor; in front of the house the roof ends the first one
     for (let i = 0; i < PANELS - 1; i += 1) a += rect(i * PITCH + W - (i ? 24 : 0), -60, GAP + (i ? 48 : 24), FLOOR + 60, 'derin');
+    a += rect((PANELS - 1) * PITCH + W - 24, -60, 84, FLOOR + 60, 'derin');
     return strip(PANELS, a);
 }

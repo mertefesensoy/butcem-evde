@@ -231,7 +231,7 @@ for (const file of [...files('screenshots'), ...files('captures')]) if (!locked[
 for (const t of [...captions, ...labels]) for (const p of placeProblems(t.x, t.y - t.size * 0.8, t.w, t.size)) errors.push(`panel ${t.panel + 1}: "${t.text}" ${p}`);
 for (const t of labels) {
     if (t.w > t.plate - 2 * 12) errors.push(`panel ${t.panel + 1}: "${t.text}" leaves its plate`);
-    if (!Object.values(numbers[t.panel + 1]).includes(t.text.split(' ')[0])) errors.push(`panel ${t.panel + 1}: "${t.text}" isn't in numbers.json`);
+    for (const word of t.text.split(' ')) if (/\d/.test(word) && !Object.values(numbers[t.panel + 1]).includes(word)) errors.push(`panel ${t.panel + 1}: "${word}" in "${t.text}" isn't in numbers.json`);
 }
 for (const s of shown) for (const p of placeProblems(...turned(s))) errors.push(`panel ${s.panel + 1}: the screen ${s.name} ${p}`);
 for (const k of kept) for (const p of placeProblems(k.x, k.y, k.w, k.h)) errors.push(`panel ${k.panel + 1}: the ${k.name} ${p}`);

@@ -1,5 +1,5 @@
 {
-  "drawing": "9fedf985868cd72f1c327ed3c5a595137597f11c08833c7dbed98e986bdf23fa",
+  "drawing": "41dd8ee8e93203196864e76fffd993be4db2d88ec69d002cb9813b85ba4736d0",
   "captures": {
     "captures/ay.png": "ec88afa29ca6343460b31b2ca1f9158c34ac6596a18a04b96265992ce93563f0",
     "captures/aylar.png": "8a3c4b64964a7b949bc59a6ed9dcc31f07aa5f189fccad4701d95bf0da7a9020",
@@ -9,17 +9,17 @@
     "captures/yatirim.png": "f8a1b41ad9aa2e99a2c7c69dd150c7345e36af027bb7d6769052253d6c22c621"
   },
   "files": {
-    "screenshots/iphone-6.9/1.png": "3e879f9ef2efba1fe22eb2876647cb304b9be4bdd00664e4750e84f8798a55ba",
-    "screenshots/iphone-6.9/2.png": "b36ab0f88a0f05149fc4aef925432cd66db2ec70906d5579a290c0fc0dd1d8bd",
-    "screenshots/iphone-6.9/3.png": "6ae9029e488b3655bc6f7a3fa60ddd89ee94bbd4721c0b369e1302f25b1d266c",
-    "screenshots/iphone-6.9/4.png": "e5f1268714c285069d82f69f549e5cb6af2aee55efee31443b7d38c212301734",
-    "screenshots/iphone-6.9/5.png": "4f5ee2b85c53191bbc450078e66c718b920f901e02e3ee269599e8bc902ad8e2",
-    "screenshots/iphone-6.9/6.png": "f2a715100fcc9ffb1f9a8c987ecf3074f8d10e904ae8d4642f5623c7228690f1",
-    "screenshots/iphone-6.3/1.png": "f5c47b4c06a713ef67fadb687026a0ba6a68fcceb71792616d92790cdde1b9c8",
-    "screenshots/iphone-6.3/2.png": "e9bd4206509d220811ffb958342a2fd54d23a63564a9e26cd0231f96189cafc3",
-    "screenshots/iphone-6.3/3.png": "4e51412de0b588b9711d2a2649d6eadfd3708203cdd8b8c8229aea6d82d882ae",
-    "screenshots/iphone-6.3/4.png": "920d121cc153925105cca68fde4aa01bc62bb588d1f6d160113af15fae36de95",
-    "screenshots/iphone-6.3/5.png": "a90a0ade265956d3fadd02258f84cdb16a33fdae8295c3570b05f15bd6c8624c",
-    "screenshots/iphone-6.3/6.png": "e920bc858cf525ebeeeeccf8082003ac765db6c1e709f5e6c4c57baa6003362c"
+    "screenshots/iphone-6.9/1.png": "898c044c6cf39f89160aadd48e11411363fb184c4a0dafabc44385bfbcf76b29",
+    "screenshots/iphone-6.9/2.png": "19dccbcef10a00ff00b99bbb36f8e4082b20ea6da7149d174d8375bf8bd914bb",
+    "screenshots/iphone-6.9/3.png": "b175084bc0947791db07a07fbcba175d9c6173a1375011192bdcf93d282531d8",
+    "screenshots/iphone-6.9/4.png": "df5fb569ee3f786474922b58bf186a5efe7e8e4cfb90bdd8d37fa4a523a0eb73",
+    "screenshots/iphone-6.9/5.png": "f1d838d61506eeaa1183685cfdc476eb208a26262e747784bdae56329dd96c55",
+    "screenshots/iphone-6.9/6.png": "56272690ef31d502f035b217f9ff56e51928c8c1953966cca8756d17b974f86f",
+    "screenshots/iphone-6.3/1.png": "35f643436a658f6ec972cd84613f32656b0514d51673f2fc5d422bbbe800c538",
+    "screenshots/iphone-6.3/2.png": "b59fb9f85ed4b8a9dfde0833f0c1ef4a7b60ab279d3deddc6b0f55e80c1f09b0",
+    "screenshots/iphone-6.3/3.png": "2ad01c4964aee2b4cb509a85d7a4cd59047e05b5c47cd7024008b8b49c8277e0",
+    "screenshots/iphone-6.3/4.png": "4eec11b7e01d9a5415107b9b39a5a1c073cef8512d537213c8db41d082d637fc",
+    "screenshots/iphone-6.3/5.png": "84096f3ad2d9942e72516e6f64462b16b91e5d61e6d57011a67e45f2491981cf",
+    "screenshots/iphone-6.3/6.png": "c2428c6c9e29f5a69b2a297b060c20662507d6aff9ea27ac55f598a3c2301af6"
   }
 }

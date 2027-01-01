@@ -66,6 +66,7 @@ struct StorePictureTests {
         for (i, plan) in plans.enumerated() {
             panels["4"]?["debt\(i + 1)Left"] = Self.exact(plan.remainingAmount)
             panels["4"]?["debt\(i + 1)Paid"] = "\(plan.paid)/\(plan.debt.count)"
+            panels["4"]?["debt\(i + 1)ToPay"] = "\(plan.debt.count - plan.paid)"
             panels["4"]?["debt\(i + 1)Monthly"] = Self.exact(plan.debt.monthly)
         }
         for (i, holding) in holdings.enumerated() {
