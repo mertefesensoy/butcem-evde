@@ -12,6 +12,7 @@ The first version: the original budget demo rebuilt as Bütçem Evde.
 - Özet, Aylar, Yatırım, Hedef and Borç in a new design for light and dark, up to the largest text size.
 - Hedef is a lake whose water stands at the real percentage. Money put into the goal falls as one drop, with a sound and a tap in the hand. Özet shows net worth as water; plans, savings rate and further goals are small bowls.
 - New records take an amount, a category chip and "Kaydet"; the form shows how it read the number while you type.
+- A new record, purchase or instalment plan can be dated at most one year ahead. Records that are already there keep their date ([FR-CAL-003](docs/srs/SRS.md#fr-cal-003)).
 - A Face ID lock, off by default, and a cover in the app switcher.
 - The app asks before it deletes or replaces something, by name, and undo still brings a deletion back ([ADR-0025](docs/architecture/adr/0025-ask-before-deleting.md)).
 - Amounts and records can be copied; a copy stays on this iPhone and expires after ten minutes ([ADR-0026](docs/architecture/adr/0026-what-is-copied-stays-and-expires.md)).

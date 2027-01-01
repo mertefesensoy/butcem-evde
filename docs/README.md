@@ -35,6 +35,7 @@ owner: Mert Efe Şensoy
 - [MoneyCore, the rules without an interface](implementations/2026-12-30-moneycore.md)
 - [The night build, plan](implementations/2026-12-30-night-plan.md)
 - [Fixes after the design review and the attack with extreme data](implementations/2026-12-30-review-fixes.md)
+- [New records end a year ahead, old ones keep their date](implementations/2027-01-01-date-limit.md)
 
 ## Backlinks
 <!-- backlinks:start -->

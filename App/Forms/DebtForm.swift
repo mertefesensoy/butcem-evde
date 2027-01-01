@@ -11,6 +11,8 @@ struct DebtDraft: Equatable {
     var monthly: NumberField
     var count: NumberField
     var firstPayment: Day
+    /// The first payment an existing plan has in the ledger. Nil for a new one.
+    private let savedFirstPayment: Day?
 
     init(newOn today: Day, input: NumberInput) {
         original = nil
@@ -20,6 +22,7 @@ struct DebtDraft: Equatable {
         monthly = NumberField(input: input)
         count = monthly
         firstPayment = today
+        savedFirstPayment = nil
     }
 
     init(_ debt: Debt, input: NumberInput) {
@@ -30,11 +33,17 @@ struct DebtDraft: Equatable {
         monthly = NumberField(debt.monthly, input: input)
         count = NumberField(Decimal(debt.count), input: input)
         firstPayment = debt.firstPayment
+        savedFirstPayment = debt.firstPayment
     }
 
+    /// Where its calendar ends, and the latest first payment "Kaydet" takes (FR-CAL-003). The instalments after it
+    /// follow from it, however far ahead they are.
+    func latestFirstPayment(today: Day) -> Day { .latest(today: today, saved: savedFirstPayment) }
+
     /// What was typed, or the first field that is wrong.
-    func debt() throws(FieldProblem) -> Debt {
+    func debt(today: Day) throws(FieldProblem) -> Debt {
         let name = try name.needed(.name), monthly = try monthly.needed(.monthly), count = try instalments()
+        let firstPayment = try firstPayment.notAfter(latestFirstPayment(today: today))
         return Debt(id: id, name: name, kind: kind, count: count, monthly: monthly, firstPayment: firstPayment)
     }
 
@@ -52,8 +61,8 @@ struct DebtDraft: Equatable {
         return Debt(id: id, name: name, kind: kind, count: count, monthly: monthly, firstPayment: firstPayment).status(today: today)
     }
 
-    func change() throws(FieldProblem) -> (inout Ledger) -> Void {
-        let debt = try debt()
+    func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
+        let debt = try debt(today: today)
         return { $0.put(debt) }
     }
 }
@@ -79,7 +88,7 @@ struct DebtForm: View {
                     TextRow(name: "Ad", text: $draft.name, field: .name)
                     NumberRow(name: Text("Aylık taksit (TL)"), number: $draft.monthly, field: .monthly, unit: .lira)
                     NumberRow(name: Text("Toplam taksit sayısı"), number: $draft.count, field: .count, keyboard: .numberPad)
-                    DayRow(name: "İlk ödeme tarihi", day: $draft.firstPayment)
+                    DayRow(name: "İlk ödeme tarihi", day: $draft.firstPayment, latest: draft.latestFirstPayment(today: model.today))
                     if let status = draft.status(today: model.today) {
                         let left = NumberFormat(language: model.language).lira(status.remainingAmount)
                         AmountRow(Text("\(status.paid) / \(status.debt.count) ödendi"), String(localized: "Kalan \(left)"))
@@ -93,7 +102,8 @@ struct DebtForm: View {
             }
             .formPage(draft.original == nil ? "Yeni borç" : "Borç", hasChanges: draft != start,
                       startsAt: draft.original == nil ? .name : nil,
-                      fields: [.name, .monthly, .count], edit: draft.change)
+                      fields: [.name, .monthly, .count],
+                      edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
         }
     }
 }

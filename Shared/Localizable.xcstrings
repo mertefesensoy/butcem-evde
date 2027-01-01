@@ -1695,6 +1695,17 @@
         }
       }
     },
+    "En fazla bir yıl sonrasını seçebilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla bir yıl sonrasını seçebilirsin."
+          }
+        }
+      }
+    },
     "Ev bakım ve eşya": {
       "extractionState": "manual",
       "localizations": {
