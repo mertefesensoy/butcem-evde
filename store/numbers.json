@@ -1,0 +1,71 @@
+{
+  "about": "Every number a person can read in the App Store pictures, panel by panel. Two checks use it: StorePictureTests in MoneyCore works each one out from the sample, and scripts/store/art/build.mjs --write reads them back out of the finished panels.",
+  "1": {
+    "statusBar": "9:41",
+    "netWorth": "214.400 TL",
+    "owned": "284.500 TL",
+    "debt": "70.100 TL",
+    "stocks": "97.200 TL",
+    "gold": "47.200 TL",
+    "funds": "43.800 TL",
+    "crypto": "36.000 TL",
+    "cash": "15.000 TL",
+    "goalAccount": "45.300 TL",
+    "month": "Aralık 2026"
+  },
+  "2": {
+    "statusBar": "9:41",
+    "goalPrice": "900.000 TL",
+    "goalShare": "%48,9",
+    "goalMonth": "2030 Mart'ta",
+    "goalTime": "3 yıl 3 ay",
+    "goalMonthly": "12.000 TL"
+  },
+  "3": {
+    "monthResult": "+30.940 TL",
+    "savingsRate": "%36,6",
+    "income": "84.500 TL",
+    "spending": "53.560 TL",
+    "investment": "15.600 TL",
+    "category1": "23.400 TL",
+    "category2": "14.300 TL",
+    "category3": "11.700 TL"
+  },
+  "4": {
+    "statusBar": "9:41",
+    "debt": "70.100 TL",
+    "cardTotal": "19.400,00 TL",
+    "nextMonth": "Ocak 2027",
+    "nextMonthAmount": "4.250,00 TL",
+    "debt1Left": "12.000,00 TL",
+    "debt1Paid": "4/9",
+    "debt1Monthly": "2.400,00 TL",
+    "debt2Left": "7.400,00 TL",
+    "debt2Paid": "2/6",
+    "debt2Monthly": "1.850,00 TL",
+    "debt3Left": "50.700,00 TL",
+    "debt3Paid": "11/24",
+    "debt3Monthly": "3.900,00 TL"
+  },
+  "5": {
+    "portfolio": "188.200 TL",
+    "return": "+25.100 TL",
+    "oldestPrice": "29 Aralık 2026",
+    "assetTarget": "100.000 TL",
+    "asset1Value": "51.200 TL",
+    "asset1Gain": "+%34,7",
+    "asset1Share": "%51,2",
+    "asset2Value": "47.200 TL",
+    "asset2Gain": "+%22,9",
+    "asset2Share": "%47,2",
+    "asset3Value": "46.000 TL",
+    "asset3Gain": "-%12,4",
+    "asset3Share": "%46,0",
+    "asset4Value": "43.800 TL",
+    "asset4Gain": "+%21,7",
+    "asset4Share": "%43,8"
+  },
+  "6": {
+    "statusBar": "9:41"
+  }
+}

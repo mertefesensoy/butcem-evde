@@ -36,6 +36,10 @@ export const rect = (x, y, w, h, c, r = 0) => `<rect x="${n(x)}" y="${n(y)}" wid
 export const box = (x, y, w, h, c = 'white', r = 10, lw = LINE, edge = 'derin') => `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(r)}" fill="${color(c)}" stroke="${color(edge)}" stroke-width="${n(lw)}" stroke-linejoin="round"/>`;
 export const group = (art, { x = 0, y = 0, turn = 0, size = 1, sx = 1 } = {}) => `<g transform="translate(${n(x)} ${n(y)})${turn ? ` rotate(${n(turn)})` : ''}${size !== 1 || sx !== 1 ? ` scale(${+(size * sx).toFixed(4)} ${+size.toFixed(4)})` : ''}">${art}</g>`;
 
+let here = 0;
+/** Draws one panel in its own coordinates, 0 to 1320, and moves it to its place in the strip. */
+export const inPanel = (i, make) => { here = i; return group(make(), { x: i * PITCH }); };
+
 /* ---------------------------------------------------------------- letters */
 
 /** Width of a text in Gabarito, with its kerning. */
@@ -62,27 +66,22 @@ export function text(value, x, y, size, c = 'derin', { weight = 600, anchor = 's
 
 /** Every caption of a strip, kept so that the check can measure it. */
 export const captions = [];
-/** A headline of one or two lines and one line under it, at the same height in every panel. */
-export function caption(panel, head, sub, { c = 'derin', subC = c, x = 104, top = 318, size = 150, subSize = 64, anchor = 'start' } = {}) {
-    const lines = head.split('|');
-    const left = panel * PITCH + (anchor === 'start' ? x : W / 2);
-    const leading = size * 1.03;
-    const subs = sub ? sub.split('|') : [];
-    const entry = { panel, lines: [] };
-    let art = '';
-    lines.forEach((l, i) => {
-        const y = top + i * leading;
-        art += text(l, left, y, size, c, { anchor });
-        entry.lines.push({ text: l, x: left, y, size, w: width(l, size), c, anchor });
-    });
-    subs.forEach((l, i) => {
-        const y = top + (lines.length - 1) * leading + subSize * 1.62 + i * subSize * 1.24;
-        art += text(l, left, y, subSize, subC, { weight: 500, anchor });
-        entry.lines.push({ text: l, x: left, y, size: subSize, w: width(l, subSize, 500), c: subC, anchor });
-    });
-    captions.push(entry);
-    return art;
+/** A headline of two lines and one line under it, at the same place in every panel. */
+export function caption(head, sub, c = 'derin', { x = 104, top = 290, size = 144, subSize = 64 } = {}) {
+    const lines = head.split('|').map((l, i) => ({ text: l, y: top + i * size * 1.03, size, weight: 600 }));
+    lines.push({ text: sub, y: lines.at(-1).y + subSize * 1.66, size: subSize, weight: 500 });
+    captions.push(...lines.map((l) => ({ ...l, panel: here, x, c, w: width(l.text, l.size, l.weight) })));
+    return lines.map((l) => text(l.text, x, l.y, l.size, c, { weight: l.weight })).join('');
 }
+/** Numbers written outside a capture, on a plate `plate` wide, kept so that the check can compare them with the sample. */
+export const labels = [];
+export function label(value, x, y, size, plate, c = 'derin') {
+    labels.push({ text: value, panel: here, x: x - width(value, size) / 2, y, size, c, w: width(value, size), plate });
+    return text(value, x, y, size, c, { anchor: 'middle' });
+}
+/** Things a person should see whole, as boxes: the check keeps them away from seams and corners. */
+export const kept = [];
+export const keep = (name, x, y, w, h, art) => { kept.push({ name, panel: here, x, y, w, h }); return art; };
 
 /* ---------------------------------------------------------------- the app */
 
@@ -92,12 +91,12 @@ export const shown = [];
 export function screen(name, x, y, w, { window: [wx, wy, ww, wh] = [0, 0, W, H], r = 0.14 * w, edge = 'derin', frame = FRAME, turn = 0, path: shape } = {}) {
     const k = w / ww, h = wh * k;
     const id = `k${clips += 1}`;
-    shown.push({ name, x, y, w, h, window: [wx, wy, ww, wh], turn });
+    shown.push({ name, panel: here, x, y, w, h, window: [wx, wy, ww, wh], turn });
     const outline = shape ? shape(w, h) : null;
     const form = (more) => (outline ? `<path d="${outline}"${more}/>` : `<rect x="0" y="0" width="${n(w)}" height="${n(h)}" rx="${n(r)}"${more}/>`);
     return group(`<clipPath id="${id}">${form('')}</clipPath>`
         + (frame ? form(` fill="${color(edge)}" stroke="${color(edge)}" stroke-width="${n(frame * 2)}" stroke-linejoin="round"`) : '')
-        + `<g clip-path="url(#${id})"><image href="${name}.png" x="${n(-wx * k)}" y="${n(-wy * k)}" width="${n(W * k)}" height="${n(H * k)}"/></g>`, { x, y, turn });
+        + `<g clip-path="url(#${id})"><image href="../captures/${name}.png" x="${n(-wx * k)}" y="${n(-wy * k)}" width="${n(W * k)}" height="${n(H * k)}"/></g>`, { x, y, turn });
 }
 
 /* ---------------------------------------------------------------- water and land */
@@ -158,4 +157,4 @@ export const strip = (panels, art) => {
     const w = panels * PITCH - GAP;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}">${art}</svg>\n`;
 };
-export const reset = () => { captions.length = 0; shown.length = 0; clips = 0; };
+export const reset = () => { captions.length = 0; labels.length = 0; kept.length = 0; shown.length = 0; clips = 0; };
