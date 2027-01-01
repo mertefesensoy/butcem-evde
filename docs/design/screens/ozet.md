@@ -133,5 +133,6 @@ No portfolio return (Yatırım), no month result (Aylar), no goal percentage (He
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Özet, Aylar, Yatırım and Borç](../../implementations/2026-12-30-list-screens.md)
 - [Fixes after the design review and the attack with extreme data](../../implementations/2026-12-30-review-fixes.md)
+- [Income reaches net worth through "Eldeki para"](../../implementations/2027-01-01-eldeki-para.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

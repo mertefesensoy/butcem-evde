@@ -45,6 +45,7 @@ The web version, the demo and this app read the same JSON file ([FR-BAK-001](../
 - [The transactions as a table for a spreadsheet](../../implementations/2026-12-30-csv-table.md)
 - [MoneyCore, the rules without an interface](../../implementations/2026-12-30-moneycore.md)
 - [New records end a year ahead, old ones keep their date](../../implementations/2027-01-01-date-limit.md)
+- [Income reaches net worth through "Eldeki para"](../../implementations/2027-01-01-eldeki-para.md)
 - [TestFlight without a Mac, and one name for the source of the rules](../../implementations/2027-01-01-testflight.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
