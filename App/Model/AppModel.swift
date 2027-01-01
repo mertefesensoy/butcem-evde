@@ -377,7 +377,11 @@ final class AppModel {
     func restore(_ plan: RestorePlan) -> Bool {
         guard sample == nil, !isLoading else { return false }
         if ownProblem == .damaged, !setDamagedFileAside(for: .restore) { return false }
-        guard save({ $0 = plan.applied(to: $0) }, as: .restore) else { return false }
+        let latest = Day.latest(today: today, saved: nil)
+        guard save({
+            $0 = plan.applied(to: $0)
+            for i in $0.transactions.indices { $0.transactions[i].day = min($0.transactions[i].day, latest) }
+        }, as: .restore) else { return false }
         forgetUndo()
         return true
     }

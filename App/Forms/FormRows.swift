@@ -155,7 +155,7 @@ struct DayRow: View {
                 Text(name).frame(maxWidth: isLarge ? nil : .infinity, alignment: .leading)
                 // A calendar shows a day outside its range as another one and doesn't say so. So the range always
                 // reaches the day that is there, and "Kaydet" refuses one that is too late.
-                DatePicker(selection: Binding { day.date() } set: { day = Day($0) }, in: ...max(latest, day).date(),
+                DatePicker(selection: Binding { day.date() } set: { day = Day($0) }, in: ...(day > latest ? latest : latest.adding(days: 1)).date(),
                            displayedComponents: .date) { Text(name) }
                     .labelsHidden()
                     // A day is a Gregorian day here, whatever calendar the phone shows (FR-CAL-001).

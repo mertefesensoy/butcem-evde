@@ -43,8 +43,7 @@ struct DebtDraft: Equatable {
     /// What was typed, or the first field that is wrong.
     func debt(today: Day) throws(FieldProblem) -> Debt {
         let name = try name.needed(.name), monthly = try monthly.needed(.monthly), count = try instalments()
-        let firstPayment = try firstPayment.notAfter(latestFirstPayment(today: today))
-        return Debt(id: id, name: name, kind: kind, count: count, monthly: monthly, firstPayment: firstPayment)
+                return Debt(id: id, name: name, kind: kind, count: count, monthly: monthly, firstPayment: firstPayment)
     }
 
     private func instalments() throws(FieldProblem) -> Int {

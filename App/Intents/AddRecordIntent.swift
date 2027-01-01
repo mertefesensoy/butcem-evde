@@ -73,7 +73,7 @@ extension AppModel {
         if isSample { closeSample() }
         if isLoading || loadProblem != nil { throw IntentProblem.cannotRead }
         let kind = said ?? self.kind(of: TransactionCategory(stored: category.id))
-        let record = LedgerTransaction(day: today, kind: kind, category: category.category(for: kind), amount: amount)
+        let record = LedgerTransaction(day: ledger.transactions.last?.day ?? today, kind: kind, category: category.category(for: kind), amount: amount)
         guard change({ $0.put(record) }) else {
             saveProblem = nil // Said here, not in an alert the next time the app opens.
             throw IntentProblem.cannotSave

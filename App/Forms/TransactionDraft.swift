@@ -47,7 +47,7 @@ struct TransactionDraft: Equatable {
         id = record.id
         amount = NumberField(record.amount, input: input)
         day = record.day
-        savedDay = record.day
+        savedDay = nil
         note = record.note
         kind = record.kind
         if group == .others { lastOther = kind }

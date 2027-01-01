@@ -19,7 +19,7 @@ struct PurchaseDraft: Equatable {
 
     /// Where its calendar ends, and the latest day "Kaydet" takes (FR-CAL-003). A purchase is always a new record, also
     /// of an asset that has been there for long.
-    func latestDay(today: Day) -> Day { .latest(today: today, saved: nil) }
+    func latestDay(today: Day) -> Day { .latest(today: today, saved: asset.lots.last?.day) }
 
     /// The asset after the purchase, or the first field that is wrong.
     func bought(today: Day) throws(FieldProblem) -> Asset {

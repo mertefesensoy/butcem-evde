@@ -112,7 +112,7 @@ extension Day {
     ///   before it, so a record from before this rule can be edited without losing its day.
     public static func latest(today: Day, saved: Day?) -> Day {
         let limit = Month(today).adding(12).day(today.day)
-        return limit
+        return max(limit, saved ?? limit)
     }
 }
 
