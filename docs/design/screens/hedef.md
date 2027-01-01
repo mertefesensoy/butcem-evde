@@ -129,5 +129,6 @@ The month comes from `Month.whenText`, the duration from `MonthSpan.text`.
 - [Hedef, the lake and the signature moment](../../implementations/2026-12-30-goal-lake.md)
 - [2026-12-31 — Para ekle is a form like the others](../../implementations/2026-12-31-para-ekle.md)
 - [2026-12-31 — An amount just added to a goal can be taken back](../../implementations/2026-12-31-take-money-back.md)
+- [The name of the selected tab over the lake, on iOS 26](../../implementations/2027-01-01-tab-name-ios26.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
