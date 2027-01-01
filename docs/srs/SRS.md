@@ -316,6 +316,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 - [Hedef, the lake and the signature moment](../implementations/2026-12-30-goal-lake.md)
 - [MoneyCore, the rules without an interface](../implementations/2026-12-30-moneycore.md)
 - [The night build, plan](../implementations/2026-12-30-night-plan.md)
+- [New records end a year ahead, old ones keep their date](../implementations/2027-01-01-date-limit.md)
 - [TestFlight without a Mac, and one name for the source of the rules](../implementations/2027-01-01-testflight.md)
 - [Continuous integration](../process/CI.md)
 - [Reviews of the first version](../reviews/2026-12-30-reviews.md)

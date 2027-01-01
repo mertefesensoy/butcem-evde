@@ -184,5 +184,6 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 - [Yatırım, the investments](yatirim.md)
 - [Colours, the contrast check, shared parts and the screen briefs](../../implementations/2026-12-30-design-foundations.md)
 - [Forms, settings, restore, the lock and the states](../../implementations/2026-12-30-forms-settings-lock.md)
+- [New records end a year ahead, old ones keep their date](../../implementations/2027-01-01-date-limit.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->
