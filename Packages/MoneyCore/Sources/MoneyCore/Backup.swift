@@ -290,7 +290,7 @@ private struct BackupReader {
     // MARK: Records
 
     mutating func transaction(_ x: Fields) -> LedgerTransaction {
-        LedgerTransaction(id: id(x), day: requiredDay(x, "d"), kind: word(x, "tur", fallback: .spending),
+        LedgerTransaction(id: id(x), day: min(requiredDay(x, "d"), .latest(today: today, saved: nil)), kind: word(x, "tur", fallback: .spending),
                           category: TransactionCategory(stored: name(x, "kat", fallback: BuiltInCategory.other.rawValue)),
                           note: text(x, "not", limit: TextLimit.note), amount: number(x, "a"))
     }

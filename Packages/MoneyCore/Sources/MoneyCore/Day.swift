@@ -111,8 +111,8 @@ extension Day {
     /// - Parameter saved: the day the record already has in the ledger, nil for a new record. The result is never
     ///   before it, so a record from before this rule can be edited without losing its day.
     public static func latest(today: Day, saved: Day?) -> Day {
-        let limit = Day(checkedYear: today.year + 1, month: today.month, day: today.day)
-        return max(limit, saved ?? limit)
+        let limit = Month(today).adding(12).day(today.day)
+        return limit
     }
 }
 
