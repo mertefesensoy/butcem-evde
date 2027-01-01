@@ -51,7 +51,13 @@ jobs:
         run: node scripts/design/texts.mjs
       - name: Store texts
         if: ${{ !cancelled() }}
-        run: node scripts/store/check.mjs
+        run: node scripts/store/check.mjs --final
+      - name: Store pictures
+        if: ${{ !cancelled() }}
+        run: node scripts/store/art/build.mjs
+      - name: Privacy and support pages
+        if: ${{ !cancelled() }}
+        run: node scripts/store/pages/build.mjs
       - name: No network
         if: ${{ !cancelled() }}
         run: node scripts/ci/check-no-network.mjs

@@ -1,8 +1,10 @@
 # Builds the app from main, signs it and sends it to TestFlight, without a Mac at home.
 #
 # Started by hand only (Actions, TestFlight, "Run workflow"), and it waits for the reviewer of the environment
-# "testflight", which also holds the four secrets. It sends a build to TestFlight for internal testers and nothing
-# else: such a build can't be submitted to the App Store.
+# "testflight", which also holds the four secrets. The choice says what the build is for:
+#   internal test   only for the team's own testers in TestFlight. Apple refuses such a build for the App Store.
+#   App Store       the same build without that mark. It also appears in TestFlight, and it can be chosen for a
+#                   version in App Store Connect. Nothing is submitted here: the owner does that by hand.
 #
 # Signing happens at the export, not at the archive. An archive with automatic signing wants a development profile,
 # which Apple makes only for a team with a registered iPhone, and it leaves a new certificate behind on every run.
@@ -10,9 +12,20 @@
 # signature with Apple's cloud-managed distribution certificate. That needs a team key with the role Admin.
 
 name: TestFlight
+# The reviewer sees the choice before approving.
+run-name: "TestFlight: ${{ inputs.purpose }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      purpose:
+        description: What the build is for
+        type: choice
+        options:
+          - internal test
+          - App Store
+        default: internal test
+        required: true
 
 permissions:
   contents: read
@@ -72,9 +85,15 @@ jobs:
       - name: Export options
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          PURPOSE: ${{ inputs.purpose }}
         shell: bash
         run: |
           set -euo pipefail
+          case "$PURPOSE" in
+            "App Store") only="" ;;
+            "internal test") only="<key>testFlightInternalTestingOnly</key><true/>" ;;
+            *) echo "::error::the choice has to be 'internal test' or 'App Store'"; exit 1 ;;
+          esac
           options() {
             cat > "$RUNNER_TEMP/$1.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
@@ -86,7 +105,7 @@ jobs:
           <key>signingStyle</key><string>automatic</string>
           <key>manageAppVersionAndBuildNumber</key><false/>
           <key>uploadSymbols</key><true/>
-          <key>testFlightInternalTestingOnly</key><true/>
+          $only
           </dict></plist>
           PLIST
             plutil -lint "$RUNNER_TEMP/$1.plist"
@@ -133,6 +152,7 @@ jobs:
         env:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          PURPOSE: ${{ inputs.purpose }}
         shell: bash
         run: |
           set -euo pipefail
@@ -140,7 +160,7 @@ jobs:
             -exportOptionsPlist "$RUNNER_TEMP/upload.plist" -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" 2>&1 \
             | tee "$RUNNER_TEMP/upload.log" | { grep -E "error:|\*\* |Upload succeeded" || true; }
-          echo "Build $GITHUB_RUN_NUMBER was sent. App Store Connect shows it in TestFlight when Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
+          echo "Build $GITHUB_RUN_NUMBER ($PURPOSE) was sent. App Store Connect shows it in TestFlight when Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/key.p8"
