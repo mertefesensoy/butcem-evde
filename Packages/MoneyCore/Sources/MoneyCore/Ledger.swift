@@ -162,7 +162,7 @@ extension Ledger {
         case .transaction(let record, let index): transactions.putBack(record, at: index)
         case .asset(let record, let index, let returned):
             // A backup that brought the asset back has balanced its money already.
-            if !assets.contains(where: { $0.id == record.id }) { returnToHand(-returned) }
+            returnToHand(-returned)
             assets.putBack(record, at: index)
         case .debt(let record, let index): debts.putBack(record, at: index)
         case .goal(let record, _) where record.id == Goal.mainID: goal = record

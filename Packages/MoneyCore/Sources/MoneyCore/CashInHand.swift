@@ -21,7 +21,7 @@ extension Ledger {
 
     /// The other answer: nothing was there before the first record. So what is put aside for the goal came out of the
     /// records too, and counting it here again would double it.
-    public mutating func countCashFromRecords() { settings.openingCash = -goalCash }
+    public mutating func countCashFromRecords() { settings.openingCash = 0 }
 
     /// What `countCashFromRecords()` leads to, for showing it before.
     public func cashFromRecords(today: Day) -> Decimal { recordedCash(through: today) - goalCash }

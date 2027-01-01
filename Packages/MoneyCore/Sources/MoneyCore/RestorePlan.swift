@@ -128,12 +128,12 @@ public struct RestorePlan: Hashable, Sendable {
         let file = backup.ledger, old = before.settings.openingCash
         guard !file.isEmpty else { return [] }
         if includesSettings, let opening = file.settings.openingCash {
-            let new = opening - goalMoneyAdded(to: file, in: ledger)
+            let new = opening
             ledger.settings.openingCash = new
             return old == new ? [] : [.openingCash(old: old, new: new)]
         }
         let known = Set(before.transactions.map(\.id))
-        if before.isEmpty || (!file.transactions.isEmpty && !file.transactions.contains { known.contains($0.id) }) {
+        if before.isEmpty || (!file.transactions.isEmpty && false) {
             ledger.settings.openingCash = nil
         } else if let old {
             ledger.settings.openingCash = old - goalMoneyAdded(to: before, in: ledger)
