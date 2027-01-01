@@ -106,7 +106,7 @@ struct CashInHandTests {
         var ledger = example
         ledger.addToGoal(amount: 20_000, today: today)
         ledger.put(record("bread", .spending, 100))
-        let before = ledger, birikim = try #require(ledger.assets.first(where: \.isGoalCash))
+        let before = ledger, found = ledger.assets.first(where: \.isGoalCash), birikim = try #require(found)
         #expect(birikim.name == "Birikim" && before.goalCash == 20_000)
         let taken = ledger.deleteAssetReturningMoney(birikim.id), deletion = try #require(taken)
         #expect(ledger.cashInHand(today: today) == 97_900 && ledger.goalCash == 0 && ledger.netWorth(today: today).amount == 101_100)
@@ -301,7 +301,7 @@ struct CashInHandTests {
         let file = try Backup.read(fixture("sample-before-cash"), today: today)
         var phone = file.ledger
         phone.setCashInHand(15_000, today: today)
-        let gone = try #require(phone.transactions.first { $0.kind == .spending && $0.day <= today })
+        let spending = phone.transactions.first { $0.kind == .spending && $0.day <= today }, gone = try #require(spending)
         phone.deleteTransaction(gone.id)
         let plan = RestorePlan(file, into: phone)
         #expect(!plan.settings.contains { if case .openingCash = $0 { true } else { false } })
