@@ -110,6 +110,8 @@ A day is a calendar day without a time ([FR-CAL-001](../srs/SRS.md#fr-cal-001)).
   | Siri takes the last record's day | `aSpokenRecordIsFromToday` | same run |
   | A restore moves far days | `whatComesBackKeepsAnyDay` | same run |
 
+  The record form, the debt form, the purchase and the row were broken once more in a second run that wasn't stopped, with the same result ([53112088084](https://github.com/mertefesensoy/butcem-evde/actions/runs/53112088084)).
+
   The last run shows "cancelled": it was stopped after the unit tests, to give the Mac back.
   Its six breaks (the last six rows) were in one commit; each failure was matched to its break by the code it goes through.
 
