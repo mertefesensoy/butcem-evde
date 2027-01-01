@@ -36,6 +36,7 @@ Recorded income never reached net worth. The owner found it while testing the fi
 | `MoneyCore/Backup.swift`, `RestorePlan.swift` | The optional key `ep`, and what a restore does to it |
 | `MoneyCore/WidgetSnapshot.swift` | Money in hand, and one sum for each of the next 62 days on which a record falls |
 | `App/Summary/SummaryScreen.swift`, `NetWorthLake.swift` | The row, the two choices, the sentence below zero, the lake's words |
+| `App/Forms/FormRows.swift` | A form asks for its keyboard again until it is there (see 5) |
 | `App/Forms/CashInHandForm.swift` (new), `FormSheet.swift`, `FormField.swift`, `Navigation/FormRoute.swift` | The question as a form. Zero is an answer there, an empty field isn't |
 | `App/Forms/TransactionForm.swift`, `TransactionDraft.swift`, `AssetForm.swift`, `PurchaseForm.swift`, `App/Goal/AddMoneySheet.swift` | The short explanations, each only once money in hand is counted |
 | `App/Model/AppModel.swift`, `App/States/Undo.swift` | The bar after a new investment record, with "Varlık ekle" |
@@ -74,6 +75,7 @@ Net worth(t) = assets + Eldeki para(t) − debt(t).
 - **The owner's rule** is [ADR-0019](../architecture/adr/0019-money-in-hand.md). **My answers where it is silent** are in [ADR-0028](../architecture/adr/0028-money-in-hand-the-open-questions.md), marked `proposed`.
 - **A bar, not a question, after an investment record.** An alert would stop everybody who only wants to write the record down. The bar is the one that undo uses, goes after ten seconds and never covers a button.
 - **The field starts empty** and today's figure stands under it. A filled field would have to be cleared first.
+- **A form asks for its keypad more than once.** The pictures on iOS 26.5 showed "Şu an elinde ne kadar var?" without its keypad, every time in two runs ([53114925250](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114925250), [53116569823](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116569823)), and "Yeni borç" once at the largest text. The field asks while the sheet is still opening, and iOS 26 can forget that. Now the form looks every 150 ms, eight times at most, and stops as soon as the field has the keyboard. A fixed delay would be simpler, but every form would open later for it. In the pictures with the repair every form has its keyboard ([53119786065](https://github.com/mertefesensoy/butcem-evde/actions/runs/53119786065)). No test watches this: it only shows on iOS 26, and the interface tests run on iOS 27, so the pictures are the check.
 - **The widget has one line in its sky.** Below zero, that line names Eldeki para and not the debt, because it is the one to put right. Özet has both.
 - **"Kayıtlarından hesapla" shows its result first,** on the button. With years of records and no opening amount it can be far from the truth, and nobody should find that out afterwards.
 
@@ -82,7 +84,8 @@ Net worth(t) = assets + Eldeki para(t) − debt(t).
 - [x] MoneyCore on Linux: 222 tests passed, 19 of them in `CashInHandTests` ([run 53114288619](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114288619))
 - [x] A backup written here, sent through the real web version and read back: the same bytes as the fixture `sample-through-web.json`
 - [x] The app's tests on iOS 27.2: 185 app tests and 44 interface tests, among them `CashTests` in both, none failed ([run 53114925250](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114925250), commit `d0b77fb`). Its audit covered the five tabs, not yet the new screens
-- [ ] Audits and pictures of the four new screens
+- [x] Pictures of the four new screens on the small iPhone with iOS 26.5, light, dark and at the largest text, looked at one by one. Compared with the run before this feature ([53111944117](https://github.com/mertefesensoy/butcem-evde/actions/runs/53111944117)), only Özet, "Para ekle", the restore preview and the forms' cursors and keyboards changed
+- [ ] Audits of the four new screens, and the pictures on the large iPhone
 - [x] Mutation check of the core: three broken versions on branches of their own, never merged. Each break failed the tests meant for it:
 
   | What was broken | Tests that failed, among others | Run |
