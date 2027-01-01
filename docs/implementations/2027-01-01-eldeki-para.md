@@ -105,11 +105,12 @@ It also named tests that could hardly fail. They now delete and undo for real, c
 ## 6. Verification
 
 - [x] MoneyCore on Linux: 222 tests passed, 19 of them in `CashInHandTests` ([run 53114288619](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114288619))
+- [x] After the repairs of section 5: 226 core tests passed ([run 53124544637](https://github.com/mertefesensoy/butcem-evde/actions/runs/53124544637))
 - [x] A backup written here, sent through the real web version and read back: the same bytes as the fixture `sample-through-web.json`
 - [x] The app's tests on iOS 27.2: 185 app tests and 44 interface tests, among them `CashTests` in both, none failed ([run 53114925250](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114925250), commit `d0b77fb`). Its audit covered the five tabs, not yet the new screens
 - [x] Pictures of the four new screens on the small iPhone with iOS 26.5, light, dark and at the largest text, looked at one by one. Compared with the run before this feature ([53111944117](https://github.com/mertefesensoy/butcem-evde/actions/runs/53111944117)), only Özet, "Para ekle", the restore preview and the forms' cursors and keyboards changed
 - [ ] Audits of the four new screens, and the pictures on the large iPhone
-- [x] Mutation check of the core: three broken versions on branches of their own, never merged. Each break failed the tests meant for it:
+- [x] Mutation check of the core: four broken versions on branches of their own, never merged. Each break failed the tests meant for it:
 
   | What was broken | Tests that failed, among others | Run |
   |---|---|---|
@@ -118,6 +119,10 @@ It also named tests that could hardly fail. They now delete and undo for real, c
   | The widget counts today's records twice | `theWidgetFollowsRecordsDatedAhead`, `theWidgetAgreesWithTheLedgerForItsWholeLife` | [53116163700](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116163700) |
   | An older backup on an empty phone isn't asked about | `anOlderBackupOnANewPhoneIsAskedAbout` | same run |
   | "Para ekle" doesn't lower Eldeki para | `moneyForTheGoalOnlyMoves`, `addingToTheGoalNeedsOnlyAnAmount` | same run |
+  | A restore takes the file's opening amount without balancing goal money | `aRestoreNeitherMakesNorLosesGoalMoney` | [53124549571](https://github.com/mertefesensoy/butcem-evde/actions/runs/53124549571) |
+  | An old backup of other records isn't asked about | `anOlderBackupOfOtherRecordsIsAskedAbout` | same run |
+  | "Kayıtlarından hesapla" starts at 0 although money was put aside | `countingFromTheRecordsDoesNotCountGoalMoneyTwice` | same run |
+  | Undoing a deletion takes the returned money twice | `goalMoneyGoesBackToTheHand` | same run |
 
 - [x] Mutation check of the app: seven breaks at once on the branch `agent/cash-app-mutants`, never merged ([run 53116569823](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116569823)). Ten tests failed, and every break is among them. The run shows "cancelled": I stopped it after its tests, to give the Mac back:
 
