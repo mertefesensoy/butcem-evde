@@ -1,6 +1,8 @@
 # Günaydın Mert
 
-> The whole app is on `main`, with the new design you asked for on 31 December: [the pull request](https://github.com/mertefesensoy/butcem-evde/pull/1) was merged on 1 January, and the repository is called `butcem-evde` since then. **Every screen reaches your design gate of 16.** **The last full run is green** ([run](https://github.com/mertefesensoy/butcem-evde/actions/runs/53047995021), commit `7f8d6d4`, the one that was merged). The runs named below are from the days before; no code of the app has changed since the newest of them.
+> The whole app is on `main`, with the new design you asked for on 31 December: [the pull request](https://github.com/mertefesensoy/butcem-evde/pull/1) was merged on 1 January, and the repository is called `butcem-evde` since then. **Every screen reaches your design gate of 16.** **What was merged then is green** ([run](https://github.com/mertefesensoy/butcem-evde/actions/runs/53047995021), commit `7f8d6d4`).
+>
+> **New since then, on the branch `agent/eldeki-para`:** "Eldeki para", a limit for dates, the App Store pictures, both web pages, a build for the store and [the sheet for App Store Connect](store/SUBMIT.md). It waits for your yes to go into `main`; its [pull request](https://github.com/mertefesensoy/butcem-evde/pulls) names the full test run of its last commit. The table below is about 30 and 31 December, and its numbers are from those days.
 
 ## What works
 
