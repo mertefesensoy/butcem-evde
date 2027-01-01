@@ -1,7 +1,7 @@
 ---
 id: ADR-0028
 title: What "Eldeki para" does where the rule is silent
-status: proposed
+status: accepted
 date: 2027-01-01
 owner: Mert Efe Şensoy
 related: [ADR-0019, SRS]
@@ -11,7 +11,9 @@ related: [ADR-0019, SRS]
 
 ## Context
 
-[ADR-0019](0019-money-in-hand.md) is the owner's rule. Building it raised questions that the rule doesn't answer. They were answered during the build, in the form that is easiest to change, and wait for a yes or a no.
+[ADR-0019](0019-money-in-hand.md) is the owner's rule. Building it raised questions that the rule doesn't answer. They were answered during the build, in the form that is easiest to change.
+
+The owner decided on 1 January 2027, in two answers: first "keep instalments as they are" (the second question in the table), then "I accept the remaining answers in ADR-0028 for version 1.0".
 
 ## Decision
 
