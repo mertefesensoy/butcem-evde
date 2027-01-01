@@ -51,6 +51,23 @@ final class CashTests: XCTestCase {
         XCTAssertFalse(button(app, saying: "Kayıtlarından hesapla").exists, "it still asks")
     }
 
+    /// 269.500 owned, 70.100 of debt and 12.400 more spent than there was. The water is still net worth.
+    // covers: FR-CSH-004, FR-LAK-002
+    @MainActor
+    func testBelowZeroIsSaidAndCanBeCorrected() {
+        let app = open("-sheet", "eldeki-para-eksi")
+        let card = "Net varlık, 187.000 lira. Eldeki para, -12.400 lira. Kalan borç, 70.100 lira. Varlıklarının toplamı 269.500 lira. Su seviyesi %69,4."
+        XCTAssertTrue(element(app, saying: card).waitForExistence(timeout: 30))
+        XCTAssertTrue(element(app, saying: "elinde olandan fazlası çıkmış").exists)
+        app.buttons["Elindeki tutarı yaz"].firstMatch.tap()
+        let amount = app.textFields["Tutar"]
+        XCTAssertTrue(amount.waitForExistence(timeout: 30))
+        amount.typeText("0")
+        app.buttons["Kaydet"].tap()
+        XCTAssertTrue(element(app, saying: "Net varlık, 199.400 lira. Kalan borç, 70.100 lira.").waitForExistence(timeout: 30))
+        XCTAssertFalse(element(app, saying: "elinde olandan fazlası çıkmış").exists)
+    }
+
     // covers: FR-CSH-005
     @MainActor
     func testAnInvestmentRecordLeadsToItsAsset() {
