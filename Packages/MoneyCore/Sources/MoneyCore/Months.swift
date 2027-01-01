@@ -148,6 +148,11 @@ extension Ledger {
         return list
     }
 
-    /// The day a new record starts with: today in this month, otherwise the month's first day.
-    public func newRecordDay(in month: Month, today: Day) -> Day { month == Month(today) ? today : month.day(1) }
+    /// The day a new record starts with: today in this month, otherwise the month's first day. In a month that starts
+    /// after the latest day a new record may have, which only an old record can have put into the list, it is today
+    /// (FR-CAL-003).
+    public func newRecordDay(in month: Month, today: Day) -> Day {
+        let first = month.day(1)
+        return month == Month(today) || first > Day.latest(today: today, saved: nil) ? today : first
+    }
 }

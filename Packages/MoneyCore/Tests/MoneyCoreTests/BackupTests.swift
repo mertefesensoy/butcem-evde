@@ -337,6 +337,22 @@ struct BackupTests {
         #expect(plan.applied(to: Ledger()) == Self.sample)
     }
 
+    // A new record ends one year ahead. What is in a file exists already, whatever day it has.
+    // covers: FR-CAL-003, FR-BAK-001
+    @Test func aFileMayHoldAnyDay() throws {
+        let far = day("2062-12-29")
+        var ledger = Ledger()
+        ledger.transactions = [LedgerTransaction(id: "t", day: far, amount: 1), LedgerTransaction(id: "u", day: day("2027-12-30"), amount: 2)]
+        ledger.assets = [Asset(id: "a", name: "A", kind: .stock, currency: .dollar, quantity: 2, averageCost: 3,
+                               lots: [Lot(day: far, quantity: 2, unitPrice: 3, rate: 40)], price: 4, priceDay: far)]
+        ledger.debts = [Debt(id: "d", name: "D", count: 3, monthly: 5, firstPayment: far)]
+        for isLedgerFile in [false, true] {
+            let read = try Backup.read(Backup.write(ledger), today: goldenDay, isLedgerFile: isLedgerFile)
+            #expect(read.ledger == ledger && read.repairs == 0)
+            #expect(RestorePlan(read, into: Ledger()).applied(to: Ledger()) == ledger)
+        }
+    }
+
     // Between the preview and "restore" a record may have been added.
     // covers: FR-BAK-002
     @Test func applyingUsesTheLedgerAsItIsThen() throws {

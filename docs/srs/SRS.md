@@ -70,6 +70,9 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 #### FR-CAL-002
 **Statement:** If the app stays open past midnight, or returns the next day, every figure is recalculated for the new day. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
 
+#### FR-CAL-003
+**Statement:** A new record, purchase or instalment plan can't be dated more than one calendar year ahead, the last day included; a record that already exists keeps its day, however far ahead, unless the person changes it. · **Pri:** Must · **Target:** 1.0 · **Status:** implemented · **Verify:** T
+
 ### 3.3 Transactions and months
 
 #### FR-TRX-001
@@ -274,6 +277,7 @@ Status is `planned`, `implemented`, `deferred` or `dropped`. Verify is `T` (auto
 
 ## Backlinks
 <!-- backlinks:start -->
+- [Changelog](../../CHANGELOG.md)
 - [Contributing](../../CONTRIBUTING.md)
 - [Bütçem Evde](../../PRODUCT.md)
 - [Documentation map](../README.md)
