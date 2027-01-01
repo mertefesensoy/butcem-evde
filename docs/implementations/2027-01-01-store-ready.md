@@ -68,7 +68,20 @@ The plan, in order.
 - [x] `node scripts/store/art/build.mjs --rebuild`: drawn twice from nothing, the same bytes as the files here
 - [x] Picture 1 was made again after "Eldeki para": the capture of Özet comes from [run 53124822667](https://github.com/mertefesensoy/butcem-evde/actions/runs/53124822667). That run's captures for pictures 2 to 6 are the same as before, pixel for pixel
 - [x] Picture 3 asks "Bu ay ne kaldı?" now, no longer "Bu ay elinde ne kaldı?". Its figure is income less spending, +30.940 TL. Since "Eldeki para" exists, "elinde" means what is left after investments too, and that would be 15.340 TL
-- [ ] Full CI on the last commit
+- [x] The same words left the store description for the same reason
+- [x] The owner approved all six pictures as the final set, and the publishing of both pages, on 1 January 2027, after seeing all of them in full size and a preview of each page
+- [x] Both addresses answer without signing in, and what comes back is byte for byte `store/pages`: [Gizlilik](https://mertefesensoy.github.io/butcem-evde/gizlilik/), [Destek](https://mertefesensoy.github.io/butcem-evde/destek/). Opened in a fresh browser at 320, 390 and 1200 points, light and dark: nothing wider than the screen, no cookie, nothing fetched from another server
+- [ ] Full CI on the last commit. Its run is named in the pull request, because a commit can't name its own run
+
+**What the reviewer of the pictures said.** Somebody fresh, an AI agent that drew none of them, gave 12.5 of 20 to the first version and 16 of 20 to the second. Nearly everything found was repaired, and the version after that was not scored. Left as it is, each for a reason:
+
+| Finding | Why it stays |
+|---|---|
+| Picture 1 says 284.500 TL are owned, picture 2 says 440.300 TL are saved | Both are the app's own numbers: the goal also counts 350.000 TL from before, which isn't part of net worth |
+| The round window in picture 1 can be read as an "i" | It is the app's mark, the drop and the water under it |
+| The small line in picture 3 repeats a line of the app | It says which figure is meant |
+| The battery shows that it's charging | The captures aren't retouched |
+| "2030 Mart'ta olur" in picture 2 | The app's own words, worked out from the sample |
 
 ## 7. Related Docs
 

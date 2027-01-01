@@ -51,7 +51,7 @@ Gelirini, giderini, taksitlerini ve birikimini kendin yaz. Hedefine ne kadar kal
 ### Description
 
 ```text
-Damlaya damlaya göl olur. Bütçem Evde, gelirini, giderini, yatırımlarını ve taksitlerini kendin yazdığın bir defterdir. Yazdıklarını toplar ve üç soruya cevap verir: Taksitlerim bitince neyim kalıyor? Bu ay elimde ne kaldı? Hedefime ne kadar var?
+Damlaya damlaya göl olur. Bütçem Evde, gelirini, giderini, yatırımlarını ve taksitlerini kendin yazdığın bir defterdir. Yazdıklarını toplar ve üç soruya cevap verir: Taksitlerim bitince neyim kalıyor? Bu ay ne kaldı? Hedefime ne kadar var?
 
 HEDEF
 Tek bir büyük hedef seç. Ekran bir göldür: dibi sıfır, üstteki çizgi hedefin fiyatı, su da biriktirdiğin kadar. Her ay ne kadar ayırdığını yazarsan hedefe hangi ayda ulaşacağını hesaplar.
