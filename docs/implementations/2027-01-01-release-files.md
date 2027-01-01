@@ -61,7 +61,7 @@ No file of the app changed.
 5. As a backup it gives the same.
 6. Where the old version didn't know money in hand, the app still asks, before and after saving.
 
-**The sample checks itself.** A field that is always empty in the sample could be lost without anybody noticing. So a test takes each stored field out of the file once, and the comparison has to see it.
+**The sample checks itself.** A field that is always empty in the sample could be lost without anybody noticing. So a test takes each field that is in the file out of it once, and the comparison has to see it. What it can't find is a new optional field that the sample never fills, because such a field isn't written at all. The [release checklist](../process/RELEASE.md) has a step for that.
 
 **Older versions lack parts of today's core.** What they lack stands behind a flag such as `BEFORE_CASH`, named in `releases.txt`.
 

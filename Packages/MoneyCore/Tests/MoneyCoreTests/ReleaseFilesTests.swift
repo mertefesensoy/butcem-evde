@@ -88,7 +88,8 @@ struct ReleaseFilesTests {
     }
 
     /// A field that no line depends on could be lost unnoticed. So each is taken out of the file once, and the
-    /// comparison has to see it. Whoever adds a stored field and forgets it in `ReleaseSample` is told here.
+    /// comparison has to see it. It can't see a field that the sample never fills: that isn't in the file. The release
+    /// checklist asks for it.
     // covers: FR-STO-007
     @Test(arguments: ReleaseFile.all) func everyStoredFieldIsCompared(file: ReleaseFile) throws {
         let document = try JSONValue(file.data()), then = try file.lines()

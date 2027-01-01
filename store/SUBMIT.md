@@ -10,7 +10,7 @@ Every field of App Store Connect, with the exact text to paste. Everything here 
 
 1. The branch is merged into `main`, and the two addresses below open in a private browser window.
 2. **An internal build first.** Build 1 is older than "Eldeki para". On GitHub: "Actions", "TestFlight", "Run workflow", branch `main`, purpose **internal test** (the default), then approve it. Install it from TestFlight over build 1 and try it with your own records.
-3. **Then the build for the store.** First the [release checklist](../docs/process/RELEASE.md): the files of every earlier release have to open without a difference. Apple doesn't accept an internal build in the store. The same again with the purpose **App Store**. When the run is green, its commit goes into the release checklist, and App Store Connect needs a while to process the build.
+3. **Then the build for the store.** First the [release checklist](../docs/process/RELEASE.md): the files of every earlier release have to open without a difference. Apple doesn't accept an internal build in the store. The same again with the purpose **App Store**. When the run is green, ask for its commit to be written into the list of releases; that is a small change on a branch, the last part of the checklist. App Store Connect needs a while to process the build.
 4. Install that build from TestFlight and open it once. It is the one people will get.
 5. In App Store Connect, [no agreement may be waiting](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/). A free app needs no Paid Apps Agreement, no bank details and no tax forms.
 
