@@ -1,0 +1,104 @@
+# Throw-away: proves the repair of agent/tab-name-ios26. Never to be merged.
+name: Probe of the tab name
+on:
+  push:
+    branches: [agent/tab-name-probe]
+permissions:
+  contents: read
+concurrency:
+  group: probe-tab
+  cancel-in-progress: true
+jobs:
+  build:
+    name: Three apps
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/strings/build.mjs --write
+      - name: Build
+        shell: bash
+        run: |
+          set -eo pipefail
+          F=App/Goal/GoalScreen.swift; cp $F /tmp/repaired.swift; mkdir -p out
+          git fetch -q --depth 1 origin main
+          build() { # <name>: builds app and tests, packs both
+            xcodebuild build-for-testing -project Sip.xcodeproj -scheme Sip -derivedDataPath build ARCHS=arm64 \
+              -destination "generic/platform=iOS Simulator" 2>&1 | tee build.log | { grep -E "error:|warning:|\*\* " || true; } | sort | uniq -c
+            grep -q "BUILD SUCCEEDED" build.log
+            tar -czf out/$1-app.tgz -C build/Build/Products/Debug-iphonesimulator Sip.app
+            tar -czf out/$1-tests.tgz -C build/Build Products
+          }
+          build repaired
+          sed 's/isWaterUnderBar ? \.dark : nil/isWaterUnderBar ? .light : nil/' /tmp/repaired.swift > $F
+          cmp -s $F /tmp/repaired.swift && { echo "::error::the fault wasn't planted"; exit 1; }
+          git diff --stat; build light
+          git show FETCH_HEAD:$F > $F; git diff --stat; build old
+          shasum out/*-app.tgz
+      - uses: actions/upload-artifact@v7
+        with: { name: probe-build, path: out, retention-days: 7, overwrite: true }
+  repeats:
+    name: First frame, again and again (iOS 26)
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: probe-build }
+      - name: Boot
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; xcrun simctl list devices booted; uptime
+      - name: Measure
+        timeout-minutes: 65
+        run: bash scripts/ci/probe-tab.sh "$SIM" probe
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with: { name: probe-repeats, path: probe, retention-days: 14, overwrite: true }
+  changes:
+    name: Changing tabs (iOS 26)
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: probe-build }
+      - name: Boot
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          SIM=$(bash scripts/ci/simulator.sh "iPhone 17e"); echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM" -b | tail -1; xcrun simctl list devices booted; uptime
+      - run: bash scripts/ci/settle.sh
+      - name: Test
+        timeout-minutes: 40
+        shell: bash
+        run: |
+          result=0
+          for app in repaired old; do
+            rm -rf Products; tar -xzf $app-tests.tgz
+            set +e
+            xcodebuild test-without-building -xctestrun Products/*.xctestrun -destination "id=$SIM" \
+              -only-testing:SipUITests/GoalTests/testTheSelectedTabCanBeReadAfterEveryChange \
+              -only-testing:SipUITests/GoalTests/testTheSelectedTabCanBeReadOverTheWater \
+              -resultBundlePath $app.xcresult 2>&1 | tee $app.log | grep --line-buffered -E "error:|Test Case|TAB LABEL|Executed|\*\* " | sed "s/^/$app: /"
+            code=${PIPESTATUS[0]}; set -e
+            echo "$app: exit $code"; [ "$app" = repaired ] && result=$code
+            [ -f $app.xcresult/Info.plist ] && xcrun xcresulttool export attachments --path $app.xcresult --output-path changes/$app
+          done
+          exit $result
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: probe-changes
+          path: |
+            changes
+            *.log
+          retention-days: 14
+          overwrite: true
