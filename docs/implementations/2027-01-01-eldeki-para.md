@@ -16,7 +16,7 @@ related: [SRS, ADR-0019, ADR-0028, ADR-0017, ADR-0015]
 
 ## 1. Problem / Motivation
 
-Recorded income never reached net worth. The owner found it while testing the first TestFlight build and set the rule in [ADR-0019](../architecture/adr/0019-money-in-hand.md). What the rule leaves open is in [ADR-0028](../architecture/adr/0028-money-in-hand-the-open-questions.md), marked `proposed`.
+Recorded income never reached net worth. The owner found it while testing the first TestFlight build and set the rule in [ADR-0019](../architecture/adr/0019-money-in-hand.md). What the rule leaves open is in [ADR-0028](../architecture/adr/0028-money-in-hand-the-open-questions.md); the owner accepted those answers for version 1.0 on the same day.
 
 **Plan**
 
@@ -76,7 +76,7 @@ Net worth(t) = assets + Eldeki para(t) − debt(t).
 ## 5. Design Decisions
 
 - **Goal money is offered back, not given back.** Somebody who lowers "Birikim" has either moved the money to their account or spent it. The app can't know which, so the first is chosen already and the other is one tap away.
-- **The owner's rule** is [ADR-0019](../architecture/adr/0019-money-in-hand.md). **My answers where it is silent** are in [ADR-0028](../architecture/adr/0028-money-in-hand-the-open-questions.md), marked `proposed`.
+- **The owner's rule** is [ADR-0019](../architecture/adr/0019-money-in-hand.md). **My answers where it is silent** are in [ADR-0028](../architecture/adr/0028-money-in-hand-the-open-questions.md). The owner accepted them for version 1.0 on 1 January 2027.
 - **A bar, not a question, after an investment record.** An alert would stop everybody who only wants to write the record down. The bar is the one that undo uses, goes after ten seconds and never covers a button.
 - **The field starts empty** and today's figure stands under it. A filled field would have to be cleared first.
 - **A form asks for its keypad more than once.** The pictures on iOS 26.5 showed "Şu an elinde ne kadar var?" without its keypad, every time in two runs ([53114925250](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114925250), [53116569823](https://github.com/mertefesensoy/butcem-evde/actions/runs/53116569823)), and "Yeni borç" once at the largest text. The field asks while the sheet is still opening, and iOS 26 can forget that. Now the form looks every 150 ms, eight times at most, and stops as soon as the field has the keyboard. A fixed delay would be simpler, but every form would open later for it. In the pictures with the repair every form has its keyboard ([53119786065](https://github.com/mertefesensoy/butcem-evde/actions/runs/53119786065)). No test watches this: it only shows on iOS 26, and the interface tests run on iOS 27, so the pictures are the check.

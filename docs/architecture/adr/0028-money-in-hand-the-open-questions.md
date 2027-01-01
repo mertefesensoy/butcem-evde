@@ -1,7 +1,7 @@
 ---
 id: ADR-0028
 title: What "Eldeki para" does where the rule is silent
-status: proposed
+status: accepted
 date: 2027-01-01
 owner: Mert Efe Şensoy
 related: [ADR-0019, SRS]
@@ -11,14 +11,16 @@ related: [ADR-0019, SRS]
 
 ## Context
 
-[ADR-0019](0019-money-in-hand.md) is the owner's rule. Building it raised questions that the rule doesn't answer. They were answered during the build, in the form that is easiest to change, and wait for a yes or a no. The owner has decided one of them so far, the second in the table. The others are still open, so this record stays `proposed`.
+[ADR-0019](0019-money-in-hand.md) is the owner's rule. Building it raised questions that the rule doesn't answer. They were answered during the build, in the form that is easiest to change.
+
+The owner decided on 1 January 2027, in two answers: first "keep instalments as they are" (the second question in the table), then "I accept the remaining answers in ADR-0028 for version 1.0".
 
 ## Decision
 
 | Question | Answer | Because |
 |----------|--------|---------|
 | What is "taking it back" from the goal? | "Geri al" right after "Para ekle" ([FR-GOL-005](../../srs/SRS.md#fr-gol-005)). Later, whoever lowers or deletes "Birikim" is offered to add the amount to Eldeki para; that is the choice made already, and the other one only changes the asset ([FR-CSH-006](../../srs/SRS.md#fr-csh-006)) | The money may really be gone, or go back to the account. Only the person knows |
-| Does an instalment that comes due lower Eldeki para? | No, only the recorded payment does. **Decided by the owner on 1 January 2027:** "keep instalments as they are" | Card payments and loan instalments are already recorded as spending. Taking both would count them twice |
+| Does an instalment that comes due lower Eldeki para? | No, only the recorded payment does | Card payments and loan instalments are already recorded as spending. Taking both would count them twice |
 | What does "calculate it from your records" start from? | From 0, less what "Para ekle" has put into "Birikim" | The rule's opening amount with nothing entered. What was put aside came out of the same income, so it would count twice. The screen shows the result before it is chosen |
 | What does "Para ekle" do while nobody has chosen yet? | What it did: net worth rises | Nothing changes silently |
 | Which opening amount wins when a backup is restored? | The backup's, together with its other settings. If it has none, the phone's stays as long as the two share a record; otherwise, and on an empty phone, the person is asked | An opening amount belongs to the records it was worked out for. A phone that has never seen them can't know theirs |
