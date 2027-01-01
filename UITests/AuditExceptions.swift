@@ -355,11 +355,8 @@ struct AuditedPage {
     /// when more than half is gone or another text lies in the middle: then nobody can say whose colour was measured.
     @MainActor
     func contrast(of element: Finding.Element) -> MeasuredContrast? {
-        let hasColours: [XCUIElement.ElementType] = [.staticText, .button, .textField]
         var own = element.frame
-        for other in found + inBars where hasColours.contains(other.type) && other.label != element.label {
-            // Rows of a list touch, or overlap by less than a point. That isn't another text in the same place.
-            guard other.frame.insetBy(dx: 1, dy: 1).intersects(own) else { continue }
+        for other in found + inBars where isInTheWay(other, of: element, in: own) {
             let top = other.frame.maxY - own.minY, bottom = own.maxY - other.frame.minY
             // Asked before cutting: a text over the whole element would leave a height below zero, `CGRect.height` makes
             // that positive, and then a place beside the element is measured (run 53133133442: 1.2 to 1 for "Kaydet").
@@ -368,6 +365,21 @@ struct AuditedPage {
             own.size.height -= min(top, bottom)
         }
         return contrast(in: own).map { MeasuredContrast(ratio: $0, page: number) }
+    }
+
+    /// Whether another text stands in this place, which is the element's or what is left of it. Rows of a list touch, or
+    /// overlap by less than a point; that doesn't count. Nor does a form's field around a line of its own row: iOS gives
+    /// the field the frame of the whole row, and "= 120" stands in it, under the digits.
+    private func isInTheWay(_ other: Finding.Element, of element: Finding.Element, in place: CGRect) -> Bool {
+        let hasColours: [XCUIElement.ElementType] = [.staticText, .button, .textField]
+        guard hasColours.contains(other.type), other.label != element.label, other.frame.insetBy(dx: 1, dy: 1).intersects(place) else { return false }
+        return !(other.type == .textField && element.type == .staticText && other.frame.insetBy(dx: -1, dy: -1).contains(element.frame))
+    }
+
+    /// For the log, when an element can't be measured: what stands in its place.
+    func whatIsInTheWay(of element: Finding.Element) -> String {
+        (found + inBars).filter { isInTheWay($0, of: element, in: element.frame) }
+            .map { "\"\($0.label)\" type=\($0.type.rawValue) \($0.frame.integral)" }.joined(separator: ", ")
     }
 
     @MainActor
