@@ -67,6 +67,7 @@ The plan, in order.
 - [x] `node scripts/store/art/build.mjs`: 12 files in 2 sizes, 23 texts at 5.4 : 1 or better, 10 things clear of the seams, 81 numbers read back. Each run first tries planted mistakes and stops if one gets through
 - [x] `node scripts/store/art/build.mjs --rebuild`: drawn twice from nothing, the same bytes as the files here
 - [x] Picture 1 was made again after "Eldeki para": the capture of Özet comes from [run 53124822667](https://github.com/mertefesensoy/butcem-evde/actions/runs/53124822667). That run's captures for pictures 2 to 6 are the same as before, pixel for pixel
+- [x] Picture 3 asks "Bu ay ne kaldı?" now, no longer "Bu ay elinde ne kaldı?". Its figure is income less spending, +30.940 TL. Since "Eldeki para" exists, "elinde" means what is left after investments too, and that would be 15.340 TL
 - [ ] Full CI on the last commit
 
 ## 7. Related Docs

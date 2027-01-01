@@ -121,7 +121,7 @@ function kitchen() {
     a += group(fill(glass, 'derin') + clip('bowl', `<circle r="${inner}"/>`, rect(-r, lip, 2 * r, 2 * r, 'white') + rect(-r, level, 2 * r, 2 * r, 'su')) + line(`M${n(-side - 16)} ${lip}H${n(-side + 6)}M${n(side - 6)} ${lip}H${n(side + 16)}`, 'derin', 24), { x: SINK, y });
     a += box(964, 2158, 360, FLOOR - 2158, 'su', 8, 18) + box(944, 2122, 400, 56, 'white', 12, 18);
     a += box(SINK - 128, 2222, 256, 156, 'kum', 14, 13) + label('Tasarruf', SINK, 2284, 48, 256) + label(`%${String(FIGURES.savings).replace('.', ',')}`, SINK, 2356, 72, 256) + line(`M${SINK - 62} 2452h124`, 'derin', 18);
-    return a + caption('Bu ay elinde|ne kaldı?', 'Gelirden gider çıkınca kalan');
+    return a + caption('Bu ay|ne kaldı?', 'Gelirden gider çıkınca kalan');
 }
 
 /** 4. The pantry: the phone is the cupboard's door, every debt is a jar with its name on the shelf. */

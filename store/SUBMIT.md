@@ -33,7 +33,7 @@ Upload all six of a folder at once and check that they stand in the order 1 to 6
 |---|---|---|
 | 1 | Ev bütçen tek yerde | Özet |
 | 2 | Damlaya damlaya göl olur | Hedef |
-| 3 | Bu ay elinde ne kaldı? | Aylar, one month |
+| 3 | Bu ay ne kaldı? | Aylar, one month |
 | 4 | Kaç taksit kaldı? | Borç |
 | 5 | Hisse, fon ve altın | Yatırım |
 | 6 | Yazdıkların evde kalır | Aylar, the list |
