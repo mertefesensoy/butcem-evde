@@ -109,7 +109,7 @@ It also named tests that could hardly fail. They now delete and undo for real, c
 - [x] A backup written here, sent through the real web version and read back: the same bytes as the fixture `sample-through-web.json`
 - [x] The app's tests on iOS 27.2: 185 app tests and 44 interface tests, among them `CashTests` in both, none failed ([run 53114925250](https://github.com/mertefesensoy/butcem-evde/actions/runs/53114925250), commit `d0b77fb`). Its audit covered the five tabs, not yet the new screens
 - [x] Pictures of the four new screens on the small iPhone with iOS 26.5, light, dark and at the largest text, looked at one by one. Compared with the run before this feature ([53111944117](https://github.com/mertefesensoy/butcem-evde/actions/runs/53111944117)), only Özet, "Para ekle", the restore preview and the forms' cursors and keyboards changed
-- [ ] Audits of the four new screens, and the pictures on the large iPhone
+- [ ] Audits of the four new screens, and the pictures on the large iPhone. The first audit at the largest text ([run 53122496709](https://github.com/mertefesensoy/butcem-evde/actions/runs/53122496709), stopped by the next push) doubted the lake card and the months of the chart on `eldeki-para-sor` and `yatirim-kaydi`. Both are Özet in another state, and for Özet the same doubts are explained and measured each time in `UITests/AuditExceptions.swift`. The list went by the screen's name; now it knows that these are the same page
 - [x] Mutation check of the core: four broken versions on branches of their own, never merged. Each break failed the tests meant for it:
 
   | What was broken | Tests that failed, among others | Run |

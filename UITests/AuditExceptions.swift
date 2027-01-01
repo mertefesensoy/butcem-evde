@@ -43,7 +43,7 @@ struct AuditException {
             // The widths are what iOS gives the words when they have room: 219 and 235 in the log, and 195 for "Net varlık"
             // in run 52946926683, whose pictures show it whole on the iPhone 17e and the 17 Pro Max.
             AuditException(why: "it is whole: it is as high as one line of its style at the largest text, and as wide as its words need") { finding, page in
-                guard finding.type == .textClipped, page.screen.name == "ozet", let text = finding.element else { return false }
+                guard finding.type == .textClipped, page.isSummary, let text = finding.element else { return false }
                 let widths: [String: CGFloat] = ["Kalan borç": 218, "70.100 TL": 234, "Net varlık": 194]
                 return widths[text.label].map { text.frame.width > $0 && text.frame.height > 58 } == true
             },
@@ -85,7 +85,7 @@ struct AuditException {
             // Run 52962560853, at the largest text: 12.5 to 1. White on the lake, 24 points under the title and so in the
             // open. The run before it, 52962035795, had nothing to say about the same page.
             AuditException(why: "white on the water, and its picture has at least the 4.5 to 1 that WCAG asks for") { finding, page in
-                finding.type == .contrast && page.screen.name == "ozet" && (finding.contrast?.ratio ?? 0) >= 4.5
+                finding.type == .contrast && page.isSummary && (finding.contrast?.ratio ?? 0) >= 4.5
                     && finding.element?.label.hasPrefix("Sahip olduklarının toplamı") == true
             },
             // Run 52730900202, at the largest text: 5.3 to 1. The other footers have the same grey on the same ground,
@@ -140,7 +140,7 @@ struct AuditException {
             // YearComparison hides the names and the years of its table. The audit doesn't say which text it means,
             // so this looks whether the amounts really say them. TwelveMonthsChart hides its legend and its hint.
             AuditException(why: "in the year table the names and years are hidden from VoiceOver, because each amount says both; beside the chart the legend and the hint are, because the bars speak") { finding, page in
-                guard finding.type == .elementDetection, finding.element == nil, page.screen.name == "ozet" else { return false }
+                guard finding.type == .elementDetection, finding.element == nil, page.isSummary else { return false }
                 let rows = ["Tasarruf oranı", "Aylık ort. gelir", "Aylık ort. gider", "Aylık ort. yatırım"]
                 let amounts = page.labels.filter { $0.contains(", 2025, ") || $0.contains(", 2026, ") }
                 let isTableSaid = rows.allSatisfy { row in ["2025", "2026"].allSatisfy { year in amounts.contains { $0.hasPrefix("\(row), \(year), ") } } }
@@ -149,7 +149,7 @@ struct AuditException {
             // Without an element, it can only be a month when the chart is there and every real control is large enough.
             AuditException(why: "a month's value in the chart, for VoiceOver; nobody has to hit it") { finding, page in
                 let months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
-                guard finding.type == .hitRegion, page.screen.name == "ozet" else { return false }
+                guard finding.type == .hitRegion, page.isSummary else { return false }
                 guard let element = finding.element else { return months.allSatisfy { page.labels.contains($0) } && page.smallControls.isEmpty }
                 return element.type == .other && months.contains(element.label)
             },
@@ -199,6 +199,8 @@ struct MeasuredContrast {
 /// What was on the display when the audit looked at it.
 struct AuditedPage {
     let screen: Screen
+    /// Özet, also in the states that are opened by a name of their own: the same card, rows and chart.
+    var isSummary: Bool { ["ozet", "eldeki-para-sor", "eldeki-para-eksi", "yatirim-kaydi"].contains(screen.name) }
     let number: Int
     let size: String
     let place: String
