@@ -12,7 +12,11 @@ private let today = "2026-12-29"
 @Test @MainActor func theDemoOpensOurBackup() throws {
     // With the current account as an asset, as in its own sample.
     var ours = Ledger.sample(today: Day(today)!)
-    ours.put(Asset(id: "account", name: "Vadesiz hesap", kind: .cash, currency: .lira, quantity: 15_000, averageCost: 1, price: 1, priceDay: nil))
+    var account = AssetEdit()
+    account.name = "Vadesiz hesap"
+    account.kind = .cash
+    account.quantity = 15_000
+    ours.assets.append(Asset(account, today: Day(today)!))
     ours.settings.openingCash = nil
     let theirs = try Depo.coz(Backup.write(ours))
     #expect(theirs.netVarlik(bugun: today) == 214_400)

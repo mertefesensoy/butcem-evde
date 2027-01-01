@@ -207,23 +207,34 @@ struct CashInHandTests {
 
     // covers: FR-BAK-001, FR-CSH-001
     @Test func theBackupKeepsIt() throws {
-        for opening in [0, n("-203060.5"), n("123456789012345678901.25")] as [Decimal] {
+        // Larger than what can be typed: it is a sum of many amounts.
+        let huge = try #require(Decimal(exact: "123456789012345678901.25", wholeDigits: 30))
+        for opening in [0, n("-203060.5"), huge] as [Decimal] {
             var ledger = example
             ledger.settings.openingCash = opening
             let backup = try Backup.read(Backup.write(ledger), today: today)
             #expect(backup.repairs == 0 && backup.ledger == ledger)
             #expect(RestorePlan(backup, into: Ledger()).applied(to: Ledger()) == ledger)
         }
-        // One new key, in one place: not on a further goal.
+        // One new key, in one place.
         var ledger = example
         ledger.extraGoals = [Goal(id: "trip", name: "Tatil", price: 1)]
         #expect(String(decoding: Backup.write(ledger), as: UTF8.self).components(separatedBy: #""ep":"#).count == 2)
     }
 
+    /// The web version replaces its settings and its goal with the entry `genel` of a file, whatever is in it.
+    // covers: FR-BAK-001
+    @Test func aBackupOfRecordsAloneLeavesTheWebVersionsSettingsAlone() throws {
+        var ledger = Ledger()
+        ledger.put(record("i", .income, 50))
+        let file = try #require(try JSONValue(Backup.write(ledger)).object)
+        #expect(file["ay"] == .array([]) && file["ep"] == .number("0"))
+    }
+
     // covers: FR-BAK-004, FR-CSH-003
     @Test(arguments: ["\"x\"", "true", "[]", "1e300"])
     func aDamagedValueIsCountedAndAskedFor(value: String) throws {
-        let text = #"{"surum":1,"tx":[{"id":"a","d":"2026-12-01","tur":"Gelir","kat":"Maaş","not":"","a":10}],"ay":[{"id":"genel","usd":0,"vh":0,"hk":"","hf":0,"hm":0,"ha":0,"ep":\#(value)}]}"#
+        let text = #"{"surum":1,"tx":[{"id":"a","d":"2026-12-01","tur":"Gelir","kat":"Maaş","not":"","a":10}],"ay":[{"id":"genel","usd":0,"vh":0,"hk":"","hf":0,"hm":0,"ha":0}],"ep":\#(value)}"#
         let backup = try Backup.read(Data(text.utf8), today: today)
         #expect(backup.ledger.settings.openingCash == nil && backup.repairs == 1)
     }

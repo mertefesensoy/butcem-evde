@@ -42,7 +42,7 @@ The opening amount is `LedgerSettings.openingCash`. It has three states, and the
 | `0` | a new ledger | the same |
 | nothing | a file from before this decision, with records in it | assets − debt, as it always was |
 
-In the backup it is `ep` in the entry `genel` of `ay`. It is written whenever it has a value, 0 included. The web version and the original demo ignore it.
+In the backup it is the key `ep`, beside the lists. It is written whenever it has a value, 0 included. The web version and the original demo ignore it. It isn't in the entry `genel` of `ay`, where the other settings are: the web version replaces its own settings and goal with that entry, so a backup with nothing but records must not have one.
 
 **The lake** ([FR-LAK-002](../../srs/SRS.md#fr-lak-002)). Full height is what is owned: the assets, and Eldeki para when it is above zero. The sky is what is missing: the instalments left, and Eldeki para when it is below zero. The water is the difference, so it is net worth in every case. "Kalan borç" keeps meaning instalments only.
 

@@ -8,7 +8,7 @@
   {"cur":"TL","f":151,"h":true,"id":"sample-asset-7","k":"Örnek Hisse C","o":140,"pd":"2026-12-29","q":300,"s":"Hisse","t":0}
  ],
  "ay":[
-  {"ep":-203060,"ha":350000,"hf":900000,"hk":"Örnek araç","hm":12000,"id":"genel","usd":40,"vh":100000},
+  {"ha":350000,"hf":900000,"hk":"Örnek araç","hm":12000,"id":"genel","usd":40,"vh":100000},
   {"ha":21000,"hf":60000,"hk":"Örnek tatil","hm":3000,"id":"sample-goal-1","usd":0,"vh":0}
  ],
  "de":[
@@ -16,6 +16,7 @@
   {"a":1850,"d":"2026-11-10","id":"sample-debt-2","k":"Beyaz eşya","n":6,"o":"Kredi kartı"},
   {"a":3900,"d":"2026-02-10","id":"sample-debt-3","k":"İhtiyaç kredisi","n":24,"o":"Kredi"}
  ],
+ "ep":-203060,
  "surum":1,
  "tx":[
   {"a":60000,"d":"2025-09-01","id":"sample-1","kat":"Maaş","not":"","tur":"Gelir"},
