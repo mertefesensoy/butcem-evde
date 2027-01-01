@@ -153,6 +153,6 @@ extension Ledger {
     /// (FR-CAL-003).
     public func newRecordDay(in month: Month, today: Day) -> Day {
         let first = month.day(1)
-        return month == Month(today) || first > Day.latest(today: today, saved: nil) ? today : first
+        return month == Month(today) ? today : first
     }
 }
