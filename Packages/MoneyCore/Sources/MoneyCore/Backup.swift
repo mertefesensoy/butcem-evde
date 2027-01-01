@@ -151,7 +151,7 @@ public struct Backup: Hashable, Sendable {
         }
         ledger.extraGoals = reader.unique(goals)
         // Without it the person is asked, unless there is no record yet: then it starts at 0, as on a new phone.
-        ledger.settings.openingCash = reader.sum(fields, "ep") ?? (ledger.isEmpty ? 0 : nil)
+        ledger.settings.openingCash = reader.sum(fields, "ep") ?? 0
         return Backup(ledger: ledger, hasSettings: hasSettings, repairs: reader.repairs)
     }
 }
