@@ -82,7 +82,28 @@ The totals are asked for three days: the day of writing, 31 January 2027 (instal
 
 ## 6. Verification
 
-RESULTS
+Toolchain on Linux: `swift:6.4-noble`. In the simulator: Xcode 27.2, iOS 27.2.
+
+- [x] **Build 1's own code wrote its file** (commit `3df9ed1`). Today's code writes the same bytes for somebody who hasn't chosen about money in hand yet, and says every line that build 1 said.
+- [x] **Seventeen deliberate faults are caught,** each alone, beside a control without a fault: 231 core tests green and the same bytes ([sixteen and the control](https://github.com/mertefesensoy/butcem-evde/actions/runs/53176875269), [the last one](https://github.com/mertefesensoy/butcem-evde/actions/runs/53178197225)). They were on a branch of their own that is never merged.
+
+  | Fault | Caught by |
+  |---|---|
+  | Purchases dropped, a note cut, a stored word renamed, dividends ignored | `opensWithEveryRecordAndTotal`, `opensAsABackup` |
+  | An unknown dollar rate read as 0 or guessed, an unknown day of purchase guessed | the same |
+  | Money in hand started without asking | `moneyInHandWaitsForAnAnswer` and the same |
+  | Money in hand not written | `opensWithEveryRecordAndTotal`, after saving |
+  | An instalment due today counted as unpaid, investing counted as spending | the lines with totals |
+  | A record's field left out of the list | the same |
+  | A stored field that nothing compares | `everyStoredFieldIsCompared`, which names it |
+  | A sample or a list edited by hand | the job "Files of earlier releases" |
+  | A new version without a line, or a release without its commit | the same |
+- [x] **The first round found a gap in the sample.** A fault in the rate of a purchase passed. The fault itself had no effect, because a purchase turns a rate of 0 into an unknown one. But the sample also had no dollar purchase without a rate. Now it has one, and `everyStoredFieldIsCompared` is there.
+- [x] **The app opens them too,** in the full run on `b1dad5a` ([run](https://github.com/mertefesensoy/butcem-evde/actions/runs/53178186625)): 232 core tests on the Mac, 191 app tests and 46 interface tests on iOS 27.2, none failed. `anUpdateKeepsEverything` starts the app's model with each of the three files, sees the same counts and net worth, finds the file untouched, and after a new record every old one is still there.
+- [ ] **Found on the way, not repaired here: the selected tab's name on iOS 26.** The same run has one red job, "Contact sheets". In the first frame of the drop (`moment-000`, small iPhone, iOS 26.5, light), "Hedef" in the tab bar has 1.8 to 1 instead of 6.3. The picture stood still for a second, so it isn't a frame in between.
+  - Cause: `AppTab.glassTurnsDark` takes for granted that iOS 26 turns the bar's glass dark over the water, and colours the name white. This time iOS kept the glass light. iOS 27 isn't affected, because the name isn't white there.
+  - It is the first time: 11 earlier runs measured this same picture at 6.3. The app's code is the same as on `main`.
+  - The repair would change the app, and the owner asked for no app changes here. It waits for the owner's decision.
 
 - [ ] After the App Store build: write its commit into `releases.txt` ([release checklist](../process/RELEASE.md)).
 
