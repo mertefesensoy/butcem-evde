@@ -87,14 +87,63 @@ struct ReleaseFilesTests {
         }
     }
 
+    /// A field that no line depends on could be lost unnoticed. So each is taken out of the file once, and the
+    /// comparison has to see it. Whoever adds a stored field and forgets it in `ReleaseSample` is told here.
+    // covers: FR-STO-007
+    @Test(arguments: ReleaseFile.all) func everyStoredFieldIsCompared(file: ReleaseFile) throws {
+        let document = try JSONValue(file.data()), then = try file.lines()
+        let fields = ReleaseFilesTests.fields(of: document)
+        #expect(fields.isSuperset(of: [["tx", "not"], ["as", "lots", "usd"], ["de", "n"], ["ay", "ha"]]))
+        for field in fields {
+            let cut = try? Backup.read(ReleaseFilesTests.without(field[...], document).data, today: ReleaseSample.writtenOn)
+            // Refused, repaired or different. Repaired is enough: the other tests demand that nothing was.
+            let isNoticed = cut.map { $0.repairs > 0 || !ReleaseFilesTests.unsaid(then, by: $0.ledger).isEmpty } ?? true
+            #expect(isNoticed, "nothing in the list of \(file.testDescription) depends on \(field.joined(separator: "."))")
+        }
+    }
+
+    /// The lines that this ledger doesn't say.
+    private static func unsaid(_ lines: [String], by ledger: Ledger) -> [String] {
+        let said = Set(ReleaseSample.lines(ledger))
+        return lines.filter { !said.contains($0) }
+    }
+
+    /// The path of every key, such as `as`, `lots`, `usd`. All records of a list count as one.
+    private static func fields(of value: JSONValue, in path: [String] = []) -> Set<[String]> {
+        switch value {
+        case .array(let list):
+            return list.reduce(into: []) { $0.formUnion(fields(of: $1, in: path)) }
+        case .object(let keys):
+            return keys.reduce(into: []) { found, entry in
+                found.insert(path + [entry.key])
+                found.formUnion(fields(of: entry.value, in: path + [entry.key]))
+            }
+        default:
+            return []
+        }
+    }
+
+    private static func without(_ path: ArraySlice<String>, _ value: JSONValue) -> JSONValue {
+        switch value {
+        case .array(let list):
+            return .array(list.map { without(path, $0) })
+        case .object(var keys):
+            guard let key = path.first else { return value }
+            keys[key] = path.count == 1 ? nil : keys[key].map { without(path.dropFirst(), $0) }
+            return .object(keys)
+        default:
+            return value
+        }
+    }
+
     /// Every line the release wrote down has to be said again. Today's version may say more.
     private func expectTheSame(_ ledger: Ledger, as file: ReleaseFile, sourceLocation: SourceLocation = #_sourceLocation) throws {
-        let then = try file.lines(), now = ReleaseSample.lines(ledger)
+        let then = try file.lines()
         #expect(then.count > 200, sourceLocation: sourceLocation)
         // A key that is there twice could hide a difference.
-        let keys = now.map { $0.components(separatedBy: " = ")[0] }
+        let keys = ReleaseSample.lines(ledger).map { $0.components(separatedBy: " = ")[0] }
         #expect(Set(keys).count == keys.count, sourceLocation: sourceLocation)
-        let said = Set(now), missing = then.filter { !said.contains($0) }
+        let missing = ReleaseFilesTests.unsaid(then, by: ledger)
         #expect(missing.isEmpty, "\(missing.count) lines differ, such as \(missing.prefix(5))", sourceLocation: sourceLocation)
     }
 

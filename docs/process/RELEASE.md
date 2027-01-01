@@ -16,7 +16,7 @@ For every version that goes to the App Store. What to enter at Apple is in [the 
 ## Before the build
 
 - [ ] **The version has a line** at the end of [`releases.txt`](../../Packages/MoneyCore/Tests/MoneyCoreTests/Fixtures/releases/releases.txt), with `-` as its commit. The line before it has a commit. CI refuses anything else.
-- [ ] **The sample uses everything this version can store.** A new stored field goes into [`ReleaseSample.swift`](../../Packages/MoneyCore/Tests/MoneyCoreTests/ReleaseSample.swift), both in the records and in the list, behind `#if !BEFORE_<NAME>`. Every earlier line gets the flag `BEFORE_<NAME>`.
+- [ ] **The sample uses everything this version can store.** A new stored field goes into [`ReleaseSample.swift`](../../Packages/MoneyCore/Tests/MoneyCoreTests/ReleaseSample.swift), both in the records and in the list, behind `#if !BEFORE_<NAME>`. Every earlier line gets the flag `BEFORE_<NAME>`. If the field may be missing, the sample needs a record with it and one without.
 - [ ] **Its files are in the repository.** The job "Files of earlier releases" writes them; take them from its artifact `release-files`. Only the folder of the new version may be new or different. If the files of an earlier release differ, stop: the sample was changed for them too.
 - [ ] **These jobs are green on the commit that will be built:** "Files of earlier releases", "MoneyCore (Linux)" and "App (iOS)". TestFlight doesn't check this by itself.
 - [ ] **If an older file doesn't open as it should, there is no release.** Repair the reader, never the sample.

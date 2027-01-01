@@ -75,5 +75,6 @@ The demo's own data has no opening amount, so its golden numbers are what they w
 - [Architecture decision records](README.md)
 - [Forms, new record to goal](../../design/screens/forms.md)
 - [Income reaches net worth through "Eldeki para"](../../implementations/2027-01-01-eldeki-para.md)
+- [Every release opens the files of all earlier ones](../../implementations/2027-01-01-release-files.md)
 - [Requirements traceability (generated)](../../testing/TRACEABILITY.md)
 <!-- backlinks:end -->

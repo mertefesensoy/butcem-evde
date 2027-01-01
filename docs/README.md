@@ -37,6 +37,7 @@ owner: Mert Efe Şensoy
 - [The night build, plan](implementations/2026-12-30-night-plan.md)
 - [Fixes after the design review and the attack with extreme data](implementations/2026-12-30-review-fixes.md)
 - [New records end a year ahead, old ones keep their date](implementations/2027-01-01-date-limit.md)
+- [Every release opens the files of all earlier ones](implementations/2027-01-01-release-files.md)
 
 ## Backlinks
 <!-- backlinks:start -->
