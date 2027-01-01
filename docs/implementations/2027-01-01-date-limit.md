@@ -1,7 +1,7 @@
 ---
 id: IMPL-2027-01-01-date-limit
 title: New records end a year ahead, old ones keep their date
-status: in-progress
+status: implemented
 date: 2027-01-01
 owner: Mert Efe Şensoy
 related: [SRS, SCREEN-FORMS, IMPL-2026-12-30-moneycore]
@@ -9,7 +9,7 @@ related: [SRS, SCREEN-FORMS, IMPL-2026-12-30-moneycore]
 
 # 2027-01-01 — New records end a year ahead, old ones keep their date
 
-**Status:** In progress
+**Status:** Implemented, not tried on an iPhone
 **Branch:** `agent/date-limit`
 
 ---
@@ -94,8 +94,24 @@ A day is a calendar day without a time ([FR-CAL-001](../srs/SRS.md#fr-cal-001)).
 ## 6. Verification
 
 - [x] MoneyCore's tests on Linux ([run 53107781760](https://github.com/mertefesensoy/butcem-evde/actions/runs/53107781760)): `aNewRecordEndsOneYearAhead`, `oneYearAgreesWithTheCalendar` (1,600 days compared with Foundation's calendar), `anOldRecordReachesItsOwnDay`, `aNewRecordNeverStartsBeyondTheLimit`, `aFileMayHoldAnyDay`
-- [ ] The app's tests on iOS 27.2: `DateLimitTests`, `DayRowTests`, `whatComesBackKeepsAnyDay`, `aSpokenRecordIsFromToday`
-- [ ] Mutation check
+- [x] The app's tests on iOS 27.2 ([run 53108045294](https://github.com/mertefesensoy/butcem-evde/actions/runs/53108045294), commit `7c514b9`): `DateLimitTests` (7), `DayRowTests`, `whatComesBackKeepsAnyDay`, `aSpokenRecordIsFromToday`. In the same run: 175 unit tests, 41 interface tests, and the audits of Yeni kayıt, Alım ekle and Yeni borç at normal and largest text
+- [x] The pictures of that run: the date row in Kayıt, Alım ekle, Yeni borç and Borç, and Yeni kayıt at both text sizes, have the same layout as before
+- [x] Mutation check, on the separate branch `agent/date-limit-mutants` that is never merged. Every break was noticed by the tests meant for it:
+
+  | What was broken | Tests that failed | Run |
+  |---|---|---|
+  | The limit one day too long | `aNewRecordEndsOneYearAhead`, `oneYearAgreesWithTheCalendar`, `anOldRecordReachesItsOwnDay` | [53108082209](https://github.com/mertefesensoy/butcem-evde/actions/runs/53108082209) |
+  | 29 February without its fallback; a month's page without the limit | `aNewRecordEndsOneYearAhead`, `oneYearAgreesWithTheCalendar`; `aNewRecordNeverStartsBeyondTheLimit` | [53108297691](https://github.com/mertefesensoy/butcem-evde/actions/runs/53108297691) |
+  | The saved day ignored in the rule; the reader moves far days | `anOldRecordReachesItsOwnDay`; `aFileMayHoldAnyDay` | [53108491496](https://github.com/mertefesensoy/butcem-evde/actions/runs/53108491496) |
+  | The form of a record forgets the saved day | `anOldRecordFarAheadKeepsItsDay` | [53113473146](https://github.com/mertefesensoy/butcem-evde/actions/runs/53113473146) |
+  | The debt form saves without the check | `aNewPlanCanStartOneYearAheadAndNoLater`, `anOldPlanFarAheadKeepsItsFirstPayment`, `anOldRecordOfTodayCannotMoveBeyondTheYear` | same run |
+  | A purchase's limit follows the asset's last purchase | `aPurchaseCanBeOneYearAheadAndNoMore` | same run |
+  | The row's range is wrong by a day, or doesn't reach the record's day | `itEndsAtTheLatestDayAndMovesNone` | same run |
+  | Siri takes the last record's day | `aSpokenRecordIsFromToday` | same run |
+  | A restore moves far days | `whatComesBackKeepsAnyDay` | same run |
+
+  The last run shows "cancelled": it was stopped after the unit tests, to give the Mac back.
+- [ ] The message under the date has not been seen in a picture. It needs a clock that goes back while a form is open; its logic and its text are tested
 - [ ] On an iPhone: the calendar in Yeni kayıt is grey after the limit
 
 ## 7. Related Docs
