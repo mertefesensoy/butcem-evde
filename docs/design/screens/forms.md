@@ -62,7 +62,7 @@ Opens at `.large` with the keypad up. On the small iPhone everything down to the
 **More than three:** another kind and the full list, 4. Diğer with another type than Transfer, 4. Another kind at the largest text, where the menu is a tap of its own, 4.
 
 - **"Tüm kategoriler"** pushes a list: "Yeni kategori" on top, a text field with a plus and its prompt in `gol`, so that it looks like a way to add one (no plus in large text), then your own words, then the built-in ones, with search. Choosing one goes back, and it is then the first chip, chosen.
-- **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz." Once money in hand is counted, a second sentence says what the chosen type does to it: "Transfer, eldeki paranı değiştirmez.", "Satış, eldeki parana eklenir." or "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez."
+- **Diğer** (kind) adds a menu `Picker` "Hareket türü": Transfer, Yatırım satışı, Devir; footer "Bunlar gelir, gider ve yatırım toplamlarına katılmaz." Once money in hand is counted, a second sentence says what the chosen type does to it: "Transfer, eldeki paranı değiştirmez.", "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil." or "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez."
 - **Yatırım** (kind) has a footer under the chips: "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir." (only the second sentence while money in hand isn't counted). The record is only the money that moved. After "Kaydet" [the bar](states.md#undo) offers to add the asset.
 - Each kind remembers its own chosen category while the form is open.
 - Every refused "Kaydet" brings the wrong field back into view, not only the first.
@@ -157,7 +157,7 @@ No calculator, no camera, no currency symbol, no suggestion of an amount or a pr
 | Eldeki parandan düşmesi ve aylık yatırım toplamına girmesi için Aylar'da ayrıca kayıt ekle. |
 | Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir. |
 | Transfer, eldeki paranı değiştirmez. |
-| Satış, eldeki parana eklenir. |
+| Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil. |
 | Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez. |
 | Maaş hesabını ekleme: oradaki para, Özet'teki Eldeki para içinde zaten sayılır. |
 | Şu an elinde ne kadar var? |

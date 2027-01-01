@@ -88,7 +88,7 @@
   "Şimdi görünen": {},
   "Cüzdanındaki ve banka hesabındaki paranın toplamını yaz. Sonrası kayıtlarınla kendiliğinden değişir.": {},
   "Nakit varlık olarak eklediklerini katma, onlar ayrıca sayılır.": {},
-  "Satış, eldeki parana eklenir.": {},
+  "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil.": {},
   "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez.": {},
   "Transfer, eldeki paranı değiştirmez.": {},
   "Bu tutar eldeki parandan çıkar. Varlığın kendisi Yatırım sekmesinde eklenir.": {},

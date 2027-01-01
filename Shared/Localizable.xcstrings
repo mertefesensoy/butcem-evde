@@ -3356,13 +3356,13 @@
         }
       }
     },
-    "Satış, eldeki parana eklenir.": {
+    "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil.": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Satış, eldeki parana eklenir."
+            "value": "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil."
           }
         }
       }

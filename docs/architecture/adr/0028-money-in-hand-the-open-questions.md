@@ -28,6 +28,7 @@ related: [ADR-0019, SRS]
 ## Consequences
 
 - A transfer into an account that is also entered as an asset counts twice, because transfers don't change Eldeki para. The form says that a salary account isn't entered as an asset.
+- After a sale the sold asset counts beside its money until it is lowered or deleted in Yatırım. The app can't know which one was sold, so the form of the record says it.
 - An asset that is added without a Yatırım record raises net worth by its whole value. That is right for what was owned before, and wrong for something bought today and not recorded.
 
 ## Alternatives considered

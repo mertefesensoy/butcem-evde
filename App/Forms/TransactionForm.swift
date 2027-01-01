@@ -87,7 +87,7 @@ private extension TransactionKind {
     /// What a record of a kind outside the totals does to money in hand (FR-CSH-001).
     var effectOnCash: LocalizedStringKey {
         switch self {
-        case .sale: "Satış, eldeki parana eklenir."
+        case .sale: "Satış, eldeki parana eklenir. Sattığın varlığı Yatırım sekmesinde azalt ya da sil."
         case .carryOver: "Eldeki para kendiliğinden devreder; bunun için devir kaydı gerekmez."
         case .transfer, .spending, .income, .investment: "Transfer, eldeki paranı değiştirmez."
         }
