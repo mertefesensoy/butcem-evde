@@ -102,7 +102,8 @@ struct CashTests {
     private func withGoalMoney() throws -> (model: AppModel, asset: Asset) {
         let model = app()
         #expect(model.addMoney(5_000, to: Goal.mainID))
-        return (model, try #require(model.ledger.assets.first(where: \.isGoalCash)))
+        let found = model.ledger.assets.first(where: \.isGoalCash)
+        return (model, try #require(found))
     }
 
     // covers: FR-CSH-006, FR-STO-004, FR-STO-005
