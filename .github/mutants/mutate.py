@@ -16,7 +16,7 @@ M = {
     'due-today-unpaid': (C + 'Debts.swift', 'paymentDay($0) <= today', 'paymentDay($0) < today'),
     'investing-is-spending': (C + 'Months.swift', 'case .investment: investment += transaction.amount', 'case .investment: investment += transaction.amount; spending += transaction.amount'),
     'sample-edited': (F + 'build-1/sample.json', '"a":4250.5', '"a":4250.6'),
-    'list-edited': (F + 'build-1/sample.txt', 'net worth = 2188631.8298148136', 'net worth = 2188631.8298148137'),
+    'list-edited': (F + 'build-1/sample.txt', 'net worth = 2233168.3298148136', 'net worth = 2233168.3298148139'),
     'version-without-a-line': ('scripts/xcode/project.mjs', "const VERSION = '1.0';", "const VERSION = '1.1';"),
     'commit-not-written-down': (F + 'releases.txt', '1.0 | - |', '1.0 | - | | x\n1.1 | - |'),
 }
