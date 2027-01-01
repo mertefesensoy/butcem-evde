@@ -30,6 +30,37 @@ struct CalendarTests {
         }
     }
 
+    // covers: FR-CAL-003
+    @Test(arguments: [
+        ("2026-12-29", "2027-12-29"), ("2027-01-01", "2028-01-01"), ("2026-12-31", "2027-12-31"), ("2027-04-30", "2028-04-30"),
+        // A leap day has no second one a year later, and the year after 28 February 2027 ends before one.
+        ("2028-02-29", "2029-02-28"), ("2027-02-28", "2028-02-28"), ("2027-03-01", "2028-03-01"),
+    ])
+    func aNewRecordEndsOneYearAhead(today: String, latest: String) {
+        #expect(Day.latest(today: day(today), saved: nil).text == latest)
+    }
+
+    // covers: FR-CAL-003
+    @Test func oneYearAgreesWithTheCalendar() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        for step in 0..<1_600 {
+            let today = day("2026-12-25").adding(days: step)
+            let nextYear = calendar.date(byAdding: .year, value: 1, to: today.date(in: calendar.timeZone))!
+            #expect(Day.latest(today: today, saved: nil) == Day(nextYear, in: calendar.timeZone))
+        }
+    }
+
+    // A record from before the rule keeps its day. It makes the year longer for itself, and never shorter.
+    // covers: FR-CAL-003
+    @Test func anOldRecordReachesItsOwnDay() {
+        #expect(Day.latest(today: goldenDay, saved: day("2062-12-29")).text == "2062-12-29")
+        #expect(Day.latest(today: goldenDay, saved: day("2027-12-30")).text == "2027-12-30")
+        for near in ["2027-12-29", "2026-12-29", "1999-01-01"] {
+            #expect(Day.latest(today: goldenDay, saved: day(near)).text == "2027-12-29")
+        }
+    }
+
     // The same moment is a different day in Istanbul and in New York.
     // covers: FR-CAL-002
     @Test func todayDependsOnThePlace() {

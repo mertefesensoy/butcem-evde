@@ -21,6 +21,8 @@ struct TransactionDraft: Equatable {
     let id: String
     var amount: NumberField
     var day: Day
+    /// The day an existing record has in the ledger. Nil for a new one.
+    private let savedDay: Day?
     var note: String
     /// Change it freely: every kind remembers its own category while the form is open.
     var kind: TransactionKind { didSet { if group == .others { lastOther = kind } } }
@@ -34,6 +36,7 @@ struct TransactionDraft: Equatable {
         id = Ledger.newID()
         amount = NumberField(input: input)
         self.day = day
+        savedDay = nil
         note = ""
         self.kind = kind
         if group == .others { lastOther = kind }
@@ -44,6 +47,7 @@ struct TransactionDraft: Equatable {
         id = record.id
         amount = NumberField(record.amount, input: input)
         day = record.day
+        savedDay = record.day
         note = record.note
         kind = record.kind
         if group == .others { lastOther = kind }
@@ -104,6 +108,9 @@ struct TransactionDraft: Equatable {
 
     // MARK: Saving
 
+    /// Where its calendar ends, and the latest day "Kaydet" takes (FR-CAL-003).
+    func latestDay(today: Day) -> Day { .latest(today: today, saved: savedDay) }
+
     /// Whether closing the form would lose something. Another kind alone is nothing yet in a new record.
     func differs(from start: TransactionDraft) -> Bool {
         amount != start.amount || day != start.day || note != start.note || choices[kind] != start.choices[kind]
@@ -111,9 +118,10 @@ struct TransactionDraft: Equatable {
     }
 
     /// The change to the ledger, or the first field that is wrong.
-    func change() throws(FieldProblem) -> (inout Ledger) -> Void {
+    func change(today: Day) throws(FieldProblem) -> (inout Ledger) -> Void {
         let amount = try amount.needed(.amount)
         guard let category else { throw FieldProblem(.category, .noCategory) }
+        let day = try day.notAfter(latestDay(today: today))
         let record = LedgerTransaction(id: id, day: day, kind: kind, category: category, note: note.withoutEdges, amount: amount)
         return { $0.put(record) }
     }

@@ -40,7 +40,7 @@ The name Bütçem Evde with its identifiers ([ADR-0120](docs/architecture/adr/01
 
 **The name under the icon:** "Bütçem Evde" fits on the iPhone SE, the smallest one, and on a 390 pt iPhone, light and dark ([picture](docs/pictures/after/home-screen-se.png)). So it needs no shorter label. At 29 pixels the ₺ in the icon is only a dark knot, but iPhones draw that size with 58 or 87 pixels, where it can be read ([sizes](docs/pictures/icon-small-sizes.png)).
 
-**On 1 January 2027:** the app is free and offered in all countries, you publish it as Mert Efe Şensoy, the support address is public, the two pages go to GitHub Pages of this repository, the App Store pictures follow your pick "Evin içi", and new records can't be dated more than a year ahead ([record](docs/implementations/2027-01-01-store-ready.md)).
+**On 1 January 2027:** the app is free and offered in all countries, you publish it as Mert Efe Şensoy, the support address is public, the two pages go to GitHub Pages of this repository, the App Store pictures follow your pick "Evin içi", and new records can't be dated more than a year ahead ([record](docs/implementations/2027-01-01-date-limit.md)). The rest is in the [record of this day](docs/implementations/2027-01-01-store-ready.md).
 
 ## Waiting for your decision
 

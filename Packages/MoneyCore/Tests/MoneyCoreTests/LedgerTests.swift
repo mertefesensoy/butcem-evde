@@ -144,6 +144,18 @@ struct LedgerTests {
         #expect(sample.newRecordDay(in: month.adding(-1), today: goldenDay).text == "2026-11-01")
     }
 
+    // An old record of 2062 has a page in Aylar, and a new record could start there.
+    // covers: FR-CAL-003
+    @Test func aNewRecordNeverStartsBeyondTheLimit() {
+        func start(_ month: Int, _ year: Int) -> String {
+            Ledger().newRecordDay(in: Month(year: year, month: month), today: goldenDay).text
+        }
+        #expect(start(11, 2027) == "2027-11-01")
+        #expect(start(12, 2027) == "2027-12-01", "the month in which the year ends")
+        #expect(start(1, 2028) == "2026-12-29", "the first month after it")
+        #expect(start(12, 2062) == "2026-12-29")
+    }
+
     @Test func typingABuiltInLabelPicksTheBuiltInCategory() {
         let labels: (BuiltInCategory) -> String = { $0 == .rent ? "Rent" : $0.rawValue }
         #expect(TransactionCategory(typed: " rent ", for: .spending, label: labels).builtIn == .rent)

@@ -30,7 +30,7 @@ struct TransactionForm: View {
                 if draft.group == .others { otherKind }
                 CategorySection(draft: $draft, showAll: { path = [.categories] })
                 Section {
-                    DayRow(name: "Tarih", day: $draft.day)
+                    DayRow(name: "Tarih", day: $draft.day, latest: draft.latestDay(today: model.today))
                     TextRow(name: "Açıklama", text: $draft.note, field: .note, prompt: "İsteğe bağlı")
                 }
                 if !draft.isNew, let record = model.ledger.transactions.first(where: { $0.id == draft.id }) {
@@ -40,7 +40,7 @@ struct TransactionForm: View {
             .listSectionSpacing(.compact)
             .formPage(draft.isNew ? "Yeni kayıt" : "Kayıt", hasChanges: draft.differs(from: start),
                       startsAt: draft.isNew && path.isEmpty ? .amount : nil,
-                      edit: draft.change)
+                      edit: { () throws(FieldProblem) in try draft.change(today: model.today) })
             .navigationDestination(for: Pushed.self) { _ in
                 CategoryPage(kind: draft.kind, own: draft.ownCategories(in: model.ledger), chosen: draft.category) {
                     draft.chooseFromList($0)

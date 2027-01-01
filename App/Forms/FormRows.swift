@@ -136,23 +136,40 @@ struct ChoiceRow<Value: Hashable, Choices: View>: View {
     }
 }
 
-/// A calendar day.
+/// A calendar day, up to the latest one that its record may get (FR-CAL-003).
 struct DayRow: View {
     let name: LocalizedStringKey
     @Binding var day: Day
+    /// From the draft, never worked out here: only the draft knows whether its record exists already.
+    let latest: Day
+    @Environment(AppModel.self) private var model
+    @Environment(FormFocus.self) private var focus
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        // The button around a date has no baseline to stand on.
-        FieldLayout(alignment: .center) {
-            // Not hidden from VoiceOver, unlike the other names: iOS calls its button "Tarih Seçici" and nothing else.
-            Text(name).frame(maxWidth: typeSize.isAccessibilitySize ? nil : .infinity, alignment: .leading)
-            DatePicker(selection: Binding { day.date() } set: { day = Day($0) }, displayedComponents: .date) { Text(name) }
-                .labelsHidden()
-                // A day is a Gregorian day here, whatever calendar the phone shows (FR-CAL-001).
-                .environment(\.calendar, DayRow.calendar)
+        let isLarge = typeSize.isAccessibilitySize
+        VStack(alignment: .leading, spacing: Space.tight) {
+            // The button around a date has no baseline to stand on.
+            FieldLayout(alignment: .center) {
+                // Not hidden from VoiceOver, unlike the other names: iOS calls its button "Tarih Seçici" and nothing else.
+                Text(name).frame(maxWidth: isLarge ? nil : .infinity, alignment: .leading)
+                // A calendar shows a day outside its range as another one and doesn't say so. So the range always
+                // reaches the day that is there, and "Kaydet" refuses one that is too late.
+                DatePicker(selection: Binding { day.date() } set: { day = Day($0) }, in: ...max(latest, day).date(),
+                           displayedComponents: .date) { Text(name) }
+                    .labelsHidden()
+                    // A day is a Gregorian day here, whatever calendar the phone shows (FR-CAL-001).
+                    .environment(\.calendar, DayRow.calendar)
+            }
+            .frame(minHeight: 44)
+            if let reason = focus.reason(for: .day) {
+                FieldMessage(reason.text(NumberFormat(language: model.language)))
+                    .frame(maxWidth: .infinity, alignment: isLarge ? .leading : .trailing)
+            }
         }
-        .frame(minHeight: 44)
+        // Only for the message. Otherwise every new day would move the page in large text, as typing does (`FormPage`).
+        .onChange(of: day) { if focus.reason(for: .day) != nil { focus.edited(.day) } }
+        .id(FormField.day)
     }
 
     private static let calendar: Calendar = {

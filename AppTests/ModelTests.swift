@@ -436,6 +436,22 @@ struct ModelTests {
         #expect(throws: AppModel.RestoreProblem.self) { try model.restorePlan(from: phone.files.folder.appendingPathComponent("yok.json")) }
     }
 
+    /// The limit is for new records. What comes back from a backup, from the disk or from "Geri al" existed already.
+    // covers: FR-CAL-003, FR-STO-004, FR-BAK-001
+    @Test func whatComesBackKeepsAnyDay() async throws {
+        let far = Day("2062-12-29")!, model = await phone.open()
+        var old = Ledger()
+        old.put(LedgerTransaction(id: "far", day: far, amount: 5))
+        old.put(Debt(id: "plan", name: "Plan", count: 3, monthly: 5, firstPayment: far))
+        let plan = try model.restorePlan(from: Backup.write(old))
+        #expect(model.restore(plan))
+        #expect(model.ledger == old && phone.savedLedger == old)
+        #expect(model.deleteTransaction("far") && model.deleteDebt("plan") && model.ledger.isEmpty)
+        #expect(model.undoLast() && model.undoLast())
+        #expect(model.ledger == old)
+        #expect(await phone.open().ledger == old)
+    }
+
     // covers: FR-SEC-001, FR-LAK-005
     @Test func settingsOfThisPhone() async {
         let device = await phone.open().device
