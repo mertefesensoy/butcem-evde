@@ -167,7 +167,7 @@ struct GoalScreen: View {
         .toolbarBackground(Palette.sig, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbarColorScheme(.light, for: .navigationBar)
-        .modifier(OpaqueTabBar())
+        .modifier(LakeTabBar(isWaterUnderBar: isWaterUnderBar))
     }
 
     private static let surface = "surface"
@@ -280,8 +280,24 @@ private struct LakeBarButton: ViewModifier {
 }
 
 /// Before iOS 26 the tab bar is see-through over a scroll view that ends at its edge.
-private struct OpaqueTabBar: ViewModifier {
+///
+/// iOS 26 chooses light or dark glass by what lies behind it, and over the water it once kept the light one, where the
+/// white name of `AppTab.labelTint` had 1.8:1 (run 53178186625). So the app asks for the dark one. iOS follows a scheme
+/// only on a visible background; this one has the colour that lies there anyway. Values and no `if`, which would build
+/// the lake anew.
+private struct LakeTabBar: ViewModifier {
+    let isWaterUnderBar: Bool
+
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) { content } else { content.toolbarBackground(.visible, for: .tabBar) }
+        if #available(iOS 27, *) {
+            content
+        } else if #available(iOS 26, *) {
+            content
+                .toolbarBackground(isWaterUnderBar ? AnyShapeStyle(Palette.enDip) : AnyShapeStyle(.clear), for: .tabBar)
+                .toolbarBackground(isWaterUnderBar ? .visible : .automatic, for: .tabBar)
+                .toolbarColorScheme(isWaterUnderBar ? .dark : nil, for: .tabBar)
+        } else {
+            content.toolbarBackground(.visible, for: .tabBar)
+        }
     }
 }

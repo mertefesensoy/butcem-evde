@@ -93,6 +93,7 @@ A screen's own journeys go into `UITests/<Area>Tests.swift`; start with `XCUIApp
 - [The unchanged demo on the iOS SDK](../implementations/2026-12-30-demo-baseline.md)
 - [2026-12-31 — Speed with many records, and what of a website's checklist an iPhone app needs](../implementations/2026-12-31-speed.md)
 - [Every release opens the files of all earlier ones](../implementations/2027-01-01-release-files.md)
+- [The name of the selected tab over the lake, on iOS 26](../implementations/2027-01-01-tab-name-ios26.md)
 - [TestFlight without a Mac, and one name for the source of the rules](../implementations/2027-01-01-testflight.md)
 - [Night log, 2026-12-30](../status/NIGHT-LOG.md)
 - [Requirements traceability (generated)](../testing/TRACEABILITY.md)

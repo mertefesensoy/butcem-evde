@@ -297,6 +297,41 @@ final class GoalTests: XCTestCase {
         }
     }
 
+    /// On iOS 26 the app asks for a dark bar while the water is under it. If that look stayed on the next tab, or didn't
+    /// come back with the lake, the name couldn't be read there. Each picture is taken when the glass has come to rest.
+    // covers: NFR-A11Y-001
+    @MainActor
+    func testTheSelectedTabCanBeReadAfterEveryChange() throws {
+        continueAfterFailure = true
+        let app = XCUIApplication.open(Screen(name: "ozet", option: "-tab"))
+        var step = 0
+        func measure(_ name: String, _ place: String) throws {
+            step += 1
+            let tab = app.tabBars.buttons[name]
+            XCTAssertTrue(tab.isSelected, "\(step) \(place): not selected")
+            var label = tab.screenshot(), before = Data()
+            for _ in 0..<10 where label.pngRepresentation != before {
+                before = label.pngRepresentation
+                Thread.sleep(forTimeInterval: 0.5)
+                label = tab.screenshot()
+            }
+            keep(app, "tab-\(step)-\(place)")
+            let contrast = try XCTUnwrap(label.image.cgImage?.contrastOfItsLabel, place)
+            print("TAB LABEL \(step) \(place): \(String(format: "%.2f", contrast)):1")
+            XCTAssertGreaterThanOrEqual(contrast, 4.5, "\(step) \(place)")
+        }
+        for name in ["Hedef", "Aylar", "Hedef", "Yatırım", "Hedef", "Borç", "Hedef", "Özet", "Hedef"] {
+            app.tabBars.buttons[name].tap()
+            try measure(name, name)
+        }
+        app.buttons["Ayrıntılar"].tap()
+        XCTAssertTrue(app.navigationBars["Ayrıntılar"].waitForExistence(timeout: 30))
+        try measure("Hedef", "Ayrıntılar")
+        app.navigationBars["Ayrıntılar"].buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["Para ekle"].waitForExistence(timeout: 30))
+        try measure("Hedef", "back on the lake")
+    }
+
     /// Pictures only: the mark where there is little air above the water. CI's strip shows it at 49%.
     // covers: FR-LAK-004
     @MainActor
